@@ -9,17 +9,40 @@ import { cva } from 'styled-system/css';
 import { Button } from '@/components/common/atoms/Button';
 import { Typography } from '@/components/common/atoms/Typography';
 
+const underlineRoot = { w: '100%', flexWrap: 'nowrap', gap: '0' } as const;
+
+const underlineItem = {
+  flex: '1',
+  minW: '0',
+  minH: '44px',
+  border: '0',
+  borderBottom: '2px solid transparent',
+  bg: 'transparent',
+  color: 'var(--color-text-primary)',
+  cursor: 'pointer',
+} as const;
+
 const root = cva({
   base: { display: 'flex', flexWrap: 'wrap', gap: '2' },
   variants: {
     fullWidth: { true: { '& > button': { flex: '1' } }, false: {} },
     variant: {
       default: {},
-      underline: {
-        w: '100%',
+      compactPill: {
+        flexShrink: '0',
         flexWrap: 'nowrap',
         gap: '0',
+        p: '2px',
+        borderRadius: 'full',
+        bg: '#D9D9D9',
+      },
+      underline: {
+        ...underlineRoot,
         borderBottom: '1px solid var(--colors-black-20)',
+      },
+      underlineList: {
+        ...underlineRoot,
+        _mobile: { w: 'calc(100% + 32px)', mx: '-16px' },
       },
     },
   },
@@ -31,15 +54,32 @@ const item = cva({
   variants: {
     variant: {
       default: {},
-      underline: {
-        flex: '1',
-        minW: '0',
-        minH: '44px',
+      compactPill: {
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        w: '46px',
+        h: '28px',
+        p: '0',
         border: '0',
-        borderBottom: '2px solid transparent',
+        borderRadius: 'full',
         bg: 'transparent',
-        color: 'var(--color-text-primary)',
+        color: 'text.primary',
+        fontFamily: 'ko',
+        fontSize: 'body.12',
+        fontWeight: '600',
+        lineHeight: '1',
         cursor: 'pointer',
+        _focusVisible: { outline: '2px solid var(--color-focus-ring)', outlineOffset: '-2px' },
+        _mobile: { w: '42px', h: '26px' },
+      },
+      underline: underlineItem,
+      underlineList: {
+        ...underlineItem,
+        minH: '54px',
+        '&[aria-pressed=false]': { borderBottom: '1px solid var(--color-black-40)' },
+        '&[aria-pressed=true]': { borderBottom: '2px solid var(--color-black-100)' },
+        _mobile: { minH: '44px' },
       },
     },
     active: {
@@ -53,7 +93,12 @@ const item = cva({
   },
   compoundVariants: [
     {
-      variant: 'underline',
+      variant: 'compactPill',
+      active: true,
+      css: { bg: 'white.0', color: 'text.primary' },
+    },
+    {
+      variant: ['underline', 'underlineList'],
       active: true,
       css: {
         bg: 'transparent',
@@ -76,7 +121,8 @@ export type SegmentedControlProps<T extends string = string> = {
   onValueChange: (value: T) => void;
   ariaLabel: string;
   fullWidth?: boolean;
-  variant?: 'default' | 'underline';
+  /** Defaults to `default`. `underlineList` uses taller desktop tabs and offsets 16px mobile gutters. */
+  variant?: 'default' | 'compactPill' | 'underline' | 'underlineList';
   className?: string;
   /** Use native toggle buttons and let the caller own all presentation styles. */
   unstyled?: boolean;
@@ -98,6 +144,8 @@ export function SegmentedControl<T extends string = string>({
   itemClassName,
   itemRender,
 }: SegmentedControlProps<T>) {
+  const underlined = variant === 'underline' || variant === 'underlineList';
+
   return (
     <ToggleGroup
       aria-label={ariaLabel}
@@ -120,7 +168,7 @@ export function SegmentedControl<T extends string = string>({
           disabled={option.disabled}
           key={option.value}
           className={[
-            !unstyled && variant === 'underline'
+            !unstyled && variant !== 'default'
               ? item({ variant, active: option.value === value })
               : '',
             itemClassName?.(option, option.value === value),
@@ -129,7 +177,7 @@ export function SegmentedControl<T extends string = string>({
             .join(' ')}
           render={
             itemRender?.(option) ??
-            (unstyled ? undefined : variant === 'underline' ? (
+            (unstyled || variant === 'compactPill' ? undefined : underlined ? (
               <Typography
                 as="button"
                 web="b4"

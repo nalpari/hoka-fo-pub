@@ -1,8 +1,10 @@
 /**
  * [ 개발팀 바인딩 ]
- * 이 파일은 미연동 리뷰 예시 생성기입니다. 운영 목록의 실제 id/product/purchasedAt/review는 통합 소유자가 공급합니다. 현재 연결 Context·요청은 없습니다.
+ * 이 파일은 미연동 리뷰 예시 생성기입니다. 운영 목록의 실제 id/product/purchasedAt/review는 통합 소유자가 공급합니다. 작성 가능한 리뷰의 PC·모바일 표시 건수 차이는 시안용입니다. 현재 연결 Context·요청은 없습니다.
  * 실제 ID에 예시 상품을 붙이는 용도로 createReviewFixture를 호출하지 않습니다.
  */
+
+import { formatProductOptions } from '@/lib/formatProductOptions';
 
 import type { ReviewListEntry, WrittenReview } from './reviews.types';
 
@@ -29,14 +31,24 @@ export const demoWrittenReview = {
   body: '쿠션감이 좋아서 잘 달리고 있어요.',
 } satisfies WrittenReview;
 
-const readyReviews = Array.from({ length: 10 }, (_, index) =>
-  createReviewFixture(`preview-purchase-${index}`),
-);
+const readyProduct = {
+  name: 'Speedgoat 7 GTX',
+  imageSrc: '/images/cart/speedgoat-black.png',
+  optionLabel: formatProductOptions({ color: '브라운', size: '235', width: '레귤러' }),
+  gender: "Men's",
+  price: '240,000원',
+};
 
-const writtenReviews = Array.from({ length: 2 }, (_, index) => ({
-  ...createReviewFixture(`preview-written-${index}`, demoWrittenReview),
-  product: { ...readyReviews[0].product, name: 'Speedgoat 7 GTX' },
+const readyReviews = Array.from({ length: 7 }, (_, index) => ({
+  id: `preview-purchase-${index}`,
+  product: readyProduct,
+  purchasedAt: '2026.08.18',
 }));
+
+const writtenReviews = Array.from({ length: 2 }, (_, index) => {
+  const entry = createReviewFixture(`preview-written-${index}`, demoWrittenReview);
+  return { ...entry, product: { ...entry.product, name: 'Speedgoat 7 GTX' } };
+});
 
 const more = { counter: { current: 1, total: 10 }, onLoadMore: undefined };
 
@@ -50,12 +62,24 @@ export const reviewListPreview = {
   written: { items: writtenReviews, totalCount: 2, more },
 };
 
+/** 플랫폼별 시안의 목록 길이와 표시 건수를 제공합니다. */
+export const reviewPagePreview = {
+  web: {
+    ready: { ...reviewListPreview.ready, items: readyReviews.slice(0, 3) },
+    written: reviewListPreview.written,
+  },
+  mobile: {
+    ready: { ...reviewListPreview.ready, totalCount: 2 },
+    written: reviewListPreview.written,
+  },
+};
+
 /** 빈 화면과 팝업을 바로 확인하기 위한 고정 예시입니다. */
 export const reviewStatePreview = {
   empty: { items: [], totalCount: 0, more },
   new: { items: [readyReviews[0]], totalCount: 1, more },
   edit: {
-    items: [{ ...readyReviews[0], review: demoWrittenReview }],
+    items: [createReviewFixture(readyReviews[0].id, demoWrittenReview)],
     totalCount: 1,
     more,
   },

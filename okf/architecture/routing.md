@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-11-27T15:02:12+09:00'
+updated: '2026-11-27T17:33:04+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -435,6 +435,30 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 # 라우팅과 플랫폼
 
+러닝세션 신청내역과 상품리뷰는 [공통 목록 탭 규격](ui.md#마이페이지-목록-탭-높이-통일-2026-11-27)을 사용한다.
+
+## 주요 PC 화면 제목의 Bold 적용 (2026-11-27)
+
+브라우저 코멘트에 따라 `/support`와 `/checkout`의 지정 제목을 700으로 변경했다. 같은 기준을 고객센터 하위 화면, 장바구니와 추천 영역, 계정 찾기·비밀번호 재설정·계정 잠금 해제 완료 및 회원가입 단계 제목에 적용했다. 마이페이지 주문·취소·반품 상세에서 공유하는 본문 소제목도 700을 사용한다. 같은 컴포넌트를 사용하는 고정 상태 URL에도 해당 제목 스타일이 적용된다.
+
+출처는 사용자 브라우저 코멘트와 `src/app/support/`, `src/app/checkout/`, `src/app/cart/`, `src/app/login/`, `src/app/signup/`, `src/app/mypage/orders/_components/OrderDetails.tsx`의 변경된 작업 트리다. [공통 타이포그래피 적용 범위](ui.md#주요-pc-화면-제목의-bold-적용-2026-11-27)를 참고한다.
+
+후속 모바일 보정으로 고객센터·주문/결제·장바구니·계정 및 마이페이지 주문·취소·반품 화면의 해당 제목도 700을 사용한다. 기존 공유 레이아웃을 사용하는 고정 상태 URL에 함께 적용하고 각 화면의 제목 크기는 유지한다.
+
+홈 `/`의 Find my HOKA 캐러셀은 PC 중앙 그리드와 모바일 가로 스와이프를 사용한다. 카드 비율과 반응형 텍스트 위치는 [Find my HOKA 카드 실측](home-product-design.md#find-my-hoka-카드-2026-11-27)을 따른다.
+
+## 공통 모달 오버레이 화면 적용 (2026-11-27)
+
+상품 상세 공유 팝업 등 `ModalDialog`를 사용하는 화면에 [공통 오버레이 기준](ui.md#공통-모달-오버레이-2026-11-27)을 적용했다. 기존 `blurBackdrop={false}` 지정은 장바구니, 주문서, 출시 캘린더, 마이페이지, 상품 상세와 고객센터 호출부에서 제거했다. 퍼블리싱 가이드의 흰색 오버레이 예시는 PC와 모바일 모두 30%로 표기한다. 화면 주소, 고정 미리보기 상태와 연결 흐름은 기존과 같다.
+
+작업 트리 출처는 위 화면의 `ModalDialog` 호출부와 `src/app/publishing-guide/_components/ModalGuide.tsx`다.
+
+## 장바구니 썸네일 하트 (2026-11-27)
+
+장바구니 기본 화면의 상품 행은 PC·모바일 모두 썸네일의 위·오른쪽에서 각각 8px 안쪽에 16×16px 하트를 표시한다. 기존 Wishlist에 32×32px 버튼 크기를 지정하고, 썸네일 우상단에 배치해 하트를 중앙 정렬한다. 출처는 [HOKA 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)의 PC·모바일 장바구니 상품 타일과 [CartProductSection.tsx](../../src/app/cart/_components/CartProductSection.tsx)다.
+
+1440px PC와 375px 모바일에서 상품 5개 행의 아이콘 프레임, 위·오른쪽 간격과 버튼 크기를 실측했다. Figma 상품 타일과 브라우저 첫 행을 2배로 캡처했고 두 플랫폼에서 첫 행의 Space 키와 클릭으로 관심상품 토글을 확인했다.
+
 ## 장바구니·주문하기·주문내역 상품 구분선 (2026-11-26)
 
 `/cart`, `/checkout`, `/mypage/orders`와 주문 상세의 상품 목록 구분선은 `black.20`(`#E9EAEB`)을 사용한다. 장바구니의 시작선과 상품 행은 이미 이 색을 사용한다. 주문하기의 시작선은 PC 2px·모바일 1px, 주문내역 목록의 시작선은 PC 2px·모바일 미표시다. 주문내역 카드와 상세의 상품 영역 구분선은 PC·모바일의 기존 두께와 표시 조건을 따른다. 공통 DataList의 헤더 표시 설정과 결제 금액 요약선은 기존 규격을 따른다.
@@ -481,7 +505,11 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 `src/app/screen-index/sourceGraph.generated.json`의 주문 상세 연결 목록을 현재 import 관계로 갱신해 사용하지 않는 `BottomSheet.tsx`를 제외했다. `OrderDetails.tsx`의 참조와 `npm run screen-files` 재실행 결과를 확인했으며 화면 URL과 라우트 동작에는 영향이 없다.
 
-홈 `/`의 섹션 순서는 히어로 → 카테고리 → Find my HOKA → Explore → Best Seller다. 홈의 `HomeContent.tsx`가 PC와 모바일의 공통 순서를 정한다. 러닝세션의 ‘신청 시작’ 알림은 기존 상세 경로에서 신청 예정 상태일 때 표시하며, 색상은 [러닝세션 디자인](running-session-design.md#신청-시작-알림-색상과-목록-이미지-모서리-2026-11-05)을 따른다.
+홈 `/`의 PC 섹션 순서는 Hero → Shop by category → Find my HOKA → Explore → Best sellers다. 모바일 순서는 Hero → Shop by category → Best sellers → Explore → Find my HOKA다. `HomeContent.tsx`가 플랫폼과 순서를 결정하며, 동일한 키로 각 섹션의 상태를 보존한다. [메인 시안과 검증](home-product-design.md#메인-섹션-실측-2026-11-27).
+
+홈 전용 Panda 스타일과 반응형 변수의 소유자는 `src/app/_components/home.recipe.tsx`다.
+
+러닝세션의 ‘신청 시작’ 알림은 기존 상세 경로에서 신청 예정 상태일 때 표시하며, 색상은 [러닝세션 디자인](running-session-design.md#신청-시작-알림-색상과-목록-이미지-모서리-2026-11-05)을 따른다.
 
 ## 배송지 관리 목록 (2026-11-05)
 
@@ -2394,9 +2422,17 @@ Table.recipe를 DataList.recipe로 이전하고 기존 목록·합계·상세·�
 
 2026-11-18 DataList columnGap 기본flush 적용: CheckoutSummary·ReviewsContent의 명시적 flush 호출을 dataListRecipe().list로 줄였다. 이전 명시적 flush와 모든 슬롯 스타일이 같으며 기존 머리글-본문 사이0·경로·상태·서비스 계약은 유지한다.
 
+## 상품리뷰 목록 PC·모바일 시안 반영 (2026-11-27)
+
+`/mypage/reviews`와 기존 작성 가능·내가 작성한 리뷰 확인 경로는 같은 목록 구현을 사용한다. 두 탭의 PC·모바일 시안에 맞춰 행을 배치하고 구매내역 경로를 breadcrumb에 추가했다. 작성·수정 팝업과 빈 목록의 기존 직접 경로를 유지한다. [목록 UI와 표시 데이터](ui.md#상품리뷰-목록-pc모바일-시안-반영-2026-11-27).
+
+## 작성한 리뷰 목록 원복과 탭 위치 통일 (2026-11-27)
+
+`/mypage/reviews`의 내가 작성한 리뷰 탭과 `/mypage/reviews/preview-written`은 시안 적용 전 목록·표시 데이터·수정 버튼과 더보기를 사용하며 행 위아래는 16px을 유지한다. 탭을 전환해도 페이지 제목·탭·정렬 줄과 목록 시작선의 위치가 유지되도록 상단 구성을 두 탭에서 공유한다. 작성 가능한 리뷰의 행과 데이터는 최근 시안을 사용한다. [화면별 표시 차이](ui.md#작성한-리뷰-목록-원복과-탭-위치-통일-2026-11-27).
+
 ## 상품리뷰 목록 시작선
 
-상품리뷰의 정렬·건수 아래 시작선은 목록 행과 같은 1px 회색 `#E9EAEB`를 `DataList`의 `top: thinSubtle`로 적용한다. 작성 가능한 리뷰는 목록 `ul`, 내가 작성한 리뷰는 머리글과 `ul`을 묶는 목록 부모가 시작선을 소유한다.
+상품리뷰의 정렬·건수 아래 시작선은 목록 행과 같은 1px 회색 `#E9EAEB`를 `DataList`의 `top: thinSubtle`로 적용한다. 작성 가능한 리뷰의 시작선은 목록 `ul`이, 내가 작성한 리뷰는 머리글과 `ul`을 묶는 부모가 소유한다.
 
 출처는 사용자 브라우저 댓글과 `src/app/mypage/reviews/_components/ReviewsContent.tsx`의 작업 트리다. Codex가 2026-11-26에 `/mypage/reviews`와 `/mypage/reviews/preview-written`의 PC 1440px·모바일 390px에서 시작선과 목록 행의 색상 일치, 시작선 두께 1px, 정렬 영역 하단선 0px을 확인했다.
 
@@ -2632,7 +2668,9 @@ LoginContent 제목의 들여쓰기와 약관 페이지 tabs 객체 줄바꿈만
 
 ## 상품정보 표시 데이터와 5줄 더보기 (2026-11-20)
 
-이 절은 앞선 모바일 상품정보16px 및 PC 의류 최초 펼침 기록을 대체하는 현행 규칙이다. ProductInformation은 고정 섹션명 '상품 정보'와 Product.detailTitle/detailDescription을 구분한다. 상품 상세 통합 소유자가 현재 상품의 제목·본문을 전달하며, 미제공 제목은 다른 상품 문구로 대체하거나 빈 heading으로 출력하지 않는다. Clifton과 EveryRun fixture에 제공된 시안의 제목을 각각 명시했다. 두 fixture의 제목 문구는 시안에서 동일하지만 화면 공통 하드코딩이 아니다. 실제 API·조회·재시도는 구현하지 않았고 현재 데이터 교체 및 오류 처리는 통합 소유자의 책임이다.
+현재 스타일과 본문 접힘 기준은 [상품 정보 PC·모바일 타이포와 간격](#상품-정보-pc모바일-타이포와-간격-2026-11-27)을 따른다.
+
+이 절은 2026-11-20 당시의 표시 데이터와 접힘 기준을 기록한다. ProductInformation은 고정 섹션명 '상품 정보'와 Product.detailTitle/detailDescription을 구분한다. 상품 상세 통합 소유자가 현재 상품의 제목·본문을 전달하며, 미제공 제목은 다른 상품 문구로 대체하거나 빈 heading으로 출력하지 않는다. Clifton과 EveryRun fixture에 제공된 시안의 제목을 각각 명시했다. 두 fixture의 제목 문구는 시안에서 동일하지만 화면 공통 하드코딩이 아니다. 실제 API·조회·재시도는 구현하지 않았고 현재 데이터 교체 및 오류 처리는 통합 소유자의 책임이다.
 
 모든 상품은 처음에 최대5줄로 접는다. 첫 본문 p의 scrollHeight와 계산 line-height×5를 비교하고 반올림 오차1px을 허용해 초과 시에만 더 보기/닫기를 표시한다. ResizeObserver는 본문과 기존 내용 Stack을 관찰하고 window resize 및 document.fonts.ready/loadingdone에서도 재측정한다. cleanup으로 observer·이벤트와 늦은 폰트 완료를 해제한다. 펼침 상태는 현재 본문에 연결하므로 본문이 교체되면 접히며, 기존 본문을 그대로 둔 제목 교체는 로컬 펼침을 유지한다. aria-expanded/aria-controls를 유지하고 더보기 없이 전체를 볼 수 있는 짧은 본문에서는 추가 설명도 바로 표시한다. 긴 본문의 추가 설명은 기존처럼 펼쳤을 때 표시한다.
 
@@ -2643,6 +2681,20 @@ LoginContent 제목의 들여쓰기와 약관 페이지 tabs 객체 줄바꿈만
 실행 검증:1920px/375px 의류의 최초 본문 높이120px(24px×5), 펼침144px/192px과 닫기를 확인했다. 임시 표시 데이터의4줄96px·5줄120px에는 버튼이 없고6줄은120px으로 접히며 버튼이 표시되는 것을 PC/MO에서 확인했다. 펼친6줄을4줄로 교체하면 버튼이 사라졌고 임시 본문은 복원했다. 별도 타이틀로 교체했을 때 현재 제목이 즉시 반영되고, 제목을 미제공하면 본문은 유지하면서 빈 제목 heading이 생성되지 않는 것을 확인했다. 임시 타이틀도 복원했다. 신발은2560px 본문96px·1920px120px에서 버튼이 없고375px144px 본문은120px으로 접혀 버튼이 표시돼 resize 재측정을 확인했다. 신발 유형/추천 활동 유지·러닝 유형 미표시와 펼친 후 새로운 특징을 확인했다. MO 실제 계산값은 섹션명22px·타이틀17px·본문16px/24px·padding40px 16px이다. 스크린샷 캡처는 개발서버의 미완료 navigation timeout으로 실패하여 시각 캡처 검증 완료로 기록하지 않는다.
 
 검사: 대상3개 소스 ESLint·Prettier, 전체 TypeScript, Panda 생성 및 OKF 작업 트리 관련 문서 매핑 검사를 통과했다. 커밋/푸시는 수행하지 않았다.
+
+## 상품 정보 PC·모바일 타이포와 간격 (2026-11-27)
+
+`ProductInformation`은 본문을 PC·모바일 모두 최대 4줄로 접고, 전체 본문이 넘칠 때 더 보기/닫기로 전환한다. 클리프턴에는 펼친 상태의 새로운 특징과 러닝 용도 행을 표시한다. PC 접힌 시안의 라벨은 ‘러닝 유형’, 그 외 상태는 ‘러닝 용도’이며 값은 현재 상품의 `runningType`을 사용한다.
+
+섹션 제목은 PC 22px/MO 20px Black(900), 소제목은 PC 16px/MO 15px Bold(700)와 130% 행간, 본문은 PC 16px/24px, MO 15px/23px Regular(400)다. 모바일 Figma 스타일의 명목 행간은 22.5px이며 내보낸 텍스트의 줄 간 실제 간격은 23px다. 소제목·본문·버튼 라벨·규격 행은 텍스트 상하 여백을 줄인다. 자간은 한글 Pretendard의 기존 −0.02em과 영문 `11 GTX`의 The Future HOKA 15px Regular 자간 0을 사용한다.
+
+섹션 제목에서 소제목까지 24px, 소제목에서 본문까지 20px, 설명 그룹과 버튼 사이 간격은 PC 24px/MO 28px다. 규격 목록 앞은 40px, 행 간격은 24px, 열 간격은 12px이다. 라벨 열은 PC 80px/MO 76px이며 라벨과 값은 PC 15px/MO 14px다. PC 패딩은 위/좌우 32px·아래 40px, MO는 상하 32px·좌우 16px다.
+
+작업 트리 출처는 `src/app/products/[id]/_components/ProductDetailContent.tsx`다. 네 상태의 프레임 좌표·글꼴·내보낸 이미지와 사용자 첨부를 대조했다. [상품 상세 Figma](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
+
+Codex는 2026-11-27에 `/products/shoe-1`을 1920px PC와 375px MO에서 펼치고 다시 접었다. PC 484px·MO 375px 상품 정보 패널에서 Figma의 본문 줄바꿈, 글자 계산 스타일, 네 줄 말줄임, 러닝 라벨, 열 간격과 각 상태의 전체 높이를 비교했다. Chrome의 텍스트 세로 좌표는 시안과 일부 소수점 차이가 있다.
+
+2026-11-27 후속 비교에서 Codex는 PC 484px·MO 375px 패널의 더 보기·닫기 네 상태를 2배로 캡처하고 Figma 이미지의 텍스트 행 위치를 CSS px로 환산했다. 보정 전 PC 펼침의 새로운 특징 제목·본문과 닫기 라벨은 1.5px 아래에 있었다. MO 펼침은 첫 본문의 5·6번째 줄과 새로운 특징 제목이 1.5px 아래에 있었다. `ProductInformation`에서 글자 위치를 보정하고, 모바일 영문 모델명 때문에 한국어 본문의 줄 간격이 늘어나는 부분을 맞췄다. 보정 후 제목·소제목·본문·토글 글자 위치는 2배 캡처에서 맞았고 PC 규격 행의 세로 위치는 최대 0.5 CSS px 차이가 남았다.
 
 ## 상품 상세 일부 발볼 품절 상태 (2026-11-26)
 
@@ -2755,6 +2807,8 @@ Codex는 PC 1440px·모바일 390px에서 두 URL을 직접 열어 도메인 컨
 ## 회원가입 본인인증 안내와 선택 항목 (2026-11-26)
 
 `/signup/verify`는 HOKA Korea 온라인 회원가입 여부를 확인하기 위해 본인 인증이 필요하다고 안내한다. 화면에는 `휴대폰 인증하기`만 표시하며, 이 버튼은 `/signup/verify/phone`으로 이동한다. Codex가 2026-11-26에 `src/app/signup/verify/_components/IdentityVerificationContent.tsx` 작업 트리의 버튼 문구와 연결 경로를 확인했다.
+
+2026-11-27에 입력 정보를 본인 확인 용도로만 사용하며 별도로 저장하지 않는다는 안내 문구를 다듬었다. 출처는 `src/app/signup/verify/_components/IdentityVerificationContent.tsx`의 스테이징된 변경이다.
 
 인증 영역은 기존 한 열 너비로 유지하고 아이콘과 버튼을 가로 가운데에 배치한다. 병합 결과는 단일 `ButtonLink`로 이동하며 모바일 버튼의 최소 높이는 44px이다. 병합 전 `49ec13be`에서는 PC 1440px와 모바일 390px에서 가로 정렬과 인증 화면 진입을 확인했다. 출처는 사용자 브라우저 주석과 `IdentityVerificationContent.tsx`다.
 
@@ -3053,7 +3107,11 @@ Codex는 PC 1424px와 모바일 375px에서 두 목록의 링크 243개, 트리 
 
 ## 고객센터 사이즈 가이드 디자인 2026-11-27
 
-`/support/size-guide`의 서버 페이지가 고객센터 공통 레이아웃과 표시 데이터를 제공하며 라우트 전용 `SizeGuidePanel`이 카테고리·성별·단위 선택을 맡는다. 선택은 현재 경로의 로컬 상태로 관리한다. 제목 행에 플랫폼별 최소 높이를 적용해 카테고리를 전환해도 표의 시작 위치를 유지한다. 기존 IA 260 진입점과 고객센터 메뉴 경로를 유지한다. [화면 구성과 데이터 출처](size-guide.md#고객센터-사이즈-가이드-디자인-반영-2026-11-27).
+`/support/size-guide`의 서버 페이지가 고객센터 공통 레이아웃과 표시 데이터를 제공하며 라우트 전용 `SizeGuidePanel`이 카테고리·성별·단위 선택을 맡는다. 선택은 현재 경로의 로컬 상태로 관리한다. 제목 행에 플랫폼별 최소 높이를 적용해 카테고리를 전환해도 표의 시작 위치를 유지한다. 카테고리·성별 선택 제목과 차트 제목은 PC와 모바일에서 700을 사용한다. 기존 IA 260 진입점과 고객센터 메뉴 경로를 유지한다. [화면 구성과 데이터 출처](size-guide.md#고객센터-사이즈-가이드-디자인-반영-2026-11-27).
+
+고객센터와 `/products/[id]`의 신발·의류 팝업은 동일한 단위 버튼 표현을 사용한다. [단위 버튼과 PC·모바일 검증](size-guide.md#고객센터와-상품-상세-단위-버튼-통일-2026-11-27).
+
+고객센터의 카테고리·성별 버튼을 중앙에 정렬하고 ‘측정 방법 안내’ 제목도 700으로 통일했다. [선택 버튼과 안내 제목 검증](size-guide.md#고객센터-선택-버튼-정렬과-측정-안내-제목-2026-11-27).
 
 ## 고객센터 메인 전화 링크 2026-11-27
 
@@ -3061,7 +3119,11 @@ Codex는 PC 1424px와 모바일 375px에서 두 목록의 링크 243개, 트리 
 
 ## 재입고 알림 상품의 행별 삭제 버튼 2026-11-27
 
-/mypage/restock-alerts 목록의 상품 행 오른쪽 위에 장바구니와 같은 20px X 버튼을 배치한다. 개별 선택 체크박스와 목록 위 삭제 버튼은 제거했다. 통합 소유자는 entries의 신청 행 ID로 삭제 요청을 연결한다. 현재 버튼은 표시용이며 빈 목록에는 표시하지 않는다. 출처는 사용자 브라우저 코멘트와 MyPageProductHistory.tsx 작업 트리다. Codex는 PC 1414px·모바일 375px 및 320px에서 위치, 크기, 상태 문구와의 간격, 체크박스와 상단 버튼의 부재를 확인했다. 체크박스가 있던 쪽의 상품정보 셀 시작 여백을 제거했다. PC 1414px·1200px와 모바일 375px에서 두 썸네일이 목록 시작선에 맞고 X 버튼이 오른쪽 끝에 놓이는 것을 확인했다. 빈 목록과 변경 파일의 ESLint·Prettier, TypeScript도 확인했다.
+/mypage/restock-alerts 목록의 상품 행 오른쪽 위에 장바구니와 같은 20px X 버튼을 배치한다. 개별 선택 체크박스와 목록 위 삭제 버튼은 제거했고 빈 목록에는 행 버튼이 없다. 출처는 사용자 브라우저 코멘트와 MyPageProductHistory.tsx 작업 트리다. Codex는 PC 1414px·모바일 375px 및 320px에서 위치, 크기, 상태 문구와의 간격, 체크박스와 상단 버튼의 부재를 확인했다. 체크박스가 있던 쪽의 상품정보 셀 시작 여백을 제거했다. PC 1414px·1200px와 모바일 375px에서 두 썸네일이 목록 시작선에 맞고 X 버튼이 오른쪽 끝에 놓이는 것을 확인했다. 빈 목록과 변경 파일의 ESLint·Prettier, TypeScript도 확인했다.
+
+행의 X 버튼을 누르면 `ModalDialog`의 공통 `confirm` 스타일과 기본 액션으로 삭제 확인 문구를 표시한다. 버튼 순서는 왼쪽 `취소`, 오른쪽 `확인`이다. 확인·취소·헤더 닫기·Escape로 닫으면 해당 행의 X 버튼으로 포커스가 돌아간다. 퍼블리싱에서는 행을 유지하며, 마이페이지 통합 소유자가 확인 시 `entries`의 신청 행 ID를 사용해 요청을 연결한다. 요청 중 중복 실행 방지, 실패 시 목록과 모달 유지 및 재시도, 성공 후 닫기와 목록 갱신은 통합 소유자 책임이다. 출처는 사용자 첨부 이미지, 공통 모달 사용에 대한 후속 지시와 `src/app/mypage/_components/MyPageProductHistory.tsx` 작업 트리다.
+
+Codex는 Chromium PC 1440px·모바일 375px 및 320px에서 공통 모달과 버튼 순서, 문구, 네 가지 닫기 방식, 행 버튼 포커스 복귀와 빈 목록을 확인했다. 변경 파일의 ESLint·Prettier 및 TypeScript 검사도 통과했다.
 
 ## 최근 본 상품의 전체삭제와 그리드 끝선 2026-11-27
 
@@ -3081,14 +3143,14 @@ IA 195의 기본 화면은 RUNNER다. 개발용 `/screen-index`와 검수용 `/s
 
 사용자 화면검수 코멘트에 따라 회원등급 조회 중·조회 실패의 전용 미리보기와 IA 연결을 제거했다. 로컬에서 두 주소의 404 응답, 기본·하락 예정 경로의 200 응답 및 Chromium에서 개발용·검수용 IA의 산정 케이스 네 개를 확인했다. 실제 조회 상태와 재시도는 마이페이지 통합 소유자가 연결한다.
 
-| 상태 | 주소 | 설계서의 표시 기준 |
-| --- | --- | --- |
-| 기본 RUNNER | `/mypage/rewards` | ADVANCED 기준 미달인 RUNNER에 상시 노출 |
-| 상향 예정 | `/mypage/rewards/preview/upgrade-scheduled` | 상위 기준에 도달한 주문의 구매 확정부터 다음 달 3일 산정 완료까지. 진행 바 끝에 `0원 구매시 등급 업!`, 아래에 변경 예정일을 표시 |
-| 유지 | `/mypage/rewards/preview/maintained` | 현재 기준 이상·상위 기준 미만일 때 월 3일 산정 완료 후부터 다음 달 2일까지. `680,000원 구매시 등급 업!` 툴팁과 유지 예정일을 함께 표시 |
-| 하락 위험 | `/mypage/rewards/preview/downgrade-risk` | 현재 기준에 미달할 때 월 3일 산정 완료 후부터 말일까지. 직접 URL에서 확인 |
-| 하락 예정 | `/mypage/rewards/preview/downgrade-scheduled` | 720,000원 추가 구매 시 ELITE 유지 툴팁과 11월 30일까지의 구매 확정 안내를 표시 |
-| ELITE 달성 | `/mypage/rewards/preview/elite-achieved` | 차트 100%와 ELITE 달성 툴팁을 보여주는 별도 설계 예시 |
+| 상태        | 주소                                          | 설계서의 표시 기준                                                                                                                     |
+| ----------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 기본 RUNNER | `/mypage/rewards`                             | ADVANCED 기준 미달인 RUNNER에 상시 노출                                                                                                |
+| 상향 예정   | `/mypage/rewards/preview/upgrade-scheduled`   | 상위 기준에 도달한 주문의 구매 확정부터 다음 달 3일 산정 완료까지. 진행 바 끝에 `0원 구매시 등급 업!`, 아래에 변경 예정일을 표시       |
+| 유지        | `/mypage/rewards/preview/maintained`          | 현재 기준 이상·상위 기준 미만일 때 월 3일 산정 완료 후부터 다음 달 2일까지. `680,000원 구매시 등급 업!` 툴팁과 유지 예정일을 함께 표시 |
+| 하락 위험   | `/mypage/rewards/preview/downgrade-risk`      | 현재 기준에 미달할 때 월 3일 산정 완료 후부터 말일까지. 직접 URL에서 확인                                                              |
+| 하락 예정   | `/mypage/rewards/preview/downgrade-scheduled` | 720,000원 추가 구매 시 ELITE 유지 툴팁과 11월 30일까지의 구매 확정 안내를 표시                                                         |
+| ELITE 달성  | `/mypage/rewards/preview/elite-achieved`      | 차트 100%와 ELITE 달성 툴팁을 보여주는 별도 설계 예시                                                                                  |
 
 이 주소들은 `rewardsPreviews.ts`와 `preview/[state]/page.tsx`에서 고정 표시 데이터를 읽는다. 상태 판정·날짜 계산·실제 요청은 통합 소유자의 책임이다. PC에는 기존 마이페이지 요약 배치를 사용하고, 모바일 예시에서 읽은 문구와 상태를 두 플랫폼에 적용했다. 출처는 사용자 브라우저 코멘트와 [HOKA 설계서의 회원등급 산정 케이스](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)다.
 
@@ -3137,3 +3199,19 @@ PC 주문/배송조회 목록의 주문 정보와 상태, 주문·취소·반품
 로컬 주문·결제 화면의 PC 1440px과 모바일 390px에서 결제수단 6개를 선택해 안내 표시 개수와 신용카드 안내 영역 미표시를 확인했다. 변경 파일 ESLint를 통과했다.
 
 로그인 환영 제목은 강제 줄바꿈 없이 가운데 정렬하며 모바일은 h8을 사용한다. 가입 본인인증의 PASS 인증 영역은 본문 너비를 사용하고 마이페이지 러닝세션 신청내역은 건수 단위를 ‘건’으로 표시한다. 출처는 해당 화면의 작업 트리다.
+
+## 마이페이지와 FAQ UI 검수 확인 경로 (2026-11-27)
+
+배송지 추가·수정의 페이지 제목과 첫 입력란 사이 간격은 PC 40px·모바일 32px이다. `AddressEditor`의 `ContentSection`이 한 번만 적용한다. `/mypage/addresses/preview-new`와 `/mypage/addresses/preview-edit`에서 확인한다. 러닝세션 신청내역의 각 행은 장소와 거리 사이에 세로 구분선을 표시한다. 출처는 사용자 브라우저 주석과 두 화면 소유자의 작업 트리다.
+
+`/mypage`는 인사말을 표시하고 `/mypage/preview-logout`은 확인창을 처음부터 연다. 취소·닫기는 표시 상태를 유지하고 확인은 기존 로컬 헤더 표시를 전환한다. `/mypage/rewards`, `/mypage/event-entries`, `/mypage/restock-alerts`에서 등급·상태 라벨·목록선을 확인한다.
+
+`/mypage/profile`은 값 열, `/mypage/profile/preview-error`는 고정 오류와 인증번호 요청 간격을 확인한다. `/mypage/addresses`는 목록, `/mypage/addresses/preview-new`와 `/mypage/addresses/preview-error`는 추가·오류, `/mypage/addresses/preview-empty`와 `/mypage/reviews/preview-empty`는 빈 화면 제목을 확인한다. 우편번호 찾기는 기존 로컬 팝업이며 검색 서비스 연결은 기존 주소 검색 소유자가 맡는다. `/support/faq`에서 두 줄 질문의 첫 줄과 `Q` 정렬을 확인한다. [적용 규격과 소스](ui.md#마이페이지와-faq-ui-검수-반영-2026-11-27).
+
+## 양말 상품 상세와 사이즈 가이드 (2026-11-27)
+
+`/products/pdp-preview/socks`는 Merino Crew Sock(1178675), Black(BLK) 사진 4장과 S·M·L·XL 옵션을 표시한다. 표시 가격은 고정 미리보기 값이다. 상품 상세의 사이즈 가이드는 PC 중앙 모달과 모바일 바텀시트에서 고객센터 사이즈가이드 용품 탭의 양말 차트를 공유한다. 표의 열은 사이즈와 발 사이즈이며 S 210–230, M 230–250, L 250–270, XL 270–290의 네 구간을 표시한다.
+
+IA 43·100의 MEN·WOMEN 양말 상세 기본 링크는 양말 화면을 연다. `양말 사이즈 가이드 팝업` 상태 URL `/products/pdp-preview/socks-size-guide`로 진입하면 모달이 처음부터 열린다. 출처는 `productDetailPreviews.ts`, `ProductDetailContent.tsx`, `screenConnections.ts`, `size-guide.data.ts`와 공식 이미지 서버의 1178675-BLK 갤러리다. [상품 출처](https://www.hoka.com/en/us/all-gender-apparel/merino-crew-sock/1178675.html?dwvar_1178675_color=BLK).
+
+Codex는 2026-11-27 KST에 프로덕션 빌드에서 PC 1440px 모달과 모바일 375px 바텀시트를 열고 Escape로 닫은 뒤 트리거 포커스 복귀를 확인했다. 양쪽 플랫폼에서 갤러리 사진 4장, 고객센터 표와 같은 4개 행, 페이지 가로 넘침 없음을 확인했다. IA의 기본·팝업 링크와 팝업 직접 진입을 확인했고, 모자의 미표시 및 기존 의류·신발 가이드도 확인했다. Next.js 빌드, TypeScript, 대상 ESLint·Prettier와 App Router·상품상세 테스트 8개가 통과했다.

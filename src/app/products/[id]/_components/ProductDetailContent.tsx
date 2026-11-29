@@ -1647,7 +1647,8 @@ function ProductColorSelector({
 /**
  * [ 개발팀 바인딩 ]
  * 상품 상세 연결 소유자가 전달한 Product.gender로 의류 성별 안내표를 선택하며 신발은 남녀 공용 표를 표시합니다.
- * 고객센터와 공유하는 신발·의류 치수표는 준비된 표시 데이터이며, 열기와 단위 전환은 조회 없이 처리합니다.
+ * Product.sizeGuide가 'socks'이면 고객센터 용품 표의 공용 사이즈 구간을 표시합니다.
+ * 고객센터와 공유하는 신발·의류·양말 치수표는 준비된 표시 데이터이며, 열기와 단위 전환은 조회 없이 처리합니다.
  * 신발 팝업은 공용 표의 한국 사이즈·발길이·남녀 US 열을 표시하며 의류는 상품 성별의 표를 사용합니다. 운영 치수표 승인과 갱신은 연결 소유자가 담당합니다.
  */
 const sizeGuideGenders = {
@@ -1660,8 +1661,12 @@ const apparelSizeGuide =
   guideCategories.find(({ value }) => value === 'apparel') ??
   guideCategories.find(({ value }) => value === 'tops');
 
+const socksSizeGuide = guideCategories.find(({ value }) => value === 'accessories');
+
+type ProductSizeGuideKind = 'footwear' | 'apparel' | 'socks';
+
 const sizeGuideStyles = {
-  shoePopup: css({ '--modal-size-guide-width': '640px' }),
+  compactPopup: css({ '--modal-size-guide-width': '640px' }),
   table: css({
     borderCollapse: 'collapse',
     tableLayout: 'fixed',
@@ -1680,22 +1685,6 @@ const sizeGuideStyles = {
     '& th, & td': { fontSize: 'body.12' },
     '& tbody td:nth-child(-n+2)': { fontWeight: '600' },
     _mobile: { '& th, & td': { fontSize: 'body.10' } },
-  }),
-  unitGroup: css({ display: 'flex', p: '2px', borderRadius: 'full', bg: '#D9D9D9' }),
-  unitButton: css({
-    w: '46px',
-    h: '28px',
-    border: '0',
-    p: '0',
-    borderRadius: 'full',
-    bg: 'transparent',
-    color: 'text.primary',
-    fontFamily: 'ko',
-    fontSize: 'body.12',
-    fontWeight: '600',
-    cursor: 'pointer',
-    '&[aria-pressed=true]': { bg: 'white.000' },
-    _mobile: { w: '42px', h: '26px' },
   }),
   measurementImage: css({ w: '100%', h: 'auto', borderRadius: '4px' }),
 };
@@ -1731,28 +1720,39 @@ const apparelFitDescriptions = [
 ];
 
 function ProductSizeGuideChart({
-  apparel,
+  guideKind,
   chart,
   gender,
   unit,
   onUnitChange,
 }: {
-  apparel?: boolean;
+  guideKind: ProductSizeGuideKind;
   chart: GuideChart;
   gender: Gender;
   unit: Unit;
   onUnitChange: (unit: Unit) => void;
 }) {
   const headingId = useId();
-  const title = apparel
-    ? `${gender === 'unisex' ? '남녀 공용' : genderOptions.find((option) => option.value === gender)?.label} 의류`
-    : '신발 표준 사이즈';
-  const headers = apparel
-    ? ['US 사이즈', '한국 사이즈', '가슴 둘레', '허리 둘레', '엉덩이 둘레']
-    : ['발길이', '한국(mm)', '미국(남)', '미국(여)'];
-  const rows = apparel
-    ? chart.rows
-    : shoeGuide.charts.unisex[unit].rows.map(([kr, length, us]) => [length, kr, ...us.split('/')]);
+  const apparel = guideKind === 'apparel';
+  const socks = guideKind === 'socks';
+  const title = socks
+    ? (socksSizeGuide?.chartTitle ?? '양말 사이즈 차트')
+    : apparel
+      ? `${gender === 'unisex' ? '남녀 공용' : genderOptions.find((option) => option.value === gender)?.label} 의류`
+      : '신발 표준 사이즈';
+  const headers = socks
+    ? chart.headers
+    : apparel
+      ? ['US 사이즈', '한국 사이즈', '가슴 둘레', '허리 둘레', '엉덩이 둘레']
+      : ['발길이', '한국(mm)', '미국(남)', '미국(여)'];
+  const rows =
+    guideKind !== 'footwear'
+      ? chart.rows
+      : shoeGuide.charts.unisex[unit].rows.map(([kr, length, us]) => [
+          length,
+          kr,
+          ...us.split('/'),
+        ]);
   const measurement = apparelSizeGuide?.measurement;
 
   return (
@@ -1762,19 +1762,19 @@ function ProductSizeGuideChart({
           <Typography id={headingId} as="h3" variant="b4B">
             {title}
           </Typography>
-          <SegmentedControl
-            ariaLabel={apparel ? '치수 단위' : '발길이 단위'}
-            className={sizeGuideStyles.unitGroup}
-            itemClassName={() => sizeGuideStyles.unitButton}
-            onValueChange={onUnitChange}
-            options={shoeGuideUnitOptions}
-            unstyled
-            value={unit}
-          />
+          {!socks && (
+            <SegmentedControl
+              ariaLabel={apparel ? '치수 단위' : '발길이 단위'}
+              variant="compactPill"
+              onValueChange={onUnitChange}
+              options={shoeGuideUnitOptions}
+              value={unit}
+            />
+          )}
         </HStack>
         <Box role="region" aria-labelledby={headingId} tabIndex={0}>
           <table
-            aria-label={`${title} 치수표 (${unit})`}
+            aria-label={socks ? title : `${title} 치수표 (${unit})`}
             className={[sizeGuideStyles.table, apparel && sizeGuideStyles.apparelTable]
               .filter(Boolean)
               .join(' ')}
@@ -1791,9 +1791,15 @@ function ProductSizeGuideChart({
             <tbody>
               {rows.map((row) => (
                 <tr key={row[1]}>
-                  {row.map((value, index) => (
-                    <td key={index}>{value}</td>
-                  ))}
+                  {row.map((value, index) =>
+                    socks && index === 0 ? (
+                      <th key={index} scope="row">
+                        {value}
+                      </th>
+                    ) : (
+                      <td key={index}>{value}</td>
+                    ),
+                  )}
                 </tr>
               ))}
             </tbody>
@@ -1867,7 +1873,8 @@ function ProductSizeGuideChart({
 
 type ProductSizeSelectorProps = {
   selectedWidth?: ProductWidthOption;
-  apparel?: boolean;
+  guideKind: ProductSizeGuideKind;
+  initialSizeGuideOpen?: boolean;
   sizes?: readonly string[];
   guideGender?: Gender;
   value: string;
@@ -1877,17 +1884,19 @@ type ProductSizeSelectorProps = {
 /** 상품 재고 선택지와 사이즈 가이드·오류 안내를 조합합니다. (Composes product availability, size guidance, and validation feedback.) */
 function ProductSizeSelector({
   selectedWidth,
-  apparel,
+  guideKind,
+  initialSizeGuideOpen = false,
   sizes,
   guideGender,
   value,
   error,
   onValueChange,
 }: ProductSizeSelectorProps) {
-  const [guideOpen, setGuideOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(initialSizeGuideOpen);
   const [guideUnit, setGuideUnit] = useState<Unit>('cm');
   const guideButton = useRef<HTMLButtonElement>(null);
-  const guide = apparel ? apparelSizeGuide : shoeGuide;
+  const guide =
+    guideKind === 'socks' ? socksSizeGuide : guideKind === 'apparel' ? apparelSizeGuide : shoeGuide;
   const chart = guideGender ? guide?.charts[guideGender]?.[guideUnit] : undefined;
 
   return (
@@ -1928,17 +1937,15 @@ function ProductSizeSelector({
         <ModalDialog
           title="사이즈 가이드"
           variant="sizeGuide"
-          popupClassName={apparel ? undefined : sizeGuideStyles.shoePopup}
-
+          popupClassName={guideKind === 'apparel' ? undefined : sizeGuideStyles.compactPopup}
           closeLabel="사이즈 가이드 닫기"
           open={guideOpen}
           onOpenChange={setGuideOpen}
           finalFocus={guideButton}
           mobilePresentation="bottomSheet"
-          blurBackdrop={false}
         >
           <ProductSizeGuideChart
-            apparel={apparel}
+            guideKind={guideKind}
             chart={chart}
             gender={guideGender}
             unit={guideUnit}
@@ -1962,6 +1969,7 @@ function productWidthOptions(product: Product, color: string): ProductWidthOptio
 }
 type ProductVariantSelectorsProps = {
   apparel?: boolean;
+  initialSizeGuideOpen?: boolean;
   /** Defaults to true; the inline mobile panel displays its colour control above the identity. */
   showColor?: boolean;
   product: Product;
@@ -1986,10 +1994,12 @@ function ProductVariantSelectors({
   onWidthChange,
   onSizeChange,
   apparel,
+  initialSizeGuideOpen,
   showColor = true,
 }: ProductVariantSelectorsProps) {
   const widthOptions = productWidthOptions(product, color);
   const accessories = product.productKind === 'accessories';
+  const socks = accessories && product.sizeGuide === 'socks';
   const selected =
     widthOptions.find((option) => option.label === width && !option.isSoldOut) ??
     widthOptions.find((option) => !option.isSoldOut);
@@ -2016,13 +2026,18 @@ function ProductVariantSelectors({
           />
         )}
         <ProductSizeSelector
-          apparel={apparel}
+          guideKind={socks ? 'socks' : apparel ? 'apparel' : 'footwear'}
+          initialSizeGuideOpen={initialSizeGuideOpen}
           sizes={apparel || accessories ? selected?.sizes : undefined}
           error={error}
           onValueChange={onSizeChange}
           selectedWidth={selected}
           guideGender={
-            !accessories && product.gender ? sizeGuideGenders[product.gender] : undefined
+            socks
+              ? 'unisex'
+              : !accessories && product.gender
+                ? sizeGuideGenders[product.gender]
+                : undefined
           }
           value={size}
         />
@@ -2035,42 +2050,132 @@ type ProductInformationProps = {
   id?: string;
   sections: readonly {
     title?: string;
-    content: ReactNode;
+    content: string;
+    formatContent?: (content: string) => ReactNode;
   }[];
   specifications: readonly {
     label: string;
+    collapsedLabel?: string;
     value: ReactNode;
   }[];
 };
 
+// These Figma text layers trim the outer leading while retaining the line spacing inside paragraphs.
+const productInformationTrim = css.raw({
+  textBoxTrim: 'trim-both',
+  textBoxEdge: 'cap alphabetic',
+});
+
+const productInformationPreviewLines = 4;
+
+const productInformationStyles = {
+  root: css({
+    '& :is(h2, h3, p, dt, dd, button span)': { color: 'black.100', transform: 'none' },
+    '& h2': { translate: '0 0.5px', _mobile: { translate: '0 -0.5px' } },
+    '& :is(dt, dd)': { _mobile: { translate: '0 -0.5px' } },
+  }),
+  subtitle: css(productInformationTrim, {
+    '&&': { lineHeight: '1.3' },
+    translate: '0 -0.5px',
+    _mobile: { translate: '0 0.5px' },
+  }),
+  description: css(productInformationTrim, {
+    wordBreak: 'keep-all',
+    overflowWrap: 'anywhere',
+    translate: '0 -0.5px',
+    _mobile: { '&&': { lineHeight: '23px' }, translate: '0 0.5px' },
+  }),
+  clampedDescription: css({
+    lineClamp: productInformationPreviewLines,
+    // Keep glyphs that extend past the trimmed text box visible.
+    '&&': { overflow: 'clip', overflowClipMargin: '3px' },
+  }),
+  // Keep the English font's metrics from changing the mobile Korean line spacing.
+  modelSuffix: css({ '&&': { transform: 'none', _mobile: { lineHeight: '1' } } }),
+  // Preserve the group height after removing the extra leading in the mixed-font lines.
+  mixedDescription: css({ _mobile: { mb: '1px' } }),
+  expandedMixedDescription: css({ _mobile: { mb: '2px' } }),
+  feature: css({
+    translate: '0 -1px',
+    _mobile: {
+      translate: 'none',
+      '& h3': { translate: '0 -1.5px' },
+      '& p': { translate: '0 -0.5px' },
+    },
+  }),
+  keepTogether: css({ whiteSpace: 'nowrap', _mobile: { whiteSpace: 'normal' } }),
+  toggleButton: css({
+    '&&': { textUnderlineOffset: '2px' },
+    translate: '0 -0.5px',
+    '&[aria-expanded="true"]': { translate: '0 -1.5px', _mobile: { translate: '0 -0.5px' } },
+  }),
+  toggle: css(productInformationTrim, { display: 'block', '&&': { lineHeight: '1.3' } }),
+};
+
 const productInformationTitleProps = {
-  variant: 'b4B',
+  web: 'b4B',
+  mo: 'b5B',
   language: 'ko',
-  className: css({ '&&': { _mobile: { fontSize: 'body.16' } } }),
+  className: productInformationStyles.subtitle,
 } as const;
 
 const productInformationDescriptionProps = {
   web: 'b4',
   mo: 'b5',
   language: 'ko',
-  className: css({ '&&': { _mobile: { fontSize: 'body.16', lineHeight: 'body' } } }),
+  className: productInformationStyles.description,
 } as const;
+
+function formatCliftonDescription(content: string) {
+  return content.split(/(11 GTX|착용할 수 있고,)/).map((part, index) => {
+    if (part === '11 GTX') {
+      return (
+        <Typography
+          key={index}
+          as="span"
+          variant="b5"
+          language="en"
+          className={productInformationStyles.modelSuffix}
+        >
+          {part}
+        </Typography>
+      );
+    }
+    if (part === '착용할 수 있고,') {
+      return (
+        <span key={index} className={productInformationStyles.keepTogether}>
+          {part}
+        </span>
+      );
+    }
+    return part;
+  });
+}
+
 /** 상품 설명 섹션과 규격 정보를 의미 있는 목록으로 표시합니다. (Displays product description sections and specifications as a semantic list.) */
 function ProductInformation({ id, sections, specifications }: ProductInformationProps) {
   const [description, ...features] = sections;
-  const [expansion, setExpansion] = useState<{ content: ReactNode; expanded: boolean } | null>(
-    null,
-  );
+  const [expansion, setExpansion] = useState<{ content: string; expanded: boolean } | null>(null);
   const expanded = expansion?.content === description?.content && expansion?.expanded === true;
   const [overflows, setOverflows] = useState<boolean | null>(null);
   const descriptionRoot = useRef<HTMLDivElement>(null);
   const contentId = useId();
   const descriptionProps = {
     ...productInformationDescriptionProps,
-    className: [productInformationDescriptionProps.className, !expanded && css({ lineClamp: 5 })]
+    className: [
+      productInformationDescriptionProps.className,
+      !expanded && productInformationStyles.clampedDescription,
+      description?.formatContent &&
+        (expanded
+          ? productInformationStyles.expandedMixedDescription
+          : productInformationStyles.mixedDescription),
+    ]
       .filter(Boolean)
       .join(' '),
   };
+  const descriptionContent = description?.content
+    ? (description.formatContent?.(description.content) ?? description.content)
+    : null;
 
   useEffect(() => {
     const root = descriptionRoot.current;
@@ -2083,7 +2188,7 @@ function ProductInformation({ id, sections, specifications }: ProductInformation
     const measure = () => {
       if (!active) return;
       const lineHeight = Number.parseFloat(getComputedStyle(paragraph).lineHeight);
-      setOverflows(paragraph.scrollHeight > lineHeight * 5 + 1);
+      setOverflows(paragraph.scrollHeight > lineHeight * productInformationPreviewLines + 1);
     };
     const observer = new ResizeObserver(measure);
     observer.observe(root);
@@ -2108,7 +2213,8 @@ function ProductInformation({ id, sections, specifications }: ProductInformation
       pt="8"
       pb="10"
       bg="var(--color-black-10)"
-      _mobile={{ px: '4', py: '10', w: 'calc(100% + 32px)', ml: '-16px' }}
+      className={productInformationStyles.root}
+      _mobile={{ px: '4', py: '8', w: 'calc(100% + 32px)', ml: '-16px' }}
       css={{
         '--product-information-label-width': '80px',
         _mobile: { '--product-information-label-width': '76px' },
@@ -2120,31 +2226,31 @@ function ProductInformation({ id, sections, specifications }: ProductInformation
         titleProps: {
           web: 'h10B',
           mo: 'h8B',
-          className: css({ '&&': { _mobile: { fontSize: 'body.20' } } }),
         },
       }}
     >
       <Stack gap="10">
-        <Stack gap="6" _mobile={{ gap: '4' }} alignItems="start">
-          <Stack id={contentId} gap="6" w="100%" ref={descriptionRoot}>
+        <Stack gap="6" _mobile={{ gap: '7' }} alignItems="start">
+          <Stack id={contentId} gap="6" _mobile={{ gap: '7' }} w="100%" ref={descriptionRoot}>
             {description?.title ? (
               <ContentHeader
                 gap="5"
                 titleAs="h3"
                 title={description.title}
                 titleProps={productInformationTitleProps}
-                description={<>{description.content}</>}
+                description={descriptionContent}
                 descriptionProps={descriptionProps}
               />
             ) : description?.content ? (
               <Typography as="p" {...descriptionProps}>
-                {description.content}
+                {descriptionContent}
               </Typography>
             ) : null}
             {(expanded || overflows === false) &&
               features.map((section) => (
                 <ContentHeader
                   gap="5"
+                  className={productInformationStyles.feature}
                   key={section.title}
                   titleAs="h3"
                   title={section.title}
@@ -2159,33 +2265,33 @@ function ProductInformation({ id, sections, specifications }: ProductInformation
               variant="link"
               colorway="black"
               size="md"
+              className={productInformationStyles.toggleButton}
               aria-expanded={expanded}
               aria-controls={contentId}
               onClick={() => setExpansion({ content: description.content, expanded: !expanded })}
             >
-              <Typography as="span" variant="b6S">
+              <Typography as="span" variant="b6S" className={productInformationStyles.toggle}>
                 {expanded ? '닫기' : '더 보기'}
               </Typography>
             </Button>
           )}
         </Stack>
         <DescriptionList
-          items={specifications.map(({ label, value }) => ({ term: label, description: value }))}
+          items={specifications.map(({ label, collapsedLabel, value }) => ({
+            term: expanded ? label : (collapsedLabel ?? label),
+            description: value,
+          }))}
           labelWidth="var(--product-information-label-width)"
           termProps={{
-            variant: 'b6S',
+            web: 'b5S',
+            mo: 'b6S',
+            language: 'ko',
           }}
-          descriptionProps={{ variant: 'b6' }}
+          descriptionProps={{ web: 'b5', mo: 'b6', language: 'ko' }}
           slotStyles={{
             root: css.raw({ columnGap: '3', rowGap: '6', alignItems: 'center' }),
-            term: css.raw({
-              '&&': { fontFamily: 'ko', fontSize: 'body.15' },
-              _mobile: { '&&': { fontSize: 'body.14' } },
-            }),
-            description: css.raw({
-              '&&': { fontFamily: 'ko', fontSize: 'body.15', lineHeight: 'body' },
-              _mobile: { '&&': { fontSize: 'body.14' } },
-            }),
+            term: css.raw(productInformationTrim, { '&&': { lineHeight: '1.3' } }),
+            description: productInformationTrim,
           }}
         />
       </Stack>
@@ -2278,6 +2384,7 @@ function ProductPurchaseActions({
   );
 }
 type ProductDetailContentProps = {
+  initialSizeGuideOpen?: boolean;
   onRequestRestock?: MouseEventHandler<HTMLButtonElement>;
   apparel?: boolean;
   restock?: boolean;
@@ -2297,6 +2404,7 @@ type ProductDetailContentProps = {
 /** [ 개발팀 바인딩 ] 현재는 준비된 표시 데이터와 고정 상태의 마크업입니다. 입력·선택·열람·열기/닫기만 로컬로 처리하며 인증·조회·저장·삭제·결제·완료 전환은 실행하지 않습니다. 실제 상품 연결 소유자가 표시 모델과 식별자·입력/선택 payload, 요청 중/실패/성공/재시도 및 응답 갱신을 별도로 구현해야 합니다. */
 /** 상품 상세의 선택 정보와 콘텐츠를 배치합니다. (Arranges product detail selections and content.) */
 function ProductDetailContent({
+  initialSizeGuideOpen,
   product,
   gallery,
   color,
@@ -2320,6 +2428,7 @@ function ProductDetailContent({
       <ProductVariantSelectors
         showColor={platform === 'web'}
         apparel={apparel}
+        initialSizeGuideOpen={initialSizeGuideOpen}
         color={color}
         error={error}
         gallery={gallery}
@@ -2355,7 +2464,11 @@ function ProductDetailContent({
       <ProductInformation
         id="product-information"
         sections={[
-          { title: product.detailTitle, content: product.detailDescription },
+          {
+            title: product.detailTitle,
+            content: product.detailDescription ?? '',
+            formatContent: isClifton ? formatCliftonDescription : undefined,
+          },
           ...(isClifton
             ? [
                 {
@@ -2371,6 +2484,11 @@ function ProductDetailContent({
             ? [
                 { label: '신발 유형', value: '안정화' },
                 { label: '추천 활동', value: '로드 러닝, 워킹, 라이프 스타일' },
+                {
+                  label: '러닝 용도',
+                  collapsedLabel: platform === 'web' ? '러닝 유형' : undefined,
+                  value: product.runningType,
+                },
               ]
             : apparel
               ? [{ label: '추천 활동', value: '데일리 러닝, 트레일 러닝' }]
@@ -2854,6 +2972,7 @@ function ProductDetailSupportRegion({
   );
 }
 type ProductDetailPanelProps = {
+  initialSizeGuideOpen?: boolean;
   onRequestRestock?: MouseEventHandler<HTMLButtonElement>;
   initialShareOpen?: boolean;
   apparel?: boolean;
@@ -2877,6 +2996,7 @@ type ProductDetailPanelProps = {
 /** 상품 상세의 선택 정보와 콘텐츠를 배치합니다. (Arranges product detail selections and content.) */
 function ProductDetailPanel({
   initialShareOpen,
+  initialSizeGuideOpen,
   product,
   gallery,
   color,
@@ -2934,6 +3054,7 @@ function ProductDetailPanel({
         </Stack>
         <ProductDetailContent
           apparel={apparel}
+          initialSizeGuideOpen={initialSizeGuideOpen}
           restock={restock}
           onRequestRestock={onRequestRestock}
           selectedOptions={selectedOptions}
@@ -3354,6 +3475,7 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
       />
       <ProductDetailPanel
         initialShareOpen={preview === 'share'}
+        initialSizeGuideOpen={preview === 'socks-size-guide'}
         inquiriesEmpty={inquiriesEmpty}
         inquiriesExpanded={inquiriesExpanded}
         apparel={apparel}

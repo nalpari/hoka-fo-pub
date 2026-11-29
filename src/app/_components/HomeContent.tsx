@@ -12,9 +12,7 @@ import {
 } from 'react';
 import { type Platform, usePlatform } from '@/context/platform';
 
-import { css } from 'styled-system/css';
 import { Box, Flex, Grid, HStack, VStack } from 'styled-system/jsx';
-import { contentFrame } from 'styled-system/patterns';
 
 import { Button, ButtonLink } from '@/components/common/atoms/Button';
 import { type FilterTabOption, FilterTabs } from '@/components/common/atoms/FilterTabs';
@@ -29,6 +27,7 @@ import { MainSection } from '@/components/common/layouts/MainSection';
 import { createHomeCarouselPreviewItems } from '@/app/homeCarouselPreview';
 import {
   bestSellerTabs,
+  getHomeTrailPreviewProducts,
   homeCategories,
   homeExplores,
   type HomeShoeFinderCardVariant,
@@ -36,6 +35,7 @@ import {
 } from '@/app/homeContent';
 import { products } from '@/mocks/products';
 
+import { homeStyles } from './home.recipe';
 import { HomePromotionDialog, type HomePromotionDialogProps } from './HomePromotionDialog';
 
 type HomeContentProps = {
@@ -68,30 +68,13 @@ function HomeLayout({ platform, children }: { platform: Platform; children: Reac
       as="main"
       id="home-content"
       tabIndex={-1}
-      className={`home-page-${platform}`}
+      className={`home-page-${platform} ${homeStyles.layout}`}
       overflow="hidden"
       color="var(--color-text-primary)"
       bg="var(--color-surface-default)"
       fontFamily="var(--font-family-base)"
-      pb="28"
+      pb="24"
       _mobile={{ pb: '72px' }}
-      css={{
-        _mobile: {
-          // Linear 375–768px interpolation; rem bounds preserve user font preferences.
-          '--home-title-20': 'clamp(1.25rem, calc(0.65362595rem + 2.54452926vw), 1.875rem)',
-          '--home-title-24': 'clamp(1.5rem, calc(0.78435115rem + 3.05343511vw), 2.25rem)',
-          '--home-title-30': 'clamp(1.875rem, calc(0.98043893rem + 3.81679389vw), 2.8125rem)',
-          '--home-title-40': 'clamp(2.5rem, calc(1.30725191rem + 5.08905852vw), 3.75rem)',
-          '--home-body-12': 'clamp(0.75rem, calc(0.57108779rem + 0.76335878vw), 0.9375rem)',
-          '--home-body-13': 'clamp(0.8125rem, calc(0.61867844rem + 0.82697201vw), 1.015625rem)',
-          '--home-body-16': 'clamp(1rem, calc(0.76145038rem + 1.0178117vw), 1.25rem)',
-          '--home-body-30': 'clamp(1.875rem, calc(1.42771947rem + 1.90839695vw), 2.34375rem)',
-          '--home-body-40': 'clamp(2.5rem, calc(1.90362595rem + 2.54452926vw), 3.125rem)',
-          '--home-pagination-dot': 'clamp(0.375rem, calc(0.19608779rem + 0.76335878vw), 0.5625rem)',
-          '--home-pagination-active': 'clamp(2rem, calc(1.04580153rem + 4.07124682vw), 3rem)',
-          '--home-pagination-gap': 'clamp(0.5rem, calc(0.26145038rem + 1.0178117vw), 0.75rem)',
-        },
-      }}
     >
       <VStack alignItems="flex-start" gap={{ base: '96px', _mobile: '72px' }}>
         {children}
@@ -100,32 +83,23 @@ function HomeLayout({ platform, children }: { platform: Platform; children: Reac
   );
 }
 
-const mobileRail = css({
-  w: '100vw',
-  pr: '16px !important',
-  overflow: 'visible!',
-  '& .swiper-wrapper': { px: '11px' },
-});
-
-const mobileSlide = css({
-  // The 375px frame has 150px cards and 10px gaps.
-  w: 'calc(40vw + 10px)!',
-  px: '5px!',
-  '& > *': { w: '100%!' },
-});
 type BestSellerTab = (typeof bestSellerTabs)[number];
+
 const bestSellerFilterTabs: readonly FilterTabOption<BestSellerTab>[] = bestSellerTabs.map(
   (tab) => ({
     label: tab,
     value: tab,
   }),
 );
-const getBestSellerProducts = (tab: BestSellerTab) => {
+
+const mobileBestSellerFilterTabs = bestSellerFilterTabs.map((tab) =>
+  tab.value === '로드 러닝' ? { ...tab, label: '로드러닝' } : tab,
+);
+
+const getBestSellerProducts = (tab: Exclude<BestSellerTab, '트레일 러닝'>) => {
   if (tab === '전체') return products.slice(0, 12);
   if (tab === '로드 러닝')
     return products.filter((product) => product.category === '러닝').slice(0, 12);
-  if (tab === '트레일 러닝')
-    return products.filter((product) => product.category === '트레일').slice(0, 12);
   if (tab === '라이프스타일') {
     return products.filter((product) => product.category === '라이프스타일').slice(0, 12);
   }
@@ -136,15 +110,21 @@ const getBestSellerProducts = (tab: BestSellerTab) => {
 function HomeBestSellerSection() {
   const platform = usePlatform();
   const isWeb = platform === 'web';
-  const [selectedTab, setSelectedTab] = useState<BestSellerTab>('전체');
-  const bestSellerProducts = createHomeCarouselPreviewItems(getBestSellerProducts(selectedTab));
+  const [selectedTab, setSelectedTab] = useState<BestSellerTab>('트레일 러닝');
+  const isTrailPreview = selectedTab === '트레일 러닝';
+  const bestSellerProducts = createHomeCarouselPreviewItems(
+    isTrailPreview ? getHomeTrailPreviewProducts(platform) : getBestSellerProducts(selectedTab),
+  );
   return (
     <CarouselSection
+      className={homeStyles.bestSellerSection}
       tabs={
         <FilterTabs
           ariaLabel="베스트셀러 카테고리 필터"
+          itemClassName={() => homeStyles.bestSellerTab}
           onValueChange={setSelectedTab}
-          options={bestSellerFilterTabs}
+          options={isWeb ? bestSellerFilterTabs : mobileBestSellerFilterTabs}
+          railClassName={homeStyles.bestSellerTabRail}
           value={selectedTab}
           variant="fill"
         />
@@ -154,85 +134,83 @@ function HomeBestSellerSection() {
       itemCount={bestSellerProducts.length}
       mobileItemGutter={5}
       platform={platform}
-      railClassName={isWeb ? undefined : mobileRail}
-      slideClassName={isWeb ? undefined : mobileSlide}
+      railClassName={isWeb ? undefined : homeStyles.bestSellerMobileRail}
+      slideClassName={isWeb ? undefined : homeStyles.bestSellerMobileSlide}
       spacing="tight"
       title="Best sellers"
-      titleVariant="d4"
-      mobileTitleVariant="h5B"
+      titleVariant="h1B"
+      mobileTitleVariant="h4B"
       viewportKey={selectedTab}
     >
       {bestSellerProducts.map((product, index) => (
-        <ProductCard key={`${product.id}-${index}`} product={product} variant="showcase" />
+        <ProductCard
+          href={isTrailPreview ? '/products?activity=trail-running' : undefined}
+          key={`${product.id}-${index}`}
+          product={product}
+          textWeights={{ identity: 'medium' }}
+          thumbnailVariant="listing"
+          variant="showcase"
+        />
       ))}
     </CarouselSection>
   );
 }
-// 312px at a 375px viewport. The slide adds 8px gutters on both sides,
-// leaving a deliberate preview of the following card.
-const HomeCategorySectionMobileSlide = css({
-  w: 'calc(83.2vw + var(--spacing-4))!',
-  '& > *': { w: '100%' },
-});
+
 type HomeCategorySectionProps = {
   platform: Platform;
 };
-const categoryCard = css({
-  '&&': { gap: '20px' },
-  '& h3': { fontSize: 'heading.28', lineHeight: 'hoka' },
-  '& .card__header': { gap: '0' },
-  '& .card__action': { mt: '4px' },
-  _mobile: {
-    '&&': { gap: '16px' },
-    '& h3': { fontSize: 'heading.22' },
-  },
-});
+
 function HomeCategorySection({ platform }: HomeCategorySectionProps) {
   const isWeb = platform === 'web';
   return (
     <CarouselSection
+      className={homeStyles.categorySection}
       desktopCenteredItemCount={4}
       desktopItemGutter={8}
       itemCount={homeCategories.length}
       mobileItemGutter={8}
       platform={platform}
       mobileRail="bleed"
-      slideClassName={isWeb ? undefined : HomeCategorySectionMobileSlide}
+      slideClassName={isWeb ? undefined : homeStyles.categoryMobileSlide}
       title="Shop by category"
-      titleVariant="d4"
-      mobileTitleVariant="h5B"
+      titleVariant="h1B"
+      mobileTitleVariant="h4B"
     >
       {homeCategories.map((category) => (
-        <MainContentCard className={categoryCard} key={category.title} {...category} />
+        <MainContentCard className={homeStyles.categoryCard} key={category.title} {...category} />
       ))}
     </CarouselSection>
   );
 }
-const exploreCard = css({
-  '&&': { gap: '20px' },
-  '& h3': { fontSize: 'heading.28', lineHeight: 'hoka' },
-  '& .card__header': { gap: '24px' },
-  '& .card__header p': { minH: '0', fontFamily: 'var(--font-family-base)' },
-  _mobile: {
-    '&&': { aspectRatio: '375 / 500', p: '16px 16px 50px', gap: '20px' },
-    '& .card__header': { gap: '20px' },
-  },
-});
+
 function HomeExploreSection() {
   const platform = usePlatform();
   const isMobile = platform === 'mobile';
   return (
-    <MainSection title="Explore" titleVariant="d4" mobileTitleVariant="h5B">
+    <MainSection
+      className={homeStyles.exploreSection}
+      title="Explore"
+      titleVariant="h1B"
+      mobileTitleVariant="h4B"
+    >
       <Grid
         gridTemplateColumns="repeat(3, 1fr)"
         gap="4"
         _mobile={{ gap: '2', gridTemplateColumns: 'repeat(1, 1fr)' }}
       >
-        {homeExplores.map((explore) => (
+        {homeExplores.map(({ mobileImage, mobileDescription, ...explore }) => (
           <MainContentCard
-            className={exploreCard}
+            className={homeStyles.exploreCard}
             key={explore.title}
             {...explore}
+            image={isMobile ? mobileImage : explore.image}
+            description={
+              isMobile && mobileDescription ? (
+                <span className={homeStyles.exploreMobileCopy}>{mobileDescription}</span>
+              ) : (
+                explore.description
+              )
+            }
             actions={explore.actions.map((action) => ({
               ...action,
               variant: isMobile ? 'primary' : action.variant,
@@ -255,28 +233,19 @@ type HeroCopyAction = {
 type HeroCopyProps = {
   content: HeroCopyContent;
   actions: readonly HeroCopyAction[];
+  platform: Platform;
 };
-const title = css({
-  m: '0',
-});
-const description = css({
-  m: '0',
-  '&&': { fontFamily: 'var(--font-family-base)' },
-  w: 'auto',
-  _mobile: { w: '100%', maxW: '100%', overflowWrap: 'anywhere' },
-});
+
 /** 홈 Hero의 제목·설명·행동 링크를 배치합니다. (Arranges the home hero title, description, and action links.) */
-function HeroCopy({ content, actions }: HeroCopyProps) {
+function HeroCopy({ content, actions, platform }: HeroCopyProps) {
   return (
     <VStack
       alignItems="flex-start"
       position="absolute"
       zIndex="1"
-      top="50%"
+      top="calc(50% - 2px)"
       left="50%"
-      className={contentFrame({
-        mobileWidth: 'calc(100% - var(--layout-mobile-content-inline-space))',
-      })}
+      className={homeStyles.heroCopyFrame}
       transform="translate(-50%, -50%)"
       _mobile={{
         top: 'auto',
@@ -284,34 +253,35 @@ function HeroCopy({ content, actions }: HeroCopyProps) {
         left: 'var(--layout-mobile-inline-gutter)',
         transform: 'none',
       }}
-      gap={{ base: '36px', _mobile: '24px' }}
+      gap={{ base: '24px', _mobile: '20px' }}
     >
       <ContentHeader
         title={content.title}
         titleAs="h1"
         alignItems="flex-start"
         maxW="100%"
-        gap="24px"
+        gap={{ base: '14px', _mobile: '10px' }}
         titleProps={{
-          className: title,
+          className: homeStyles.heroTitle,
           tone: 'inverse',
           web: 'd1',
-          mo: 'd3',
+          mo: 'd4',
         }}
         description={content.description}
         descriptionAs="div"
         descriptionProps={{
-          className: description,
+          className: homeStyles.heroDescription,
           tone: 'inverse',
           web: 'b1',
-          mo: 'b4',
+          mo: 'b4M',
         }}
       />
       <HStack alignItems="flex-start" flexWrap="wrap" maxW="100%" gap="8px">
         {actions.map((action) => (
           <ButtonLink
-            size="tall"
+            className={homeStyles.heroAction}
             key={`${action.to}-${action.label}`}
+            size={platform === 'mobile' ? 'short' : 'tall'}
             variant="primary"
             colorway="white"
             href={action.to}
@@ -335,38 +305,7 @@ type HeroPaginationProps = {
   progressDuration: number;
   slides: readonly HeroPaginationSlide[];
 };
-const paginationButton = css({
-  '--hero-pagination-dot': '8px',
-  w: 'var(--hero-pagination-dot)',
-  h: 'var(--hero-pagination-dot)',
-  p: '0',
-  border: '0',
-  borderRadius: '50px',
-  position: 'relative',
-  overflow: 'hidden',
-  bg: 'color-mix(in srgb, var(--color-white-000) 70%, transparent)',
-  cursor: 'pointer',
-  transition: 'width 200ms ease',
-  '&[aria-pressed="true"]': {
-    w: '42px',
-    bg: 'color-mix(in srgb, var(--color-white-000) 50%, transparent)',
-  },
-  _mobile: {
-    '--hero-pagination-dot': 'var(--home-pagination-dot, 6px)',
-    '&[aria-pressed="true"]': { w: 'var(--home-pagination-active, 32px)' },
-  },
-  _focusVisible: { outline: '2px solid var(--color-text-inverse)', outlineOffset: '3px' },
-});
-const progressBar = css({
-  position: 'absolute',
-  top: '0',
-  bottom: '0',
-  left: '0',
-  borderRadius: 'inherit',
-  bg: 'var(--color-white-000)',
-  transitionProperty: 'width',
-  transitionTimingFunction: 'linear',
-});
+
 function getProgressWidth(progress: number) {
   return `calc(var(--hero-pagination-dot) * ${1 - progress} + ${progress * 100}%)`;
 }
@@ -385,11 +324,11 @@ function HeroPagination({
       pos="absolute"
       zIndex="1"
       right="0"
-      bottom="32px"
+      bottom="40px"
       left="0"
       justifyContent="center"
       gap="2"
-      _mobile={{ bottom: '12px', gap: 'var(--home-pagination-gap, var(--spacing-2))' }}
+      _mobile={{ bottom: '18px', gap: 'var(--home-pagination-gap, 7px)' }}
       role="group"
     >
       {slides.map((slide, index) => (
@@ -397,7 +336,7 @@ function HeroPagination({
           variant="unstyled"
           aria-label={`${slide.title} 슬라이드`}
           aria-pressed={activeSlide === index}
-          className={paginationButton}
+          className={homeStyles.heroPaginationButton}
           key={slide.id}
           onClick={() => onSlideChange(index)}
           type="button"
@@ -405,7 +344,7 @@ function HeroPagination({
           {activeSlide === index ? (
             <span
               aria-hidden="true"
-              className={progressBar}
+              className={homeStyles.heroProgressBar}
               style={{
                 transitionDuration: `${progressDuration}ms`,
                 transitionProperty: isProgressPaused ? 'none' : 'width',
@@ -424,14 +363,14 @@ type HeroSlideProps = {
   mobileImage: string;
   platform?: Platform;
 };
-const image = css({ w: '100%', h: '100%', objectFit: 'cover' });
+
 /** 홈 배너 이미지를 화면 크기와 첫 슬라이드의 로딩 우선순위에 맞춰 표시합니다. (Displays a responsive hero image with loading priority for the first slide.) */
 function HeroSlide({ desktopImage, mobileImage, platform = 'web', first = false }: HeroSlideProps) {
   const imageSource = platform === 'mobile' ? mobileImage : desktopImage;
   return (
     <Box pos="relative" flex="0 0 100%" w="100%" h="100%">
       <Image
-        className={image}
+        className={homeStyles.heroImage}
         src={imageSource}
         alt=""
         aria-hidden="true"
@@ -448,6 +387,7 @@ type HeroAction = HeroCopyAction;
 type HeroContentSlide = HeroSlideProps & {
   actions: readonly HeroAction[];
   content: HeroCopyContent;
+  mobileImageHasGradient?: boolean;
 };
 type HeroProps = {
   slides: readonly HeroContentSlide[];
@@ -466,7 +406,7 @@ function usePrefersReducedMotion() {
   }, []);
   return prefersReducedMotion;
 }
-function Hero({ ariaLabel, platform, slides }: HeroProps) {
+function Hero({ ariaLabel, platform = 'web', slides }: HeroProps) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [autoplayCycle, setAutoplayCycle] = useState(0);
   const [isFocused, setIsFocused] = useState(false);
@@ -608,17 +548,16 @@ function Hero({ ariaLabel, platform, slides }: HeroProps) {
           ))}
         </Flex>
       </Box>
-      <Box
-        pos="absolute"
-        inset="0"
-        pointerEvents="none"
-        _mobile={{
-          background:
-            'linear-gradient(180deg, color-mix(in srgb, var(--color-black-100) 0%, transparent) 41.11%, color-mix(in srgb, var(--color-black-100) 30%, transparent) 76.91%)',
-        }}
-        aria-hidden="true"
-      />
-      <HeroCopy content={currentSlide.content} actions={currentSlide.actions} />
+      {platform === 'mobile' && !currentSlide.mobileImageHasGradient && (
+        <Box
+          pos="absolute"
+          inset="0"
+          pointerEvents="none"
+          className={homeStyles.heroMobileGradient}
+          aria-hidden="true"
+        />
+      )}
+      <HeroCopy content={currentSlide.content} actions={currentSlide.actions} platform={platform} />
       <HeroPagination
         activeSlide={activeSlide}
         isProgressPaused={isPaused || prefersReducedMotion !== false}
@@ -647,14 +586,16 @@ function HomeHeroSection({ platform }: HomeHeroSectionProps) {
             title: 'TECTON X 4',
             description: (
               <>
-                <span>새롭게 선보이는 초고속 ProFly X 기술로</span>
+                새롭게 선보이는 초고속 <span className={homeStyles.heroTechnology}>ProFly X</span>{' '}
+                기술로
                 <br />
                 당신의 최고 기록에 도전하세요.
               </>
             ),
           },
-          desktopImage: '/images/temp/MainBannerWeb.png',
-          mobileImage: '/images/temp/MainBannerMobile.png',
+          desktopImage: '/images/home/hero/pc-tecton-x-4.webp',
+          mobileImage: '/images/home/hero/mo-tecton-x-4.webp',
+          mobileImageHasGradient: true,
           actions: [
             { label: '남성 보러가기', to: '/products' },
             { label: '여성 보러가기', to: '/products' },
@@ -695,26 +636,12 @@ function HomeHeroSection({ platform }: HomeHeroSectionProps) {
   );
 }
 const previewItems = createHomeCarouselPreviewItems(shoeFinderItems);
-// Keep the 375px design width without enlarging slides on wider mobile screens.
-// The existing 8px gutters stay inside the slide to retain the 16px card gap.
-const HomeShoeFinderSectionMobileSlide = css({
-  w: 'min(67.46666666666667vw, 253px)!',
-  '& > *': { w: '100%' },
-});
-const shoeFinderCard = css({
-  '& h3': { fontSize: 'heading.28', lineHeight: 'hoka' },
-  '& .card__header': { mt: '0', pt: '8px', gap: '24px' },
-  '& .card__header p': { minH: '0' },
-  '& .card__action': { pt: '24px', pb: '40px' },
-  _mobile: {
-    '& .card__header': { gap: '20px', pr: '32px' },
-    '& .card__action': { pt: '20px', pb: '32px', pr: '32px' },
-  },
-});
+
 type HomeShoeFinderSectionProps = {
   platform: Platform;
   variant?: HomeShoeFinderCardVariant;
 };
+
 function HomeShoeFinderSection({ platform, variant = 'imagePill' }: HomeShoeFinderSectionProps) {
   const isWeb = platform === 'web';
   return (
@@ -725,14 +652,15 @@ function HomeShoeFinderSection({ platform, variant = 'imagePill' }: HomeShoeFind
       mobileItemGutter={8}
       platform={platform}
       mobileRail="bleed"
-      slideClassName={isWeb ? undefined : HomeShoeFinderSectionMobileSlide}
+      slideClassName={isWeb ? undefined : homeStyles.shoeFinderMobileSlide}
       title="Find my HOKA"
       titleVariant="d4"
       mobileTitleVariant="h5B"
     >
-      {previewItems.map(({ images, ...item }, index) => (
+      {previewItems.map(({ images, description, mobileDescription, ...item }, index) => (
         <MainContentCard
-          className={variant === 'imagePill' ? shoeFinderCard : undefined}
+          className={variant === 'imagePill' ? homeStyles.shoeFinderCard : undefined}
+          description={isWeb ? description : (mobileDescription ?? description)}
           key={`${item.title}-${index}`}
           {...item}
           image={images[variant]}
@@ -760,14 +688,17 @@ export function RouteContent({ promotion, previewPromotion = false }: HomeConten
         onDismiss: () => setPreviewDismissed(true),
       }
     : promotion;
+  const category = <HomeCategorySection key="category" platform={platform} />;
+  const explore = <HomeExploreSection key="explore" />;
+  const bestSellers = <HomeBestSellerSection key="best-sellers" />;
+  const shoeFinder = <HomeShoeFinderSection key="shoe-finder" platform={platform} />;
 
   return (
     <HomeLayout platform={platform}>
-      {<HomeHeroSection platform={platform} />}
-      {<HomeCategorySection platform={platform} />}
-      {<HomeShoeFinderSection platform={platform} />}
-      {<HomeExploreSection />}
-      <HomeBestSellerSection />
+      <HomeHeroSection platform={platform} />
+      {platform === 'web'
+        ? [category, shoeFinder, explore, bestSellers]
+        : [category, bestSellers, explore, shoeFinder]}
       {currentPromotion && <HomePromotionDialog {...currentPromotion} />}
     </HomeLayout>
   );

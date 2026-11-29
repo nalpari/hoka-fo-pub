@@ -46,7 +46,7 @@ type Props = LayoutProps &
         title: string;
         description?: ReactNode;
         descriptionProps?: ContentHeaderProps['descriptionProps'];
-        mobileTitleVariant?: 'd4' | 'h5B' | 'h2B' | 'h7B' | 'h4B' | 'h8' | 'h8B' | 'h8';
+        mobileTitleVariant?: 'd4' | 'h5B' | 'h2B' | 'h7B' | 'h4B' | 'h7' | 'h8' | 'h8B';
         header?: never;
       }
     | {
@@ -117,7 +117,7 @@ export function CustomerCenterLayout(props: Props) {
           title: props.title,
           headerProps: {
             titleAs: 'h1' as const,
-            titleProps: { web: 'h4B' as const, mo: props.mobileTitleVariant ?? 'h8' },
+            titleProps: { web: 'h4' as const, mo: props.mobileTitleVariant ?? 'h8' },
             description: props.description,
             descriptionProps: { variant: 'b4' as const, ...props.descriptionProps },
           },

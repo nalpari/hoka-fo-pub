@@ -31,7 +31,7 @@ export function RouteContent() {
         title="본인인증"
         headerProps={{
           titleAs: 'h1',
-          titleProps: { web: 'h8B', mo: 'h7B', id: 'verification-title' },
+          titleProps: { web: 'h8', mo: 'h7', id: 'verification-title' },
           description: 'HOKA Korea 온라인 회원가입 여부 확인을 위해 본인 인증이 필요합니다.',
           descriptionProps: { variant: 'b4', tone: 'tertiary' },
         }}
@@ -49,8 +49,7 @@ export function RouteContent() {
             </ButtonLink>
           </Stack>
           <Typography as="p" web="b6" mo="b7" tone="tertiary">
-            ※ 본인 인증 시 입력하신 정보는 본인 확인 용도 외에는 사용되지 않으며 별도 저장되지
-            않습니다.
+            ※ 본인 인증 시 입력하신 정보는 본인 확인 용도로만 사용되며, 별도로 저장되지 않습니다.
           </Typography>
         </Stack>
       </ContentSection>

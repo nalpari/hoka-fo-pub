@@ -40,8 +40,8 @@ export function InquiryListLayout({
           title="1:1문의"
           titleAs="h1"
           titleProps={{
-            web: 'h4B',
-            mo: mobileTitleSize === '22px' ? 'h7B' : 'h6B',
+            web: 'h4',
+            mo: mobileTitleSize === '22px' ? 'h7' : 'h6',
           }}
           action={
             <ButtonLink
