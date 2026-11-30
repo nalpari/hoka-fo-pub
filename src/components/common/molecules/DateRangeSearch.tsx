@@ -20,6 +20,8 @@ export type DateRangeSearchProps = {
   onSearch?: (value: DateRangeValue) => void | Promise<void>;
   /** 기본 inline은 PC 한 줄·모바일 두 줄이며 stacked는 양쪽 모두 두 줄입니다. */
   layout?: 'inline' | 'stacked';
+  /** 기본값 always는 날짜와 조회 행을 항상 표시합니다. custom은 직접설정에서만 표시합니다. */
+  dateFields?: 'always' | 'custom';
   /** 지정하면 기간 계산의 기준일로 사용하며 생략 시 클릭 시점의 로컬 오늘을 사용합니다. */
   referenceDate?: Date;
   error?: string;
@@ -168,12 +170,13 @@ function DateRangeFields({
 }
 
 /** [ 개발팀 바인딩 ] value는 화면 소유자의 현재 편집 초안입니다. 기간 선택은 기준일에서 달력 월을 빼고 월말을 보정하며 조회를 자동 실행하지 않습니다. 직접 날짜 편집은 custom과 날짜를 onValueChange로 한 번에 전달합니다. onSearch는 클릭 시 period/start/end 전체를 전달하고 Promise 완료까지 입력·중복 조회를 막습니다. 실패하면 초안을 유지하고 오류와 재시도를 제공합니다. 실제 요청·날짜 검증·목록/count 갱신과 오래된 응답 배제는 연결 화면 소유자 책임이며 onSearch 미연결 상태는 표시/편집만 제공합니다. */
-/** 기간 선택·상시 날짜 입력·조회를 하나의 제어형 UI로 제공합니다. (Provides controlled period presets, always visible dates, and search.) */
+/** 기간 선택·날짜 입력·조회를 하나의 제어형 UI로 제공합니다. (Provides controlled period presets, date inputs, and search.) */
 export function DateRangeSearch({
   value,
   onValueChange,
   onSearch,
   layout = 'inline',
+  dateFields = 'always',
   referenceDate,
   error,
   pending = false,
@@ -219,28 +222,30 @@ export function DateRangeSearch({
           railClassName={styles.tabs}
           itemClassName={() => styles.tab}
         />
-        <HStack
-          alignItems="center"
-          justifyContent="space-between"
-          gap="24px"
-          flexShrink="0"
-          _mobile={{ pb: '8px' }}
-        >
-          <DateRangeFields
-            dates={value}
-            disabled={busy}
-            onDateChange={(key, date) => changeValue({ ...value, [key]: date, period: 'custom' })}
-          />
-          <Button
-            type="button"
-            variant="link"
-            size="md"
-            disabled={busy}
-            onClick={onSearch ? search : undefined}
+        {(dateFields === 'always' || value.period === 'custom') && (
+          <HStack
+            alignItems="center"
+            justifyContent="space-between"
+            gap="24px"
+            flexShrink="0"
+            _mobile={{ pb: '8px' }}
           >
-            {busy ? '조회 중' : '조회'}
-          </Button>
-        </HStack>
+            <DateRangeFields
+              dates={value}
+              disabled={busy}
+              onDateChange={(key, date) => changeValue({ ...value, [key]: date, period: 'custom' })}
+            />
+            <Button
+              type="button"
+              variant="link"
+              size="md"
+              disabled={busy}
+              onClick={onSearch ? search : undefined}
+            >
+              {busy ? '조회 중' : '조회'}
+            </Button>
+          </HStack>
+        )}
       </Box>
       {message ? (
         <Typography role="alert" variant="b8" tone="error">

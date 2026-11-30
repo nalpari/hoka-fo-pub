@@ -3374,6 +3374,10 @@ Codex가 PC 1548px·모바일 981px 및 390px에서 제목의 크기·굵기와 
 
 `/support/inquiries/new`에서 여는 주문 상품 조회와 직접 미리보기 `/support/inquiries/new/order-products`는 같은 `InquiryOrderLookup`을 사용한다. PC 상품명은 EN B4M 16px Medium으로 표시한다. [PC·모바일 규격과 검증](ui.md#문의-주문-조회와-드롭다운-오류-표시-2026-11-30).
 
+## 1:1 문의 IA 상태 재검수 (2026-11-30)
+
+IA 목록에 답변완료·첨부파일 상태를 별도 미리보기로 추가했다. 기존 답변완료·첨부파일 및 주문상품의 URL은 유지하고 두 조회 미리보기를 1년과 직접설정으로 구분했다. [시안 상태와 경로 대응표](inquiry-design-2026-11-02.md#11-문의-ia-상태-재검수-2026-11-30).
+
 ## 보유 쿠폰과 러닝 세션 상세 레시피 (2026-11-30)
 
 `/mypage/coupons`와 상태 미리보기가 공유하는 카드·등록 버튼·상세 팝업 본문의 Panda 스타일은 [CouponManagement.recipe.tsx](../../src/app/mypage/coupons/_components/CouponManagement.recipe.tsx)에 둔다. 목록과 상세의 렌더링 및 팝업 열기·닫기는 기존 `CouponManagement`에서 관리한다.

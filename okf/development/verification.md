@@ -4,7 +4,7 @@ title: '변경 검증'
 description: '변경 범위에 맞는 정적 검사, 빌드와 수동 검증을 안내한다.'
 tags: [verification, testing, build]
 status: draft
-updated: '2026-11-27T11:11:39+09:00'
+updated: '2026-11-30T18:58:51+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -888,3 +888,7 @@ Codex는 프로덕션 빌드의 EveryRun 화면을 PC 1920px·모바일 375px에
 ## IA 관리 자료와 첨부 진입점 재검증 2026-11-27
 
 preview-links의 공통 파일 기대를 현재 상품 상세의 관리 자료로 갱신하고 고객센터 자료가 상품 상세로 분류되지 않는지 확인했다. 고정 미리보기 연결 검사와 main-change-history를 다시 실행해 합계 26건이 모두 통과했다. 출처는 tests/preview-links.test.mjs 작업 트리와 Codex 실행 결과다. 프로덕션 빌드에서 /screen-review가 생성됐으며 App Router 검사를 포함한 관련 테스트 28건을 통과했다.
+
+## 1:1 문의 IA 경로와 상태 검사 (2026-11-30)
+
+`inquiry-binding.test.mjs`는 문의 미리보기의 상태 식별자·라벨·반응형 URL을 검증한다. 검증의 근거는 소스의 상태와 경로다. 문의 상태 검사와 IA 그래프 검사는 통과했다. 전체 바인딩 검사는 변경 범위 밖 `src/app/wh`의 기존 `fetch` 호출 5건을 보고했다. [IA 브라우저 확인 범위](../architecture/inquiry-design-2026-11-02.md#11-문의-ia-상태-재검수-2026-11-30).

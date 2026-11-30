@@ -6645,6 +6645,8 @@ Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 주문 취소 신청
 
 1:1 문의 주문 상품 조회의 목록 시작선은 검정 1px이다. 공통 Dropdown의 오류 안내 문구는 Panda 오류 색상 토큰으로 표시한다. 출처는 모달 레시피와 Dropdown 작업 트리다. [고객센터 UI 검수](support-design.md#고객센터-ui-검수-2026-11-30).
 
+`DateRangeSearch.dateFields`의 기본값은 `always`이며 생략·`undefined`에서도 날짜 입력과 조회를 항상 표시한다. `custom`을 지정하면 직접설정이 선택됐을 때 날짜 입력과 조회를 표시한다. 주문 상품 조회의 기간별 고정 미리보기 두 개가 이 옵션을 사용한다. 출처는 `DateRangeSearch.tsx`와 `InquiryOrderLookup.tsx` 작업 트리다. [시안 상태와 경로](inquiry-design-2026-11-02.md#11-문의-ia-상태-재검수-2026-11-30).
+
 PC 주문 상품명은 Typography의 EN B4M으로 16px/500·행간 24px·검정을 적용하고, 가운데 정렬된 flex 행으로 표시한다. 모바일 이름은 기존 20px/700·행간 24px이다. Codex가 PC 1548px·모바일 390px에서 계산 스타일을 확인했고 PC 한글 글리프는 Pretendard Medium으로 표시됐다. 출처는 사용자 브라우저 코멘트와 InquiryOrderLookup 및 모달 레시피 작업 트리다.
 
 ## 보유 쿠폰 조회 구분선과 할인 라벨 (2026-11-30)
