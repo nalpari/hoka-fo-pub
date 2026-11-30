@@ -17,7 +17,6 @@ export default function Page() {
     <CustomerCenterLayout
       title="매장 찾기"
       className={styles.page}
-      mobileTitleVariant="h7"
       activePath="/support/store"
       breadcrumbItems={[
         { label: 'Home', href: '/' },

@@ -404,7 +404,7 @@ export function MyPageProductHistory({
         <ContentHeader
           title={current.title}
           titleAs="h1"
-          titleProps={{ web: 'h4B', mo: 'h7B' }}
+          titleProps={{ web: 'h6', mo: 'h7' }}
           orientation={recent ? 'horizontal' : undefined}
           action={
             recent ? (

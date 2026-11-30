@@ -34,10 +34,7 @@ export default function Page() {
           },
         ];
   return (
-    <InquiryListLayout
-      empty={inquiries.length === 0}
-      mobileTitleSize={preview === 'attachmentPreview' ? '22px' : '24px'}
-    >
+    <InquiryListLayout empty={inquiries.length === 0}>
       <Divider variant="subtle" />
       <Stack gap="0" pt="6" pb={{ base: '6', _mobile: '8' }}>
         {inquiries.length === 0 ? (

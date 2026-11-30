@@ -29,9 +29,8 @@ export default function Page() {
           title="고객센터"
           titleAs="h1"
           titleProps={{
-            web: 'h4',
-            mo: 'h5',
-            className: css({ _mobile: { h: '32px' } }),
+            web: 'h6',
+            mo: 'h7',
           }}
           description="문의 유형에 따라 상담 채널을 선택해 주세요. "
           descriptionProps={{

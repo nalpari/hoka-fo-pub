@@ -22,7 +22,6 @@ export default function Page() {
   return (
     <CustomerCenterLayout
       title={title}
-      mobileTitleVariant="h7"
       activePath={path}
       breadcrumbItems={[
         { label: 'Home', href: '/' },

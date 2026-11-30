@@ -6557,3 +6557,5 @@ OrderActionBar는 PC에서 투명 배경으로 상위 주문내역 패널 색을
 공통 Button 텍스트의 줄높이는 기본 Button·Typography 스타일을 따른다. 작성 가능한 리뷰와 내가 작성한 리뷰의 버튼은 개별 1.3 줄높이 지정 없이 공통 스타일을 사용한다.
 
 공통 ModalDialog의 일반 안내 본문 제목은 messageSize 기본값 default를 사용한다. large는 PC 28px·모바일 20px Black(900)을 적용한다. 아이디 찾기 결과형은 전용 스타일을 사용한다.
+
+마이페이지와 고객센터의 페이지 제목은 Typography의 PC `h6`와 모바일 `h7`을 사용한다. 실제 규격은 각각 32px과 22px이며 두 화면 모두 Bold(700)다. 고객센터 기본 헤더는 `CustomerCenterLayout`에서 적용한다.

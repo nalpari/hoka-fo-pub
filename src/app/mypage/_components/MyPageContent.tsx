@@ -184,7 +184,7 @@ function MyPageOverviewProfile({ onLogout }: { onLogout: () => void }) {
       title={
         <Link className={styles.profileLink} href="/mypage/profile">
           <HStack as="span" gap="2px" alignItems="baseline">
-            <Typography as="span" web="h4" mo="h2" tone="black.100" className={styles.profileName}>
+            <Typography as="span" web="h6" mo="h7" tone="black.100" className={styles.profileName}>
               {'박연진'}
             </Typography>
             <Typography as="span" variant="b1M" tone="black.100">
@@ -204,8 +204,8 @@ function MyPageOverviewProfile({ onLogout }: { onLogout: () => void }) {
         ),
         titleAs: 'h1',
         titleProps: {
-          web: 'h4',
-          mo: 'h2',
+          web: 'h6',
+          mo: 'h7',
           tone: 'black.100',
           className: styles.profileTitle,
         },

@@ -49,7 +49,7 @@ export function AddressList({
               title: '배송지 관리',
               headerProps: {
                 titleAs: 'h1',
-                titleProps: { web: 'h4', mo: 'h7' },
+                titleProps: { web: 'h6', mo: 'h7' },
                 orientation: 'horizontal',
                 alignItems: 'end',
                 pb: '10',
