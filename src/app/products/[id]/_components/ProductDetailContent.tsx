@@ -1573,7 +1573,7 @@ function ProductSizeGuideChart({
   const apparel = guideKind === 'apparel';
   const socks = guideKind === 'socks';
   const title = socks
-    ? (socksSizeGuide?.chartTitle ?? '양말 사이즈 차트')
+    ? '양말 표준 사이즈'
     : apparel
       ? `${gender === 'unisex' ? '남녀 공용' : genderOptions.find((option) => option.value === gender)?.label} 의류`
       : '신발 표준 사이즈';
@@ -1776,7 +1776,15 @@ function ProductSizeSelector({
         <ModalDialog
           title="사이즈 가이드"
           variant="sizeGuide"
-          popupClassName={guideKind === 'apparel' ? undefined : pdpStyles.sizeGuide.compactPopup}
+          popupClassName={
+            guideKind === 'socks'
+              ? pdpStyles.sizeGuide.socksPopup
+              : guideKind === 'footwear'
+                ? pdpStyles.sizeGuide.compactPopup
+                : undefined
+          }
+          headerProps={guideKind === 'socks' ? { css: pdpStyles.sizeGuide.socksHeader } : undefined}
+          contentClassName={guideKind === 'socks' ? pdpStyles.sizeGuide.socksContent : undefined}
           closeLabel="사이즈 가이드 닫기"
           open={guideOpen}
           onOpenChange={setGuideOpen}

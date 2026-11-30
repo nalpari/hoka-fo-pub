@@ -299,6 +299,9 @@ export const pdpStyles = {
 
   sizeGuide: {
     compactPopup: css({ '--modal-size-guide-width': '640px' }),
+    socksPopup: css({ _mobile: { '&::before': { display: 'none' } } }),
+    socksHeader: css.raw({ _mobile: { pt: '32px' } }),
+    socksContent: css({ '&&': { pt: '32px', _mobile: { pt: '24px' } } }),
     table: css({
       borderCollapse: 'collapse',
       tableLayout: 'fixed',

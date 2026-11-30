@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-11-30T15:24:24+09:00'
+updated: '2026-11-30T15:52:10+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -3243,6 +3243,10 @@ PC 주문/배송조회 목록의 주문 정보와 상태, 주문·취소·반품
 IA 43·100의 MEN·WOMEN 양말 상세 기본 링크는 양말 화면을 연다. `양말 사이즈 가이드 팝업` 상태 URL `/products/pdp-preview/socks-size-guide`로 진입하면 모달이 처음부터 열린다. 출처는 `productDetailPreviews.ts`, `ProductDetailContent.tsx`, `screenConnections.ts`, `size-guide.data.ts`와 공식 이미지 서버의 1178675-BLK 갤러리다. [상품 출처](https://www.hoka.com/en/us/all-gender-apparel/merino-crew-sock/1178675.html?dwvar_1178675_color=BLK).
 
 Codex는 2026-11-27 KST에 프로덕션 빌드에서 PC 1440px 모달과 모바일 375px 바텀시트를 열고 Escape로 닫은 뒤 트리거 포커스 복귀를 확인했다. 양쪽 플랫폼에서 갤러리 사진 4장, 고객센터 표와 같은 4개 행, 페이지 가로 넘침 없음을 확인했다. IA의 기본·팝업 링크와 팝업 직접 진입을 확인했고, 모자의 미표시 및 기존 의류·신발 가이드도 확인했다. Next.js 빌드, TypeScript, 대상 ESLint·Prettier와 App Router·상품상세 테스트 8개가 통과했다.
+
+2026-11-30 KST에 용품 사이즈 가이드 시안을 양말 PDP에 반영했다. 두 플랫폼의 표 제목은 `양말 표준 사이즈`이며 치수와 열 제목은 고객센터 용품 차트에서 가져온다. PC는 768px 너비, 10px 반경, 상하 40px·좌우 32px 패딩과 제목 아래 32px 간격을 사용한다. 모바일은 손잡이 없는 전체 너비 바텀시트에 상단 32px·좌우 16px 패딩을 사용한다. `ProductDetailContent.tsx`가 양말 가이드의 제목과 팝업 표시를 선택하고 `pdp.recipe.tsx`가 간격을 관리한다. 출처는 [Main / PLP / PDP의 용품 사이즈 가이드](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)와 두 파일의 작업 트리다.
+
+Codex는 2026-11-30 KST에 로컬 브라우저에서 PC 1920×1080과 모바일 375×812로 기본 양말 PDP에서의 열기, PC Escape·모바일 닫기 버튼, 트리거 포커스 복귀, 직접 상태 URL과 표의 4개 행을 확인했다. PC 모달은 768×441.8px(Figma 인스펙터 768×441px), 모바일 바텀시트는 375×383px로 계산됐다. TypeScript, 대상 ESLint·Prettier, App Router·상품상세 테스트 8개가 통과했다.
 
 ## 작성한 리뷰의 PC·모바일 상품 행
 
