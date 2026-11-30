@@ -344,6 +344,11 @@ type MenuDrawerShoppingLinksProps = {
   onSelectMenu: (menu: MegaMenu) => void;
   onNavigate: () => void;
 };
+
+const menuDrawerShoppingStyles = {
+  categoryLabel: css({ fontFamily: 'ko', fontWeight: 'extrabold' }),
+};
+
 /** 모바일 메뉴의 쇼핑 관련 바로가기를 표시합니다. (Displays shopping shortcuts in the mobile menu.) */
 function MenuDrawerShoppingLinks({
   menus,
@@ -368,6 +373,9 @@ function MenuDrawerShoppingLinks({
               <Typography
                 web={/[가-힣]/.test(item.label) ? 'h4B' : 'h2B'}
                 mo={/[가-힣]/.test(item.label) ? 'h8' : 'h7B'}
+                className={
+                  item.type === 'category' ? menuDrawerShoppingStyles.categoryLabel : undefined
+                }
               >
                 {item.label}
               </Typography>
@@ -591,6 +599,9 @@ const utilityItems = [
   { label: '매장 찾기', to: '/support/store', icon: 'location-dot-solid' },
   { label: '고객센터', to: '/support', icon: 'comments-solid' },
 ] as const;
+
+const menuDrawerUtilityLabel = css({ lineHeight: '18.2px' });
+
 function MenuDrawerUtilityLinks({ onNavigate }: { onNavigate: () => void }) {
   return (
     <Box
@@ -628,7 +639,9 @@ function MenuDrawerUtilityLinks({ onNavigate }: { onNavigate: () => void }) {
               >
                 <Icon name={item.icon} size={16} color="black.10" aria-hidden="true" />
               </Flex>
-              <Typography variant="b6S">{item.label}</Typography>
+              <Typography variant="b6S" className={menuDrawerUtilityLabel}>
+                {item.label}
+              </Typography>
             </Link>
           </li>
         ))}
@@ -798,6 +811,7 @@ const FooterLocaleSelectorsStyles = {
     pos: 'relative',
     top: '1px',
   }),
+  label: css({ _mobile: { lineHeight: '15.6px' } }),
 };
 function FooterLocaleSelectors() {
   return (
@@ -810,7 +824,7 @@ function FooterLocaleSelectors() {
         height={12}
       />
       <HStack gap="0">
-        <Typography variant="b8" tone="inverse">
+        <Typography variant="b8" tone="inverse" className={FooterLocaleSelectorsStyles.label}>
           Visit our international sites
         </Typography>
         <Icon
@@ -840,6 +854,12 @@ function FooterBrand() {
   );
 }
 const FooterLegalLinksStyles = {
+  heading: css({
+    fontSize: '17px',
+    fontWeight: 'black',
+    lineHeight: '25.5px',
+    _mobile: { fontSize: 'body.15', lineHeight: '22.5px' },
+  }),
   meta: css({
     fontFamily: 'ko',
     fontSize: 'body.14',
@@ -871,7 +891,13 @@ function FooterLegalLinks() {
       aria-label="사업자 정보"
       gap={platform === 'mobile' ? '5' : '22px'}
     >
-      <Typography as="h3" web="b4B" mo="b6B" tone="inverse">
+      <Typography
+        as="h3"
+        web="b4B"
+        mo="b5B"
+        tone="inverse"
+        className={FooterLegalLinksStyles.heading}
+      >
         ㈜ 이랜드글로벌스포츠
       </Typography>
       <Stack gap={platform === 'mobile' ? '12px' : '18px'} className={FooterLegalLinksStyles.meta}>
@@ -953,6 +979,7 @@ function FooterLegalLinks() {
 }
 const FooterNavigationLinksStyles = {
   link: css({ color: 'var(--color-black-10)' }),
+  webEnglishLabel: css({ lineHeight: '18.2px' }),
 };
 type FooterNavigationLinksProps = {
   links: FooterGroup['links'];
@@ -971,7 +998,15 @@ function FooterNavigationLinks({ links, platform }: FooterNavigationLinksProps) 
       {links.map((link) => (
         <li key={link.label}>
           <Link href={link.to} className={FooterNavigationLinksStyles.link}>
-            <Typography variant="b6" tone="inverse">
+            <Typography
+              variant="b6"
+              tone="inverse"
+              className={
+                platform === 'web' && !/\p{Script=Hangul}/u.test(link.label)
+                  ? FooterNavigationLinksStyles.webEnglishLabel
+                  : undefined
+              }
+            >
               {link.label}
             </Typography>
           </Link>
@@ -982,7 +1017,8 @@ function FooterNavigationLinks({ links, platform }: FooterNavigationLinksProps) 
 }
 const FooterNavigationWebStyles = {
   title: css({
-    color: 'var(--color-black-10)',
+    fontWeight: 'black',
+    lineHeight: '26px',
     textBoxTrim: 'trim-both',
     textBoxEdge: 'cap alphabetic',
   }),
@@ -1006,9 +1042,7 @@ function FooterNavigationWeb() {
         >
           <Typography
             as="h3"
-            web="h10"
-            mo="h8"
-
+            variant="b3B"
             tone="inverse"
             className={FooterNavigationWebStyles.title}
           >
@@ -1022,7 +1056,8 @@ function FooterNavigationWeb() {
 }
 const footerAccordionStyles = {
   title: css({
-    color: 'var(--color-black-10)',
+    fontWeight: 'black',
+    lineHeight: '20.8px',
     textBoxTrim: 'none',
     textBoxEdge: 'cap alphabetic',
   }),
@@ -1033,7 +1068,7 @@ function FooterAccordionNavigation() {
     value: group.title,
     title: (
       <HStack py="5">
-        <Typography web="h10" mo="h8" tone="inverse" className={footerAccordionStyles.title}>
+        <Typography variant="b4B" tone="inverse" className={footerAccordionStyles.title}>
           {group.title}
         </Typography>
       </HStack>
@@ -1792,6 +1827,8 @@ const MegaMenuListStyles = {
       textTransform: 'capitalize',
     },
   }),
+  featuredTitle: css({ lineHeight: '23.04px' }),
+  featuredItem: css({ lineHeight: '20.8px' }),
   activeItemLabel: css({
     '&&': { fontWeight: 'bold' },
   }),
@@ -1816,7 +1853,15 @@ function MegaMenuList({ columns, onClose }: MegaMenuListProps) {
     <Grid gridTemplateColumns="repeat(5, minmax(110px, 1fr))" gap="4">
       {columns.map((column) => (
         <Flex minW={0} direction="column" gap="30px" key={column.title}>
-          <Typography as="h2" web="h10B" mo="h8" className={MegaMenuListStyles.title}>
+          <Typography
+            as="h2"
+            web={column.title === 'Featured' ? 'h9B' : 'h10B'}
+            mo="h8"
+            className={cx(
+              MegaMenuListStyles.title,
+              column.title === 'Featured' && MegaMenuListStyles.featuredTitle,
+            )}
+          >
             {column.to ? (
               <Link href={column.to} onClick={onClose}>
                 {column.title}
@@ -1841,6 +1886,7 @@ function MegaMenuList({ columns, onClose }: MegaMenuListProps) {
                       variant="b4"
                       tone={item.label === 'Sale' ? 'accent' : 'primary'}
                       className={cx(
+                        column.title === 'Featured' && MegaMenuListStyles.featuredItem,
                         css({
                           'a:hover > &, a:active > &, a:focus-visible > &': {
                             fontWeight: 'bold',
@@ -2429,6 +2475,7 @@ const megaNavigationStyles = {
     },
   }),
   itemLabel: css({
+    fontSize: '17px',
     whiteSpace: 'nowrap',
   }),
 };
@@ -2481,7 +2528,7 @@ function HeaderMegaMenuNavigation({
             onEnterMenu(menu.id);
           }}
         >
-          <Typography variant="b6M" className={megaNavigationStyles.itemLabel}>
+          <Typography variant="b3S" language="ko" className={megaNavigationStyles.itemLabel}>
             {menu.label}
           </Typography>
         </Button>
