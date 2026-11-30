@@ -790,7 +790,6 @@ function ProductListingResults({
       {shown.length ? (
         <>
           <Grid
-            className={isSearchPage ? undefined : plpStyles.results.cards}
             gridTemplateColumns="repeat(3, minmax(0, 1fr))"
             columnGap="4"
             rowGap="12"
@@ -801,6 +800,7 @@ function ProductListingResults({
               ...(index === 5 ? [<PromotionCard key="promotion" />] : []),
               <ProductCard
                 key={product.id}
+                bodyPresentation={isSearchPage ? 'default' : 'plp'}
                 options={catalogProductCardOptions}
                 product={product}
                 soldOut={product.listingSoldOut}

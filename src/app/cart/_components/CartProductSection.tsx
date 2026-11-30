@@ -46,6 +46,7 @@ function CartProductItem({
         price={mobile ? (row.mobileAmount ?? amount) : amount}
         originalPrice={row.originalAmount}
         discountLabel={row.discountLabel}
+        web="b6"
       />
     </Box>
   );
@@ -85,7 +86,7 @@ function CartProductItem({
         />
         {soldOut ? (
           <Box pos="absolute" inset="0" bg="rgba(0,0,0,0.3)" display="grid" placeItems="center">
-            <Typography web="h10" mo="h8" className={css({ color: 'white' })}>
+            <Typography web="h10" mo="b4B" className={css({ color: 'white' })}>
               Sold Out
             </Typography>
           </Box>

@@ -4,12 +4,15 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-11-30T16:37:55+09:00'
+updated: '2026-11-30T17:23:24+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/cart/_components/CartContent.tsx
+  - src/app/cart/_components/CartEmptyContent.tsx
+  - src/app/checkout/_components/CheckoutLayout.tsx
   - src/app/screen-review/page.tsx
   - public/images/products/hoka-run-hat/vgl-1.webp
   - public/images/products/hoka-run-hat/vgl-2.webp
@@ -443,6 +446,14 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 장바구니와 주문 결제 타이포그래피 (2026-11-30)
+
+장바구니와 주문/결제의 PC 제목은 32px·700이며 모바일은 22px·700이다. 장바구니 PC 상품 행 금액은 14px, 모바일 고정 구매 바 합계와 품절 문구는 16px이다. PC 주문내역은 일반 라벨 15px·700, 금액 16px·400, 합계 라벨 16px·700, 합계 숫자 18px·500과 원 단위 18px·700을 쓴다.
+
+신발·의류 옵션 변경 상품명은 PC 16px·모바일 14px·500이며 컬러 접두 라벨은 700이다. 주문 결제 PC 배송지 값은 16px, 상품·쿠폰 할인 금액 숫자는 16px·400, 상품수량과 결제수단 안내문은 #777이다. 모바일 총 결제금액의 숫자는 700이다. 모바일 보유 쿠폰 조회의 상품 쿠폰 제목은 16px이고, 상품할인·장바구니 라벨은 12px·#4D4D4D다.
+
+기본·빈 장바구니 추천 카드의 성별·상품명·가격은 PLP 본문 규격을 공유한다. 그룹의 세로 간격은 PC 12px·12px, 모바일 2px·4px이다. Chromium PC 1309px·1440px와 모바일 390px·603px에서 관련 글자 크기·굵기·색과 추천 카드 본문 간격을 확인했다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql) · [공통 표현](ui.md#장바구니와-주문-결제의-공통-타이포그래피-2026-11-30).
 
 러닝세션 신청내역과 상품리뷰는 [공통 목록 탭 규격](ui.md#마이페이지-목록-탭-높이-통일-2026-11-27)을 사용한다.
 

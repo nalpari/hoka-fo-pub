@@ -39,7 +39,7 @@ export function CartEmptyContent() {
       >
         {recommendations.map((item) => (
           <ProductCard
-            textWeights={{ identity: 'medium' }}
+            bodyPresentation="plp"
             key={item.id}
             href={item.href}
             product={{

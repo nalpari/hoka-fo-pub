@@ -4,12 +4,13 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-11-30T17:17:23+09:00'
+updated: '2026-11-30T17:23:24+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/components/common/molecules/AmountRow.tsx
   - src/components/common/atoms/Checkbox.tsx
   - public/images/icon/hoka-checkbox-disabled.svg
   - src/components/catalog/plp.recipe.tsx
@@ -1039,6 +1040,12 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## 장바구니와 주문 결제의 공통 타이포그래피 (2026-11-30)
+
+`ProductPrice`의 선택적 `web`은 PC 가격 블록에 Typography 스타일을 지정한다. 생략하거나 `undefined`를 전달하면 기존 variant의 글자 스타일을 사용한다. `AmountRow`의 선택적 `amountWeight`는 금액 전용 스타일을 지정한 행에서 숫자 굵기를 제어하며 기본값은 500이다. 금액 전용 스타일의 `amountUnitWeight`는 단위 굵기를 제어한다. 생략 또는 `undefined`이면 금액 전용 Typography variant에 지정된 굵기를 사용한다. 라벨은 `web`·`mo`·`labelWeight`에서 별도로 지정한다. `ProductCard.bodyPresentation`의 기본값 `default`는 카드 variant의 본문을 사용하며 생략·`undefined`와 같다. `plp`는 상품 목록 본문 규격을 적용한다. PLP와 기본·빈 장바구니 추천에서 함께 사용하며 검색 결과에는 기본값을 사용한다. 옵션 변경 모달 상품명 크기는 `CartDialogs`의 Typography에서만 지정한다.
+
+모바일 쿠폰 조회에서 상품할인·장바구니 두 요약 라벨의 스타일은 CheckoutCouponDialog가 소유한다. [화면별 수치와 확인 범위](routing.md#장바구니와-주문-결제-타이포그래피-2026-11-30).
 
 ## 비활성 미선택 체크박스 (2026-11-30)
 

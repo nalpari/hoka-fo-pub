@@ -256,7 +256,10 @@ export const modalProductSelectionContentRecipe = sva({
             _mobile: { fontSize: 'heading.20', fontWeight: '600' },
           },
         },
-        sectionHeading: { pb: '20px', _mobile: { pb: '16px' } },
+        sectionHeading: {
+          pb: '20px',
+          _mobile: { pb: '16px', '&&&': { fontSize: 'body.16' } },
+        },
         product: {
           gap: '0',
           alignItems: 'stretch',
@@ -375,10 +378,8 @@ export const modalProductOptionRecipe = sva({
     productName: {
       m: '0',
       fontFamily: 'en',
-      fontSize: 'heading.22',
       lineHeight: 'hoka',
       letterSpacing: '0',
-      _mobile: { fontSize: 'heading.20' },
     },
     options: {
       display: 'flex',

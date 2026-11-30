@@ -13,7 +13,7 @@ import { Badge, type Promotions } from '@/components/common/atoms/Badge';
 import { Button } from '@/components/common/atoms/Button';
 import { Card } from '@/components/common/atoms/Card';
 import { Divider } from '@/components/common/atoms/Divider';
-import { Typography } from '@/components/common/atoms/Typography';
+import { Typography, type TypographyProps } from '@/components/common/atoms/Typography';
 import { Wishlist } from '@/components/common/atoms/Wishlist';
 
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
@@ -140,6 +140,8 @@ const detailIdentityStyles = {
 };
 
 type ProductPriceProps = {
+  /** Optional desktop typography override for the price block. */
+  web?: TypographyProps['web'];
   /** Alignment within the price block. Defaults to start. */
   align?: 'start' | 'end';
   /** Prepared display label; preview fixtures can preserve an approved design value. */
@@ -157,6 +159,7 @@ function ProductPrice({
   originalPrice,
   discountLabel,
   variant = 'listing',
+  web,
 }: ProductPriceProps) {
   const hasDiscount = originalPrice !== undefined && Boolean(discountLabel);
   const historyPrice = variant === 'history';
@@ -174,6 +177,7 @@ function ProductPrice({
         <Typography
           as="del"
           variant="b4"
+          web={web}
           mo={historyPrice ? 'b7' : 'b6'}
           tone="tertiary"
           language="en"
@@ -183,7 +187,7 @@ function ProductPrice({
             .join(' ')}
         >
           {won(originalPrice ?? 0)}
-          <Typography variant="b4" mo={historyPrice ? 'b7' : 'b6'}>
+          <Typography variant="b4" web={web} mo={historyPrice ? 'b7' : 'b6'}>
             원
           </Typography>
         </Typography>
@@ -192,6 +196,7 @@ function ProductPrice({
         {hasDiscount ? (
           <Typography
             variant={historyPrice ? 'b4M' : 'b4'}
+            web={web}
             mo={historyPrice ? 'b7M' : 'b6'}
             className={detailPriceText}
             tone="accent"
@@ -204,12 +209,15 @@ function ProductPrice({
           data-product-regular-price={variant === 'listing' && !hasDiscount ? '' : undefined}
           language="en"
           variant={detailPrice ? 'b3M' : historyPrice ? 'b4M' : 'b4'}
+          web={web}
           mo={detailPrice ? 'b4M' : historyPrice ? 'b7M' : 'b6'}
           className={detailPrice ? detailIdentityStyles.price : undefined}
         >
           {won(price)}
           <Typography
             variant={detailPrice ? 'b3B' : 'b4B'}
+            web={web}
+            weight={web ? 'bold' : undefined}
             mo={detailPrice ? 'b4B' : historyPrice ? 'b7B' : undefined}
             className={detailPrice ? detailIdentityStyles.unit : undefined}
           >
@@ -780,6 +788,17 @@ const root = cva({
     _mobile: { gap: '2.5' },
   },
   variants: {
+    bodyPresentation: {
+      default: {},
+      plp: {
+        '&& :is([data-product-gender], [data-product-name], [data-product-regular-price])': {
+          fontSize: 'body.16',
+          fontWeight: 'medium',
+          lineHeight: '20.8px',
+          _mobile: { fontSize: 'body.13', lineHeight: '18.2px' },
+        },
+      },
+    },
     identityMedium: {
       true: { '&& [data-product-name], && [data-product-gender]': { fontWeight: 'medium' } },
     },
@@ -802,6 +821,7 @@ const root = cva({
   },
   defaultVariants: {
     variant: 'listing',
+    bodyPresentation: 'default',
     identityMedium: false,
     promotionMedium: false,
     cartMedium: false,
@@ -845,6 +865,8 @@ export type ProductCardOption =
   'promotion' | 'like' | 'colors' | 'color-count' | 'specifications' | 'cart';
 
 export type ProductCardProps = {
+  /** 상품 카드 본문 표현입니다. 생략 또는 undefined는 카드 variant 기본값을 사용합니다. */
+  bodyPresentation?: 'default' | 'plp';
   /** 생략 또는 undefined이면 기존 굵기를 유지하며 지정한 표시 부위에만 Medium을 적용합니다. */
   textWeights?: { identity?: 'medium'; promotion?: 'medium'; cart?: 'medium' };
   discountLabel?: string;
@@ -884,6 +906,7 @@ export function ProductCard({
   product,
   variant = 'listing',
   thumbnailVariant,
+  bodyPresentation = 'default',
   textWeights = {},
 }: ProductCardProps) {
   const [internalLiked, setInternalLiked] = useState(false);
@@ -910,6 +933,7 @@ export function ProductCard({
     <Card
       className={root({
         variant,
+        bodyPresentation,
         identityMedium: textWeights.identity === 'medium',
         promotionMedium: textWeights.promotion === 'medium',
         cartMedium: textWeights.cart === 'medium',
@@ -1008,7 +1032,7 @@ export function ProductCard({
         promotion={hasOption('promotion') ? product.promotion : undefined}
         showVariantSummary={showColorCount || hasOption('colors')}
         variantSummaryDisplay={showColorCount ? 'colors' : undefined}
-        variant={variant}
+        variant={bodyPresentation === 'plp' ? 'listing' : variant}
         widthCount={productWidthCount(product)}
       />
 

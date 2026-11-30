@@ -106,7 +106,7 @@ export function CheckoutSummary({ rows }: { rows: readonly CheckoutRow[] }) {
           </Grid>
         ))}
       </Stack>
-      <Typography variant="b8" tone="subtle">
+      <Typography variant="b8" tone={mobile ? 'subtle' : 'tertiary'}>
         * 상품수량 변경은 상품상세 또는 장바구니에서 하실 수 있습니다.
       </Typography>
     </ContentSection>

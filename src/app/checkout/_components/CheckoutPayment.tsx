@@ -98,13 +98,20 @@ const paymentNotices: Record<PaymentMethod, readonly string[]> = {
 
 /** 선택한 결제 수단의 안내를 표시합니다. (Displays notices for the selected payment method.) */
 function CheckoutPaymentMethodNotice({ method }: { method: PaymentMethod }) {
+  const mobile = usePlatform() === 'mobile';
   const notices = paymentNotices[method];
   if (!notices.length) return null;
 
   return (
     <Stack gap="1" pt="2">
       {notices.map((notice) => (
-        <Typography key={notice} as="p" variant="b8" tone="subtle" className={styles.notice}>
+        <Typography
+          key={notice}
+          as="p"
+          variant="b8"
+          tone={mobile ? 'subtle' : 'tertiary'}
+          className={styles.notice}
+        >
           * {notice}
         </Typography>
       ))}

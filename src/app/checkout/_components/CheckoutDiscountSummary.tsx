@@ -68,9 +68,24 @@ export function CheckoutDiscountSummary({
           gap={{ base: '10px', _mobile: '12px' }}
           _mobile={{ px: '16px', py: '20px', border: '1px solid var(--colors-black-20)' }}
         >
-          <AmountRow label="상품 금액" amount={350000} web="b5" mo="b6" amountWeb="b4" />
+          <AmountRow
+            label="상품 금액"
+            amount={350000}
+            web="b5"
+            mo="b6"
+            amountWeb="b4"
+            amountWeight="400-500"
+          />
           <Stack gap={{ base: '16px', _mobile: '12px' }}>
-            <AmountRow label="쿠폰 할인" amount={15000} web="b5" mo="b6" amountWeb="b4" discount />
+            <AmountRow
+              label="쿠폰 할인"
+              amount={15000}
+              web="b5"
+              mo="b6"
+              amountWeb="b4"
+              amountWeight="400-500"
+              discount
+            />
             <Button
               ref={couponLookupRef}
               variant="secondary"
@@ -108,6 +123,7 @@ export function CheckoutDiscountSummary({
           mo="b6"
           amountWeb="b3"
           amountMo="b4"
+          amountWeight="500-700"
           borderTop={{ base: '2px solid var(--color-black-20)', _mobile: '0px' }}
           pt="20px"
           _mobile={{

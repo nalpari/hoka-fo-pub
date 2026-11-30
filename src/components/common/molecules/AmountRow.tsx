@@ -8,6 +8,10 @@ type Props = Omit<ComponentProps<typeof HStack>, 'children' | 'web' | 'mo'> &
   Pick<TypographyProps, 'web' | 'mo'> & {
     amountWeb?: TypographyProps['web'];
     amountMo?: TypographyProps['mo'];
+    /** Numeric weight override for amounts with a separate typography variant. Defaults to Medium. */
+    amountWeight?: TypographyProps['weight'];
+    /** Currency unit weight when the amount has a separate typography variant. */
+    amountUnitWeight?: TypographyProps['weight'];
     label: string;
     amount: number;
     discount?: boolean;
@@ -24,6 +28,8 @@ export function AmountRow({
   amount,
   amountWeb,
   amountMo,
+  amountWeight = 'medium',
+  amountUnitWeight,
   discount = false,
   emphasis = false,
   emphasizeLabel = false,
@@ -72,7 +78,7 @@ export function AmountRow({
             mo={amountMo ?? mo}
             language="en"
             tone={discount ? 'accent' : undefined}
-            weight="medium"
+            weight={amountWeight}
           >
             {discount ? '-' : ''}
             {amount.toLocaleString()}
@@ -82,6 +88,7 @@ export function AmountRow({
             web={amountWeb ?? web}
             mo={amountMo ?? mo}
             tone={discount ? 'accent' : undefined}
+            weight={amountUnitWeight}
           >
             원
           </Typography>

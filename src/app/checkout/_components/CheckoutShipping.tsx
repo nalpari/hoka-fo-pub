@@ -249,7 +249,9 @@ function CheckoutSavedAddress({ errors, editButtonRef, onEdit }: CheckoutSavedAd
                 </Typography>
               </Box>
               <Stack flex="1" gap="1" minW="0">
-                <Typography variant="b6M">{value}</Typography>
+                <Typography web="b4M" mo="b6M">
+                  {value}
+                </Typography>
                 {label === '주소' && errors?.address ? (
                   <Typography variant="b8" tone="subtle">
                     {errors.address}

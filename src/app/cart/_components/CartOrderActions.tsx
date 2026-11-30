@@ -26,6 +26,8 @@ export function CartOrderActions({ selectedPreview = false }: { selectedPreview?
             amount={
               selectedPreview ? cartPreviewAmounts.selectedTotal : cartPreviewAmounts.mobileTotal
             }
+            amountMo="b4"
+            amountWeight="regular"
             emphasizeLabel
           />
           <Button variant="primary" fullWidth>
@@ -40,8 +42,21 @@ export function CartOrderActions({ selectedPreview = false }: { selectedPreview?
         주문내역
       </Typography>
       <Stack gap="12px">
-        <AmountRow label="주문 금액" amount={cartPreviewAmounts.product} />
-        <AmountRow label="할인 금액" amount={cartPreviewAmounts.discount} discount />
+        <AmountRow
+          label="주문 금액"
+          amount={cartPreviewAmounts.product}
+          web="b5"
+          amountWeb="b4"
+          amountWeight="regular"
+        />
+        <AmountRow
+          label="할인 금액"
+          amount={cartPreviewAmounts.discount}
+          web="b5"
+          amountWeb="b4"
+          amountWeight="regular"
+          discount
+        />
         {/* 무료배송 정책으로 배송비 행을 숨깁니다.
         <AmountRow label="배송비" amount={cartPreviewAmounts.shipping} />
         */}
@@ -49,6 +64,9 @@ export function CartOrderActions({ selectedPreview = false }: { selectedPreview?
       <AmountRow
         label="총 결제금액"
         amount={cartPreviewAmounts.total}
+        web="b4"
+        amountWeb="b3"
+        amountUnitWeight="bold"
         emphasizeLabel
         borderTop="2px solid var(--color-black-20)"
         pt="24px"

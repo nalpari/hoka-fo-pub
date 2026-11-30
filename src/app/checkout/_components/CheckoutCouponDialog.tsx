@@ -23,6 +23,9 @@ const contentStyles = modalProductSelectionContentRecipe.raw({ content: 'coupon'
 
 const styles = {
   couponCount: css({ py: '16px' }),
+  discountSummaryRow: css({
+    _mobile: { '& > :first-child': { fontSize: 'body.12', color: 'text.subtle' } },
+  }),
   footer: css({ '--modal-product-button-width': '238px' }),
 };
 
@@ -118,8 +121,8 @@ export function CheckoutCouponDialog({ onClose }: { onClose: () => void }) {
           <Stack css={contentStyles.summaryBody}>
             <AmountRow label="주문금액" amount={3350000} />
             <AmountRow label="할인금액" amount={15000} discount />
-            <AmountRow label="상품할인" amount={0} />
-            <AmountRow label="장바구니" amount={0} />
+            <AmountRow label="상품할인" amount={0} className={styles.discountSummaryRow} />
+            <AmountRow label="장바구니" amount={0} className={styles.discountSummaryRow} />
           </Stack>
           <AmountRow
             label="총 결제금액"

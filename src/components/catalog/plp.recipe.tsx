@@ -112,14 +112,6 @@ export const plpStyles = {
 
   results: {
     resultCount: css({ '&&': { lineHeight: '18.2px' } }),
-    cards: css({
-      '&& .card :is([data-product-gender], [data-product-name], [data-product-regular-price])': {
-        fontSize: 'body.16',
-        fontWeight: 'medium',
-        lineHeight: '20.8px',
-        _mobile: { fontSize: 'body.13', lineHeight: '18.2px' },
-      },
-    }),
     wideColumns: css.raw({
       _wideDesktop: { gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' },
       _ultraWideDesktop: { gridTemplateColumns: 'repeat(5, minmax(0, 1fr))' },
