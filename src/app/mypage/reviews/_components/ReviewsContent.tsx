@@ -98,6 +98,7 @@ function ReviewDialog({
 
 const styles = {
   action: css({ flexShrink: '0', '& > span > span': { lineHeight: '1.3' } }),
+  reviewText: css({ lineClamp: 1 }),
   writtenAction: css({ '& > span > span': { lineHeight: '1.3' } }),
 };
 
@@ -106,41 +107,90 @@ type ReviewItemProps = {
   onEdit?: () => void;
 };
 
+const writtenReviewColumns = 'minmax(220px, 304fr) minmax(0, 320fr) 140px 80px';
+
 function WrittenReviewItem({ entry: { product, purchasedAt, review }, onEdit }: ReviewItemProps) {
   const mobile = usePlatform() === 'mobile';
+  const [favorite, setFavorite] = useState(false);
+  const date = (
+    <HStack gap="2px" justifyContent={mobile ? 'flex-start' : 'center'}>
+      <Typography web="b6M" mo="b7M" language="en">
+        {purchasedAt}
+      </Typography>
+      <Typography web="b6M" mo="b7M">
+        구매
+      </Typography>
+    </HStack>
+  );
+  const reviewText = review?.body && (
+    <Typography as="p" web="b6" mo="b8" className={styles.reviewText}>
+      {review.body}
+    </Typography>
+  );
 
   return (
-    <Flex
+    <Grid
       as="li"
+      gridTemplateColumns={{ base: writtenReviewColumns, _mobile: 'minmax(0, 1fr)' }}
       alignItems="center"
-      rowGap="0"
-      py="16px"
-      _mobile={{ flexDirection: 'column', alignItems: 'stretch', rowGap: '12px' }}
+      gap={{ base: '0', _mobile: '12px' }}
+      py={{ base: '24px', _mobile: '16px' }}
     >
-      <Box flex="1" minW="0">
+      <Box pos="relative" minW="0">
         <OrderProductSummary
           variant="review"
           name={product.name}
           image={product.imageSrc}
           imageSize={{ web: 96, mobile: 96 }}
-          orderDate={purchasedAt}
-          optionText={product.optionLabel}
-          rating={review?.rating ?? 0}
-          review={review?.body}
+          content={
+            <Stack gap="6px" minW="0" flex="1">
+              {mobile && date}
+              <Typography web="b4M" mo="b7M">
+                {product.name}
+              </Typography>
+              <Typography web="b6" mo="b8" tone="subtle">
+                {product.optionLabel}
+              </Typography>
+              {review && (
+                <HStack gap="8px" pt={mobile ? '4px' : '0'}>
+                  <RatingStars value={review.rating} size={16} />
+                  {review.count !== undefined && (
+                    <Typography variant="b8">({review.count})</Typography>
+                  )}
+                </HStack>
+              )}
+              {mobile && reviewText}
+            </Stack>
+          }
         />
+        <Box pos="absolute" top="0" left="64px">
+          <Wishlist
+            active={favorite}
+            ariaLabel={`${product.name} 관심상품`}
+            iconSize="16px"
+            size="32px"
+            onActiveChange={setFavorite}
+          />
+        </Box>
       </Box>
-      <Flex flex="0 0 84px" justify="flex-end" _mobile={{ flex: '0 0 auto' }}>
-        <Button
-          variant={mobile ? 'primary' : 'secondary'}
-          size="short"
-          fullWidth={mobile}
-          className={styles.writtenAction}
-          onClick={onEdit}
-        >
-          수정하기
-        </Button>
-      </Flex>
-    </Flex>
+      {!mobile && (
+        <>
+          <Box minW="0" px="16px">
+            {reviewText}
+          </Box>
+          {date}
+        </>
+      )}
+      <Button
+        variant="secondary"
+        size="short"
+        fullWidth={mobile}
+        className={styles.writtenAction}
+        onClick={onEdit}
+      >
+        수정하기
+      </Button>
+    </Grid>
   );
 }
 
@@ -213,7 +263,7 @@ function ReadyReviewItem({ entry: { product, purchasedAt }, onEdit }: ReviewItem
 }
 
 /** 리뷰 목록·빈 상태와 작성·수정 오류를 고정 표시합니다. (Displays prepared review lists, empty states, and editing errors.)
- * [ 개발팀 바인딩 ] 디자인 목록·빈 결과·편집 오류 fixture이며 저장·조회·페이지 추가 요청은 실행하지 않습니다. 두 목록의 더보기는 표시용 카운터입니다. 작성 가능한 리뷰의 관심상품 토글은 화면 내 표시 상태이며 저장하지 않습니다. 목록 버튼은 고정 예시 팝업을 열며 실제 리뷰/구매 ID, 관심상품 상태와 요청·목록 갱신은 통합 소유자가 연결합니다. PC·모바일 목록과 총 건수는 시안별 fixture입니다. 이 preview의 편집은 저장 성공을 표시하거나 데이터를 갱신하지 않습니다.
+ * [ 개발팀 바인딩 ] 디자인 목록·빈 결과·편집 오류 fixture이며 저장·조회·페이지 추가 요청은 실행하지 않습니다. 두 목록의 더보기는 표시용 카운터입니다. 리뷰 목록의 관심상품 토글은 화면 내 표시 상태이며 저장하지 않습니다. 목록 버튼은 고정 예시 팝업을 열며 실제 리뷰/구매 ID, 관심상품 상태와 요청·목록 갱신은 통합 소유자가 연결합니다. PC·모바일 목록과 총 건수는 시안별 fixture입니다. 이 preview의 편집은 저장 성공을 표시하거나 데이터를 갱신하지 않습니다.
  */
 export function ReviewsContent({
   state,
@@ -310,7 +360,7 @@ export function ReviewsContent({
                 {written && (
                   <Grid
                     display={{ base: 'grid', _mobile: 'none' }}
-                    gridTemplateColumns="minmax(0, 340fr) minmax(96px, 120fr) minmax(0, 300fr) 84px"
+                    gridTemplateColumns={writtenReviewColumns}
                     gap="0"
                     textAlign="center"
                     data-list-header
@@ -320,8 +370,8 @@ export function ReviewsContent({
                     )}
                   >
                     <span data-list-cell>상품정보</span>
-                    <span data-list-cell>평점</span>
                     <span data-list-cell>리뷰</span>
+                    <span data-list-cell>구매일</span>
                   </Grid>
                 )}
                 <Stack

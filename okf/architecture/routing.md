@@ -3215,3 +3215,11 @@ PC 주문/배송조회 목록의 주문 정보와 상태, 주문·취소·반품
 IA 43·100의 MEN·WOMEN 양말 상세 기본 링크는 양말 화면을 연다. `양말 사이즈 가이드 팝업` 상태 URL `/products/pdp-preview/socks-size-guide`로 진입하면 모달이 처음부터 열린다. 출처는 `productDetailPreviews.ts`, `ProductDetailContent.tsx`, `screenConnections.ts`, `size-guide.data.ts`와 공식 이미지 서버의 1178675-BLK 갤러리다. [상품 출처](https://www.hoka.com/en/us/all-gender-apparel/merino-crew-sock/1178675.html?dwvar_1178675_color=BLK).
 
 Codex는 2026-11-27 KST에 프로덕션 빌드에서 PC 1440px 모달과 모바일 375px 바텀시트를 열고 Escape로 닫은 뒤 트리거 포커스 복귀를 확인했다. 양쪽 플랫폼에서 갤러리 사진 4장, 고객센터 표와 같은 4개 행, 페이지 가로 넘침 없음을 확인했다. IA의 기본·팝업 링크와 팝업 직접 진입을 확인했고, 모자의 미표시 및 기존 의류·신발 가이드도 확인했다. Next.js 빌드, TypeScript, 대상 ESLint·Prettier와 App Router·상품상세 테스트 8개가 통과했다.
+
+## 작성한 리뷰의 PC·모바일 상품 행
+
+PC는 상품 정보(상품명·옵션·평점), 리뷰 본문, 구매일, 수정하기를 한 행에 배치한다. 모바일은 상품 정보에 구매일·옵션·평점·리뷰를 함께 표시하고 하단에 전체 너비 수정하기 버튼을 둔다. 두 환경은 96px 썸네일과 관심상품 토글, 높이 40px Secondary Short 버튼을 사용한다. PC·모바일 별점은 공통 브랜드색이며 리뷰 본문은 한 줄로 표시한다. 평점 옆 개수는 준비된 데이터가 있을 때 표시한다. 출처는 [HOKA Design]과 `ReviewsContent.tsx`, `reviewFixtures.ts`다.
+
+[HOKA Design]: https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design
+
+로컬 작성한 리뷰 미리보기의 PC 1440px·모바일 390px에서 썸네일 96px, 행 세로 패딩 24px·16px, 버튼 높이 40px과 모바일 버튼 전체 너비를 확인했다.

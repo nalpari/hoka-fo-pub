@@ -45,10 +45,16 @@ const readyReviews = Array.from({ length: 7 }, (_, index) => ({
   purchasedAt: '2026.08.18',
 }));
 
-const writtenReviews = Array.from({ length: 2 }, (_, index) => {
-  const entry = createReviewFixture(`preview-written-${index}`, demoWrittenReview);
-  return { ...entry, product: { ...entry.product, name: 'Speedgoat 7 GTX' } };
-});
+const writtenReviews = Array.from({ length: 2 }, (_, index) => ({
+  id: `preview-written-${index}`,
+  product: readyProduct,
+  purchasedAt: '2026.08.18',
+  review: {
+    rating: 4.5,
+    count: 472,
+    body: '쿠션감이 좋아서 집 앞 외출할 때도 자주 신고다녀요.',
+  },
+}));
 
 const more = { counter: { current: 1, total: 10 }, onLoadMore: undefined };
 
