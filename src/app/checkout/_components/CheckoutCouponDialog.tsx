@@ -22,11 +22,15 @@ const classes = modalProductSelectionContentRecipe({ content: 'coupon' });
 const contentStyles = modalProductSelectionContentRecipe.raw({ content: 'coupon' });
 
 const styles = {
+  content: css({ _mobile: { pb: '24px' } }),
   couponCount: css({ py: '16px' }),
   discountSummaryRow: css({
     _mobile: { '& > :first-child': { fontSize: 'body.12', color: 'text.subtle' } },
   }),
-  footer: css({ '--modal-product-button-width': '238px' }),
+  footer: css.raw({
+    '--modal-product-button-width': '238px',
+    _mobile: { borderTop: '1px solid var(--color-black-20)', mt: '0', pt: '16px' },
+  }),
 };
 
 /** 상품별 쿠폰 초안과 고정 할인 내역을 표시합니다. (Displays per-product coupon drafts and prepared discount totals.) */
@@ -41,7 +45,8 @@ export function CheckoutCouponDialog({ onClose }: { onClose: () => void }) {
       title="보유 쿠폰 조회"
       closeLabel="보유 쿠폰 조회 닫기"
       mobilePresentation="bottomSheet"
-      footerProps={{ className: styles.footer }}
+      contentClassName={styles.content}
+      footerProps={{ css: styles.footer }}
       footer={
         <Button variant="primary" size="tall">
           쿠폰 적용하기

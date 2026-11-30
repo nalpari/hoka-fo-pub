@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-11-30T17:23:24+09:00'
+updated: '2026-11-30T17:36:34+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1040,6 +1040,10 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## 모바일 상세 드롭다운 외곽선 (2026-11-30)
+
+공용 상세형 Dropdown의 모바일 시트는 목록 접기 버튼과 옵션을 #B3B3B3 1px 외곽선으로 묶는다. 접기 버튼의 브라우저 기본 테두리를 제거하고 버튼 아래 구분선은 #E9EAEB 1px로 표시한다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql) · [주문 결제 경계선](routing.md#주문-결제와-쿠폰-팝업-경계선-2026-11-30).
 
 ## 장바구니와 주문 결제의 공통 타이포그래피 (2026-11-30)
 

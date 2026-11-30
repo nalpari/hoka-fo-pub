@@ -121,9 +121,11 @@ const styles = {
     w: '100%',
     px: '12px',
     py: '16px',
+    border: '0',
     borderBottom: '1px solid #E9EAEB',
   }),
-  detailedSheetList: css({ border: '1px solid #B3B3B3', gap: '0' }),
+  detailedSheetPanel: css({ border: '1px solid var(--color-black-40)' }),
+  detailedSheetList: css({ gap: '0' }),
   detail: css({ flexShrink: 0, whiteSpace: 'nowrap' }),
   indicator: css({ display: 'block', flexShrink: 0 }),
 };
@@ -262,23 +264,21 @@ export function Dropdown({
         if (!open) setSheetOpen(false);
       }}
     >
-      {isDetailed ? (
-        <Stack gap="8px">
-          {mobileSheetHeading?.intro}
-          {selectedOption ? (
-            <button
-              type="button"
-              className={styles.detailedSheetPreview}
-              aria-label={sheetLabel + ' 목록 접기'}
-              onClick={() => setSheetOpen(false)}
-            >
-              {renderDetailedOption(selectedOption, true)}
-              <Icon name="hoka-nav-chevron-up-regular" size="16px" />
-            </button>
-          ) : null}
-        </Stack>
+      {isDetailed && mobileSheetHeading?.intro ? (
+        <div>{mobileSheetHeading.intro}</div>
       ) : null}
-      <div ref={sheetOptionsRef}>
+      <div ref={sheetOptionsRef} className={isDetailed ? styles.detailedSheetPanel : undefined}>
+        {isDetailed && selectedOption ? (
+          <button
+            type="button"
+            className={styles.detailedSheetPreview}
+            aria-label={sheetLabel + ' 목록 접기'}
+            onClick={() => setSheetOpen(false)}
+          >
+            {renderDetailedOption(selectedOption, true)}
+            <Icon name="hoka-nav-chevron-up-regular" size="16px" />
+          </button>
+        ) : null}
         <Radio
           variant={isDetailed ? 'custom' : 'default'}
           optionClassName={isDetailed ? styles.detailedItem : undefined}
