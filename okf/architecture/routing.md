@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-11-30T13:59:42+09:00'
+updated: '2026-11-30T15:06:11+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -2698,6 +2698,8 @@ PC 신발의 Tech Specs와 특징 섹션 영문 제목은 28px/900/30.72px이다
 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 PC 신발 접힘, 모바일 의류, 모바일 고정 CTA 및 [ProductDetailContent.tsx](../../src/app/products/[id]/_components/ProductDetailContent.tsx) 작업 트리다. Codex가 1920px·375px의 계산 스타일과 레이아웃을 실측하고 Figma와 브라우저 PNG를 비교했다. 모바일 사이즈 변경 조작과 PC의 두 번째 레일 미노출을 확인했다.
 
 상품상세 본문과 확대 갤러리의 Panda 클래스·슬롯 스타일·구매 버튼 레시피는 같은 폴더의 [pdp.recipe.tsx](../../src/app/products/[id]/_components/pdp.recipe.tsx)에서 관리한다. JSX가 각 구성 요소의 배치와 상태에 따른 스타일 선택을 담당한다. 확대 갤러리는 기존 동적 가져오기를 사용한다. 스타일 이동 전후 Panda의 선택자별 선언 4,979개가 일치했고 소스 그래프에 레시피 연결이 표시됐다. PC 1920px·모바일 375px에서 이전 캡처와 같은 구매 영역·특징 섹션·추천 레일 수치를 확인했다.
+
+모바일 의류 PDP의 상품 요약은 컬러 영역 다음 20px, 프로모션에서 상품명 그룹까지 8px, 상품명에서 가격까지 10px의 세로 간격을 적용한다. 375px 브라우저에서 사이즈 그리드의 시작 위치는 보정 전보다 24px 위에 있고, 컬러 썸네일과 사이즈 버튼의 가로 간격은 각각 8px이다. 상품 정보의 추천 활동 값은 시안과 브라우저 모두 x=104px에서 시작한다. 출처는 사용자 첨부 캡처, 위 Figma 모바일 의류 시안과 `ProductDetailContent.tsx`·`pdp.recipe.tsx` 작업 트리다. [하단 안내 간격](ui.md#모바일-의류-pdp-간격-2026-11-30).
 
 ## 상품 정보 PC·모바일 타이포와 간격 (2026-11-27)
 

@@ -1210,7 +1210,9 @@ function ProductDetailSupportSections({
       className={pdpStyles.support.root}
       indicatorSize="16px"
       itemClassName={pdpStyles.support.item}
-      triggerClassName={pdpStyles.support.trigger}
+      triggerClassName={
+        productKind === 'apparel' ? pdpStyles.support.apparelTrigger : pdpStyles.support.trigger
+      }
       items={[
         {
           value: 'notice',
@@ -1382,7 +1384,16 @@ function ProductDetailSections({
           className={pdpStyles.layout.destination}
           count={product.reviewCount}
         />
-        <Stack id="product-inquiries" className={pdpStyles.layout.destination} gap="24px">
+        <Stack
+          id="product-inquiries"
+          className={[
+            pdpStyles.layout.destination,
+            apparel && inquiriesEmpty && pdpStyles.support.apparelEmptyInquiry,
+          ]
+            .filter(Boolean)
+            .join(' ')}
+          gap="24px"
+        >
           <ProductDetailInquiryContent empty={inquiriesEmpty} expanded={inquiriesExpanded} />
           <ProductDetailSupportSections
             productKind={product.productKind}
@@ -2159,7 +2170,7 @@ function ProductDetailContent({
   const isClifton = product.styleCode === 'HOKADFG34S';
   const platform = usePlatform();
   return (
-    <Stack gap="10">
+    <Stack gap="10" className={apparel ? pdpStyles.purchase.apparelSize : undefined}>
       <ProductVariantSelectors
         showColor={platform === 'web'}
         apparel={apparel}
@@ -2353,7 +2364,13 @@ function ProductDetailHeader({
 }: ProductDetailHeaderProps) {
   const platform = usePlatform();
   return (
-    <VStack as="header" alignItems="start" gap="5" _mobile={{ gap: '6' }}>
+    <VStack
+      as="header"
+      alignItems="start"
+      gap="5"
+      className={product.productKind === 'apparel' ? pdpStyles.purchase.apparelIdentity : undefined}
+      _mobile={{ gap: '6' }}
+    >
       <ProductIdentity
         variant="detail"
         name={product.name}
@@ -2752,8 +2769,12 @@ function ProductDetailPanel({
       px="0"
       _mobile={{ position: 'static', maxH: 'none', overflowY: 'visible', px: '4', pt: '3' }}
     >
-      <Stack gap="10" _mobile={{ gap: '8' }}>
-        <Stack gap="6">
+      <Stack
+        gap="10"
+        className={apparel ? pdpStyles.purchase.apparelPanel : undefined}
+        _mobile={{ gap: '8' }}
+      >
+        <Stack gap="6" className={apparel ? pdpStyles.purchase.apparelSummary : undefined}>
           {platform === 'mobile' && (
             <Box css={pdpStyles.purchase.panelOptions}>
               <ProductColorSelector

@@ -212,6 +212,8 @@ export const pdpStyles = {
     root: css({ borderTop: '1px solid var(--color-black-20)' }),
     item: css({ borderBottom: '1px solid var(--color-black-20)' }),
     trigger: css({ minH: '77px' }),
+    apparelTrigger: css({ minH: '77px', _mobile: { minH: '46px' } }),
+    apparelEmptyInquiry: css({ _mobile: { gap: '0' } }),
     accordionItem: css({
       borderBottom: '1px solid var(--color-black-20)',
       py: '6',
@@ -381,6 +383,17 @@ export const pdpStyles = {
       bg: 'var(--color-white-000)',
     }),
     panelOptions: css.raw({ '& > section': { flexDirection: 'column-reverse', gap: '4px' } }),
+    apparelPanel: css({ _mobile: { gap: '34px' } }),
+    apparelSummary: css({ _mobile: { gap: '5' } }),
+    apparelIdentity: css({
+      _mobile: {
+        '& > :first-child': { gap: '2' },
+        '& > :first-child > :has(> [data-product-price])': { gap: '2.5' },
+      },
+    }),
+    apparelSize: css({
+      _mobile: { '& section:has([aria-label="사이즈 선택"])': { gap: '3' } },
+    }),
     noticeDescription: css({ wordBreak: 'keep-all' }),
   },
 

@@ -2086,6 +2086,10 @@ Button의 link 기본 size는 md이며, 생략해도 tall/CTA1 래핑을 받지 
 
 ProductColorSelector의 상세 모드는 선택 컬러명의 언어·클래스를 선택적으로 받는다. ProductSizeSelector는 선택적 모바일 열 수를 하위 선택기에 전달한다. 생략 또는 undefined이면 장바구니·오류 상태는 4열, 일반 상품상세는 5열이다. 모바일 의류 상세가 Pretendard 컬러명과 4열을 지정한다. [컬러 선택기](../../src/components/common/molecules/ProductOptionSelectors/ProductColorSelector.tsx) · [사이즈 선택기](../../src/components/common/molecules/ProductOptionSelectors/ProductSizeSelector.tsx).
 
+## 모바일 의류 PDP 간격 (2026-11-30)
+
+모바일 의류의 상품 고시 정보·배송 및 반품·관리 방법 트리거는 최소 46px이며 구분선을 포함한 접힌 행은 47px이다. 빈 상품 문의 상태에서는 안내 목록 앞의 기존 24px 외부 간격을 제거한다. 스타일은 `pdp.recipe.tsx`에서 관리한다. Codex가 375px 브라우저에서 세 행의 높이와 각 항목의 열기·닫기를 확인했다. [시안과 작업 트리 출처](routing.md#신발-pc의류-모바일-상품상세-시안-대조-2026-11-30).
+
 ## Button 내부 스타일 병합 (2026-10-19)
 
 작업 트리 출처는 `src/components/common/atoms/Button/Button.tsx`다. 외곽은 `button.raw()`와 아이콘 전용/variant 스타일을 한 `css()` 호출에서 합친다. content·label·아이콘 전용 선언은 `css.raw()` 객체로 보관하며 content의 headerSearch 정렬과 label의 link 줄 높이도 각각 한 `css()`에서 병합한다. 같은 조건·속성의 값을 먼저 결정하므로 생성 CSS의 클래스 선언 순서에 의존하지 않는다. Panda는 여전히 속성별 클래스를 여러 개 생성한다.
