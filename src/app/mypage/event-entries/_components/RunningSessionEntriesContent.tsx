@@ -56,7 +56,7 @@ export function RunningSessionEntriesContent({
     <MyPageFrame activePath="/mypage/event-entries" breadcrumbs={[{ label: '러닝세션 신청내역' }]}>
       <ContentSection
         title="러닝세션 신청내역"
-        headerProps={{ titleAs: 'h1', titleProps: { web: 'h4B', mo: 'h7B' } }}
+        headerProps={{ titleAs: 'h1', titleProps: { web: 'h6', mo: 'h7' } }}
         gap="40px"
         _mobile={{ gap: '24px', pt: '24px' }}
       >

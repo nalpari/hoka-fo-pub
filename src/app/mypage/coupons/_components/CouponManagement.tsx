@@ -497,7 +497,7 @@ export function RouteContent({
     <MyPageFrame activePath="/mypage/coupons" breadcrumbs={[{ label: '쿠폰' }]}>
       <ContentSection
         title="쿠폰"
-        headerProps={{ titleAs: 'h1', titleProps: { web: 'h4B', mo: 'h7' } }}
+        headerProps={{ titleAs: 'h1', titleProps: { web: 'h6', mo: 'h7' } }}
         gap="48px"
         _mobile={{ gap: '32px', pt: '24px' }}
         css={{ '--line-heights-body': '1.5' }}

@@ -18,11 +18,9 @@ import { CustomerCenterLayout } from '@/components/support/CustomerCenterLayout'
 export function InquiryListLayout({
   children,
   empty = false,
-  mobileTitleSize = '24px',
 }: {
   children: ReactNode;
   empty?: boolean;
-  mobileTitleSize?: '22px' | '24px';
 }) {
   const fromMyPage = useSearchParams().get('from') === 'mypage';
   const newInquiryHref = fromMyPage
@@ -39,10 +37,7 @@ export function InquiryListLayout({
           textGroupProps={{ gap: { base: '3', _mobile: '4' }, minW: '0', flex: '1' }}
           title="1:1문의"
           titleAs="h1"
-          titleProps={{
-            web: 'h4',
-            mo: mobileTitleSize === '22px' ? 'h7' : 'h6',
-          }}
+          titleProps={{ web: 'h6', mo: 'h7' }}
           action={
             <ButtonLink
               href={newInquiryHref}

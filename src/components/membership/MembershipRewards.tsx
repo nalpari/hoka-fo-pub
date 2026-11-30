@@ -607,7 +607,7 @@ export function MembershipRewards({
             <ContentHeader
               title={summary?.tier}
               titleAs="h2"
-              titleProps={{ web: 'h4B', mo: 'h1B' }}
+              titleProps={account ? { web: 'h6', mo: 'h7' } : { web: 'h4B', mo: 'h1B' }}
               description={
                 <>
                   <Typography as="span" web={account ? 'b4' : 'b4B'} mo={account ? 'b6' : 'b6B'}>

@@ -54,7 +54,7 @@ export function AddressEditor({
       title={<>{editingId === 'new' ? '배송지 추가' : '배송지 수정'}</>}
       headerProps={{
         titleAs: 'h1',
-        titleProps: { web: 'h4', mo: 'h7', className: addressEditorTitle },
+        titleProps: { web: 'h6', mo: 'h7', className: addressEditorTitle },
       }}
     >
       <form

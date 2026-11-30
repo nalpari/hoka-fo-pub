@@ -232,50 +232,6 @@ function MyPageProductHistoryGrid({
     </Grid>
   );
 }
-function MyPageProductHistoryNote({
-  note,
-  wishlist = false,
-  recent = false,
-  empty = false,
-}: {
-  note: string;
-  wishlist?: boolean;
-  recent?: boolean;
-  empty?: boolean;
-}) {
-  if (recent) {
-    return (
-      <Box
-        borderTop={empty ? undefined : '1px solid var(--colors-black-10)'}
-        pt="16px"
-        _mobile={{
-          mt: '0',
-          mx: empty ? '0' : '16px',
-          pt: '0',
-          borderTop: '0',
-        }}
-      >
-        <Typography as="p" variant="b8" tone="tertiary">
-          {note}
-        </Typography>
-      </Box>
-    );
-  }
-  return (
-    <Box
-      px={wishlist ? '0' : '16px'}
-      pb={wishlist ? '0' : '64px'}
-      _mobile={wishlist ? { px: '16px' } : undefined}
-    >
-      <Divider />
-      <Box pt="16px" whiteSpace="pre-line">
-        <Typography as="p" variant={wishlist ? 'b8' : 'b6'} tone="tertiary">
-          {note}
-        </Typography>
-      </Box>
-    </Box>
-  );
-}
 type ProductHistoryKind = 'wishlist' | 'recent' | 'restock-alerts';
 const product: Product = {
   ...products[0],
@@ -387,7 +343,6 @@ const config = {
     title: '최근 본 상품',
     empty: '최근 본 상품\n목록이 비어있습니다',
     emptyDescription: '상품 페이지를 방문하시면\n이곳에 표시됩니다.',
-    note: '* 최근 본 상품은 최근에 본 순서대로 최대 50개까지의 상품을 보여드리며, 14일간 유지됩니다.',
   },
   'restock-alerts': {
     title: '재입고 알림 상품',
@@ -449,7 +404,7 @@ export function MyPageProductHistory({
         <ContentHeader
           title={current.title}
           titleAs="h1"
-          titleProps={{ web: 'h4B', mo: 'h7B' }}
+          titleProps={{ web: 'h6', mo: 'h7' }}
           orientation={recent ? 'horizontal' : undefined}
           action={
             recent ? (
@@ -478,8 +433,8 @@ export function MyPageProductHistory({
               recent
                 ? config.recent.emptyDescription
                 : restock
-                  ? current.note.replace(/^\* /gm, '').replace(/\n/g, ' ')
-                  : current.note.replace(/^\* /, '')
+                  ? config['restock-alerts'].note.replace(/^\* /gm, '').replace(/\n/g, ' ')
+                  : config.wishlist.note.replace(/^\* /, '')
             }
           />
         ) : restock ? (
@@ -487,7 +442,7 @@ export function MyPageProductHistory({
             <MyPageRestockList entries={entries} items={items} />
             <Box whiteSpace="pre-line">
               <Typography as="p" variant="b8" tone="tertiary">
-                {current.note}
+                {config['restock-alerts'].note}
               </Typography>
             </Box>
           </Stack>
@@ -496,7 +451,14 @@ export function MyPageProductHistory({
             gap={kind === 'wishlist' ? '32px' : '24px'}
             footer={
               kind === 'wishlist' ? (
-                <MyPageProductHistoryNote note={current.note} wishlist />
+                <Box px="0" pb="0" _mobile={{ px: '16px' }}>
+                  <Divider />
+                  <Box pt="16px" whiteSpace="pre-line">
+                    <Typography as="p" variant="b8" tone="tertiary">
+                      {config.wishlist.note}
+                    </Typography>
+                  </Box>
+                </Box>
               ) : undefined
             }
             header={null}
@@ -512,8 +474,6 @@ export function MyPageProductHistory({
             />
           </ContentSection>
         )}
-
-        {recent && <MyPageProductHistoryNote recent note={current.note} empty={isEmpty} />}
       </Stack>
     </MyPageFrame>
   );

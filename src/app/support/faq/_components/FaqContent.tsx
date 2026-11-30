@@ -270,7 +270,13 @@ export function RouteContent({ previewEmpty = false, previewExpanded = false }: 
   return (
     <CustomerCenterLayout
       className={css({ _mobile: { pb: '72px' } })}
-      header={<ContentHeader title="FAQs" titleAs="h1" titleProps={{ web: 'h4', mo: 'h7' }} />}
+      header={
+        <ContentHeader
+          title="FAQs"
+          titleAs="h1"
+          titleProps={{ web: 'h6', mo: 'h7' }}
+        />
+      }
       activePath="/support/faq"
       groups={supportNavigation}
       breadcrumbItems={[

@@ -3261,3 +3261,11 @@ PC는 상품 정보(상품명·옵션·평점), 리뷰 본문, 구매일, 수정
 계정 잠금 안내 팝업의 본문 제목은 PC 28px·모바일 20px Black, 설명은 공통 16px Regular, 확인 버튼은 PC 16px·모바일 15px Bold를 사용한다. 출처는 계정 잠금 팝업 시안과 `AccountLockedContent.tsx`다.
 
 계정 잠금 화면은 공통 ModalDialog의 messageSize="large"로 본문 제목을 표시한다.
+
+최근 본 상품 화면은 PC와 모바일에서 목록 아래의 노출 개수·보관 기간 안내 구역을 표시하지 않는다. 빈 목록에는 빈 상태 제목과 상품 페이지 방문 안내를 표시한다. 출처는 사용자 브라우저 코멘트와 `MyPageProductHistory.tsx`다.
+
+최근 본 상품 페이지 제목은 모바일에서 기존 22px 크기에 Bold(700)를 적용한다. 출처는 사용자 브라우저 코멘트와 `MyPageProductHistory.tsx`다.
+
+마이페이지 각 화면의 상단 제목은 PC 32px·모바일 22px Bold(700)를 사용한다. FAQ 및 1:1 문의 목록·등록 화면도 진입 경로와 관계없이 같은 제목 규격을 적용한다.
+
+마이페이지와 고객센터 전체의 페이지 상단 제목은 PC 32px·모바일 22px Bold(700)를 사용한다. 고객센터 기본 제목은 CustomerCenterLayout에서 적용하며, 별도 헤더가 있는 화면과 마이페이지는 같은 Typography 옵션을 사용한다.
