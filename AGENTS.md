@@ -68,6 +68,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Shared component defaults
 
+- 공통 Button 내부 텍스트의 줄높이는 Button과 Typography의 기본 스타일을 따른다. 화면별 시안의 줄높이 값(예: 1.3)을 반영하기 위해 호출부에서 버튼 텍스트에 별도 line-height나 자식 선택자 override를 추가하지 않는다.
+
 - **공통 모달 모서리 규칙 (2026-11-27):** `ModalDialog`의 모바일 가운데 팝업은 `alert`·`confirm`에서 반경 8px로 고정한다. 반경은 공통 레시피에서 관리한다.
 
 ### NumberStepper fixed icon design rule

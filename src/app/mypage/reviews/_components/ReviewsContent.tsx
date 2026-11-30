@@ -97,9 +97,7 @@ function ReviewDialog({
 }
 
 const styles = {
-  action: css({ flexShrink: '0', '& > span > span': { lineHeight: '1.3' } }),
   reviewText: css({ lineClamp: 1 }),
-  writtenAction: css({ '& > span > span': { lineHeight: '1.3' } }),
 };
 
 type ReviewItemProps = {
@@ -181,13 +179,7 @@ function WrittenReviewItem({ entry: { product, purchasedAt, review }, onEdit }: 
           {date}
         </>
       )}
-      <Button
-        variant="secondary"
-        size="short"
-        fullWidth={mobile}
-        className={styles.writtenAction}
-        onClick={onEdit}
-      >
+      <Button variant="secondary" size="short" fullWidth={mobile} onClick={onEdit}>
         수정하기
       </Button>
     </Grid>
@@ -200,8 +192,9 @@ function ReadyReviewItem({ entry: { product, purchasedAt }, onEdit }: ReviewItem
   const date = (
     <HStack
       gap="2px"
-      flex={mobile ? undefined : '0 0 200px'}
-      justify={mobile ? undefined : 'center'}
+      w={{ base: '200px', _mobile: 'auto' }}
+      flexShrink="0"
+      justifyContent={{ base: 'center', _mobile: 'flex-start' }}
     >
       <Typography web="b6M" mo="b7M" language="en">
         {purchasedAt}
@@ -216,7 +209,7 @@ function ReadyReviewItem({ entry: { product, purchasedAt }, onEdit }: ReviewItem
     <Flex
       as="li"
       alignItems="center"
-      py="16px"
+      py={{ base: '24px', _mobile: '16px' }}
       _mobile={{ flexDirection: 'column', alignItems: 'stretch', gap: '12px' }}
     >
       <Box pos="relative" flex="1" minW="0">
@@ -249,13 +242,7 @@ function ReadyReviewItem({ entry: { product, purchasedAt }, onEdit }: ReviewItem
         </Box>
       </Box>
       {!mobile && date}
-      <Button
-        variant="primary"
-        size="short"
-        fullWidth={mobile}
-        className={styles.action}
-        onClick={onEdit}
-      >
+      <Button variant="primary" size="short" fullWidth={mobile} onClick={onEdit}>
         리뷰 작성
       </Button>
     </Flex>

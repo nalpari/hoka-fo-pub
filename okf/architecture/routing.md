@@ -3223,3 +3223,9 @@ PC는 상품 정보(상품명·옵션·평점), 리뷰 본문, 구매일, 수정
 [HOKA Design]: https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design
 
 로컬 작성한 리뷰 미리보기의 PC 1440px·모바일 390px에서 썸네일 96px, 행 세로 패딩 24px·16px, 버튼 높이 40px과 모바일 버튼 전체 너비를 확인했다.
+
+작성 가능한 리뷰 PC 행의 구매일은 200px 열 가운데에 정렬한다. 모바일에서는 상품 정보 위에 구매일을 표시한다. 출처는 작성 가능한 리뷰 시안과 `ReviewsContent.tsx`다.
+
+상품리뷰 목록의 리뷰 작성과 수정하기 버튼은 PC·모바일 공통 Button의 기본 줄높이를 사용한다.
+
+작성 가능한 리뷰와 내가 작성한 리뷰의 행 위·아래 패딩은 PC 24px, 모바일 16px을 적용한다. 출처는 PC·모바일 리뷰 행 시안과 `ReviewsContent.tsx`다.
