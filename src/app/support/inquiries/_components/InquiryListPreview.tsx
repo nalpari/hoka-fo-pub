@@ -8,6 +8,7 @@ import { Divider } from '@/components/common/atoms/Divider';
 import { EmptyState } from '@/components/common/atoms/EmptyState';
 
 import { InquiryCautions } from '@/components/support/InquiryCautions';
+import { formatProductOptions } from '@/lib/formatProductOptions';
 
 import {
   desktopPreviewAttachments,
@@ -17,17 +18,34 @@ import {
 } from './InquiryListContent';
 import { InquiryListLayout } from './InquiryListLayout';
 
+const previewDate = '2026-08-13';
+
+const previewOrder = {
+  number: 'HK2026091635153701',
+  date: '2026.12.22',
+  href: '/mypage/orders/preview-detail',
+  products: ['1', '2', '3'].map((id) => ({
+    id,
+    name: 'Speedgoat 7 GTX',
+    image: '/images/cart/speedgoat-black.png',
+    optionText: formatProductOptions({ color: '브라운', size: '235', width: '레귤러' }, 1),
+  })),
+};
+
 const previewInquiries: readonly InquiryListItemProps['item'][] = [
   {
     id: 'preview-inquiry-unanswered',
     title: '배송 일정 문의',
     answered: false,
+    date: previewDate,
     body: '문의한 내용에 대한 답변을 기다리고 있습니다.',
   },
   {
     id: 'preview-inquiry-answered',
     title: '상품 사이즈 문의',
     answered: true,
+    date: previewDate,
+    answerDate: previewDate,
     body: '상품 사이즈에 대해 문의합니다.',
     answer: '문의하신 내용에 대한 답변입니다.',
   },
@@ -52,7 +70,7 @@ export function InquiryListPreview({
   const attachments = state?.includes('attachment')
     ? platform === 'web'
       ? desktopPreviewAttachments
-      : mobilePreviewAttachments
+      : mobilePreviewAttachments.slice(0, 7)
     : [];
   const displayed = state
     ? empty
@@ -62,6 +80,9 @@ export function InquiryListPreview({
             id: 'design-inquiry-primary',
             title: '문의하기 타이틀 노출 영역',
             answered: state !== 'pending' && state !== 'pending-attachments',
+            date: previewDate,
+            answerDate: previewDate,
+            order: state === 'attachments' ? previewOrder : undefined,
             body: '문의 내용 노출 영역 '.repeat(12),
             answer: '답변 내용 노출 영역 '.repeat(6),
             attachments,
@@ -73,9 +94,11 @@ export function InquiryListPreview({
       ? [
           ...displayed,
           ...Array.from({ length: 4 }, (_, index) => ({
-            id: `design-inquiry-pending-${index}`,
+            id: `design-inquiry-answered-${index}`,
             title: '문의하기 타이틀 노출 영역',
-            answered: false,
+            answered: true,
+            date: previewDate,
+            answerDate: previewDate,
             body: '문의 내용 노출 영역 '.repeat(6),
           })),
         ]
@@ -99,10 +122,11 @@ export function InquiryListPreview({
             />
           </Stack>
         )}
-        {listItems.map((item) => (
+        {listItems.map((item, index) => (
           <InquiryListItem
             key={item.id}
             item={item}
+            defaultOpen={item.answered && (state !== 'answered' || index === 0)}
             attachments={item.attachments}
             initialAttachmentIndex={state === 'attachment-preview' ? 0 : undefined}
           />

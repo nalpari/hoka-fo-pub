@@ -1,11 +1,12 @@
 'use client';
 import Image from 'next/image';
+import Link from 'next/link';
 
 import type { ReactNode } from 'react';
 import { useId, useState } from 'react';
 
 import { css } from 'styled-system/css';
-import { Box, Flex, HStack, Square, Stack } from 'styled-system/jsx';
+import { Box, Grid, HStack, Square, Stack } from 'styled-system/jsx';
 
 import { Badge } from '@/components/common/atoms/Badge';
 import { Icon } from '@/components/common/atoms/Icon';
@@ -16,39 +17,44 @@ import {
   CarouselPagination,
   CarouselViewport,
 } from '@/components/common/molecules/Carousel/Carousel';
+import { OrderProductSummary } from '@/components/common/molecules/OrderProductSummary';
 
 import { ModalDialog } from '@/components/common/layouts/ModalDialog';
 import { modalImageContentRecipe } from '@/components/common/layouts/ModalDialog.recipe';
 
 import { type InquiryView } from '@/app/support/inquiries/inquiry.types';
-type Props = {
-  item: {
-    title: string;
-    answered: boolean;
-    body?: ReactNode;
-  };
-};
-const answeredQuestion = css({ color: 'black.100', _mobile: { color: 'black.50' } });
-/** 문의 상태와 질문 내용을 함께 표시합니다. (Displays an inquiry's status and question.) */
-function InquiryQuestion({ item }: Props) {
+const inquiryMarker = css({ lineHeight: '1' });
+
+function InquiryQuestion({ item, open }: { item: InquiryListItemProps['item']; open: boolean }) {
   return (
-    <HStack
+    <Grid
       as="span"
-      w="100%"
-      gap="3"
-      alignItems="flex-start"
-      className={item.answered ? answeredQuestion : undefined}
+      w="full"
+      minW="0"
+      alignItems="center"
+      columnGap="8px"
+      rowGap="8px"
+      gridTemplateColumns={{
+        base: 'auto auto minmax(0, 1fr) auto 24px',
+        _mobile: 'auto minmax(0, 1fr) 24px',
+      }}
+      gridTemplateAreas={{
+        base: '"marker status title date toggle"',
+        _mobile: '"metadata metadata metadata" "marker title toggle"',
+      }}
     >
-      <Typography variant="b2" language="en" tone="primary">
-        Q
-      </Typography>
-      <Stack as="span" gap={{ base: '4', _mobile: '3' }} flex="1" minW="0">
-        <Flex
-          as="span"
-          direction={{ base: 'row', _mobile: 'column' }}
-          gap="2"
-          alignItems={{ base: 'center', _mobile: 'flex-start' }}
-        >
+      <Box as="span" gridArea="marker">
+        <Typography web="h10" mo="h8" language="en" className={inquiryMarker} tone="primary">
+          Q
+        </Typography>
+      </Box>
+      <HStack
+        as="span"
+        display={{ base: 'contents', _mobile: 'flex' }}
+        gap="8px"
+        gridArea="metadata"
+      >
+        <Box as="span" gridArea="status">
           <Badge
             visual="round"
             variant={item.answered ? 'filled' : 'outlined'}
@@ -57,50 +63,97 @@ function InquiryQuestion({ item }: Props) {
           >
             {item.answered ? '답변완료' : '접수완료'}
           </Badge>
-          <Typography web="h10" mo="h8" tone="primary">
-            {item.title}
-          </Typography>
-        </Flex>
-        <Typography as="span" variant="b6" tone="primary">
-          {item.body === undefined
-            ? '문의 내용 노출 영역 문의 내용 노출 영역 문의 내용 노출 영역'
-            : item.body}
-        </Typography>
-      </Stack>
-    </HStack>
-  );
-}
-/** 답변 내용을 배경 패널 안에 표시합니다. (Displays the response in a shaded panel.) */
-function InquiryAnswer({ content }: { content?: ReactNode }) {
-  return (
-    <HStack
-      w="100%"
-      gap="3"
-      mt={{ base: '6', _mobile: '4' }}
-      px={{ base: '30px', _mobile: '4' }}
-      py={{ base: '6', _mobile: '4' }}
-      bg="black.10"
-      alignItems="flex-start"
-    >
-      <Typography variant="b2" language="en" tone="primary">
-        A
-      </Typography>
-      <Box
-        flex="1"
-        minW="0"
-        pt="1"
-        _mobile={{ pt: '0' }}
-        className={css({ display: 'flex', flexDirection: 'column', gap: '3' })}
-      >
-        <Typography as="p" variant="b6" tone="primary">
-          {content === undefined
-            ? '문의 내용 노출 영역 문의 내용 노출 영역 문의 내용 노출 영역'
-            : content}
+        </Box>
+        {item.date && (
+          <Box as="span" gridArea="date" pe={{ _web: '24px' }} whiteSpace="nowrap">
+            <Typography as="time" dateTime={item.date} variant="b6" language="en" tone="tertiary">
+              {item.date}
+            </Typography>
+          </Box>
+        )}
+      </HStack>
+      <Box as="span" gridArea="title" minW="0" overflowWrap="anywhere">
+        <Typography web="b3M" mo="b4M" tone="primary">
+          {item.title}
         </Typography>
       </Box>
-    </HStack>
+      {item.answered && (
+        <Box as="span" gridArea="toggle" justifySelf="center" aria-hidden="true">
+          <Icon
+            name="chevron-down-regular"
+            size="16px"
+            style={{ transform: open ? 'rotate(180deg)' : undefined }}
+          />
+        </Box>
+      )}
+    </Grid>
   );
 }
+
+/** 답변 본문과 작성일을 표시합니다. (Displays the reply and its date.) */
+function InquiryAnswer({ content, date }: { content?: ReactNode; date?: string }) {
+  return (
+    <Grid
+      gap="12px"
+      mt="24px"
+      px={{ base: '24px', _mobile: '16px' }}
+      py={{ base: '16px', _mobile: '24px' }}
+      bg="black.10"
+      alignItems="start"
+      gridTemplateColumns={{ base: 'auto minmax(0, 1fr) auto', _mobile: 'auto minmax(0, 1fr)' }}
+    >
+      <Typography web="h10" mo="h8" language="en" className={inquiryMarker} tone="subtle">
+        A
+      </Typography>
+      <Typography as="p" variant="b4" mo="b6" tone="subtle">
+        {content ?? '문의 내용 노출 영역 문의 내용 노출 영역 문의 내용 노출 영역'}
+      </Typography>
+      {date && (
+        <Box gridColumn={{ _mobile: '1 / -1' }} justifySelf="end" whiteSpace="nowrap">
+          <Typography as="time" dateTime={date} variant="b6" language="en" tone="tertiary">
+            {date}
+          </Typography>
+        </Box>
+      )}
+    </Grid>
+  );
+}
+
+function InquiryOrder({ order }: { order: NonNullable<InquiryView['order']> }) {
+  return (
+    <Stack as="section" aria-label="주문 상품" gap="24px">
+      <Stack gap="8px">
+        <Typography variant="b4M">{order.date}</Typography>
+        <HStack gap="4px">
+          <Typography variant="b6" tone="tertiary">
+            주문번호
+          </Typography>
+          {order.href ? (
+            <Typography as={Link} href={order.href} underline variant="b6" tone="tertiary">
+              {order.number}
+            </Typography>
+          ) : (
+            <Typography variant="b6" tone="tertiary">
+              {order.number}
+            </Typography>
+          )}
+        </HStack>
+      </Stack>
+      <Stack gap="16px">
+        {order.products.map((product) => (
+          <OrderProductSummary
+            key={product.id}
+            variant="inquiry"
+            image={product.image}
+            name={product.name}
+            optionText={product.optionText}
+          />
+        ))}
+      </Stack>
+    </Stack>
+  );
+}
+
 type InquiryAttachment = {
   name: string;
   kind: 'image' | 'document';
@@ -191,16 +244,7 @@ function InquiryReadAttachments({
   if (!attachments.length) return null;
   return (
     <>
-      <Stack
-        as="section"
-        aria-label="첨부파일"
-        gap={{ base: '2', _mobile: '3' }}
-        m="0"
-        ml={{ base: '9', _mobile: '0' }}
-        mt={{ base: '4', _mobile: '0' }}
-        p={{ base: '4', _mobile: '16px 16px 24px 29px' }}
-        border={{ base: '1px solid token(colors.black.20)', _mobile: '0' }}
-      >
+      <Stack as="section" aria-label="첨부파일" gap={{ base: '2', _mobile: '3' }} m="0">
         <Typography
           variant="b6"
           className={css({ display: 'none', _mobile: { display: 'block' } })}
@@ -279,19 +323,22 @@ function InquiryReadAttachments({
 }
 export type InquiryListItemProps = {
   item: Pick<InquiryView, 'id' | 'title' | 'answered'> &
-    Partial<Pick<InquiryView, 'body' | 'answer' | 'attachments'>>;
+    Partial<Pick<InquiryView, 'body' | 'answer' | 'date' | 'answerDate' | 'attachments' | 'order'>>;
   attachments?: readonly InquiryAttachment[];
   initialAttachmentIndex?: number;
+  defaultOpen?: boolean;
 };
+/** [ 개발팀 바인딩 ] 목록 소유자가 문의 ID, 작성일, 답변 작성일, 주문 및 상품 표시 모델을 제공합니다. 주문 상세 링크는 연결된 href를 사용합니다. 이 컴포넌트는 접기와 첨부 열람만 처리합니다. */
 /** 문의 한 건의 질문과 답변 및 첨부파일을 표시합니다. (Displays one inquiry with its answer and attachments.) */
 export function InquiryListItem({
   item,
   attachments = [],
   initialAttachmentIndex,
+  defaultOpen = item.answered,
 }: InquiryListItemProps) {
-  const [answerOpen, setAnswerOpen] = useState(item.answered);
+  const [answerOpen, setAnswerOpen] = useState(defaultOpen);
   const answerId = useId();
-  const question = <InquiryQuestion item={item} />;
+  const question = <InquiryQuestion item={item} open={answerOpen} />;
   return (
     <Stack
       as="article"
@@ -327,14 +374,38 @@ export function InquiryListItem({
       ) : (
         question
       )}
-      {/* 문의 첨부파일 목록은 답변을 접어도 계속 표시합니다. (Keep attachments visible when the answer is collapsed.) */}
-      <InquiryReadAttachments attachments={attachments} initialIndex={initialAttachmentIndex} />
-      {item.answered && (
-        <div id={answerId} role="region" aria-label="문의 답변" hidden={!answerOpen}>
-          {/* 문의 답변 내용 (Inquiry answer content). */}
-          <InquiryAnswer content={item.answer} />
-        </div>
-      )}
+      <Box
+        id={item.answered ? answerId : undefined}
+        role={item.answered ? 'region' : undefined}
+        aria-label={item.answered ? '문의 답변' : undefined}
+        hidden={item.answered && !answerOpen}
+      >
+        <Typography as="p" variant="b4" mo="b6" tone="primary" className={css({ mt: '16px' })}>
+          {item.body ?? '문의 내용 노출 영역 문의 내용 노출 영역 문의 내용 노출 영역'}
+        </Typography>
+        {(attachments.length > 0 || item.order) && (
+          <Stack
+            gap="24px"
+            mt="24px"
+            p={{ base: '24px', _mobile: '0 28px 24px' }}
+            border={{ base: '1px solid token(colors.black.20)', _mobile: '0' }}
+          >
+            <InquiryReadAttachments
+              attachments={attachments}
+              initialIndex={initialAttachmentIndex}
+            />
+            {item.order && (
+              <Box
+                borderTop={attachments.length ? '1px solid token(colors.black.20)' : undefined}
+                pt={attachments.length ? '24px' : undefined}
+              >
+                <InquiryOrder order={item.order} />
+              </Box>
+            )}
+          </Stack>
+        )}
+        {item.answered && <InquiryAnswer content={item.answer} date={item.answerDate} />}
+      </Box>
     </Stack>
   );
 }

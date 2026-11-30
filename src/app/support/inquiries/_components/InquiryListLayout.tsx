@@ -35,7 +35,7 @@ export function InquiryListLayout({
           orientation="horizontal"
           alignItems="flex-end"
           textGroupProps={{ gap: { base: '3', _mobile: '4' }, minW: '0', flex: '1' }}
-          title="1:1문의"
+          title="1:1 문의"
           titleAs="h1"
           titleProps={{ web: 'h6', mo: 'h7' }}
           action={
@@ -70,7 +70,7 @@ export function InquiryListLayout({
         fromMyPage
           ? { label: '마이페이지', href: '/mypage' }
           : { label: '고객센터', href: '/support' },
-        { label: '1:1문의' },
+        { label: '1:1 문의' },
       ]}
       groups={supportNavigation}
       footerAction={{

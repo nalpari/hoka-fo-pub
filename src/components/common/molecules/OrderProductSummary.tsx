@@ -14,7 +14,7 @@ import { Button } from '@/components/common/atoms/Button';
 import { RatingStars } from '@/components/common/atoms/RatingStars';
 import { Typography } from '@/components/common/atoms/Typography';
 
-type SummaryVariant = 'cart' | 'checkout' | 'coupon' | 'history' | 'review';
+type SummaryVariant = 'cart' | 'checkout' | 'coupon' | 'history' | 'inquiry' | 'review';
 
 type SummaryImageSize = 64 | 76 | 80 | 88 | 96 | 144;
 
@@ -30,6 +30,7 @@ const defaultImageSizes = {
   checkout: { web: 96, mobile: 80 },
   coupon: { web: 88, mobile: 80 },
   history: { web: 96, mobile: 96 },
+  inquiry: { web: 64, mobile: 64 },
   review: { web: 96, mobile: 96 },
 } as const satisfies Record<SummaryVariant, { web: SummaryImageSize; mobile: SummaryImageSize }>;
 
@@ -81,6 +82,7 @@ function OrderProductSummaryContent({
   const platform = usePlatform();
   const isReview = variant === 'review';
   const isHistory = variant === 'history';
+  const isInquiry = variant === 'inquiry';
   const columns = isReview && platform === 'web' && (rating !== undefined || Boolean(review));
   const numericAmount = typeof amount === 'number';
   const formattedAmount = numericAmount ? amount.toLocaleString() : amount;
@@ -117,7 +119,7 @@ function OrderProductSummaryContent({
                 </Typography>
               ) : null}
               <Typography
-                web="b4M"
+                web={isInquiry ? 'b7M' : 'b4M'}
                 mo="b7M"
 
                 className={variant === 'cart' ? css({ lineClamp: 2 }) : undefined}
@@ -128,8 +130,8 @@ function OrderProductSummaryContent({
             {optionText !== undefined ? (
               <HStack gap="2" alignItems="baseline" flexWrap="wrap">
                 <Typography
-                  web={isHistory ? 'b4' : 'b6'}
-                  mo="b6"
+                  web={isInquiry ? 'b8' : isHistory ? 'b4' : 'b6'}
+                  mo={isInquiry ? 'b8' : 'b6'}
                   weight={isHistory ? 'medium' : undefined}
                   tone={optionTone ?? (variant === 'coupon' ? 'primary' : 'subtle')}
                 >
