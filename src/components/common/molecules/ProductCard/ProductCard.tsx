@@ -63,7 +63,7 @@ const genderLabel = cva({
           lineHeight: 'body',
         },
       },
-      history: { '&&': { fontSize: 'body.14' } },
+      history: {},
       showcase: {
         _mobile: {
           '&&': { fontSize: 'body.14' },
@@ -81,7 +81,12 @@ type ProductGenderProps = {
 /** 상품 성별 정보를 표시합니다. (Displays a product's gender label.) */
 function ProductGender({ gender, variant = 'listing' }: ProductGenderProps) {
   return (
-    <Typography data-product-gender className={genderLabel({ variant })} variant="b4">
+    <Typography
+      data-product-gender
+      className={genderLabel({ variant })}
+      variant={variant === 'history' ? 'b4M' : 'b4'}
+      mo={variant === 'history' ? 'b7M' : undefined}
+    >
       {gender}
     </Typography>
   );
@@ -91,8 +96,6 @@ const productName = css({
   minW: '0',
   maxW: 'full',
   truncate: true,
-  fontSize: { base: 'body.16', _mobile: 'body.14' },
-  '&[data-product-card-variant="history"]': { fontSize: 'body.14', fontWeight: 'normal' },
   '&[data-product-card-variant="listing"]': { _mobile: { fontWeight: 'normal' } },
 });
 
@@ -103,16 +106,14 @@ type ProductNameProps = {
 };
 /** Product name styled for its card presentation context. */
 function ProductName({ name, href, variant = 'listing' }: ProductNameProps) {
-  const platform = usePlatform();
   return (
     <Typography
       as="p"
       className={productName}
       data-product-card-variant={variant}
       data-product-name
-      language={variant === 'history' && platform === 'web' ? 'ko' : 'auto'}
-      variant={variant === 'history' ? 'b6' : 'b4'}
-      mo={variant === 'history' ? 'b6' : 'b6'}
+      variant={variant === 'history' ? 'b4M' : 'b4'}
+      mo={variant === 'history' ? 'b7M' : 'b6'}
     >
       {href ? <Link href={href}>{name}</Link> : name}
     </Typography>
@@ -158,6 +159,7 @@ function ProductPrice({
   variant = 'listing',
 }: ProductPriceProps) {
   const hasDiscount = originalPrice !== undefined && Boolean(discountLabel);
+  const historyPrice = variant === 'history';
   const detailPrice = variant === 'detail';
   const detailPriceText = detailPrice ? detailIdentityStyles.discount : undefined;
 
@@ -172,7 +174,7 @@ function ProductPrice({
         <Typography
           as="del"
           variant="b4"
-          mo="b6"
+          mo={historyPrice ? 'b7' : 'b6'}
           tone="tertiary"
           language="en"
           aria-label={`정상가 ${won(originalPrice ?? 0)}원`}
@@ -181,7 +183,7 @@ function ProductPrice({
             .join(' ')}
         >
           {won(originalPrice ?? 0)}
-          <Typography variant="b4" mo="b6">
+          <Typography variant="b4" mo={historyPrice ? 'b7' : 'b6'}>
             원
           </Typography>
         </Typography>
@@ -189,10 +191,10 @@ function ProductPrice({
       <HStack gap="2" alignItems="baseline">
         {hasDiscount ? (
           <Typography
-            variant="b4"
-            mo="b6"
+            variant={historyPrice ? 'b4M' : 'b4'}
+            mo={historyPrice ? 'b7M' : 'b6'}
             className={detailPriceText}
-            tone={variant === 'listing' || detailPrice ? 'accent' : 'error'}
+            tone="accent"
             aria-label={`${discountLabel} 할인`}
           >
             {discountLabel}
@@ -200,14 +202,14 @@ function ProductPrice({
         ) : null}
         <Typography
           language="en"
-          variant={detailPrice ? 'b3M' : variant === 'history' ? 'b6' : 'b4'}
-          mo={detailPrice ? 'b4M' : 'b6'}
+          variant={detailPrice ? 'b3M' : historyPrice ? 'b4M' : 'b4'}
+          mo={detailPrice ? 'b4M' : historyPrice ? 'b7M' : 'b6'}
           className={detailPrice ? detailIdentityStyles.price : undefined}
         >
           {won(price)}
           <Typography
-            variant={detailPrice ? 'b3B' : variant === 'history' ? 'b6B' : 'b4B'}
-            mo={detailPrice ? 'b4B' : undefined}
+            variant={detailPrice ? 'b3B' : 'b4B'}
+            mo={detailPrice ? 'b4B' : historyPrice ? 'b7B' : undefined}
             className={detailPrice ? detailIdentityStyles.unit : undefined}
           >
             원
@@ -350,7 +352,13 @@ export function ProductIdentity({
       w="full"
     >
       {promotion && (
-        <Badge variant="plain" data-product-promotion tone="accent">
+        <Badge
+          variant="plain"
+          data-product-promotion
+          tone="accent"
+          web={variant === 'history' ? 'b6M' : undefined}
+          mo={variant === 'history' ? 'b7M' : undefined}
+        >
           {promotion}
         </Badge>
       )}
@@ -407,7 +415,7 @@ type ProductActivityProps = {
 function ProductActivity({ activities, variant }: ProductActivityProps) {
   return (
     <Typography
-      variant={variant === 'listing' ? 'b6' : 'b8'}
+      variant={variant === 'showcase' ? 'b8' : 'b6'}
       mo="b8"
       className={
         variant === 'listing'
@@ -461,7 +469,7 @@ function ProductVariantSummary({
   }
   return (
     <ProductOptionList
-      layout={history ? 'preview' : 'scroll'}
+      layout={history && platform === 'web' ? 'preview' : 'scroll'}
       options={options}
       selectedId={colorSelection?.selectedId}
       onSelect={colorSelection?.onSelect}

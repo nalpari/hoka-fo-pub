@@ -6380,7 +6380,7 @@ Codex는 PC 1440px의 마우스 올리기와 모바일 375px의 탭으로 다섯
 
 ## 관심상품 카드 색상 개수 표시 (2026-11-26)
 
-관심상품의 색상 개수 표시는 `4b881d82`에서 적용했다. 후속 요청에 따라 관심상품은 `colors` 옵션으로 색상 캐러셀을 복원하고, 최근 본 상품은 `color-count` 옵션으로 PC·모바일 모두 `N Colors`를 표시한다. 최근 본 상품의 고정 예시는 6으로 지정하며, 연결된 목록은 전달된 상품의 색상 개수를 사용한다.
+현재 관심상품과 최근 본 상품은 공통 ProductCard의 colors 옵션으로 색상 이미지 캐러셀을 표시한다. PC는 이전·다음 버튼으로, 모바일은 가로 스크롤로 탐색한다.
 
 출처는 사용자 브라우저 코멘트, 후속 요청, `src/app/mypage/_components/MyPageProductHistory.tsx` 작업 트리다. 로컬 서버 응답에서 최근 본 상품 카드 6개에 `6 Colors` 문구, 관심상품 카드 6개에 색상 캐러셀이 렌더되는 것을 확인했다.
 
@@ -6559,3 +6559,7 @@ OrderActionBar는 PC에서 투명 배경으로 상위 주문내역 패널 색을
 공통 ModalDialog의 일반 안내 본문 제목은 messageSize 기본값 default를 사용한다. large는 PC 28px·모바일 20px Black(900)을 적용한다. 아이디 찾기 결과형은 전용 스타일을 사용한다.
 
 마이페이지와 고객센터의 페이지 제목은 Typography의 PC `h6`와 모바일 `h7`을 사용한다. 실제 규격은 각각 32px과 22px이며 두 화면 모두 Bold(700)다. 고객센터 기본 헤더는 `CustomerCenterLayout`에서 적용한다.
+
+공통 ProductPrice의 할인율 문구에는 모든 variant에서 accent 색상을 적용한다.
+
+공통 ProductCard의 history variant는 상품명·성별을 PC 16px Medium, 모바일 13px Medium으로 표시하고 가격도 같은 크기 기준을 적용한다. 관심상품과 최근 본 상품에 동일하게 적용한다.
