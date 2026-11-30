@@ -3233,3 +3233,5 @@ PC는 상품 정보(상품명·옵션·평점), 리뷰 본문, 구매일, 수정
 계정 잠금 안내 팝업의 본문 제목은 PC 28px·모바일 20px Black, 설명은 공통 16px Regular, 확인 버튼은 PC 16px·모바일 15px Bold를 사용한다. 출처는 계정 잠금 팝업 시안과 `AccountLockedContent.tsx`다.
 
 계정 잠금 화면은 공통 ModalDialog의 messageSize="large"로 본문 제목을 표시한다.
+
+최근 본 상품 화면은 PC와 모바일에서 목록 아래의 노출 개수·보관 기간 안내 구역을 표시하지 않는다. 빈 목록에는 빈 상태 제목과 상품 페이지 방문 안내를 표시한다. 출처는 사용자 브라우저 코멘트와 `MyPageProductHistory.tsx`다.
