@@ -4,12 +4,14 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-11-30T16:37:55+09:00'
+updated: '2026-11-30T17:17:23+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/components/common/atoms/Checkbox.tsx
+  - public/images/icon/hoka-checkbox-disabled.svg
   - src/components/catalog/plp.recipe.tsx
   - src/components/common/atoms/SegmentedControl.tsx
   - src/lib/formatProductOptions.ts
@@ -1037,6 +1039,10 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## 비활성 미선택 체크박스 (2026-11-30)
+
+비활성 미선택 체크박스는 16×16px이며 배경 #E9EAEB와 1.5px #B3B3B3 테두리를 표시한다. 공용 Checkbox는 이 아이콘에 추가 불투명도를 적용하지 않는다. PC 1440px·모바일 390px 장바구니에서 아이콘 크기와 불투명도, SVG의 배경과 테두리, 활성 체크 표시를 확인했다. [HOKA 디자인 시스템](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0).
 
 ## 마이페이지 목록 탭 높이 통일 (2026-11-27)
 
