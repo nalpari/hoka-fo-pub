@@ -1064,6 +1064,15 @@ export const modalDialogRecipe = sva({
     },
     fullWidthActions: { true: { actions: { '& button': { flex: '1', minW: '0' } } } },
     structured: { true: { content: { display: 'flex', flexDirection: 'column', gap: '16px' } } },
+    messageSize: {
+      default: {},
+      large: {
+        message: {
+          textStyle: 'ko-wide-h8B',
+          _mobile: { textStyle: 'ko-compact-h8B' },
+        },
+      },
+    },
     noticeLayout: {
       result: {
         content: { gap: '0' },
@@ -1212,6 +1221,7 @@ export const modalDialogRecipe = sva({
       },
     },
   ],
+  defaultVariants: { messageSize: 'default' },
 });
 
 type ModalRecipeOptions = NonNullable<Parameters<typeof modalDialogRecipe.raw>[0]>;
