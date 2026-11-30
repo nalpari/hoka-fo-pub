@@ -4,12 +4,14 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-11-30T18:43:24+09:00'
+updated: '2026-11-30T19:07:31+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/components/running-session/RunningSession.recipe.tsx
+  - src/components/membership/MembershipRewards.recipe.tsx
   - src/app/cart/_components/CartContent.tsx
   - src/components/common/molecules/AmountRow.tsx
   - src/components/common/atoms/Checkbox.tsx
@@ -1104,7 +1106,7 @@ Chromium PC 1440px·모바일 390px에서 신청내역 기본 화면과 작성�
 
 ## HOKA Run Club 목록 스타일 보정 (2026-11-30)
 
-`RunningSessionPage.tsx`의 레이아웃, 필터, 카드와 상태별 스타일은 같은 폴더의 `RunClub.recipe.tsx`에서 관리한다. 기본 목록 제목은 PC 44px·모바일 28px에 굵기 900과 줄높이 30.72px을 적용한다. 소개 문구와 카드 제목, PC 열 간격 16px, 모바일 1열과 기존 필터 방식은 유지한다. 빈 목록은 기존 제목 스타일을 사용한다.
+`RunningSessionPage.tsx`의 레이아웃, 필터, 카드와 상태별 스타일은 같은 폴더의 `RunningSession.recipe.tsx`에서 관리한다. 기본 목록 제목은 PC 44px·모바일 28px에 굵기 900과 줄높이 30.72px을 적용한다. 소개 문구와 카드 제목, PC 열 간격 16px, 모바일 1열과 기존 필터 방식은 유지한다. 빈 목록은 기존 제목 스타일을 사용한다.
 
 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 HOKA Run Club 목록 프레임과 두 파일의 작업 트리다. Codex는 2026-11-30 KST에 콘텐츠 폭 1920px·375px에서 기본 목록의 계산 스타일, 여덟 세션과 빈 상태 직접 진입을 확인했다. [Launch Calendar·기획전 목록](routing.md#런칭-캘린더-feed와-기획전-스타일-보정-2026-11-30).
 
@@ -6662,3 +6664,11 @@ Codex가 PC 1548px에서 주문완료 캐러셀의 시작·끝 버튼 비활성�
 공통 `DataTable`의 `striped`에서는 행이 있는 `tbody`가 바로 뒤에 올 때 마지막 헤더 행의 아래쪽 테두리를 제거한다. 머리글과 본문 경계는 첫 행의 위쪽 1px 테두리로 그린다. 출처는 사이즈 가이드 브라우저 코멘트와 `DataTable.tsx` 작업 트리다.
 
 Codex가 Chromium PC 1548px·모바일 390px, DPR 1에서 실제 경계가 2픽셀에서 1픽셀로 줄어든 것을 확인했다. 모바일 DPR 2에서는 4픽셀에서 2픽셀로 줄었고, PC DPR 1.25에서는 본문 테두리만 남긴 비교 캡처와 경계 픽셀이 일치했다.
+
+## 회원등급과 런클럽 레시피 소유권 (2026-11-30)
+
+마이페이지 회원등급과 고객센터 회원혜택이 공유하는 `MembershipRewards`의 등급 배지·제목과 혜택·진행 안내·툴팁 스타일은 [MembershipRewards.recipe.tsx](../../src/components/membership/MembershipRewards.recipe.tsx)에 둔다. 두 레이아웃과 등급에 따른 스타일 선택은 기존 컴포넌트가 담당한다.
+
+[RunningSession.recipe.tsx](../../src/components/running-session/RunningSession.recipe.tsx)는 목록의 `runClubStyles`와 세션 상세의 `runClubDetailStyles`, 요약 목록 슬롯, 신청 팝업 스타일을 제공한다. 상세 화면은 요약 목록의 `hero`·`guide` 슬롯에 원래의 raw 스타일 합성 순서를 사용한다. [적용 경로](routing.md#보유-쿠폰과-러닝-세션-상세-레시피-2026-11-30).
+
+같은 작업 트리의 소스 복제본에서 스타일 이동 전후 Panda 생성 결과를 비교해 선택자별 선언 5,055개가 일치함을 확인했다. Chromium 1440px·390px에서 회원등급·고객센터 회원혜택, 보유 쿠폰 목록과 상세 미리보기, 런클럽 목록·세션 상세·신청 확인 미리보기를 확인했다.

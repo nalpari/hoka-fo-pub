@@ -4,12 +4,13 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-11-30T18:47:53+09:00'
+updated: '2026-11-30T19:07:31+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/mypage/coupons/_components/CouponManagement.recipe.tsx
   - src/app/support/store/page.tsx
   - src/app/checkout/_components/CheckoutComplete.tsx
   - src/app/cart/_components/CartContent.tsx
@@ -3372,3 +3373,9 @@ Codex가 PC 1548px·모바일 981px 및 390px에서 제목의 크기·굵기와 
 ## 1:1 문의 주문 상품 조회의 상품명 (2026-11-30)
 
 `/support/inquiries/new`에서 여는 주문 상품 조회와 직접 미리보기 `/support/inquiries/new/order-products`는 같은 `InquiryOrderLookup`을 사용한다. PC 상품명은 EN B4M 16px Medium으로 표시한다. [PC·모바일 규격과 검증](ui.md#문의-주문-조회와-드롭다운-오류-표시-2026-11-30).
+
+## 보유 쿠폰과 러닝 세션 상세 레시피 (2026-11-30)
+
+`/mypage/coupons`와 상태 미리보기가 공유하는 카드·등록 버튼·상세 팝업 본문의 Panda 스타일은 [CouponManagement.recipe.tsx](../../src/app/mypage/coupons/_components/CouponManagement.recipe.tsx)에 둔다. 목록과 상세의 렌더링 및 팝업 열기·닫기는 기존 `CouponManagement`에서 관리한다.
+
+`/running/running-session/[sessionId]`와 신청 상태 미리보기는 `RunningSessionSessionContent`에서 공통 런클럽 레시피의 상세 스타일을 사용한다. 적용 대상은 신청 버튼, 안내, 일정·장소 요약, 추천 상품, 신청 팝업이다. [레시피 소유권](ui.md#회원등급과-런클럽-레시피-소유권-2026-11-30).
