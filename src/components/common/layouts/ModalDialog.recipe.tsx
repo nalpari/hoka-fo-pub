@@ -148,9 +148,9 @@ export const modalProductSelectionContentRecipe = sva({
       py: '16px',
     },
     cartToggle: {
-      borderY: '1px solid var(--color-black-20)',
+      borderBottom: '1px solid var(--color-black-100)',
       py: '20px',
-      _mobile: { py: '16px', borderTop: '0', borderBottom: '1px solid var(--color-black-100)' },
+      _mobile: { py: '16px' },
     },
     fields: { gap: '8px', py: '8px' },
     fieldControl: { w: '100%', gap: '8px' },

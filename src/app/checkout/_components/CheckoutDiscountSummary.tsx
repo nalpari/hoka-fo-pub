@@ -166,11 +166,11 @@ export function CheckoutDiscountSummary({
           }
           footer={
             <>
-              <Button variant="primary" size="tall" fullWidth onClick={closeCouponDialog}>
-                변경하기
-              </Button>
               <Button variant="secondary" size="tall" fullWidth onClick={closeCouponDialog}>
                 취소
+              </Button>
+              <Button variant="primary" size="tall" fullWidth onClick={closeCouponDialog}>
+                변경하기
               </Button>
             </>
           }

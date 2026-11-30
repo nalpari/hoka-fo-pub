@@ -25,7 +25,7 @@ const styles = {
   content: css({ _mobile: { pb: '24px' } }),
   couponCount: css({ py: '16px' }),
   discountSummaryRow: css({
-    _mobile: { '& > :first-child': { fontSize: 'body.12', color: 'text.subtle' } },
+    '& > :first-child': { color: 'text.subtle', _mobile: { fontSize: 'body.12' } },
   }),
   footer: css.raw({
     '--modal-product-button-width': '238px',

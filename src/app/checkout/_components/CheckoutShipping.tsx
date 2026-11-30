@@ -219,7 +219,9 @@ function CheckoutSavedAddress({ errors, editButtonRef, onEdit }: CheckoutSavedAd
         h={{ base: '72px', _mobile: '56px' }}
       >
         <HStack gap="2">
-          <Typography variant="b4M">{saved.label}</Typography>
+          <Typography web="b2M" mo="b4M">
+            {saved.label}
+          </Typography>
           <Badge variant="outlined" visual="square">
             기본 배송지
           </Badge>
