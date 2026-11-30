@@ -4,12 +4,13 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-11-30T15:06:08+09:00'
+updated: '2026-11-30T15:19:22+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/components/catalog/plp.recipe.tsx
   - src/components/common/atoms/SegmentedControl.tsx
   - src/lib/formatProductOptions.ts
   - src/types/component-contracts/app-signup-information-page.d.ts
@@ -1084,6 +1085,8 @@ Chromium PC 1440px·모바일 390px에서 신청내역 기본 화면과 작성�
 `ProductListingPage`가 PLP 그리드에 스타일을 적용한다. `ProductCard`는 할인 항목이 없는 목록형 카드의 판매가 숫자 요소에 `data-product-regular-price`를 제공한다. 검색 결과와 할인 금액은 기존 타이포그래피를 사용한다. 썸네일 비율, 상품 표시 데이터와 필터 구조는 기존 계약을 따른다.
 
 Codex가 2026-11-30 KST에 PC 1920px와 모바일 375px 남성 트레일 러닝 목록에서 위 계산값, 상품 2개와 썸네일 실측을 확인했다. 같은 폭의 검색 상품명과 PLP 할인가 카드 취소선 가격의 기존 스타일도 확인했다. 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 PC·모바일 남성 트레일 러닝 기본 프레임과 `src/components/catalog/ProductListingPage.tsx`, `src/components/common/molecules/ProductCard/ProductCard.tsx` 작업 트리다.
+
+PLP와 검색이 공유하는 목록 전용 Panda 클래스와 스타일 객체는 [plp.recipe.tsx](../../src/components/catalog/plp.recipe.tsx)에서 관리한다. 필터, 색상, 가격 범위, 펼침 영역, 결과, 검색, 레이아웃, 프로모션을 같은 파일에서 각 역할별로 찾을 수 있다. `ProductListingPage`가 JSX 배치와 상태에 따른 스타일 선택을 담당한다. Codex가 2026-11-30 KST에 이동 전후의 생성 CSS 선택자별 선언 4,990개 일치를 확인했다. 브라우저에서 375·1920·2240·2560px의 2·3·4·5열, 1920·375px의 타이포그래피와 썸네일 크기, 모바일 필터 열기·닫기와 검색 상품명 스타일을 확인했다.
 
 ## 상품 목록 이미지 비율 복원 (2026-11-10)
 
