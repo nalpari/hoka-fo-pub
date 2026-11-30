@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { type ReactNode, useState } from 'react';
 import { usePlatform } from '@/context/platform';
 
-import { css } from 'styled-system/css';
 import { Box, Flex, Grid, HStack, LinkOverlay, Square, Stack, VStack } from 'styled-system/jsx';
 
 import { Badge } from '@/components/common/atoms/Badge';
@@ -27,11 +26,14 @@ import {
   type RunningSessionSession,
   runningSessionSessions,
 } from '@/components/running-session/runningSession.data';
+
+import { runClubStyles } from './RunClub.recipe';
+
 function RunningSessionHistoryLink({ compact = false }: { compact?: boolean }) {
   return (
-    <Flex justifyContent={compact ? 'flex-start' : 'flex-end'}>
+    <Flex css={compact ? runClubStyles.compactHistory : runClubStyles.history}>
       <ButtonLink href="/mypage/event-entries" variant="link" size={compact ? 'sm' : 'lg'}>
-        <Typography web="b4S" mo="b8S" language="ko" className={css({ display: 'block' })}>
+        <Typography web="b4S" mo="b8S" language="ko" className={runClubStyles.historyLabel}>
           세션 신청 내역
         </Typography>
       </ButtonLink>
@@ -49,20 +51,7 @@ const filters = [
   { value: 'Road', label: '로드 러닝', mobileLabel: '로드 러닝' },
   { value: 'Trail', label: '트레일 러닝', mobileLabel: '트레일 러닝' },
 ] as const;
-const filterButton = css({
-  minW: '0',
-  '& > span': { w: '100%' },
-  _mobile: {
-    minW: '0',
-    flex: '1',
-    h: '44px',
-    p: '12px 8px',
-    border: '0',
-    borderRadius: '0',
-    cursor: 'pointer',
-    _focusVisible: { outline: '2px solid {colors.blue.100}', outlineOffset: '-2px' },
-  },
-});
+
 function RunningSessionFilters({
   filter,
   onFilterChange,
@@ -85,33 +74,9 @@ function RunningSessionFilters({
       options={options}
       value={filter}
       onValueChange={onFilterChange}
-      className={css({
-        display: 'flex',
-        alignItems: 'center',
-        gap: empty ? '0' : '8px',
-        w: empty ? '484px' : undefined,
-        maxW: '100%',
-        bg: empty ? 'black.20' : undefined,
-        _mobile: { w: '100%', gap: '0', bg: 'black.20' },
-      })}
+      className={runClubStyles.filters(empty)}
       itemClassName={(_, selected) =>
-        [
-          filterButton,
-          segmented &&
-            css({
-              flex: '1',
-              h: '48px',
-              p: '12px 8px',
-              border: '0',
-              borderRadius: '0',
-              cursor: 'pointer',
-              bg: selected ? 'black.100' : 'black.20',
-              color: selected ? 'white.0' : 'black.100',
-              fontSize: 'body.14',
-              fontWeight: '500',
-              _mobile: { h: '44px', fontSize: 'body.12' },
-            }),
-        ]
+        [runClubStyles.filterButton, segmented && runClubStyles.segmentedButton(selected)]
           .filter(Boolean)
           .join(' ')
       }
@@ -138,20 +103,17 @@ function RunningSessionHeader({
   return (
     <ContentSection
       as="header"
-      gap="10"
-      _mobile={{ alignItems: 'stretch', gap: '0', px: '4' }}
-      alignItems="center"
+      css={runClubStyles.header}
       title="HOKA Run Club"
       headerProps={{
-        gap: '8',
-        _mobile: { gap: '24px', pb: '24px' },
-        css: css.raw({
-          alignItems: 'center',
-          textAlign: 'center',
-          _mobile: { alignItems: 'flex-start', textAlign: 'left', maxW: '316px' },
-        }),
+        css: runClubStyles.heading,
         titleAs: 'h1',
-        titleProps: { web: 'h1B', mo: 'h5B', language: 'en' },
+        titleProps: {
+          web: 'h1B',
+          mo: 'h5B',
+          language: 'en',
+          className: empty ? undefined : runClubStyles.pageTitle,
+        },
         description: (
           <>
             경쾌한 도심의 로드 러닝부터 거친 트레일까지.
@@ -166,11 +128,11 @@ function RunningSessionHeader({
         descriptionProps: { variant: 'b4', language: 'ko' },
       }}
     >
-      <Stack gap="0" _mobile={{ w: '100%' }}>
-        <Box display="none" _mobile={{ display: 'block', pb: '24px' }}>
+      <Stack css={runClubStyles.headerControls}>
+        <Box css={runClubStyles.mobileHistory}>
           <RunningSessionHistoryLink compact />
         </Box>
-        <Box _mobile={{ pt: '16px', pb: empty ? '16px' : '24px' }}>
+        <Box css={empty ? runClubStyles.emptyFilterRegion : runClubStyles.filterRegion}>
           <RunningSessionFilters filter={filter} onFilterChange={onFilterChange} empty={empty} />
         </Box>
       </Stack>
@@ -184,19 +146,11 @@ type RunningSessionLayoutProps = {
 };
 function RunningSessionLayout({ header, children, empty = false }: RunningSessionLayoutProps) {
   return (
-    <VStack
-      as="main"
-      gap={empty ? '0' : '4'}
-      w="min(calc(100% - var(--layout-web-content-inline-space)), var(--layout-web-content-max-width))"
-      mx="auto"
-      pt="96px"
-      pb={empty ? '160px' : '96px'}
-      _mobile={{ w: '100%', gap: '0', pt: '12', pb: empty ? '0' : '72px', alignItems: 'stretch' }}
-    >
+    <VStack as="main" css={empty ? runClubStyles.emptyLayout : runClubStyles.layout}>
       {header}
-      <Stack w="100%" gap="32px" _mobile={{ gap: '0' }}>
+      <Stack css={runClubStyles.body}>
         {!empty ? (
-          <Stack _mobile={{ display: 'none' }}>
+          <Stack css={runClubStyles.desktopHistory}>
             <RunningSessionHistoryLink />
           </Stack>
         ) : null}
@@ -205,18 +159,7 @@ function RunningSessionLayout({ header, children, empty = false }: RunningSessio
     </VStack>
   );
 }
-const styles = {
-  image: css({
-    position: 'relative',
-    aspectRatio: '3 / 4',
-    overflow: 'hidden',
-    borderRadius: '0',
-    _mobile: { aspectRatio: '1' },
-    '&::before': {
-      bg: 'rgba(0, 0, 0, 0.3)',
-    },
-  }),
-};
+
 /** 세션 이미지 위에 날짜·장소·거리를 겹쳐 표시합니다. (Overlays the session date, location, and distance on its image.) */
 function RunningSessionSessionCardImage({ session }: { session: RunningSessionSession }) {
   const mobile = usePlatform() === 'mobile';
@@ -224,11 +167,11 @@ function RunningSessionSessionCardImage({ session }: { session: RunningSessionSe
     <LinkOverlay
       as={Link}
       href={`/running/running-session/${session.id}`}
-      className={styles.image}
+      className={runClubStyles.cardImageLink}
       aria-label={`${session.title} 상세 보기`}
     >
       <Image
-        className={css({ w: '100%', h: '100%', objectFit: 'cover' })}
+        className={runClubStyles.cardImage}
         src={runningSessionImage(session.image)}
         alt=""
         width={371}
@@ -239,12 +182,12 @@ function RunningSessionSessionCardImage({ session }: { session: RunningSessionSe
             : '(max-width: 1199px) 260.5px, (max-width: 1642px) calc((100vw - 158px) / 4), 371px'
         }
       />
-      <Square pos="absolute" left="0" top="0" w="100%" h="100%">
-        <VStack gap="8px" color="white.0">
+      <Square css={runClubStyles.imageOverlay}>
+        <VStack css={runClubStyles.overlayContent}>
           <Typography variant="b1E" language="en">
             {session.overlayDate}
           </Typography>
-          <HStack gap="8px">
+          <HStack css={runClubStyles.overlayLocation}>
             <Typography web="h4B" mo="h1B">
               {session.location}
             </Typography>
@@ -260,25 +203,23 @@ function RunningSessionSessionCardImage({ session }: { session: RunningSessionSe
 function RunningSessionSessionCardContent({ session }: { session: RunningSessionSession }) {
   return (
     <ContentSection
-      gap="26px"
-      _mobile={{ p: '16px' }}
+      css={runClubStyles.cardContent}
       header={
-        <Stack gap="14px" _mobile={{ gap: '16px' }}>
-          <Flex justifyContent="flex-start">
+        <Stack css={runClubStyles.cardHeader}>
+          <Flex css={runClubStyles.badgeLine}>
             <Badge visual="square" {...categoryBadgeColors[session.category]} web="b6B" mo="b9B">
               {session.category}
             </Badge>
           </Flex>
           <ContentHeader
-            gap="16px"
-            _mobile={{ gap: '2' }}
+            css={runClubStyles.cardText}
             titleAs="h2"
             title={<>{session.title}</>}
             titleProps={{
               web: 'h8B',
               mo: 'h7B',
               language: 'ko',
-              style: { fontFamily: 'var(--font-family-korean)' },
+              style: runClubStyles.cardTitleFont,
             }}
             description={
               <>
@@ -294,7 +235,7 @@ function RunningSessionSessionCardContent({ session }: { session: RunningSession
           href={`/running/running-session/${session.id}`}
           variant="primary"
           size="tall"
-          className={css({ w: '140px', '& > span': { w: '100%' }, _mobile: { display: 'none' } })}
+          className={runClubStyles.cardAction}
         >
           <Typography web="b4B" mo="b5B" language="ko">
             자세히 보기
@@ -306,7 +247,7 @@ function RunningSessionSessionCardContent({ session }: { session: RunningSession
 }
 function RunningSessionSessionCard({ session }: { session: RunningSessionSession }) {
   return (
-    <Card className={css({ gap: '20px', _mobile: { gap: '0' } })}>
+    <Card className={runClubStyles.card}>
       <RunningSessionSessionCardImage session={session} />
       <RunningSessionSessionCardContent session={session} />
     </Card>
@@ -332,18 +273,9 @@ function RunningSessionResults({
   entries?: readonly RunningSessionEntry[];
 }) {
   return sessions.length ? (
-    <Grid
-      gridTemplateColumns="repeat(4, minmax(0, 1fr))"
-      columnGap="4"
-      rowGap="24"
-      _mobile={{
-        gridTemplateColumns: '1fr',
-        rowGap: '16px',
-        '& > :not(:last-child) article': { pb: '48px' },
-      }}
-    >
+    <Grid css={runClubStyles.results}>
       {sessions.map((session, index) => (
-        <Stack key={entries?.[index]?.id ?? session.id} gap="3">
+        <Stack key={entries?.[index]?.id ?? session.id} css={runClubStyles.result}>
           <RunningSessionSessionCard session={session} />
           {entries?.[index] && (
             <Typography variant="b6" role="status">

@@ -1,3 +1,7 @@
+## 2026-11-30 Run Club·런칭 캘린더·기획전 스타일 분리와 보정
+
+- 세 목록의 Panda 스타일을 전용 레시피에 모으고, Figma에서 확인한 목록 제목·런칭 상품 문구·기획전 열 간격을 반영했다. [Run Club](architecture/ui.md#hoka-run-club-목록-스타일-보정-2026-11-30) · [런칭 캘린더와 기획전](architecture/routing.md#런칭-캘린더-feed와-기획전-스타일-보정-2026-11-30).
+
 ## 2026-11-30 ShopShell 스타일 분리
 
 - 공통 셸의 Panda 스타일을 `ShopShell.recipe.tsx`에 화면 영역별로 모았다. [스타일 소유권](architecture/state.md#shopshell-스타일-소유권-2026-11-30).

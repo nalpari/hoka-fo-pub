@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-11-30T15:19:22+09:00'
+updated: '2026-11-30T16:37:55+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1077,6 +1077,12 @@ Chromium PC 1440px·모바일 390px에서 신청내역 기본 화면과 작성�
 공통 ModalDialog의 `address` 변형이 주문서 배송지 팝업의 640px 폭, 제목·본문 여백, 상단 2px 구분선과 180×48px footer 버튼을 소유한다. CheckoutShipping은 제목·표시 데이터·전환만 소유한다. 목록은 embedded AddressList와 주문서 전용 네 행 fixture를 사용하며 마이페이지 목록은 유지한다.
 
 대상 ESLint와 Prettier를 확인했다. 전체 typecheck는 기존 `.next/types/validator.ts`의 삭제된 checkout preview 경로7개 참조로 실패했다. production build는 실행하지 않았다. 출처: 위 Dropdown 작업 트리와 설치된 `@base-ui/react/select/root/SelectRoot` 구현. 기록: codex/gpt-6, 2026-11-13T00:47:01Z. 기존 provenance와 draft 상태를 유지한다.
+
+## HOKA Run Club 목록 스타일 보정 (2026-11-30)
+
+`RunningSessionPage.tsx`의 레이아웃, 필터, 카드와 상태별 스타일은 같은 폴더의 `RunClub.recipe.tsx`에서 관리한다. 기본 목록 제목은 PC 44px·모바일 28px에 굵기 900과 줄높이 30.72px을 적용한다. 소개 문구와 카드 제목, PC 열 간격 16px, 모바일 1열과 기존 필터 방식은 유지한다. 빈 목록은 기존 제목 스타일을 사용한다.
+
+출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 HOKA Run Club 목록 프레임과 두 파일의 작업 트리다. Codex는 2026-11-30 KST에 콘텐츠 폭 1920px·375px에서 기본 목록의 계산 스타일, 여덟 세션과 빈 상태 직접 진입을 확인했다. [Launch Calendar·기획전 목록](routing.md#런칭-캘린더-feed와-기획전-스타일-보정-2026-11-30).
 
 ## PLP 결과 수와 상품 카드 타이포그래피 (2026-11-30)
 

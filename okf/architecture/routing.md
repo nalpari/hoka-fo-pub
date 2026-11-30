@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-11-30T16:07:20+09:00'
+updated: '2026-11-30T16:37:55+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -425,6 +425,14 @@ sources:
     resource: https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design?node-id=2780-94996
     title: '장바구니 추가 완료'
 ---
+
+## 런칭 캘린더 Feed와 기획전 스타일 보정 (2026-11-30)
+
+`/launch-calendar` 목록의 레이아웃과 카드 스타일은 `LaunchCalendar.recipe.tsx`에 둔다. Feed 제목의 줄높이는 PC·모바일 30.72px, 상품명의 줄높이는 26px이다. 출시 문구는 둘 다 14px·400·21px이며 모바일 기존 값을 유지한다. Upcoming·In Stock과 빈 목록은 기존 타이포그래피 분기를 유지한다.
+
+`/collection`의 대표 준비 영역, 고정 앵커 탭, 카테고리·상품 격자 스타일은 `Collection.recipe.tsx`에 둔다. PC·모바일 열 간격은 16px·8px이다. 페이지 제목은 각각 32px·900·41.6px과 24px·900·28.8px, 카테고리 제목은 24px·900·28.8px과 20px·900·30px이다. 콘텐츠 폭 1920px에서 PC 5열, 모바일 375px에서 2열과 기존 상품 구성을 확인했다.
+
+출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Launch Calendar Feed·기획전 프레임, 두 목록 컴포넌트와 전용 레시피 작업 트리다. Codex는 2026-11-30 KST에 PC·모바일 기본 목록을 실측하고 Feed 빈 상태와 Upcoming의 PC 격자·모바일 날짜별 목록을 확인했다. TypeScript와 Panda 생성, App Router·IA 링크·러닝 세션 이미지 관련 기존 검사 20개가 통과했다.
 
 ## 기획전 목록 원복 (2026-11-16)
 
