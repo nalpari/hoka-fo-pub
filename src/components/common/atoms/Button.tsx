@@ -20,6 +20,16 @@ const loadMoreStyles = {
   text: css({ '&&': { lineHeight: 'body' } }),
 };
 
+const buttonLabel = cva({
+  variants: {
+    labelStyle: {
+      standard: {},
+      purchase: { '&&': { lineHeight: '1.3' } },
+    },
+  },
+  defaultVariants: { labelStyle: 'standard' },
+});
+
 const button = cva({
   base: {
     display: 'inline-flex',
@@ -295,16 +305,18 @@ export type ButtonVariant =
   'primary' | 'secondary' | 'link' | 'plain' | 'chip' | 'filterTrigger' | 'unstyled' | 'icon';
 
 export type ButtonSizingProps =
-  | { variant: 'link'; size?: 'sm' | 'md' | 'lg' }
-  | { variant: 'plain'; size?: 'sm' | 'md' | 'lg' }
-  | { variant: 'chip'; size?: never }
-  | { variant: 'filterTrigger'; size?: 'compact' }
+  | { variant: 'link'; size?: 'sm' | 'md' | 'lg'; labelStyle?: never }
+  | { variant: 'plain'; size?: 'sm' | 'md' | 'lg'; labelStyle?: never }
+  | { variant: 'chip'; size?: never; labelStyle?: never }
+  | { variant: 'filterTrigger'; size?: 'compact'; labelStyle?: never }
   | {
       variant?: Exclude<
         ButtonVariant,
         'link' | 'plain' | 'chip' | 'filterTrigger' | 'unstyled' | 'icon'
       >;
       size?: 'tall' | 'short';
+      /** Defaults to standard. Purchase uses the compact line height for PDP purchase actions. */
+      labelStyle?: 'standard' | 'purchase';
     };
 
 type ButtonTextBaseProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
@@ -322,7 +334,8 @@ type ButtonTextBaseProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'childr
 };
 
 type ButtonContentProps =
-  { loadMore: ButtonLoadMore; children?: never } | { loadMore?: never; children?: ReactNode };
+  | { loadMore: ButtonLoadMore; children?: never; labelStyle?: 'standard' }
+  | { loadMore?: never; children?: ReactNode };
 
 export type ButtonTextProps =
   | (ButtonTextBaseProps & ButtonSizingProps & ButtonContentProps & { social?: never })
@@ -355,6 +368,7 @@ export type ButtonTextProps =
       style?: never;
       colorway?: never;
       loadMore?: never;
+      labelStyle?: never;
     });
 
 export type ButtonIconProps = Omit<ComponentPropsWithRef<'button'>, 'color'> & {
@@ -463,6 +477,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     iconRight,
     iconSize = 16,
     iconColor,
+    labelStyle = 'standard',
     loadMore,
     className,
     children,
@@ -475,6 +490,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   const primary = variant === 'primary';
   const white = colorway === 'white';
   const unframed = variant === 'link' || variant === 'plain';
+  const purchaseLabel = labelStyle === 'purchase';
   const labelTypographyVariant = unframed
     ? typeof resolvedChildren === 'string' || typeof resolvedChildren === 'number'
       ? size === 'sm'
@@ -492,6 +508,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
           : size === 'tall'
             ? 'b4M'
             : undefined;
+  const purchaseTypographyVariant = size === 'short' ? 'b5B' : 'b4B';
   const variables: Record<string, string> = {
     '--button-bg': primary
       ? white
@@ -606,10 +623,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         {labelTypographyVariant ? (
           <Typography
             as="span"
-            variant={labelTypographyVariant}
+            variant={purchaseLabel ? purchaseTypographyVariant : labelTypographyVariant}
             // The former count wrapper kept the outer scale independent of its label.
-            language={loadMore ? 'en' : undefined}
+            language={purchaseLabel ? 'ko' : loadMore ? 'en' : undefined}
             weight={loadMore ? 'regular' : unframed || variant === 'chip' ? 'medium' : 'bold'}
+            className={buttonLabel({ labelStyle })}
             style={{ color: 'inherit' }}
           >
             {resolvedChildren}
@@ -645,6 +663,7 @@ export type ButtonLinkProps = Pick<
   > &
   ButtonSizingProps &
   ({ loadMore: ButtonLoadMore; children?: never } | { loadMore?: never; children: ReactNode }) & {
+    labelStyle?: never;
     social?: never;
   };
 

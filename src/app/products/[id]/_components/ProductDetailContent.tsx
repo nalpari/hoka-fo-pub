@@ -716,10 +716,11 @@ const productTechSpecsStyles = {
     '&&': {
       fontSize: 'heading.28',
       fontWeight: '900',
-      lineHeight: 'koreanHeading',
-      _mobile: { fontSize: 'heading.22' },
+      lineHeight: '30.72px',
+      _mobile: { fontSize: 'heading.22', lineHeight: 'koreanHeading' },
     },
   }),
+  specificationColumn: css({ w: 'min(190px, 23%)', minW: '0', _mobile: { w: '100%' } }),
   specificationLabel: css({
     fontSize: 'body.16',
     fontWeight: '800',
@@ -743,6 +744,7 @@ const productTechSpecsStyles = {
 };
 
 type ProductDetailSpecificationListProps = {
+  className?: string;
   items: readonly ProductDetailSpecification[];
   gap: '4' | '8';
   /** Defaults to false to preserve the ordinary product attribute list. */
@@ -750,12 +752,14 @@ type ProductDetailSpecificationListProps = {
 };
 
 function ProductDetailSpecificationList({
+  className,
   items,
   gap,
   technical = false,
 }: ProductDetailSpecificationListProps) {
   return (
     <DescriptionList
+      className={className}
       items={items.map((item) => ({
         descriptionProps: typeof item.value === 'string' ? undefined : { variant: undefined },
         term: (
@@ -892,9 +896,6 @@ function ProductTechnicalScale({
 }
 
 const productDetailMobileStyles = {
-  sectionHeading: css({
-    _mobile: { '&&': { fontSize: 'heading.22', fontWeight: '900', lineHeight: 'koreanHeading' } },
-  }),
   featureHeading: css({
     _mobile: { '&&': { fontSize: 'body.18', fontWeight: '700', lineHeight: 'body' } },
   }),
@@ -919,24 +920,25 @@ function ProductTechSpecs({ specifications, attributes, scales }: ProductTechSpe
       }}
       gap="8"
     >
-      <Grid
-        gridTemplateColumns="minmax(0, 1fr) minmax(0, 2fr)"
-        gap="10"
-        _mobile={{ gridTemplateColumns: '1fr', gap: '10' }}
+      <Flex
+        alignItems="start"
+        justifyContent="space-between"
+        _mobile={{ flexDirection: 'column', gap: '10' }}
       >
         <ProductDetailSpecificationList
+          className={productTechSpecsStyles.specificationColumn}
           items={specifications}
           gap="8"
           technical={scales.length > 0}
         />
-        <Stack gap="8">
+        <Stack gap="8" w="min(670px, 73%)" minW="0" _mobile={{ w: '100%' }}>
           {scales.length > 0 ? (
             scales.map((scale) => <ProductTechnicalScale key={scale.title} {...scale} />)
           ) : (
             <ProductDetailSpecificationList items={attributes} gap="4" />
           )}
         </Stack>
-      </Grid>
+      </Flex>
     </ContentSection>
   );
 }
@@ -946,6 +948,13 @@ const editorialDesktopImageSizes =
   'calc(((min(calc(max(100vw, 1200px) - 110px), clamp(1532px, calc(79.375vw + 8px), 2040px)) - 32px) * 1016 / 1500 - 32px) / 3)';
 
 const editorialStyles = {
+  heading: css({ '&&': { lineHeight: '30.72px', _mobile: { lineHeight: '22px' } } }),
+  apparelHeading: css({
+    '&&': { lineHeight: '30.72px' },
+    _mobile: { h: '24px', alignContent: 'center' },
+  }),
+  // A single Figma caption occupies 13px with the outer leading trimmed from its 27px line.
+  apparelCaption: css({ _mobile: { marginBlock: '-7px', transform: 'none' } }),
   image: css({ display: 'block', w: '100%', h: 'auto' }),
   slide: css({
     w: 'calc((100% - 32px) / 3 + 16px)!',
@@ -955,8 +964,10 @@ const editorialStyles = {
 };
 
 function ProductDetailEditorial({
+  apparel,
   features,
 }: {
+  apparel: boolean;
   features: readonly (Omit<ProductEditorialFeature, 'description'> & { description?: string })[];
 }) {
   const platform = usePlatform();
@@ -977,8 +988,10 @@ function ProductDetailEditorial({
         titleAs="h3"
         titleProps={{
           web: 'h10',
-          mo: 'h8',
-          className: productDetailMobileStyles.featureHeading,
+          mo: apparel ? 'b3E' : 'h8',
+          className: apparel
+            ? editorialStyles.apparelCaption
+            : productDetailMobileStyles.featureHeading,
         }}
         description={feature.description}
         descriptionProps={{ variant: 'b6' }}
@@ -991,7 +1004,11 @@ function ProductDetailEditorial({
       title="Why you’ll love it"
       headerProps={{
         titleAs: 'h2',
-        titleProps: { web: 'h8B', mo: 'h8', className: productDetailMobileStyles.sectionHeading },
+        titleProps: {
+          web: 'h8B',
+          mo: 'h7B',
+          className: apparel ? editorialStyles.apparelHeading : editorialStyles.heading,
+        },
         orientation: 'horizontal',
         action: isCarousel ? <CarouselControls /> : undefined,
       }}
@@ -1145,9 +1162,16 @@ function ProductDetailScrollSpy({ items, children }: ProductDetailScrollSpyProps
   );
 }
 /** Shared geometry for the feature's IMC and external review integration slots. */
-function ProductDetailPlaceholder({ children }: { children: ReactNode }) {
+function ProductDetailPlaceholder({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <Grid
+      className={className}
       gap="normal"
       placeItems="center"
       aspectRatio="2 / 1"
@@ -1520,11 +1544,13 @@ function ProductMeasurementSection({ chart }: { chart: ProductMeasurementChart }
   );
 }
 
+const apparelEditorialImc = css({ _mobile: { mt: '6' } });
+
 function ProductDetailSections({
   product,
   inquiriesEmpty = false,
   inquiriesExpanded,
-  apparel,
+  apparel = false,
 }: {
   product: Product;
   inquiriesEmpty?: boolean;
@@ -1548,9 +1574,11 @@ function ProductDetailSections({
               scales={presentation.scales}
             />
           )}
-          {features.length > 0 && <ProductDetailEditorial features={features} />}
+          {features.length > 0 && <ProductDetailEditorial apparel={apparel} features={features} />}
         </Stack>
-        <ProductDetailPlaceholder>상세페이지 영역 (이미지세트 &amp; IMC)</ProductDetailPlaceholder>
+        <ProductDetailPlaceholder className={apparel ? apparelEditorialImc : undefined}>
+          상세페이지 영역 (이미지세트 &amp; IMC)
+        </ProductDetailPlaceholder>
         {measurementChart && <ProductMeasurementSection chart={measurementChart} />}
         <ProductDetailReviews
           id="product-reviews"
@@ -1622,7 +1650,10 @@ type ProductColorSelectorProps = {
   colorThumbnails?: Product['colorThumbnails'];
   value: string;
   onValueChange: (color: string) => void;
+  apparelMobile?: boolean;
 };
+
+const apparelColorLabel = css({ '&&': { lineHeight: '1.3' } });
 /** 상품의 컬러 이미지와 갤러리 대체 이미지를 공통 선택 UI에 전달합니다. (Prepares product color images and gallery fallbacks for the shared selector.) */
 function ProductColorSelector({
   colors,
@@ -1630,6 +1661,7 @@ function ProductColorSelector({
   colorThumbnails,
   value,
   onValueChange,
+  apparelMobile = false,
 }: ProductColorSelectorProps) {
   const options = colorThumbnails?.length
     ? colorThumbnails.map((option) => ({
@@ -1642,7 +1674,16 @@ function ProductColorSelector({
         label: color,
         image: gallery[index % gallery.length],
       }));
-  return <ColorSelector options={options} value={value} onValueChange={onValueChange} />;
+  return (
+    <ColorSelector
+      options={options}
+      value={value}
+      onValueChange={onValueChange}
+      selectedLabelProps={
+        apparelMobile ? { language: 'ko', className: apparelColorLabel } : undefined
+      }
+    />
+  );
 }
 /**
  * [ 개발팀 바인딩 ]
@@ -1902,6 +1943,7 @@ function ProductSizeSelector({
   return (
     <>
       <SizeSelector
+        mobileColumns={guideKind === 'apparel' ? 4 : undefined}
         action={
           chart ? (
             <Button
@@ -2047,6 +2089,7 @@ function ProductVariantSelectors({
 }
 /** [ 개발팀 바인딩 ] 상품 상세 통합 소유자가 현재 Product.detailTitle/detailDescription을 상품별로 전달합니다. 섹션명은 고정이며 미제공 제목을 다른 상품 문구로 대체하지 않습니다. 현재는 준비된 표시 데이터만 사용하고 조회 API는 없습니다. 늦은 응답·재조회 결과의 교체와 오류/재시도는 통합 소유자가 관리하며, 이 영역은 전달된 현재 본문을 다시 측정하고 본문이 바뀌면 접힌 상태로 표시합니다. */
 type ProductInformationProps = {
+  apparel: boolean;
   id?: string;
   sections: readonly {
     title?: string;
@@ -2069,6 +2112,7 @@ const productInformationTrim = css.raw({
 const productInformationPreviewLines = 4;
 
 const productInformationStyles = {
+  apparel: css({ '--product-information-description-line-height': '24px' }),
   root: css({
     '& :is(h2, h3, p, dt, dd, button span)': { color: 'black.100', transform: 'none' },
     '& h2': { translate: '0 0.5px', _mobile: { translate: '0 -0.5px' } },
@@ -2079,11 +2123,15 @@ const productInformationStyles = {
     translate: '0 -0.5px',
     _mobile: { translate: '0 0.5px' },
   }),
+  apparelSubtitle: css({ '&&': { _mobile: { fontSize: '17px' } } }),
   description: css(productInformationTrim, {
     wordBreak: 'keep-all',
     overflowWrap: 'anywhere',
     translate: '0 -0.5px',
-    _mobile: { '&&': { lineHeight: '23px' }, translate: '0 0.5px' },
+    _mobile: {
+      '&&': { lineHeight: 'var(--product-information-description-line-height, 23px)' },
+      translate: '0 0.5px',
+    },
   }),
   clampedDescription: css({
     lineClamp: productInformationPreviewLines,
@@ -2153,15 +2201,22 @@ function formatCliftonDescription(content: string) {
 }
 
 /** 상품 설명 섹션과 규격 정보를 의미 있는 목록으로 표시합니다. (Displays product description sections and specifications as a semantic list.) */
-function ProductInformation({ id, sections, specifications }: ProductInformationProps) {
+function ProductInformation({ apparel, id, sections, specifications }: ProductInformationProps) {
   const [description, ...features] = sections;
   const [expansion, setExpansion] = useState<{ content: string; expanded: boolean } | null>(null);
   const expanded = expansion?.content === description?.content && expansion?.expanded === true;
   const [overflows, setOverflows] = useState<boolean | null>(null);
   const descriptionRoot = useRef<HTMLDivElement>(null);
   const contentId = useId();
+  const titleProps = apparel
+    ? {
+        ...productInformationTitleProps,
+        className: `${productInformationTitleProps.className} ${productInformationStyles.apparelSubtitle}`,
+      }
+    : productInformationTitleProps;
   const descriptionProps = {
     ...productInformationDescriptionProps,
+    mo: apparel ? ('b4' as const) : productInformationDescriptionProps.mo,
     className: [
       productInformationDescriptionProps.className,
       !expanded && productInformationStyles.clampedDescription,
@@ -2213,7 +2268,9 @@ function ProductInformation({ id, sections, specifications }: ProductInformation
       pt="8"
       pb="10"
       bg="var(--color-black-10)"
-      className={productInformationStyles.root}
+      className={[productInformationStyles.root, apparel && productInformationStyles.apparel]
+        .filter(Boolean)
+        .join(' ')}
       _mobile={{ px: '4', py: '8', w: 'calc(100% + 32px)', ml: '-16px' }}
       css={{
         '--product-information-label-width': '80px',
@@ -2225,7 +2282,7 @@ function ProductInformation({ id, sections, specifications }: ProductInformation
         titleAs: 'h2',
         titleProps: {
           web: 'h10B',
-          mo: 'h8B',
+          mo: apparel ? 'h7B' : 'h8B',
         },
       }}
     >
@@ -2237,7 +2294,7 @@ function ProductInformation({ id, sections, specifications }: ProductInformation
                 gap="5"
                 titleAs="h3"
                 title={description.title}
-                titleProps={productInformationTitleProps}
+                titleProps={titleProps}
                 description={descriptionContent}
                 descriptionProps={descriptionProps}
               />
@@ -2321,8 +2378,9 @@ const ProductPurchaseActionsRoot = cva({
           px: '4',
           pt: '4',
           pb: '8',
-          borderTop: '1px solid var(--color-black-20)',
+          boxShadow: 'inset 0 1px 0 var(--color-black-20)',
           bg: 'var(--color-white-000)',
+          '& > button': { minH: '44px' },
         },
       },
     },
@@ -2362,22 +2420,20 @@ function ProductPurchaseActions({
             : undefined
         }
         variant="secondary"
+        labelStyle="purchase"
         fullWidth
         size={platform === 'mobile' ? 'short' : 'tall'}
       >
-        <Typography web="b4B" mo="b5B" language="ko">
-          {restock ? '품절' : '장바구니'}
-        </Typography>
+        {restock ? '품절' : '장바구니'}
       </Button>
       <Button
         variant="primary"
+        labelStyle="purchase"
         fullWidth
         size={platform === 'mobile' ? 'short' : 'tall'}
         onClick={restock ? onRequestRestock : onOpenOptions}
       >
-        <Typography web="b4B" mo="b5B" language="ko">
-          {restock ? '입고 알림 신청하기' : '구매하기'}
-        </Typography>
+        {restock ? '입고 알림 신청하기' : '구매하기'}
       </Button>
       {wishlist}
     </Grid>
@@ -2418,7 +2474,7 @@ function ProductDetailContent({
   onWidthChange,
   onSizeChange,
   onRequestRestock,
-  apparel,
+  apparel = false,
   restock,
 }: ProductDetailContentProps) {
   const isClifton = product.styleCode === 'HOKADFG34S';
@@ -2462,6 +2518,7 @@ function ProductDetailContent({
         }
       />
       <ProductInformation
+        apparel={apparel}
         id="product-information"
         sections={[
           {
@@ -3037,6 +3094,7 @@ function ProductDetailPanel({
           {platform === 'mobile' && (
             <Box css={{ '& > section': { flexDirection: 'column-reverse', gap: '4px' } }}>
               <ProductColorSelector
+                apparelMobile={apparel}
                 colors={product.colors}
                 colorThumbnails={product.colorThumbnails}
                 gallery={gallery}

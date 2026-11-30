@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-11-27T17:33:04+09:00'
+updated: '2026-11-30T13:59:42+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -2071,6 +2071,12 @@ short 기본 높이는 웹·모바일 모두 40px, 좌우 내부 여백은 16px�
 Button의 link 기본 size는 md이며, 생략해도 tall/CTA1 래핑을 받지 않는다. 일반 버튼의 tall/short는 CTA1/CTA2를 유지한다. headerSearch/filterTrigger는 CTA 자동 래핑과 중복 라벨 크기·굵기 지정을 제거하고 HeaderSearch·MobileProductFilterTrigger에서 Typography body4를 직접 전달한다. ButtonDocs 예제와 복사 코드도 같은 조합을 사용하고 DefaultLink 스토리로 size 생략 사례를 제공한다. 회원가입 주소 검색은 size md를 명시한다.
 
 검증: 전체 타입 검사·변경 파일 ESLint/Prettier, Panda 생성, Edge headless에서 검색 PC/MO 열기·웹 14px/400·178×36px·hover/focus 색 상속, 필터 375/768px의 14px/400·32.2px 높이·모달 열기, 기본 link 웹/모바일 14px/500·CTA 래퍼 부재 및 일반 tall/short 표시를 확인했다. production build는 재실행하지 않았다. 출처는 frontmatter의 작업 트리 경로다.
+
+## 상품상세 구매 버튼과 옵션 표시 (2026-11-30)
+
+공통 Button의 primary·secondary는 라벨 표시를 선택할 수 있다. labelStyle을 생략하거나 undefined 또는 standard를 전달하면 기존 표시 규격을 따른다. purchase는 공통 Button 안에서 Pretendard Bold와 130% 줄높이를 사용한다. tall 라벨은 16px/20.8px, short 라벨은 15px/19.5px이다. 상품 상세의 장바구니·구매 액션이 이 옵션을 사용한다. 출처는 [Button.tsx](../../src/components/common/atoms/Button.tsx)와 [상품상세 시안 대조](routing.md#신발-pc의류-모바일-상품상세-시안-대조-2026-11-30)다.
+
+ProductColorSelector의 상세 모드는 선택 컬러명의 언어·클래스를 선택적으로 받는다. ProductSizeSelector는 선택적 모바일 열 수를 하위 선택기에 전달한다. 생략 또는 undefined이면 장바구니·오류 상태는 4열, 일반 상품상세는 5열이다. 모바일 의류 상세가 Pretendard 컬러명과 4열을 지정한다. [컬러 선택기](../../src/components/common/molecules/ProductOptionSelectors/ProductColorSelector.tsx) · [사이즈 선택기](../../src/components/common/molecules/ProductOptionSelectors/ProductSizeSelector.tsx).
 
 ## Button 내부 스타일 병합 (2026-10-19)
 

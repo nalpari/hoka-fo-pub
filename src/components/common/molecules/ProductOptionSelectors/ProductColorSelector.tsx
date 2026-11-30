@@ -12,7 +12,7 @@ import { usePlatform } from '@/context/platform';
 import { css } from 'styled-system/css';
 
 import { Radio } from '@/components/common/atoms/Radio';
-import { Typography } from '@/components/common/atoms/Typography';
+import { Typography, type TypographyProps } from '@/components/common/atoms/Typography';
 
 import {
   ProductOptionList,
@@ -81,6 +81,7 @@ export type ProductColorSelectorProps = {
   value: string;
   onValueChange: (color: string) => void;
   appearance?: 'detail' | 'cart';
+  selectedLabelProps?: Pick<TypographyProps, 'className' | 'language'>;
 };
 
 /** 상품 상세와 장바구니의 컬러 이름과 선택 이미지를 표시합니다. (Displays color names and selection images for product details and cart options.) */
@@ -89,6 +90,7 @@ export function ProductColorSelector({
   value,
   onValueChange,
   appearance = 'detail',
+  selectedLabelProps,
 }: ProductColorSelectorProps) {
   const platform = usePlatform();
   const groupRef = useRef<HTMLDivElement>(null);
@@ -114,7 +116,10 @@ export function ProductColorSelector({
           </>
         ) : (
           <>
-            컬러: <Typography variant="b6">{value}</Typography>
+            컬러:{' '}
+            <Typography variant="b6" {...selectedLabelProps}>
+              {value}
+            </Typography>
           </>
         )
       }
