@@ -23,6 +23,23 @@ const clampedProductDescription = css.raw({
   '&&': { overflow: 'clip', overflowClipMargin: '3px' },
 });
 
+const sizeGuideTable = css.raw({
+  borderCollapse: 'collapse',
+  tableLayout: 'fixed',
+  w: '100%',
+  textAlign: 'center',
+  fontFamily: 'ko',
+  fontSize: 'body.14',
+  lineHeight: 'body',
+  letterSpacing: 'korean',
+  '& th, & td': { border: '1px solid #E9EAEB', h: '52px', px: '4px', fontWeight: '400' },
+  '& thead th': { bg: '#F5F5F7', fontWeight: '600' },
+  '& tbody tr:nth-child(even)': { bg: '#F5F5F7' },
+  _mobile: { fontSize: 'body.12', '& th, & td': { h: '46px', px: '2px' } },
+});
+
+const socksTableBorder = '1px solid #E9EAEB';
+
 export const pdpStyles = {
   layout: {
     page: css({ w: '100%', pt: '14', pb: '24', _mobile: { pt: 0 } }),
@@ -299,22 +316,29 @@ export const pdpStyles = {
 
   sizeGuide: {
     compactPopup: css({ '--modal-size-guide-width': '640px' }),
-    socksPopup: css({ _mobile: { '&::before': { display: 'none' } } }),
-    socksHeader: css.raw({ _mobile: { pt: '32px' } }),
+    socksHeader: css.raw({
+      minH: '69px',
+      '& > h2': { alignSelf: 'start' },
+      _mobile: { minH: 'auto', pt: '24px' },
+    }),
     socksContent: css({ '&&': { pt: '32px', _mobile: { pt: '24px' } } }),
-    table: css({
-      borderCollapse: 'collapse',
-      tableLayout: 'fixed',
-      w: '100%',
-      textAlign: 'center',
-      fontFamily: 'ko',
-      fontSize: 'body.14',
-      lineHeight: 'body',
-      letterSpacing: 'korean',
-      '& th, & td': { border: '1px solid #E9EAEB', h: '52px', px: '4px', fontWeight: '400' },
-      '& thead th': { bg: '#F5F5F7', fontWeight: '600' },
-      '& tbody tr:nth-child(even)': { bg: '#F5F5F7' },
-      _mobile: { fontSize: 'body.12', '& th, & td': { h: '46px', px: '2px' } },
+    socksTitle: css({
+      '&&': { lineHeight: 'koreanHeading', transform: 'none' },
+      _mobile: { minH: '22px' },
+    }),
+    table: css(sizeGuideTable),
+    socksTable: css(sizeGuideTable, {
+      // Keep single grid lines inside each row so the table fits the design frame exactly.
+      borderCollapse: 'separate',
+      borderSpacing: '0',
+      fontSize: 'body.13',
+      '& th, & td': { border: '0', borderTop: socksTableBorder, borderRight: socksTableBorder },
+      '& tr > :first-child': { borderLeft: socksTableBorder },
+      '& tbody tr:last-child > *': { borderBottom: socksTableBorder },
+      '& thead th': { bg: '#F7F7F9', fontWeight: '500' },
+      '& tbody tr:nth-child(even)': { bg: '#F7F7F9' },
+      '& tbody tr:last-child': { bg: 'white.0' },
+      _mobile: { fontSize: 'body.13' },
     }),
     apparelTable: css({
       '& th, & td': { fontSize: 'body.12' },

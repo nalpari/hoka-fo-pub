@@ -1596,7 +1596,14 @@ function ProductSizeGuideChart({
     <Stack minW="0" gap="40px" _mobile={{ gap: '40px' }}>
       <Stack gap="4">
         <HStack justify="space-between">
-          <Typography id={headingId} as="h3" variant="b4B">
+          <Typography
+            id={headingId}
+            as="h3"
+            variant={socks ? undefined : 'b4B'}
+            web={socks ? 'b2B' : undefined}
+            mo={socks ? 'b3B' : undefined}
+            className={socks ? pdpStyles.sizeGuide.socksTitle : undefined}
+          >
             {title}
           </Typography>
           {!socks && (
@@ -1612,7 +1619,10 @@ function ProductSizeGuideChart({
         <Box role="region" aria-labelledby={headingId} tabIndex={0}>
           <table
             aria-label={socks ? title : `${title} 치수표 (${unit})`}
-            className={[pdpStyles.sizeGuide.table, apparel && pdpStyles.sizeGuide.apparelTable]
+            className={[
+              socks ? pdpStyles.sizeGuide.socksTable : pdpStyles.sizeGuide.table,
+              apparel && pdpStyles.sizeGuide.apparelTable,
+            ]
               .filter(Boolean)
               .join(' ')}
           >
@@ -1776,13 +1786,7 @@ function ProductSizeSelector({
         <ModalDialog
           title="사이즈 가이드"
           variant="sizeGuide"
-          popupClassName={
-            guideKind === 'socks'
-              ? pdpStyles.sizeGuide.socksPopup
-              : guideKind === 'footwear'
-                ? pdpStyles.sizeGuide.compactPopup
-                : undefined
-          }
+          popupClassName={guideKind === 'footwear' ? pdpStyles.sizeGuide.compactPopup : undefined}
           headerProps={guideKind === 'socks' ? { css: pdpStyles.sizeGuide.socksHeader } : undefined}
           contentClassName={guideKind === 'socks' ? pdpStyles.sizeGuide.socksContent : undefined}
           closeLabel="사이즈 가이드 닫기"
