@@ -262,7 +262,8 @@ export const modalProductSelectionContentRecipe = sva({
         },
         sectionHeading: {
           pb: '20px',
-          _mobile: { pb: '16px', '&&&': { fontSize: 'body.16' } },
+          _mobile: { pb: '16px' },
+          '&&&': { fontSize: 'body.20', _mobile: { fontSize: 'body.16' } },
         },
         product: {
           gap: '0',
@@ -270,7 +271,7 @@ export const modalProductSelectionContentRecipe = sva({
           pt: '0',
           pb: '16px',
           borderTop: '1px solid var(--color-black-20)',
-          _mobile: { '&:first-of-type': { borderTopColor: 'black.100' } },
+          '&:first-of-type': { borderTopColor: 'black.100' },
           '&:not(:last-child)': { borderBottom: '0' },
         },
         summary: { mt: '24px' },
