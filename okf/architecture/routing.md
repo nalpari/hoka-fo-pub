@@ -4,12 +4,13 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-11-30T18:22:33+09:00'
+updated: '2026-11-30T18:30:14+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/checkout/_components/CheckoutComplete.tsx
   - src/app/cart/_components/CartContent.tsx
   - src/app/cart/_components/CartEmptyContent.tsx
   - src/app/checkout/_components/CheckoutLayout.tsx
@@ -3348,3 +3349,9 @@ Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 주문 상세 날짜
 주문 결제의 배송지 별칭은 PC 20px Medium과 모바일 16px Medium으로 표시한다. 보유 쿠폰 조회 하단은 취소, 변경하기 순서로 표시한다. [쿠폰 행과 할인 요약](ui.md#보유-쿠폰-조회-구분선과-할인-라벨-2026-11-30). 출처는 주문 결제 브라우저 코멘트와 결제 화면 작업 트리다.
 
 Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 결제 배송지 별칭을 확인했다.
+
+## 주문완료 안내와 추천 상품 (2026-11-30)
+
+`/checkout/preview-complete`의 감사 문구는 PC 20px·모바일 18px Regular로 표시한다. 주문완료, 장바구니, 빈 장바구니는 `OrderRecommendations`에 플랫폼별 준비 목록을 전달한다. 주문완료는 PC 5장과 모바일 150px 카드의 배치를 사용한다. 출처는 사용자 첨부 시안, 브라우저 코멘트와 `CheckoutComplete.tsx` 및 장바구니 작업 트리다. [추천 카드와 캐러셀](ui.md#주문-추천-상품의-공통-표시-2026-11-30).
+
+Codex가 PC 1548px·모바일 390px에서 주문완료 감사 문구의 크기·굵기, 추천 세 화면 및 상품 목록의 본문 간격 일치와 가로 넘침 없음을 확인했다.

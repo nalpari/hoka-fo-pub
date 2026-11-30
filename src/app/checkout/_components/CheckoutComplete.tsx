@@ -12,6 +12,8 @@ import { OrderRecommendations } from '@/components/common/organisms/OrderRecomme
 
 import { mobileOrderRecommendations, orderRecommendations } from '@/mocks/orderRecommendations';
 
+const thankYouTitle = css({ lineHeight: '1.2' });
+
 /** 주문 접수 완료 안내와 추천 상품을 표시합니다. (Displays order completion and recommended products.) */
 export function CheckoutComplete() {
   const recommendations =
@@ -29,7 +31,7 @@ export function CheckoutComplete() {
         textAlign="center"
       >
         <Stack alignItems="center" gap="4">
-          <Typography as="p" web="h8B" mo="h7B">
+          <Typography as="p" web="b2" mo="b3" className={thankYouTitle}>
             구매해 주셔서 감사합니다.
           </Typography>
           <Typography as="p" web="b4" mo="b6">

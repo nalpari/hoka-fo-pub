@@ -4,12 +4,13 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-11-30T18:22:33+09:00'
+updated: '2026-11-30T18:30:14+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/app/cart/_components/CartContent.tsx
   - src/components/common/molecules/AmountRow.tsx
   - src/components/common/atoms/Checkbox.tsx
   - public/images/icon/hoka-checkbox-disabled.svg
@@ -6647,3 +6648,9 @@ Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 주문 취소 신청
 보유 쿠폰 조회에서 장바구니 쿠폰 행은 상단선 없이 하단 검정 1px 선을 표시한다. 금액 요약의 상품할인·장바구니 라벨은 PC·모바일 #4D4D4D이고 모바일 크기는 12px이다. 색상은 CheckoutCouponDialog의 두 행의 라벨에 적용한다. 출처는 [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)의 검수 보드와 주문 결제 브라우저 코멘트다.
 
 Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 쿠폰 행 하단선과 할인 라벨 색상을 확인했다.
+
+## 주문 추천 상품의 공통 표시 (2026-11-30)
+
+`OrderRecommendations`는 장바구니, 빈 장바구니, 주문완료에서 받은 추천 표시 데이터를 `ProductCard`에 연결한다. 세 레이아웃은 `bodyPresentation="plp"`를 사용해 성별·상품명·가격 사이 간격을 PC 12px·12px, 모바일 2px·4px로 표시한다. 장바구니는 `CarouselSection`으로 배치하고, 주문완료는 기존 영역 폭과 제목 간격에 공통 `CarouselViewport` 및 `CarouselControls`를 배치한다. 생략 또는 `undefined`로 선택하는 소형 목록은 기존 표시를 따른다. 추천 조회와 로딩·오류·재시도·갱신은 각 호출 화면의 연결 소유자가 담당한다. 출처는 `OrderRecommendations.tsx` 작업 트리와 사용자 브라우저 코멘트다.
+
+Codex가 PC 1548px에서 주문완료 캐러셀의 시작·끝 버튼 비활성화 및 왕복 탐색을 확인했다. 모바일 390px에서는 버튼이 숨겨진 상태에서 가로 드래그로 레일이 움직이는 것을 확인했다. 주문완료 레일에는 네이티브 스크롤바를 표시하지 않는다.

@@ -2,12 +2,11 @@
 
 import { usePlatform } from '@/context/platform';
 
-import { css } from 'styled-system/css';
 import { Box, Grid, Stack } from 'styled-system/jsx';
 
-import { CarouselSection } from '@/components/common/molecules/CarouselSection';
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
-import { ProductCard } from '@/components/common/molecules/ProductCard/ProductCard';
+
+import { OrderRecommendations } from '@/components/common/organisms/OrderRecommendations';
 
 import { cartPreviewRows } from '@/app/cart/cart-preview';
 import { mobileOrderRecommendations, orderRecommendations } from '@/mocks/orderRecommendations';
@@ -37,39 +36,7 @@ export function CartContent() {
         <CartOrderActions />
       </Grid>
       {/* [ 개발팀 바인딩 ] 추천 상품은 준비된 fixture이며 실제 조회와 로딩·오류 처리는 장바구니 연결 소유자가 담당합니다. */}
-      <CarouselSection
-        title="추천 상품"
-        titleVariant="h4"
-        mobileTitleVariant="h8"
-        platform={platform}
-        itemCount={recommendations.length}
-        desktopCenteredItemCount={5}
-        desktopItemGutter={8}
-        mobileItemGutter={5}
-        slideClassName={css({ w: '161px!', '& > *': { w: '100%' } })}
-        className={css({
-          '--layout-web-content-inline-space': '144px',
-          '--layout-web-content-max-width': '1776px',
-          '--layout-mobile-content-inline-space': '32px',
-        })}
-        spacing="tight"
-      >
-        {recommendations.map((item) => (
-          <ProductCard
-            bodyPresentation="plp"
-            key={item.id}
-            href={item.href}
-            product={{
-              id: item.id,
-              name: item.name,
-              gender: item.gender,
-              price: item.price,
-              primaryImage: item.imageSrc,
-            }}
-            variant="showcase"
-          />
-        ))}
-      </CarouselSection>
+      <OrderRecommendations items={recommendations} layout="cart" title="추천 상품" />
     </Box>
   );
 }
