@@ -199,6 +199,7 @@ function ProductPrice({
           </Typography>
         ) : null}
         <Typography
+          data-product-regular-price={variant === 'listing' && !hasDiscount ? '' : undefined}
           language="en"
           variant={detailPrice ? 'b3M' : variant === 'history' ? 'b6' : 'b4'}
           mo={detailPrice ? 'b4M' : 'b6'}

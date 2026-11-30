@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-11-30T13:59:42+09:00'
+updated: '2026-11-30T15:06:08+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1076,6 +1076,14 @@ Chromium PC 1440px·모바일 390px에서 신청내역 기본 화면과 작성�
 공통 ModalDialog의 `address` 변형이 주문서 배송지 팝업의 640px 폭, 제목·본문 여백, 상단 2px 구분선과 180×48px footer 버튼을 소유한다. CheckoutShipping은 제목·표시 데이터·전환만 소유한다. 목록은 embedded AddressList와 주문서 전용 네 행 fixture를 사용하며 마이페이지 목록은 유지한다.
 
 대상 ESLint와 Prettier를 확인했다. 전체 typecheck는 기존 `.next/types/validator.ts`의 삭제된 checkout preview 경로7개 참조로 실패했다. production build는 실행하지 않았다. 출처: 위 Dropdown 작업 트리와 설치된 `@base-ui/react/select/root/SelectRoot` 구현. 기록: codex/gpt-6, 2026-11-13T00:47:01Z. 기존 provenance와 draft 상태를 유지한다.
+
+## PLP 결과 수와 상품 카드 타이포그래피 (2026-11-30)
+
+상품 목록 결과 수는 PC·모바일 모두 14px/400/18.2px이다. PLP 카드의 성별, 상품명과 일반 판매가 숫자는 PC 16px/500/20.8px, 모바일 13px/500/18.2px이다. 시안의 카드 영문과 숫자에 지정된 Medium은 프로젝트의 500을 사용한다.
+
+`ProductListingPage`가 PLP 그리드에 스타일을 적용한다. `ProductCard`는 할인 항목이 없는 목록형 카드의 판매가 숫자 요소에 `data-product-regular-price`를 제공한다. 검색 결과와 할인 금액은 기존 타이포그래피를 사용한다. 썸네일 비율, 상품 표시 데이터와 필터 구조는 기존 계약을 따른다.
+
+Codex가 2026-11-30 KST에 PC 1920px와 모바일 375px 남성 트레일 러닝 목록에서 위 계산값, 상품 2개와 썸네일 실측을 확인했다. 같은 폭의 검색 상품명과 PLP 할인가 카드 취소선 가격의 기존 스타일도 확인했다. 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 PC·모바일 남성 트레일 러닝 기본 프레임과 `src/components/catalog/ProductListingPage.tsx`, `src/components/common/molecules/ProductCard/ProductCard.tsx` 작업 트리다.
 
 ## 상품 목록 이미지 비율 복원 (2026-11-10)
 

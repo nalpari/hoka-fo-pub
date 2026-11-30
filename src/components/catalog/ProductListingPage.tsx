@@ -852,7 +852,21 @@ function CatalogResults({ children }: { children: ReactNode }) {
   );
 }
 const catalogProductCardOptions: readonly ProductCardOption[] = ['promotion', 'like', 'colors'];
+
+const productListingTypography = {
+  resultCount: css({ '&&': { lineHeight: '18.2px' } }),
+  cards: css({
+    '&& .card :is([data-product-gender], [data-product-name], [data-product-regular-price])': {
+      fontSize: 'body.16',
+      fontWeight: 'medium',
+      lineHeight: '20.8px',
+      _mobile: { fontSize: 'body.13', lineHeight: '18.2px' },
+    },
+  }),
+};
+
 type ProductListingResultsProps = {
+  isSearchPage: boolean;
   pending?: boolean;
   error?: string;
   hasMore: boolean;
@@ -862,6 +876,7 @@ type ProductListingResultsProps = {
   onReset: () => void;
 };
 function ProductListingResults({
+  isSearchPage,
   pending,
   error,
   hasMore,
@@ -888,6 +903,7 @@ function ProductListingResults({
       {shown.length ? (
         <>
           <Grid
+            className={isSearchPage ? undefined : productListingTypography.cards}
             gridTemplateColumns="repeat(3, minmax(0, 1fr))"
             columnGap="4"
             rowGap="12"
@@ -1001,6 +1017,7 @@ function ProductListingContent({
           </Box>
         )}
         <ProductListingResults
+          isSearchPage={isSearchPage}
           hasMore={hasMore ?? shown.length < result.length}
           pending={pending}
           error={error}
@@ -1061,7 +1078,7 @@ function ProductListTitle({ resultCount, title }: ProductListTitleProps) {
       >
         {title}
       </Typography>
-      <Typography variant="b6" language="en">
+      <Typography variant="b6" language="en" className={productListingTypography.resultCount}>
         ({resultCount})
       </Typography>
     </HStack>
