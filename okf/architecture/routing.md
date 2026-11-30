@@ -4,12 +4,13 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-11-30T18:30:14+09:00'
+updated: '2026-11-30T18:47:53+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/support/store/page.tsx
   - src/app/checkout/_components/CheckoutComplete.tsx
   - src/app/cart/_components/CartContent.tsx
   - src/app/cart/_components/CartEmptyContent.tsx
@@ -2299,6 +2300,12 @@ CheckoutDiscountSummary의 마일리지 안내 두 문구 삭제를 검토했다
 
 /support/store의 PC·모바일 제목과 breadcrumb를 `매장 찾기`로 통일해 기존 고객센터 내비게이션과 일치시켰다. 제목 분기에만 쓰던 usePlatform 호출을 제거했으며 경로·목록·반응형 스타일은 유지한다. 작업 트리 출처: src/app/support/store/page.tsx. 기록: codex/gpt-6, 2026-11-17T07:58:26.211800+00:00.
 
+## 매장 찾기 모바일 첫 항목 간격 (2026-11-30)
+
+`/support/store`에서 페이지 제목과 첫 매장명 사이는 PC 40px, 모바일 32px이다. 모바일은 목록의 첫 항목 상단 패딩 32px을 사용하고 목록 외부 마진은 0으로 적용한다. 출처는 사용자 브라우저 코멘트와 `src/app/support/store/page.tsx` 작업 트리다.
+
+Codex가 Chromium PC 1548px·모바일 981px 및 390px에서 제목 하단과 첫 매장명 상단의 좌표 차이를 확인했다.
+
 ## 매장 목록 Panda 스타일 이름 정리 (2026-11-17)
 
 `src/app/support/store/_components/StoreContent.tsx`의 정적 레이아웃 스타일을 같은 파일 상단 `styles`의 storeList·storeItem·storeDetails·contactDetails·contactRow로 모았다. Stack·HStack·ContentSection과 기존 의미 태그를 유지하며 패턴/기본 gap과의 병합 순서를 보존하도록 css.raw 객체를 css prop에 전달한다. body·phoneLink는 기존 className을 유지한다. 라우트·표시 데이터·전화 링크·영업시간 조건은 변경하지 않았다.
@@ -3355,3 +3362,13 @@ Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 결제 배송지 별
 `/checkout/preview-complete`의 감사 문구는 PC 20px·모바일 18px Regular로 표시한다. 주문완료, 장바구니, 빈 장바구니는 `OrderRecommendations`에 플랫폼별 준비 목록을 전달한다. 주문완료는 PC 5장과 모바일 150px 카드의 배치를 사용한다. 출처는 사용자 첨부 시안, 브라우저 코멘트와 `CheckoutComplete.tsx` 및 장바구니 작업 트리다. [추천 카드와 캐러셀](ui.md#주문-추천-상품의-공통-표시-2026-11-30).
 
 Codex가 PC 1548px·모바일 390px에서 주문완료 감사 문구의 크기·굵기, 추천 세 화면 및 상품 목록의 본문 간격 일치와 가로 넘침 없음을 확인했다.
+
+## 상품 반품 절차 제목 (2026-11-30)
+
+`/support/after-sales?tab=product-returns`의 상품 반품 절차 제목은 PC 20px Bold(700), 모바일 16px Semibold(600)로 표시한다. 출처는 PC·모바일 브라우저 코멘트와 `AfterSalesContent.tsx` 작업 트리다.
+
+Codex가 PC 1548px·모바일 981px 및 390px에서 제목의 크기·굵기와 반품 안내 탭 선택 700·미선택 400을 확인했다.
+
+## 1:1 문의 주문 상품 조회의 상품명 (2026-11-30)
+
+`/support/inquiries/new`에서 여는 주문 상품 조회와 직접 미리보기 `/support/inquiries/new/order-products`는 같은 `InquiryOrderLookup`을 사용한다. PC 상품명은 EN B4M 16px Medium으로 표시한다. [PC·모바일 규격과 검증](ui.md#문의-주문-조회와-드롭다운-오류-표시-2026-11-30).

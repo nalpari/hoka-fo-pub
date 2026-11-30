@@ -210,6 +210,7 @@ export function InquiryOrderLookup({
                                   <div className={classes.productText}>
                                     <Typography
                                       variant="b6"
+                                      web="b4M"
                                       language="en"
                                       className={classes.productName}
                                     >

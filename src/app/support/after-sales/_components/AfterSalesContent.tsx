@@ -381,7 +381,7 @@ function ProductReturnsPanel() {
         <ContentHeader
           titleAs="h3"
           title={<>상품 반품 절차</>}
-          titleProps={{ web: 'h10', mo: 'h8' }}
+          titleProps={{ web: 'b2B', mo: 'b4S' }}
         />
         <Stack as="ol" gap="2" m="0" p="0" listStyleType="none">
           {returnSteps.map((step, index) => (

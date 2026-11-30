@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-11-30T18:30:14+09:00'
+updated: '2026-11-30T18:43:24+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -6643,6 +6643,8 @@ Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 주문 취소 신청
 
 1:1 문의 주문 상품 조회의 목록 시작선은 검정 1px이다. 공통 Dropdown의 오류 안내 문구는 Panda 오류 색상 토큰으로 표시한다. 출처는 모달 레시피와 Dropdown 작업 트리다. [고객센터 UI 검수](support-design.md#고객센터-ui-검수-2026-11-30).
 
+PC 주문 상품명은 Typography의 EN B4M으로 16px/500·행간 24px·검정을 적용하고, 가운데 정렬된 flex 행으로 표시한다. 모바일 이름은 기존 20px/700·행간 24px이다. Codex가 PC 1548px·모바일 390px에서 계산 스타일을 확인했고 PC 한글 글리프는 Pretendard Medium으로 표시됐다. 출처는 사용자 브라우저 코멘트와 InquiryOrderLookup 및 모달 레시피 작업 트리다.
+
 ## 보유 쿠폰 조회 구분선과 할인 라벨 (2026-11-30)
 
 보유 쿠폰 조회에서 장바구니 쿠폰 행은 상단선 없이 하단 검정 1px 선을 표시한다. 금액 요약의 상품할인·장바구니 라벨은 PC·모바일 #4D4D4D이고 모바일 크기는 12px이다. 색상은 CheckoutCouponDialog의 두 행의 라벨에 적용한다. 출처는 [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)의 검수 보드와 주문 결제 브라우저 코멘트다.
@@ -6654,3 +6656,9 @@ Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 쿠폰 행 하단선
 `OrderRecommendations`는 장바구니, 빈 장바구니, 주문완료에서 받은 추천 표시 데이터를 `ProductCard`에 연결한다. 세 레이아웃은 `bodyPresentation="plp"`를 사용해 성별·상품명·가격 사이 간격을 PC 12px·12px, 모바일 2px·4px로 표시한다. 장바구니는 `CarouselSection`으로 배치하고, 주문완료는 기존 영역 폭과 제목 간격에 공통 `CarouselViewport` 및 `CarouselControls`를 배치한다. 생략 또는 `undefined`로 선택하는 소형 목록은 기존 표시를 따른다. 추천 조회와 로딩·오류·재시도·갱신은 각 호출 화면의 연결 소유자가 담당한다. 출처는 `OrderRecommendations.tsx` 작업 트리와 사용자 브라우저 코멘트다.
 
 Codex가 PC 1548px에서 주문완료 캐러셀의 시작·끝 버튼 비활성화 및 왕복 탐색을 확인했다. 모바일 390px에서는 버튼이 숨겨진 상태에서 가로 드래그로 레일이 움직이는 것을 확인했다. 주문완료 레일에는 네이티브 스크롤바를 표시하지 않는다.
+
+## 사이즈 차트 헤더 경계선 (2026-11-30)
+
+공통 `DataTable`의 `striped`에서는 행이 있는 `tbody`가 바로 뒤에 올 때 마지막 헤더 행의 아래쪽 테두리를 제거한다. 머리글과 본문 경계는 첫 행의 위쪽 1px 테두리로 그린다. 출처는 사이즈 가이드 브라우저 코멘트와 `DataTable.tsx` 작업 트리다.
+
+Codex가 Chromium PC 1548px·모바일 390px, DPR 1에서 실제 경계가 2픽셀에서 1픽셀로 줄어든 것을 확인했다. 모바일 DPR 2에서는 4픽셀에서 2픽셀로 줄었고, PC DPR 1.25에서는 본문 테두리만 남긴 비교 캡처와 경계 픽셀이 일치했다.

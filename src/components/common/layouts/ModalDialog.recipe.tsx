@@ -741,10 +741,8 @@ export const modalOrderLookupContentRecipe = sva({
     },
     productName: {
       '&&': {
-        fontSize: 'heading.22',
-        fontWeight: '700',
-        lineHeight: 'koreanHeading!',
-        _mobile: { fontSize: 'heading.20' },
+        _web: { display: 'flex', alignItems: 'center', color: 'black.100' },
+        _mobile: { fontSize: 'heading.20', fontWeight: '700', lineHeight: 'koreanHeading!' },
       },
     },
     productOptions: {
