@@ -350,13 +350,11 @@ const connections: Record<number, ScreenConnection> = {
     ],
   },
   '195': {
-    previewRoutes: rewardsPreviews
-      .filter(({ state }) => state !== 'downgrade-risk')
-      .map(({ label, state }) => ({
-        label,
-        href: `/mypage/rewards/preview/${state}`,
-        group: '회원등급 산정 케이스',
-      })),
+    previewRoutes: rewardsPreviews.map(({ label, state }) => ({
+      label,
+      href: `/mypage/rewards/preview/${state}`,
+      group: '회원등급 산정 케이스',
+    })),
     route: '/mypage/rewards',
     sourceFiles: [
       'src/app/mypage/rewards/page.tsx',

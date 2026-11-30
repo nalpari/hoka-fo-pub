@@ -141,6 +141,7 @@ const styles = {
   accountTooltip: css({
     textAlign: 'center',
     overflowWrap: 'anywhere',
+    whiteSpace: 'pre-line',
   }),
   commonBenefitHeading: css({
     _web: { pb: '16px', borderBottom: '2px solid black' },
@@ -490,7 +491,7 @@ function RewardProgress({
           borderRadius="full"
           position="relative"
           role="progressbar"
-          aria-label={label || notice || '등급 산정 구매금액'}
+          aria-label={label.replace(/\n/g, ' ') || notice || '등급 산정 구매금액'}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={percent}
