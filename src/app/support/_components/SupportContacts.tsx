@@ -44,7 +44,7 @@ function SupportContactCard({
   const mobile = usePlatform() === 'mobile';
 
   const phoneText = (
-    <Typography as="span" variant="b2" language="en">
+    <Typography as="span" variant="b2M" language="en">
       {phone}
     </Typography>
   );

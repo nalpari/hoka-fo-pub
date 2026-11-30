@@ -144,8 +144,8 @@ type FaqQuestionProps = {
 };
 function FaqQuestion({ question }: FaqQuestionProps) {
   return (
-    <HStack gap="2" minW="0" alignItems="baseline">
-      <Typography as="span" variant="b2B" className={styles.questionMarker}>
+    <HStack gap="2" minW="0" alignItems="flex-start">
+      <Typography as="span" variant="b2B" language="en" className={styles.questionMarker}>
         Q
       </Typography>
       <Typography as="span" variant="b3M">

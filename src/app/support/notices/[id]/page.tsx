@@ -69,7 +69,6 @@ export default function Page() {
       </Box>
       <Stack
         gap="4"
-        px="2"
         py="6"
         borderBottomWidth="1px"
         borderBottomStyle="solid"
