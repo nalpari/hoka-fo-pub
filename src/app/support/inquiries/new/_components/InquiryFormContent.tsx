@@ -249,7 +249,8 @@ export function InquiryCustomerInfo() {
         slotStyles={{
           root: css.raw({
             gridTemplateColumns: 'max-content minmax(0, 1fr)',
-            gap: '12px 22px',
+            rowGap: '12px',
+            columnGap: '88px',
             _mobile: { gridTemplateColumns: '82px minmax(0, 1fr)', columnGap: '2' },
           }),
         }}
@@ -435,7 +436,7 @@ export function InquiryOrderProducts({
         pb={{ base: '24px', _mobile: '20px' }}
       >
         <HStack justifyContent="space-between" mb="4" _mobile={{ alignItems: 'flex-start' }}>
-          <Typography web="h10" mo="h8">
+          <Typography web="b2B" mo="b4B">
             {selection.order.date}
           </Typography>
           <Button
@@ -449,7 +450,7 @@ export function InquiryOrderProducts({
         </HStack>
         <Stack gap="4">
           <Stack gap="2">
-            <Typography web="h10" mo="b6">
+            <Typography web="b4B" mo="b6M">
               주문번호
             </Typography>
             <HStack gap="2" flexWrap="wrap">
@@ -462,7 +463,7 @@ export function InquiryOrderProducts({
             </HStack>
           </Stack>
           <Stack gap="2">
-            <Typography web="h10" mo="b6">
+            <Typography web="b4B" mo="b6M">
               상품코드
             </Typography>
             <Stack gap="1">

@@ -203,7 +203,7 @@ function RewardBenefits({
         headerProps={{
           titleAs: 'h2',
           titleProps: {
-            web: account ? 'h8' : 'h8B',
+            web: 'h8',
             mo: 'h8',
             className: tierHeading({ account }),
           },

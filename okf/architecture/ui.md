@@ -6631,3 +6631,7 @@ OrderProductSummary의 inquiry variant는 PC·모바일 모두 이미지 64px, �
 주문 취소 신청의 상품 선택과 배송조회 팝업의 기본정보·상품추적 제목은 PC·모바일 16px/600을 사용한다. 상품 선택은 모달 레시피의 claim 스타일이며 보유 쿠폰 조회의 제목 스타일은 coupon에서 관리한다. 출처는 [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)의 검수 보드와 모달 레시피 작업 트리다.
 
 Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 주문 취소 신청·배송조회 제목을 확인했다.
+
+## 문의 주문 조회와 드롭다운 오류 표시 (2026-11-30)
+
+1:1 문의 주문 상품 조회의 목록 시작선은 검정 1px이다. 공통 Dropdown의 오류 안내 문구는 Panda 오류 색상 토큰으로 표시한다. 출처는 모달 레시피와 Dropdown 작업 트리다. [고객센터 UI 검수](support-design.md#고객센터-ui-검수-2026-11-30).

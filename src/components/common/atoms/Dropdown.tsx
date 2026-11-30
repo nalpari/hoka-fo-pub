@@ -133,6 +133,7 @@ const styles = {
   detailedSheetSelectedItem: css({ '&:not([data-disabled])': { bg: 'black.10' } }),
   detail: css({ flexShrink: 0, whiteSpace: 'nowrap' }),
   indicator: css({ display: 'block', flexShrink: 0 }),
+  error: css({ m: '0', color: 'error' }),
 };
 
 export type DropdownOption = {
@@ -619,14 +620,7 @@ export function Dropdown({
       </BaseSelect.Root>
       {platform === 'mobile' ? mobileSheet : null}
       {error ? (
-        <Typography
-          as="p"
-          variant="b8"
-          tone="error"
-          id={`${id}-error`}
-          role="alert"
-          className={css({ m: '0' })}
-        >
+        <Typography as="p" variant="b8" id={`${id}-error`} role="alert" className={styles.error}>
           {error}
         </Typography>
       ) : null}

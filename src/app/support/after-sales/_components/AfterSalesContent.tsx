@@ -90,7 +90,7 @@ function ShippingReturnsGuidePanel({
   return (
     <ContentSection
       title={title}
-      headerProps={{ titleAs: 'h3', titleProps: { web: 'h10', mo: 'h8' } }}
+      headerProps={{ titleAs: 'h3', titleProps: { web: 'b2B', mo: 'b4S' } }}
       gap={compact ? '3' : { base: '6', _mobile: '4' }}
       px="0"
       pt="0"
@@ -367,7 +367,7 @@ function ProductReturnsPanel() {
       <ContentSection
         title="호카 반품 안내"
         gap={{ base: '4', _mobile: '3' }}
-        headerProps={{ titleAs: 'h3', titleProps: { web: 'h10', mo: 'h8' } }}
+        headerProps={{ titleAs: 'h3', titleProps: { web: 'b2B', mo: 'b4S' } }}
       >
         <ShippingReturnsNumberedList
           compact

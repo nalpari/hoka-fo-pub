@@ -670,7 +670,7 @@ export const modalOrderLookupContentRecipe = sva({
       },
     },
     orders: {
-      borderTop: '1px solid var(--color-black-20)',
+      borderTop: '1px solid var(--color-black-100)',
     },
     order: { borderBottom: '1px solid var(--color-black-20)' },
     orderHeader: {

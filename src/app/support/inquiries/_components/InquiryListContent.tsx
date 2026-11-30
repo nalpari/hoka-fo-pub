@@ -44,7 +44,7 @@ function InquiryQuestion({ item, open }: { item: InquiryListItemProps['item']; o
       }}
     >
       <Box as="span" gridArea="marker">
-        <Typography web="h10" mo="h8" language="en" className={inquiryMarker} tone="primary">
+        <Typography variant="b2B" language="en" className={inquiryMarker} tone="primary">
           Q
         </Typography>
       </Box>
@@ -73,7 +73,7 @@ function InquiryQuestion({ item, open }: { item: InquiryListItemProps['item']; o
         )}
       </HStack>
       <Box as="span" gridArea="title" minW="0" overflowWrap="anywhere">
-        <Typography web="b3M" mo="b4M" tone="primary">
+        <Typography variant="b3M" tone="primary">
           {item.title}
         </Typography>
       </Box>
@@ -102,10 +102,10 @@ function InquiryAnswer({ content, date }: { content?: ReactNode; date?: string }
       alignItems="start"
       gridTemplateColumns={{ base: 'auto minmax(0, 1fr) auto', _mobile: 'auto minmax(0, 1fr)' }}
     >
-      <Typography web="h10" mo="h8" language="en" className={inquiryMarker} tone="subtle">
+      <Typography variant="b2B" language="en" className={inquiryMarker} tone="subtle">
         A
       </Typography>
-      <Typography as="p" variant="b4" mo="b6" tone="subtle">
+      <Typography as="p" variant="b4" tone="subtle">
         {content ?? '문의 내용 노출 영역 문의 내용 노출 영역 문의 내용 노출 영역'}
       </Typography>
       {date && (
@@ -380,7 +380,7 @@ export function InquiryListItem({
         aria-label={item.answered ? '문의 답변' : undefined}
         hidden={item.answered && !answerOpen}
       >
-        <Typography as="p" variant="b4" mo="b6" tone="primary" className={css({ mt: '16px' })}>
+        <Typography as="p" variant="b4" tone="primary" className={css({ mt: '16px' })}>
           {item.body ?? '문의 내용 노출 영역 문의 내용 노출 영역 문의 내용 노출 영역'}
         </Typography>
         {(attachments.length > 0 || item.order) && (

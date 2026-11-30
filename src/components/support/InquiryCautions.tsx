@@ -27,9 +27,40 @@ const trigger = css({
 
 const panel = css({ pt: '3' });
 
-/** 문의 화면에서 확인할 유의사항을 펼쳐 보여줍니다. (Shows expandable cautions for the inquiry page.) */
+/** 문의 유형에 맞는 유의사항을 표시합니다. (Displays cautions for the current inquiry type.) */
 export function InquiryCautions({ productInquiry = false }: { productInquiry?: boolean }) {
   const items = productInquiry ? productCautions : cautions;
+  const content = (
+    <Stack as="ul" gap="0" listStyleType="none">
+      {items.map((item) => (
+        <HStack as="li" key={item} alignItems="flex-start" gap="1">
+          <Typography as="span" variant="b8" tone="tertiary" aria-hidden="true">
+            -
+          </Typography>
+          <Typography variant="b8" tone="tertiary">
+            {item}
+          </Typography>
+        </HStack>
+      ))}
+    </Stack>
+  );
+
+  if (!productInquiry) {
+    return (
+      <Stack
+        as="section"
+        aria-label="유의사항"
+        borderTop="1px solid token(colors.black.20)"
+        pt="5"
+        gap="3"
+      >
+        <Typography as="h2" variant="b6M">
+          유의사항
+        </Typography>
+        {content}
+      </Stack>
+    );
+  }
 
   return (
     <Box borderTop="1px solid token(colors.black.20)" pt="5">
@@ -47,20 +78,7 @@ export function InquiryCautions({ productInquiry = false }: { productInquiry?: b
                 유의사항
               </Typography>
             ),
-            content: (
-              <Stack as="ul" gap="0" listStyleType="none">
-                {items.map((item) => (
-                  <HStack as="li" key={item} alignItems="flex-start" gap="1">
-                    <Typography as="span" variant="b8" tone="tertiary" aria-hidden="true">
-                      -
-                    </Typography>
-                    <Typography variant="b8" tone="tertiary">
-                      {item}
-                    </Typography>
-                  </HStack>
-                ))}
-              </Stack>
-            ),
+            content,
           },
         ]}
       />
