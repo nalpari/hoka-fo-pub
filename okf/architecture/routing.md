@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-11-30T19:13:52+09:00'
+updated: '2026-12-01T08:48:55+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -3385,3 +3385,9 @@ IA 목록에 답변완료·첨부파일 상태를 별도 미리보기로 추가�
 `/mypage/coupons`와 상태 미리보기가 공유하는 카드·등록 버튼·상세 팝업 본문의 Panda 스타일은 [CouponManagement.recipe.tsx](../../src/app/mypage/coupons/_components/CouponManagement.recipe.tsx)에 둔다. 목록과 상세의 렌더링 및 팝업 열기·닫기는 기존 `CouponManagement`에서 관리한다.
 
 `/running/running-session/[sessionId]`와 신청 상태 미리보기는 `RunningSessionSessionContent`에서 공통 런클럽 레시피의 상세 스타일을 사용한다. 적용 대상은 신청 버튼, 안내, 일정·장소 요약, 추천 상품, 신청 팝업이다. [레시피 소유권](ui.md#회원등급과-런클럽-레시피-소유권-2026-11-30).
+
+## 목록 시작선과 제목 밑줄 공통화 (2026-12-01)
+
+마이페이지 메뉴와 주문 상세·목록 제목, 보유 쿠폰 조회의 상품 경계가 기존 공통 레시피를 사용한다. 쿠폰의 첫 상품은 검정 1px, 이후 상품은 회색 1px이다.
+
+Codex가 Chromium PC 1440px·모바일 390px에서 `/mypage`, `/mypage/orders`, `/mypage/orders/preview-detail`, `/mypage/rewards`, `/support/member-benefits`, `/checkout/preview-coupons`, `/support/inquiries/new/order-products/preview-custom`의 선 색상·두께·패딩·마진·행 간격·요소 크기를 작업 전후 비교했다. [공통 옵션](ui.md#목록-시작선과-제목-밑줄-공통화-2026-12-01).

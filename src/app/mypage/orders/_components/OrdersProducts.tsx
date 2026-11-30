@@ -4,6 +4,7 @@ import { css } from 'styled-system/css';
 import { Box, Grid, HStack, Stack } from 'styled-system/jsx';
 
 import { Button, ButtonLink } from '@/components/common/atoms/Button';
+import { dataListBoundaryRecipe } from '@/components/common/atoms/DataList.recipe';
 import { Typography } from '@/components/common/atoms/Typography';
 
 import { OrderProductSummary } from '@/components/common/molecules/OrderProductSummary';
@@ -35,7 +36,7 @@ export function OrderCardHeader({
       justifyContent="space-between"
       gap="8px"
       pb="12px"
-      borderBottom="1px solid var(--colors-black-100)"
+      className={dataListBoundaryRecipe({ bottom: 'strong' })}
     >
       {compact ? (
         <Typography variant="b8" tone="subtle">

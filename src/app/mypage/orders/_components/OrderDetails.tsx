@@ -4,7 +4,7 @@ import { css } from 'styled-system/css';
 import { Box, Grid, HStack, Stack } from 'styled-system/jsx';
 
 import { Button, ButtonLink } from '@/components/common/atoms/Button';
-import { dataListRecipe } from '@/components/common/atoms/DataList.recipe';
+import { dataListBoundaryRecipe, dataListRecipe } from '@/components/common/atoms/DataList.recipe';
 import {
   DescriptionList,
   type DescriptionListItem,
@@ -38,7 +38,7 @@ export function OrderInformationSection({
       headerProps={{
         titleAs: 'h2',
         titleProps: { web: 'h10', mo: 'h8' },
-        css: css.raw({ pb: '12px', borderBottom: '1px solid var(--colors-black-100)' }),
+        css: css.raw({ pb: '12px' }, dataListBoundaryRecipe.raw({ bottom: 'strong' })),
       }}
     >
       <DescriptionList
@@ -84,7 +84,7 @@ function DetailTableHeader({ labels }: { labels: readonly string[] }) {
 const detailSectionTitle = css({
   w: '100%',
   pb: { base: '24px', _mobile: '16px' },
-  borderBottom: '1px solid token(colors.black.100)',
+  ...dataListBoundaryRecipe.raw({ bottom: 'strong' }),
 });
 
 const orderDate = css({ _web: { lineHeight: '1' } });
@@ -141,7 +141,7 @@ export function OrderDetail({ display, onList, ...actions }: OrderDetailProps) {
           gap={{ base: '12px', _mobile: '2px' }}
           flexWrap="wrap"
           pb={{ base: '24px', _mobile: '16px' }}
-          borderBottom="1px solid token(colors.black.100)"
+          className={dataListBoundaryRecipe({ bottom: 'strong' })}
         >
           <HStack gap="4px">
             <Typography web="b2B" mo="b6M" language="en" className={orderDate}>

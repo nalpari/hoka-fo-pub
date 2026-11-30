@@ -1,4 +1,6 @@
-import { css, cva } from 'styled-system/css';
+import { css, cva, cx } from 'styled-system/css';
+
+import { dataListBoundaryRecipe } from '@/components/common/atoms/DataList.recipe';
 
 export const membershipBadge = cva({
   base: {
@@ -55,7 +57,7 @@ export const membershipStyles = {
   accountPurchaseLabel: css({ _web: { alignSelf: 'flex-start' } }),
   supportBody: css({ '&&': { lineHeight: 'body' } }),
   accountPurchaseAmount: css({ _mobile: { '&&': { lineHeight: 'hoka' } } }),
-  accountBenefitHeading: css({ pb: '16px', borderBottom: '1px solid black' }),
+  accountBenefitHeading: css({ pb: '16px' }, dataListBoundaryRecipe.raw({ bottom: 'strong' })),
   accountBenefit: css({
     _web: {
       py: '32px',
@@ -99,9 +101,10 @@ export const membershipStyles = {
     overflowWrap: 'anywhere',
     whiteSpace: 'pre-line',
   }),
-  commonBenefitHeading: css({
-    _web: { pb: '16px', borderBottom: '2px solid black' },
-  }),
+  commonBenefitHeading: cx(
+    css({ _web: { pb: '16px' } }),
+    dataListBoundaryRecipe({ bottom: 'desktopThickStrong' }),
+  ),
   commonBenefit: css({
     _web: {
       py: '32px',
@@ -134,8 +137,8 @@ export const membershipStyles = {
 export const membershipTierHeading = cva({
   base: {
     pb: '16px',
-    borderBottom: '2px solid black',
+    ...dataListBoundaryRecipe.raw({ bottom: 'thickStrong' }),
     _mobile: { display: 'none' },
   },
-  variants: { account: { true: { borderBottomWidth: '1px' } } },
+  variants: { account: { true: dataListBoundaryRecipe.raw({ bottom: 'strong' }) } },
 });

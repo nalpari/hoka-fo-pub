@@ -6,6 +6,7 @@ import { css } from 'styled-system/css';
 import { Box, HStack, Stack } from 'styled-system/jsx';
 
 import { Button } from '@/components/common/atoms/Button';
+import { dataListBoundaryRecipe } from '@/components/common/atoms/DataList.recipe';
 import { Dropdown } from '@/components/common/atoms/Dropdown';
 import { Typography } from '@/components/common/atoms/Typography';
 
@@ -79,7 +80,11 @@ export function CheckoutCouponDialog({ onClose }: { onClose: () => void }) {
           );
 
           return (
-            <Stack key={group.id} css={contentStyles.product}>
+            <Stack
+              key={group.id}
+              css={contentStyles.product}
+              className={dataListBoundaryRecipe({ top: index === 0 ? 'thinStrong' : 'thinSubtle' })}
+            >
               <Box css={contentStyles.productInfo}>
                 <OrderProductSummary
                   variant="coupon"

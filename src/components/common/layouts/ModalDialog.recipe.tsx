@@ -148,7 +148,7 @@ export const modalProductSelectionContentRecipe = sva({
       py: '16px',
     },
     cartToggle: {
-      borderBottom: '1px solid var(--color-black-100)',
+      ...dataListBoundaryRecipe.raw({ bottom: 'strong' }),
       py: '20px',
       _mobile: { py: '16px' },
     },
@@ -270,8 +270,6 @@ export const modalProductSelectionContentRecipe = sva({
           alignItems: 'stretch',
           pt: '0',
           pb: '16px',
-          borderTop: '1px solid var(--color-black-20)',
-          '&:first-of-type': { borderTopColor: 'black.100' },
           '&:not(:last-child)': { borderBottom: '0' },
         },
         summary: { mt: '24px' },
@@ -670,9 +668,7 @@ export const modalOrderLookupContentRecipe = sva({
         _mobile: { fontSize: 'body.14' },
       },
     },
-    orders: {
-      borderTop: '1px solid var(--color-black-100)',
-    },
+    orders: dataListBoundaryRecipe.raw({ top: 'thinStrong' }),
     order: {
       borderBottom: '1px solid var(--color-black-20)',
       _mobile: { borderBottomColor: 'black.100' },

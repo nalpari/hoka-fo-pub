@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-11-30T19:13:52+09:00'
+updated: '2026-12-01T08:48:55+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -6676,3 +6676,9 @@ Codex가 Chromium PC 1548px·모바일 390px, DPR 1에서 실제 경계가 2픽�
 [RunningSession.recipe.tsx](../../src/components/running-session/RunningSession.recipe.tsx)는 목록의 `runClubStyles`와 세션 상세의 `runClubDetailStyles`, 요약 목록 슬롯, 신청 팝업 스타일을 제공한다. 상세 화면은 요약 목록의 `hero`·`guide` 슬롯에 원래의 raw 스타일 합성 순서를 사용한다. [적용 경로](routing.md#보유-쿠폰과-러닝-세션-상세-레시피-2026-11-30).
 
 같은 작업 트리의 소스 복제본에서 스타일 이동 전후 Panda 생성 결과를 비교해 선택자별 선언 5,055개가 일치함을 확인했다. Chromium 1440px·390px에서 회원등급·고객센터 회원혜택, 보유 쿠폰 목록과 상세 미리보기, 런클럽 목록·세션 상세·신청 확인 미리보기를 확인했다.
+
+## 목록 시작선과 제목 밑줄 공통화 (2026-12-01)
+
+기존 요소의 검정 시작선과 밑줄은 `dataListBoundaryRecipe`에서 관리한다. 상단 `thinStrong`은 1px, `strong`은 2px이다. 하단 `strong`과 `thickStrong`은 각각 1px과 2px이며 `desktopThickStrong`은 PC에만 2px을 표시한다. `DataList`의 시작선과 경계 레시피의 기본값은 기존과 같다. 제목 패딩과 항목 조건은 화면 소유자가 관리한다.
+
+회원등급 제목, 보유 쿠폰 제목과 상품 시작선, 문의 주문 상품 조회 시작선에 공통 규격을 적용했다. `AccountDataList`의 2px 시작선은 기존 레시피로 교체했고 운영 호출처가 없어 소스와 생성 CSS를 확인했다. [경로와 브라우저 검증](routing.md#목록-시작선과-제목-밑줄-공통화-2026-12-01).

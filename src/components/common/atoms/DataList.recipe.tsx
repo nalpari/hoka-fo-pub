@@ -24,12 +24,16 @@ const topBorders = {
   desktopStrong: { ...strongTop, _mobile: noTop },
 } as const;
 
+const thickStrongBottom = { borderBottom: '2px solid var(--color-black-100)' } as const;
+
 const bottomBorders = {
   none: { borderBottomWidth: '0' },
   subtle: { borderBottom: '1px solid var(--color-black-20)' },
   muted: { borderBottom: '1px solid var(--color-black-40)' },
   defaultBorder: { borderBottom: '1px solid token(colors.border.default)' },
   strong: { borderBottom: '1px solid var(--color-black-100)' },
+  thickStrong: thickStrongBottom,
+  desktopThickStrong: { _web: thickStrongBottom },
   strongToSubtle: {
     borderBottom: '1px solid var(--color-black-100)',
     _mobile: { borderBottomColor: 'var(--color-black-20)' },

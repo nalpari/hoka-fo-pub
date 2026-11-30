@@ -1,8 +1,8 @@
 import { type ReactNode } from 'react';
 
-import { css } from 'styled-system/css';
 import { Grid } from 'styled-system/jsx';
 
+import { dataListBoundaryRecipe } from '@/components/common/atoms/DataList.recipe';
 import { EmptyState } from '@/components/common/atoms/EmptyState';
 import { Typography } from '@/components/common/atoms/Typography';
 
@@ -15,7 +15,7 @@ type DataRowsProps = {
   ariaLabel?: string;
 };
 
-const list = css({ borderTop: '2px solid var(--color-black-100)' });
+const list = dataListBoundaryRecipe({ top: 'strong' });
 
 /** 레이블과 값으로 구성된 내역 목록을 표시합니다 (Label/value row list with a shared empty state for account and order histories). */
 function DataRows({
