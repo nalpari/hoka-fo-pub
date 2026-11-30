@@ -31,6 +31,7 @@ working_tree_sources:
   - src/app/running/running-session/[sessionId]/_components/RunningSessionSessionContent.tsx
   - src/app/cart/_components/CartProductSection.tsx
   - src/app/products/[id]/_components/ProductDetailContent.tsx
+  - src/app/products/[id]/_components/pdp.recipe.tsx
   - src/app/products/[id]/productDetailPreviews.ts
   - src/app/support/member-benefits/_components/MemberBenefitsContent.tsx
   - src/components/membership/rewards-data.ts
@@ -2695,6 +2696,8 @@ PC 신발의 Tech Specs와 특징 섹션 영문 제목은 28px/900/30.72px이다
 후속 검증에서 Codex가 375px 브라우저 기준 고정 버튼 44px, 고정 영역 92px, 특징 카드 네 장의 각 465.03px 높이와 마지막 카드에서 IMC까지 72px을 실측했다. 의류 6개 이미지의 로드와 레일 끝까지 이동, 고정 장바구니에서 옵션 바텀시트 열림을 확인했다. PC 신발 1920px에서는 구매 버튼 높이 48px을 확인했다. 후속 작업 트리 출처는 `ProductDetailContent.tsx`, `productDetailPreviews.ts`, `ProductCard.tsx`와 `public/images/products/everyrun/also-viewed/`이다.
 
 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 PC 신발 접힘, 모바일 의류, 모바일 고정 CTA 및 [ProductDetailContent.tsx](../../src/app/products/[id]/_components/ProductDetailContent.tsx) 작업 트리다. Codex가 1920px·375px의 계산 스타일과 레이아웃을 실측하고 Figma와 브라우저 PNG를 비교했다. 모바일 사이즈 변경 조작과 PC의 두 번째 레일 미노출을 확인했다.
+
+상품상세 본문과 확대 갤러리의 Panda 클래스·슬롯 스타일·구매 버튼 레시피는 같은 폴더의 [pdp.recipe.tsx](../../src/app/products/[id]/_components/pdp.recipe.tsx)에서 관리한다. JSX가 각 구성 요소의 배치와 상태에 따른 스타일 선택을 담당한다. 확대 갤러리는 기존 동적 가져오기를 사용한다. 스타일 이동 전후 Panda의 선택자별 선언 4,979개가 일치했고 소스 그래프에 레시피 연결이 표시됐다. PC 1920px·모바일 375px에서 이전 캡처와 같은 구매 영역·특징 섹션·추천 레일 수치를 확인했다.
 
 ## 상품 정보 PC·모바일 타이포와 간격 (2026-11-27)
 
