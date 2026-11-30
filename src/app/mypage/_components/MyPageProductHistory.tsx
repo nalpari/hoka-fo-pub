@@ -39,12 +39,6 @@ const productHistoryGridMetrics = css({
 const restockListStyles = {
   mobileDate: css({ display: 'none', _mobile: { display: 'block', mt: '6px' } }),
   dateCell: css({ textAlign: 'center', _mobile: { srOnly: true } }),
-  removeButton: css({
-    position: 'absolute',
-    insetInlineEnd: '0',
-    top: '32px',
-    _mobile: { top: '24px' },
-  }),
 };
 
 const restockPreview = {
@@ -67,6 +61,7 @@ function MyPageRestockList({ items, entries }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const deleteTrigger = useRef<HTMLButtonElement>(null);
   const preview = restockPreview[platform];
+  const removeIconSize = platform === 'mobile' ? 18 : 20;
   const list = dataListRecipe({
     top: 'thinSubtle',
     columnGap: 'metadataColumns',
@@ -103,7 +98,6 @@ function MyPageRestockList({ items, entries }: Props) {
             }}
             alignItems="center"
             data-list-item
-            position="relative"
             rowGap="0"
             py="32px"
             _mobile={{ py: '24px' }}
@@ -140,22 +134,31 @@ function MyPageRestockList({ items, entries }: Props) {
             >
               {requestedAt}
             </Typography>
-            <Box role="cell" textAlign="center" _mobile={{ alignSelf: 'center', pe: '28px' }}>
-              <Typography variant="b4" tone="subtle">
+            <Box
+              role="cell"
+              display="grid"
+              gridTemplateColumns="minmax(0, 1fr) auto"
+              alignItems="center"
+              alignSelf="stretch"
+              textAlign="center"
+              ps={{ _web: '20px' }}
+              _mobile={{ columnGap: '16px' }}
+            >
+              <Typography variant="b4" mo="b6" tone="subtle">
                 {sent ? '발송완료' : '알림대기'}
               </Typography>
               <Button
                 type="button"
                 variant="icon"
-                size={20}
+                size={removeIconSize}
+                className={css({ alignSelf: 'start' })}
                 aria-label={`${name} 재입고 알림 삭제`}
-                className={restockListStyles.removeButton}
                 onClick={(event) => {
                   deleteTrigger.current = event.currentTarget;
                   setSelectedId(id);
                 }}
               >
-                <Icon name="xmark-regular" size={20} />
+                <Icon name="xmark-regular" size={removeIconSize} />
               </Button>
             </Box>
           </Grid>
@@ -178,21 +181,17 @@ function MyPageRestockList({ items, entries }: Props) {
   );
 }
 type MyPageProductHistoryGridProps = {
-  recent?: boolean;
   entries?: readonly HistoryItem[];
   items: readonly PreviewItem[];
   liked: readonly string[];
   onLikedChange: (id: string, active: boolean) => void;
 };
 function MyPageProductHistoryGrid({
-  recent = false,
   entries,
   items,
   liked,
   onLikedChange,
 }: MyPageProductHistoryGridProps) {
-  const platform = usePlatform();
-  const wishlist = !recent;
   return (
     <Grid
       gridTemplateColumns={{
@@ -206,26 +205,13 @@ function MyPageProductHistoryGrid({
     >
       {items.map((item) => (
         <ProductCard
-          textWeights={wishlist ? { identity: 'medium', promotion: 'medium' } : undefined}
           key={item.id}
           variant="history"
           thumbnailVariant="listing"
-          discountLabel={
-            (recent || (wishlist && !item.apparel)) && !entries && platform === 'mobile'
-              ? recent
-                ? recentPreview.mobile.discountLabel
-                : wishlistMobilePreview.discountLabel
-              : undefined
-          }
-          activityLabels={
-            (recent || (wishlist && !item.apparel)) && !entries
-              ? ['데일리 러닝', '워킹']
-              : undefined
-          }
-          colorCount={recent && !entries ? recentPreview.colorCount : undefined}
+          activityLabels={!entries && !item.apparel ? ['데일리 러닝', '워킹'] : undefined}
           liked={liked.includes(item.id)}
           onLikedChange={(active) => onLikedChange(item.id, active)}
-          options={['promotion', 'like', recent ? 'color-count' : 'colors']}
+          options={['promotion', 'like', 'colors']}
           product={item.product}
         />
       ))}
@@ -270,68 +256,34 @@ const wishlistApparelPreview: Product = {
     { id: 'BLU', label: 'Blue', image: '/images/products/everyrun/pdp-94655.png' },
   ],
 };
-const wishlistMobilePreview = {
-  product: { ...product, promotion: 'Best', originalPrice: 280000 } satisfies Product,
+const shoePreview = {
+  ...product,
+  originalPrice: 280000,
   discountLabel: '20%',
-} as const;
-// 화면 시안의 플랫폼별 표시 fixture이며 연결된 상품·찜 데이터에는 적용하지 않습니다.
-const recentPreview = {
-  colorCount: 6,
-  web: { product },
-  mobile: {
-    discountLabel: '20%',
-    product: { ...product, promotion: 'Best', originalPrice: 280000 } as Product,
-  },
-} as const;
+} satisfies Product;
 
 const previewItems = {
-  wishlist: {
-    web: [
-      { id: '0', product, liked: true },
-      { id: '1', product: wishlistApparelPreview, liked: true, apparel: true },
-      { id: '2', product, liked: true },
-      { id: '3', product: wishlistApparelPreview, liked: true, apparel: true },
-      { id: '4', product, liked: true },
-      { id: '5', product: wishlistApparelPreview, liked: true, apparel: true },
-    ],
-    mobile: [
-      { id: '0', product: wishlistMobilePreview.product, liked: true },
-      { id: '1', product: wishlistApparelPreview, liked: true, apparel: true },
-      { id: '2', product: wishlistMobilePreview.product, liked: true },
-      { id: '3', product: wishlistApparelPreview, liked: true, apparel: true },
-      { id: '4', product: wishlistMobilePreview.product, liked: true },
-      { id: '5', product: wishlistApparelPreview, liked: true, apparel: true },
-    ],
-  },
-  recent: {
-    web: [
-      { id: '0', product: recentPreview.web.product, liked: true },
-      { id: '1', product: recentPreview.web.product, liked: false },
-      { id: '2', product: recentPreview.web.product, liked: true },
-      { id: '3', product: recentPreview.web.product, liked: false },
-      { id: '4', product: recentPreview.web.product, liked: true },
-      { id: '5', product: recentPreview.web.product, liked: false },
-    ],
-    mobile: [
-      { id: '0', product: recentPreview.mobile.product, liked: false },
-      { id: '1', product: recentPreview.mobile.product, liked: false },
-      { id: '2', product: recentPreview.mobile.product, liked: false },
-      { id: '3', product: recentPreview.mobile.product, liked: true },
-      { id: '4', product: recentPreview.mobile.product, liked: true },
-      { id: '5', product: recentPreview.mobile.product, liked: false },
-    ],
-  },
-  'restock-alerts': {
-    web: [
-      { id: '0', product, liked: false },
-      { id: '1', product, liked: false },
-    ],
-    mobile: [
-      { id: '0', product, liked: false },
-      { id: '1', product, liked: false },
-    ],
-  },
-} satisfies Record<ProductHistoryKind, Record<'web' | 'mobile', readonly PreviewItem[]>>;
+  wishlist: [
+    { id: '0', product: shoePreview, liked: true },
+    { id: '1', product: wishlistApparelPreview, liked: true, apparel: true },
+    { id: '2', product: shoePreview, liked: true },
+    { id: '3', product: wishlistApparelPreview, liked: true, apparel: true },
+    { id: '4', product: shoePreview, liked: true },
+    { id: '5', product: wishlistApparelPreview, liked: true, apparel: true },
+  ],
+  recent: [
+    { id: '0', product: shoePreview, liked: true },
+    { id: '1', product: shoePreview, liked: false },
+    { id: '2', product: shoePreview, liked: true },
+    { id: '3', product: shoePreview, liked: false },
+    { id: '4', product: shoePreview, liked: true },
+    { id: '5', product: shoePreview, liked: false },
+  ],
+  'restock-alerts': [
+    { id: '0', product, liked: false },
+    { id: '1', product, liked: false },
+  ],
+} satisfies Record<ProductHistoryKind, readonly PreviewItem[]>;
 
 const config = {
   wishlist: {
@@ -361,7 +313,7 @@ export function MyPageProductHistory({
   entries?: readonly HistoryItem[];
 }) {
   const platform = usePlatform();
-  const items: readonly PreviewItem[] = entries ?? (empty ? [] : previewItems[kind][platform]);
+  const items: readonly PreviewItem[] = entries ?? (empty ? [] : previewItems[kind]);
   const [likedOverrides, setLikedOverrides] = useState<Record<string, boolean>>({});
   const liked = items
     .filter((item) => likedOverrides[item.id] ?? item.liked)
@@ -465,7 +417,6 @@ export function MyPageProductHistory({
           >
             <MyPageProductHistoryGrid
               entries={entries}
-              recent={kind === 'recent'}
               items={items}
               liked={liked}
               onLikedChange={(id, active) => {

@@ -463,7 +463,7 @@ export function ProfilePasswordDialog({
         variant: 'form' as const,
         children: (
           <form id="profile-password-form" noValidate onSubmit={(event) => event.preventDefault()}>
-            <Stack gap="16px">
+            <Stack gap="16px" className={profileStyles.editFields}>
               <TextFormField
                 id="profile-new-password"
                 label="비밀번호"
@@ -616,6 +616,7 @@ function MyPageWithdrawalCompleteDialog({
 
       title="회원탈퇴"
       message={<>회원탈퇴 요청을 확인했습니다.</>}
+      actions={{ kind: 'single', onConfirm: () => onOpenChange(false) }}
     />
   );
 }
