@@ -1,3 +1,7 @@
+## 2026-11-30 ShopShell 스타일 분리
+
+- 공통 셸의 Panda 스타일을 `ShopShell.recipe.tsx`에 화면 영역별로 모았다. [스타일 소유권](architecture/state.md#shopshell-스타일-소유권-2026-11-30).
+
 ## 2026-11-30 GNB·푸터 타이포그래피 시안 반영
 
 - PC·모바일 공통 셸에서 카테고리, 메가메뉴, 푸터의 크기·굵기·행간을 보정했다. 브라우저 1920px·375px 계산 스타일과 카테고리 글꼴을 확인했다. [적용 수치와 확인 범위](architecture/state.md#gnb푸터-figma-타이포그래피-2026-11-30).

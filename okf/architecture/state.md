@@ -896,6 +896,12 @@ ShopShell의 PC 메가메뉴 Featured 제목은 24px·900·23.04px, 하위 링�
 
 출처는 `src/context/ShopShell.tsx` 작업 트리와 [Figma Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)다. Codex가 2026-11-30에 PC 1920px·모바일 375px로 열린 메뉴와 푸터의 계산 스타일, 카테고리 글꼴 face, 가로 오버플로가 없음을 확인했다.
 
+### ShopShell 스타일 소유권 (2026-11-30)
+
+`src/context/ShopShell.recipe.tsx`에서 모바일 메뉴, 푸터, 검색, 홍보 배너, PC 메가메뉴와 헤더 도구의 Panda 스타일을 관리한다. `ShopShell.tsx`는 기존 레이아웃 컴포넌트, 메뉴·검색 상태와 접근성 동작을 담당한다. 실측한 홍보 문구 너비와 알림 아이콘 입력으로 결정되는 CSS 값은 해당 컴포넌트에서 계산한다. 출처는 두 파일의 작업 트리다. Codex, 2026-11-30.
+
+PC 1920px·모바일 375px에서 GNB와 푸터의 분리 전후 계산 스타일 및 크기를 대조했다. 두 화면의 검색 패널을 열고 빈 검색어를 제출했을 때 오류 문구와 입력 테두리색 변경을 확인했다.
+
 ## 검색어 입력 오류 표시
 
 검색어가 비어 있으면 PC 헤더와 모바일 검색 입력의 테두리에 red.80, 오류 안내 글자에 accent를 적용한다.

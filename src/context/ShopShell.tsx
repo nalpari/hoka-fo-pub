@@ -25,7 +25,7 @@ import { ShopPreviewContext } from '@/context/ShopPreviewContext';
 import { useRecentSearches } from '@/hooks/useRecentSearches';
 import { useScrollPin } from '@/lib/useScrollPin';
 
-import { css, cva, cx } from 'styled-system/css';
+import { cx } from 'styled-system/css';
 import {
   Box,
   Circle,
@@ -71,20 +71,8 @@ import {
 } from '@/data/searchOverlayData';
 import { supportContactHours, supportContacts } from '@/data/supportContacts';
 
-const styles = {
-  viewport: css({ position: 'fixed', inset: 0, zIndex: 100 }),
-  backdrop: css({ position: 'fixed', inset: 0, zIndex: 100, bg: 'transparent' }),
-  popup: css({
-    position: 'fixed',
-    inset: 0,
-    display: 'flex',
-    flexDirection: 'column',
-    overflowY: 'auto',
-    overscrollBehavior: 'contain',
-    bg: 'var(--color-white-000)',
-    color: 'var(--color-text-primary)',
-  }),
-};
+import * as shellStyles from './ShopShell.recipe';
+
 type MenuDrawerFrameProps = {
   children: ReactNode;
   close: () => void;
@@ -95,13 +83,15 @@ function MenuDrawerFrame({ children, close, popupRef, initialFocusRef }: MenuDra
   return (
     <Drawer.Root open onOpenChange={(open) => !open && close()} swipeDirection="left">
       <Drawer.Portal>
-        <Drawer.Backdrop className={styles.backdrop} />
-        <Drawer.Viewport className={`${styles.viewport} platform-mobile`}>
+        <Drawer.Backdrop className={shellStyles.menuDrawerFrameStyles.backdrop} />
+        <Drawer.Viewport
+          className={`${shellStyles.menuDrawerFrameStyles.viewport} platform-mobile`}
+        >
           <Drawer.Popup
             ref={popupRef}
             initialFocus={initialFocusRef}
             aria-label="전체 메뉴"
-            className={styles.popup}
+            className={shellStyles.menuDrawerFrameStyles.popup}
           >
             {children}
           </Drawer.Popup>
@@ -110,38 +100,24 @@ function MenuDrawerFrame({ children, close, popupRef, initialFocusRef }: MenuDra
     </Drawer.Root>
   );
 }
-const authLink = css({
-  whiteSpace: 'nowrap',
-  '&&': {
-    color: 'var(--hoka-black)',
-  },
-});
+
 type HeaderAuthLinkProps = {
   onNavigate?: () => void;
 };
 function HeaderAuthLink({ onNavigate }: HeaderAuthLinkProps) {
   return (
     <HStack gap="1.5" alignItems="center">
-      <Link href="/login" className={authLink} onClick={onNavigate}>
+      <Link href="/login" className={shellStyles.headerAuthLink} onClick={onNavigate}>
         <Typography variant="b4">로그인</Typography>
       </Link>
       <Divider orientation="vertical" length="4" color="var(--hoka-black)" />
-      <Link href="/signup" className={authLink} onClick={onNavigate}>
+      <Link href="/signup" className={shellStyles.headerAuthLink} onClick={onNavigate}>
         <Typography variant="b4">회원가입</Typography>
       </Link>
     </HStack>
   );
 }
-const MenuDrawerHeaderStyles = {
-  close: css({
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    p: 0,
-    cursor: 'pointer',
-    _focusVisible: { outline: '2px solid currentColor!', outlineOffset: '3px!' },
-  }),
-};
+
 type MenuDrawerHeaderProps = {
   close: () => void;
   isLoggedIn: boolean;
@@ -174,7 +150,7 @@ function MenuDrawerHeader({ close, isLoggedIn, closeButtonRef }: MenuDrawerHeade
           <Icon
             name="hoka-user-regular"
             size="18px"
-            className={css({ transform: 'translateY(-1px)' })}
+            className={shellStyles.menuDrawerAccountIcon}
             aria-hidden="true"
           />
           <HeaderAuthLink onNavigate={close} />
@@ -184,7 +160,7 @@ function MenuDrawerHeader({ close, isLoggedIn, closeButtonRef }: MenuDrawerHeade
         variant="icon"
         ref={closeButtonRef}
         size={18}
-        className={MenuDrawerHeaderStyles.close}
+        className={shellStyles.MenuDrawerHeaderStyles.close}
         aria-label="메뉴 닫기"
         onClick={close}
       >
@@ -193,44 +169,7 @@ function MenuDrawerHeader({ close, isLoggedIn, closeButtonRef }: MenuDrawerHeade
     </HStack>
   );
 }
-const MenuDrawerGroupsStyles = {
-  accordion: css({ '& h3': { m: 0 } }),
-  group: css({ minH: '50px' }),
-  panel: css({ pt: '4', pb: '6' }),
-  subLink: css({
-    display: 'flex',
-    alignItems: 'center',
-    pl: '4',
-    color: 'inherit',
-    textDecoration: 'none',
-  }),
-  sale: css({ color: '#ff0000' }),
-  indicator: css({
-    position: 'relative',
-    display: 'block',
-    w: '16px',
-    h: '16px',
-    _before: {
-      content: '""',
-      position: 'absolute',
-      left: '2px',
-      top: '7px',
-      w: '13px',
-      h: '1.5px',
-      bg: 'currentColor',
-    },
-    _after: {
-      content: '""',
-      position: 'absolute',
-      left: '8px',
-      top: '1px',
-      w: '1.5px',
-      h: '13px',
-      bg: 'currentColor',
-    },
-    'button[aria-expanded="true"] &': { _after: { display: 'none' } },
-  }),
-};
+
 type MenuDrawerGroupsProps = {
   columns: readonly MegaMenu['columns'][number][];
   onNavigate: () => void;
@@ -242,11 +181,11 @@ function MenuDrawerGroups({ columns, onNavigate }: MenuDrawerGroupsProps) {
     <>
       <Accordion
         multiple={false}
-        className={MenuDrawerGroupsStyles.accordion}
-        triggerClassName={MenuDrawerGroupsStyles.group}
-        panelClassName={MenuDrawerGroupsStyles.panel}
+        className={shellStyles.MenuDrawerGroupsStyles.accordion}
+        triggerClassName={shellStyles.MenuDrawerGroupsStyles.group}
+        panelClassName={shellStyles.MenuDrawerGroupsStyles.panel}
         defaultValue={groups[0] ? [groups[0].title] : []}
-        indicator={<span className={MenuDrawerGroupsStyles.indicator} />}
+        indicator={<span className={shellStyles.MenuDrawerGroupsStyles.indicator} />}
         items={groups.map((column) => ({
           value: column.title,
           title: (
@@ -263,8 +202,8 @@ function MenuDrawerGroups({ columns, onNavigate }: MenuDrawerGroupsProps) {
                 <li key={item.to + item.label}>
                   <Link
                     className={cx(
-                      MenuDrawerGroupsStyles.subLink,
-                      item.label === 'Sale' && MenuDrawerGroupsStyles.sale,
+                      shellStyles.MenuDrawerGroupsStyles.subLink,
+                      item.label === 'Sale' && shellStyles.MenuDrawerGroupsStyles.sale,
                     )}
                     href={item.to}
                     onClick={onNavigate}
@@ -286,13 +225,7 @@ function MenuDrawerGroups({ columns, onNavigate }: MenuDrawerGroupsProps) {
             key={column.title}
             href={column.to!}
             onClick={onNavigate}
-            className={css({
-              display: 'flex',
-              alignItems: 'center',
-              minH: '50px',
-              color: 'inherit',
-              textDecoration: 'none',
-            })}
+            className={shellStyles.menuDrawerGroupLink}
           >
             <Typography web="h10B" mo="h8">
               {column.title}
@@ -302,29 +235,7 @@ function MenuDrawerGroups({ columns, onNavigate }: MenuDrawerGroupsProps) {
     </>
   );
 }
-const row = cva({
-  base: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    w: '100%',
-    py: '4',
-    color: 'inherit',
-    textDecoration: 'none',
-    textAlign: 'left',
-  },
-  variants: {
-    button: {
-      true: {
-        px: 0,
-        border: 0,
-        bg: 'transparent',
-        cursor: 'pointer',
-        _focusVisible: { outline: '2px solid currentColor', outlineOffset: '3px' },
-      },
-    },
-  },
-});
+
 type ShoppingMenuItem =
   | {
       type: 'link';
@@ -343,10 +254,6 @@ type MenuDrawerShoppingLinksProps = {
   menus: readonly MegaMenu[];
   onSelectMenu: (menu: MegaMenu) => void;
   onNavigate: () => void;
-};
-
-const menuDrawerShoppingStyles = {
-  categoryLabel: css({ fontFamily: 'ko', fontWeight: 'extrabold' }),
 };
 
 /** 모바일 메뉴의 쇼핑 관련 바로가기를 표시합니다. (Displays shopping shortcuts in the mobile menu.) */
@@ -374,7 +281,9 @@ function MenuDrawerShoppingLinks({
                 web={/[가-힣]/.test(item.label) ? 'h4B' : 'h2B'}
                 mo={/[가-힣]/.test(item.label) ? 'h8' : 'h7B'}
                 className={
-                  item.type === 'category' ? menuDrawerShoppingStyles.categoryLabel : undefined
+                  item.type === 'category'
+                    ? shellStyles.menuDrawerShoppingStyles.categoryLabel
+                    : undefined
                 }
               >
                 {item.label}
@@ -387,7 +296,11 @@ function MenuDrawerShoppingLinks({
           return (
             <li key={`${item.type}:${item.id}`}>
               {item.type === 'link' ? (
-                <Link className={row()} href={item.href} onClick={onNavigate}>
+                <Link
+                  className={shellStyles.menuDrawerShoppingRow()}
+                  href={item.href}
+                  onClick={onNavigate}
+                >
                   {content}
                 </Link>
               ) : (
@@ -395,7 +308,7 @@ function MenuDrawerShoppingLinks({
                   variant="unstyled"
                   type="button"
                   data-mobile-menu={item.id}
-                  className={row({ button: true })}
+                  className={shellStyles.menuDrawerShoppingRow({ button: true })}
                   onClick={() => onSelectMenu(item.menu)}
                 >
                   {content}
@@ -427,23 +340,7 @@ function MegaMenuAD({
     <Link
       href={to}
       onClick={onClick}
-      className={cx(
-        css({
-          display: 'block',
-          w: isMobile ? '100%' : '358px',
-          aspectRatio: isMobile ? '1' : undefined,
-          color: isMobile ? 'var(--color-white-000)' : undefined,
-          textDecoration: isMobile ? 'none' : undefined,
-          overflow: isMobile ? 'hidden' : undefined,
-          _focusVisible: {
-            '& > [data-mega-menu-ad-card]': {
-              outline: '2px solid var(--hoka-black)',
-              outlineOffset: '3px',
-            },
-          },
-        }),
-        className,
-      )}
+      className={cx(shellStyles.megaMenuAdLink(isMobile), className)}
     >
       <ImportedSquare
         pos="relative"
@@ -452,7 +349,7 @@ function MegaMenuAD({
         size={isMobile ? '100%' : '358px'}
       >
         <Image
-          className={css({ display: 'block', w: '100%', h: '100%', objectFit: 'cover' })}
+          className={shellStyles.megaMenuAdImage}
           src={imageSrc}
           alt=""
           fill
@@ -469,7 +366,7 @@ function MegaMenuAD({
           bgPosition="center"
           bgRepeat="no-repeat"
           bgSize="cover"
-          css={{ '&&': { color: 'var(--hoka-white)' } }}
+          css={shellStyles.megaMenuAdOverlay}
           gap={isMobile ? '20px' : '16px'}
           p={isMobile ? '32px 24px' : '36px 24px'}
           bgImage="linear-gradient(180deg, rgba(0,0,0,0) 70%, rgba(0,0,0,0.2) 95%)"
@@ -478,17 +375,13 @@ function MegaMenuAD({
             as={isMobile ? 'h2' : 'h3'}
             web="h8B"
             mo="h5B"
-            className={css({ m: 0 })}
+            className={shellStyles.megaMenuAdTitle}
           >
             {title}
           </Typography>
           <Typography
             variant={isMobile ? 'b6' : 'b4M'}
-            className={css({
-              textDecoration: 'underline',
-              textDecorationStyle: 'solid',
-              textUnderlineOffset: isMobile ? '3px' : '2px',
-            })}
+            className={shellStyles.megaMenuAdDetails(isMobile)}
           >
             자세히 보기
           </Typography>
@@ -510,22 +403,7 @@ function MenuDrawerBase({ menus, onSelectMenu, onNavigate }: MenuDrawerBaseProps
     </Stack>
   );
 }
-const MenuDrawerBackButtonStyles = {
-  button: css({
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    w: '100%!',
-    pt: '32px',
-    pb: '16px',
-    px: 0,
-    textDecoration: 'none',
-    textAlign: 'left',
-    cursor: 'pointer',
-    _focusVisible: { outline: '2px solid currentColor!', outlineOffset: '3px!' },
-  }),
-  backIcon: css({ transform: 'rotate(180deg)' }),
-};
+
 type MenuDrawerBackButtonProps = {
   label: string;
   onBack: () => void;
@@ -537,7 +415,7 @@ function MenuDrawerBackButton({ label, onBack, buttonRef }: MenuDrawerBackButton
       variant="icon"
       ref={buttonRef}
       size="auto"
-      className={MenuDrawerBackButtonStyles.button}
+      className={shellStyles.MenuDrawerBackButtonStyles.button}
       onClick={onBack}
       aria-label={label + ', 전체 메뉴로 돌아가기'}
     >
@@ -545,7 +423,7 @@ function MenuDrawerBackButton({ label, onBack, buttonRef }: MenuDrawerBackButton
         <Icon
           name="chevron-right-solid"
           size="24px"
-          className={MenuDrawerBackButtonStyles.backIcon}
+          className={shellStyles.MenuDrawerBackButtonStyles.backIcon}
           aria-hidden="true"
         />
         <Typography web="h2B" mo="h7B">
@@ -600,8 +478,6 @@ const utilityItems = [
   { label: '고객센터', to: '/support', icon: 'comments-solid' },
 ] as const;
 
-const menuDrawerUtilityLabel = css({ lineHeight: '18.2px' });
-
 function MenuDrawerUtilityLinks({ onNavigate }: { onNavigate: () => void }) {
   return (
     <Box
@@ -617,18 +493,7 @@ function MenuDrawerUtilityLinks({ onNavigate }: { onNavigate: () => void }) {
       <Stack as="ul" gap="1" listStyleType="none" p="0" m="0">
         {utilityItems.map((item) => (
           <li key={item.to}>
-            <Link
-              href={item.to}
-              onClick={onNavigate}
-              className={css({
-                display: 'flex',
-                alignItems: 'center',
-                gap: '2',
-                minH: '9',
-                color: 'inherit',
-                textDecoration: 'none',
-              })}
-            >
+            <Link href={item.to} onClick={onNavigate} className={shellStyles.menuDrawerUtilityLink}>
               <Flex
                 as="span"
                 w="24px"
@@ -639,7 +504,7 @@ function MenuDrawerUtilityLinks({ onNavigate }: { onNavigate: () => void }) {
               >
                 <Icon name={item.icon} size={16} color="black.10" aria-hidden="true" />
               </Flex>
-              <Typography variant="b6S" className={menuDrawerUtilityLabel}>
+              <Typography variant="b6S" className={shellStyles.menuDrawerUtilityLabel}>
                 {item.label}
               </Typography>
             </Link>
@@ -690,19 +555,11 @@ function MenuDrawer({ close, isLoggedIn = true }: MenuDrawerProps) {
     </MenuDrawerFrame>
   );
 }
-const FooterBrandLogoStyles = {
-  logo: css({
-    display: 'block',
-    w: '104px',
-    h: 'auto',
-    objectFit: 'contain',
-    _mobile: { w: '115px' },
-  }),
-};
+
 function FooterBrandLogo() {
   return (
     <Image
-      className={FooterBrandLogoStyles.logo}
+      className={shellStyles.FooterBrandLogoStyles.logo}
       src="/images/footer/hoka-footer-brand-fly.svg"
       alt="HOKA — Fly Human Fly"
       width={124}
@@ -718,27 +575,7 @@ const Square = ImportedSquare as ComponentType<
       as: 'a';
     }
 >;
-const socialLink = css({
-  color: 'var(--color-text-inverse)',
-  flexShrink: '0',
-  transition: 'border-color 0.15s ease, background-color 0.15s ease',
-  _hover: {
-    borderColor: 'color-mix(in srgb, var(--color-white-000) 80%, transparent)',
-    backgroundColor: 'color-mix(in srgb, var(--color-white-000) 12%, transparent)',
-  },
-  _focusVisible: {
-    outline: '2px solid currentColor',
-    outlineOffset: '2px',
-  },
-});
-const socialIcon = css({
-  display: 'block',
-  width: '24px',
-  height: '24px',
-  objectFit: 'contain',
-  flexShrink: '0',
-  filter: 'brightness(0) invert(1)',
-});
+
 type SocialIconLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   label: string;
   file: 'instagram.svg' | 'youtube.svg' | 'x.svg';
@@ -758,11 +595,11 @@ function SocialIconLink({ label, file, href = '#', className, ...props }: Social
       size="24px"
       {...props}
       href={href}
-      className={[socialLink, className].filter(Boolean).join(' ')}
+      className={[shellStyles.socialLink, className].filter(Boolean).join(' ')}
       aria-label={label}
       title={label}
     >
-      <Icon name={socialIconNames[file]} size={24} alt={label} className={socialIcon} />
+      <Icon name={socialIconNames[file]} size={24} alt={label} className={shellStyles.socialIcon} />
     </Square>
   );
 }
@@ -792,46 +629,30 @@ function FooterBrandSocial() {
     </Stack>
   );
 }
-const FooterLocaleSelectorsStyles = {
-  link: css({
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '8px',
-    _hover: { textDecoration: 'underline' },
-  }),
-  flag: css({
-    display: 'block',
-    w: '16px',
-    h: '12px',
-    flexShrink: 0,
-  }),
-  arrow: css({
-    w: '12px',
-    h: '12px',
-    pos: 'relative',
-    top: '1px',
-  }),
-  label: css({ _mobile: { lineHeight: '15.6px' } }),
-};
+
 function FooterLocaleSelectors() {
   return (
-    <Link href="/locales" className={FooterLocaleSelectorsStyles.link}>
+    <Link href="/locales" className={shellStyles.FooterLocaleSelectorsStyles.link}>
       <Image
-        className={FooterLocaleSelectorsStyles.flag}
+        className={shellStyles.FooterLocaleSelectorsStyles.flag}
         src="/images/flag/kr.svg"
         alt="대한민국"
         width={16}
         height={12}
       />
       <HStack gap="0">
-        <Typography variant="b8" tone="inverse" className={FooterLocaleSelectorsStyles.label}>
+        <Typography
+          variant="b8"
+          tone="inverse"
+          className={shellStyles.FooterLocaleSelectorsStyles.label}
+        >
           Visit our international sites
         </Typography>
         <Icon
           name="chevron-right"
           size={16}
           color="black.10"
-          className={FooterLocaleSelectorsStyles.arrow}
+          className={shellStyles.FooterLocaleSelectorsStyles.arrow}
           alt=""
           width={16}
           height={16}
@@ -853,34 +674,7 @@ function FooterBrand() {
     </Stack>
   );
 }
-const FooterLegalLinksStyles = {
-  heading: css({
-    fontSize: '17px',
-    fontWeight: 'black',
-    lineHeight: '25.5px',
-    _mobile: { fontSize: 'body.15', lineHeight: '22.5px' },
-  }),
-  meta: css({
-    fontFamily: 'ko',
-    fontSize: 'body.14',
-    lineHeight: 'body',
-    letterSpacing: 'korean',
-    _mobile: { fontSize: 'body.12' },
-    '& span > span, & span > a, & p': { fontSize: 'inherit' },
-    '& h3, & p, & span, & a, & div': { textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic' },
-  }),
-  row: css({
-    flexWrap: 'wrap',
-    alignItems: 'baseline',
-    gap: '4',
-  }),
-  privacy: css({ fontWeight: 'medium' }),
-  businessLink: css({
-    fontWeight: 'medium',
-    textDecoration: 'underline',
-    textUnderlineOffset: '4px',
-  }),
-};
+
 /** [ 개발팀 바인딩 ] 현재는 준비된 표시 데이터와 고정 상태의 마크업입니다. 입력·선택·열람·열기/닫기만 로컬로 처리하며 인증·조회·저장·삭제·결제·완료 전환은 실행하지 않습니다. 실제 공통 셸 연결 소유자가 표시 모델과 식별자·입력/선택 payload, 요청 중/실패/성공/재시도 및 응답 갱신을 별도로 구현해야 합니다. */
 function FooterLegalLinks() {
   const platform = usePlatform();
@@ -896,14 +690,20 @@ function FooterLegalLinks() {
         web="b4B"
         mo="b5B"
         tone="inverse"
-        className={FooterLegalLinksStyles.heading}
+        className={shellStyles.FooterLegalLinksStyles.heading}
       >
         ㈜ 이랜드글로벌스포츠
       </Typography>
-      <Stack gap={platform === 'mobile' ? '12px' : '18px'} className={FooterLegalLinksStyles.meta}>
-        <Flex className={FooterLegalLinksStyles.row}>
+      <Stack
+        gap={platform === 'mobile' ? '12px' : '18px'}
+        className={shellStyles.FooterLegalLinksStyles.meta}
+      >
+        <Flex className={shellStyles.FooterLegalLinksStyles.row}>
           <Link href="/support/terms">서비스이용약관</Link>
-          <Link href="/support/terms?tab=privacy" className={FooterLegalLinksStyles.privacy}>
+          <Link
+            href="/support/terms?tab=privacy"
+            className={shellStyles.FooterLegalLinksStyles.privacy}
+          >
             개인정보처리방침
           </Link>
         </Flex>
@@ -922,7 +722,7 @@ function FooterLegalLinks() {
           </Typography>
           <Typography as="p">{supportContactHours.closedDays}</Typography>
         </Stack>
-        <Flex className={FooterLegalLinksStyles.row}>
+        <Flex className={shellStyles.FooterLegalLinksStyles.row}>
           <Typography as="span">
             통신판매 신고번호 :{' '}
             <Typography variant="b8" tone="inverse">
@@ -932,7 +732,7 @@ function FooterLegalLinks() {
         </Flex>
         <div>주소 : 서울특별시 금천구 가산디지털1로 159</div>
         <Flex
-          className={FooterLegalLinksStyles.row}
+          className={shellStyles.FooterLegalLinksStyles.row}
           _mobile={{
             w: '100%',
             maxW: '343px',
@@ -953,12 +753,12 @@ function FooterLegalLinks() {
             href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=1568801028"
             target="_blank"
             rel="noreferrer"
-            className={FooterLegalLinksStyles.businessLink}
+            className={shellStyles.FooterLegalLinksStyles.businessLink}
           >
             사업자정보확인
           </Link>
         </Flex>
-        <Flex className={FooterLegalLinksStyles.row}>
+        <Flex className={shellStyles.FooterLegalLinksStyles.row}>
           <Typography as="span">개인정보보호책임자 : 김태위</Typography>
           <Typography as="span">
             대표이메일 :{' '}
@@ -977,10 +777,7 @@ function FooterLegalLinks() {
     </Stack>
   );
 }
-const FooterNavigationLinksStyles = {
-  link: css({ color: 'var(--color-black-10)' }),
-  webEnglishLabel: css({ lineHeight: '18.2px' }),
-};
+
 type FooterNavigationLinksProps = {
   links: FooterGroup['links'];
   platform: Platform;
@@ -997,13 +794,13 @@ function FooterNavigationLinks({ links, platform }: FooterNavigationLinksProps) 
     >
       {links.map((link) => (
         <li key={link.label}>
-          <Link href={link.to} className={FooterNavigationLinksStyles.link}>
+          <Link href={link.to} className={shellStyles.FooterNavigationLinksStyles.link}>
             <Typography
               variant="b6"
               tone="inverse"
               className={
                 platform === 'web' && !/\p{Script=Hangul}/u.test(link.label)
-                  ? FooterNavigationLinksStyles.webEnglishLabel
+                  ? shellStyles.FooterNavigationLinksStyles.webEnglishLabel
                   : undefined
               }
             >
@@ -1015,14 +812,7 @@ function FooterNavigationLinks({ links, platform }: FooterNavigationLinksProps) 
     </VStack>
   );
 }
-const FooterNavigationWebStyles = {
-  title: css({
-    fontWeight: 'black',
-    lineHeight: '26px',
-    textBoxTrim: 'trim-both',
-    textBoxEdge: 'cap alphabetic',
-  }),
-};
+
 function FooterNavigationWeb() {
   return (
     <Box display="contents">
@@ -1032,19 +822,14 @@ function FooterNavigationWeb() {
           gap="20px"
           gridRow={1}
           alignSelf="start"
-          css={{
-            '&:nth-child(1)': { gridColumn: 1 },
-            '&:nth-child(2)': { gridColumn: 3 },
-            '&:nth-child(3)': { gridColumn: 5 },
-            '&:nth-child(4)': { gridColumn: 7 },
-          }}
+          css={shellStyles.footerNavigationColumn}
           key={group.title}
         >
           <Typography
             as="h3"
             variant="b3B"
             tone="inverse"
-            className={FooterNavigationWebStyles.title}
+            className={shellStyles.FooterNavigationWebStyles.title}
           >
             {group.title}
           </Typography>
@@ -1054,21 +839,17 @@ function FooterNavigationWeb() {
     </Box>
   );
 }
-const footerAccordionStyles = {
-  title: css({
-    fontWeight: 'black',
-    lineHeight: '20.8px',
-    textBoxTrim: 'none',
-    textBoxEdge: 'cap alphabetic',
-  }),
-  panel: css({ pt: '0', pl: '7', pb: '4' }),
-};
+
 function FooterAccordionNavigation() {
   const items: AccordionEntry[] = footerGroups.map((group) => ({
     value: group.title,
     title: (
       <HStack py="5">
-        <Typography variant="b4B" tone="inverse" className={footerAccordionStyles.title}>
+        <Typography
+          variant="b4B"
+          tone="inverse"
+          className={shellStyles.footerAccordionStyles.title}
+        >
           {group.title}
         </Typography>
       </HStack>
@@ -1083,7 +864,7 @@ function FooterAccordionNavigation() {
       <Accordion
         items={items}
         indicatorColor="var(--color-black-10)"
-        panelClassName={footerAccordionStyles.panel}
+        panelClassName={shellStyles.footerAccordionStyles.panel}
         multiple
       />
     </Box>
@@ -1250,19 +1031,11 @@ function SearchDialog({
   return (
     <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Backdrop
-          className={css({ pos: 'fixed', inset: '0', zIndex: '100', bg: 'rgba(0, 0, 0, 0.2)' })}
-        />
+        <Dialog.Backdrop className={shellStyles.searchDialogBackdrop} />
         <Dialog.Popup
           id="site-search-panel"
           aria-label="검색"
-          className={css({
-            pos: 'fixed',
-            inset: '0',
-            zIndex: '100',
-            bg: 'white.0',
-            overflowY: 'auto',
-          })}
+          className={shellStyles.searchDialogPopup}
         >
           {children}
         </Dialog.Popup>
@@ -1297,10 +1070,7 @@ function SearchForm({ query, onQueryChange, onSearch, error = '' }: SearchFormPr
         onValueChange={onQueryChange}
         onSearch={onSearch}
         iconPlacement="start"
-        rootStyles={css.raw({
-          borderColor: error ? 'red.80' : 'black.100',
-          display: mobile ? 'flex' : 'none',
-        })}
+        rootStyles={shellStyles.searchFormFieldRoot(Boolean(error), mobile)}
         inputProps={{
           autoFocus: true,
           'aria-invalid': Boolean(error),
@@ -1308,9 +1078,7 @@ function SearchForm({ query, onQueryChange, onSearch, error = '' }: SearchFormPr
           type: 'search',
           autoComplete: 'off',
         }}
-        inputStyles={css.raw({
-          '&&': { outline: 'none!', '&::-webkit-search-cancel-button': { display: 'none' } },
-        })}
+        inputStyles={shellStyles.searchFormFieldInput}
       />
       <Button variant="unstyled" type="submit" hidden aria-label="검색 실행" />
       {error ? (
@@ -1336,7 +1104,7 @@ function SearchKeywordButton({ query, onNavigateSearch }: SearchKeywordButtonPro
       onMouseDown={(event) => event.preventDefault()}
       onNavigate={() => onNavigateSearch(query)}
     >
-      <Typography variant="b4" className={css({ display: 'block' })}>
+      <Typography variant="b4" className={shellStyles.searchFormLabel}>
         {query}
       </Typography>
     </ButtonLink>
@@ -1391,10 +1159,7 @@ function RecentSearches({
       headerProps={{
         orientation: 'horizontal',
         gap: '16px',
-        css: css.raw({
-          justifyContent: 'flex-start',
-          _mobile: { justifyContent: 'space-between' },
-        }),
+        css: shellStyles.searchRecentHeader,
         titleAs: 'h3',
         titleProps: { web: 'h10B', mo: 'h7B', id: 'recent-search-title' },
         action: (
@@ -1438,13 +1203,13 @@ function RecommendedSearches({ queries, onSearch }: RecommendedSearchesProps) {
           <li key={query}>
             <Button
               variant="chip"
-              style={{ '--button-label-size': '14px' } as CSSProperties}
+              style={shellStyles.searchKeywordButtonStyle}
               onClick={() => onSearch(query)}
             >
               <Typography
                 variant="b6"
 
-                className={css({ display: 'block', lineHeight: 'body' })}
+                className={shellStyles.searchKeywordLabel}
               >
                 {query}
               </Typography>
@@ -1482,7 +1247,7 @@ function PopularSearches({ queries, onNavigateSearch }: PopularSearchesProps) {
       >
         {queries.map((query, index) => (
           <HStack as="li" key={query} alignItems="center" gap="1">
-            <Typography variant="b4" className={css({ minW: '20px' })}>
+            <Typography variant="b4" className={shellStyles.searchRecentIndex}>
               {index + 1}
             </Typography>
             <SearchKeywordButton query={query} onNavigateSearch={onNavigateSearch} />
@@ -1647,13 +1412,7 @@ function SearchOverlay({
   );
 }
 type HeaderPromotionButtonType = 'details' | 'memberBenefits';
-const promotionLink = css({
-  '&&': {
-    '& span': {
-      color: 'var(--hoka-white)',
-    },
-  },
-});
+
 /** Own the member promotion message, link, and button-specific arrangement. */
 function HeaderPromotionContent({
   buttonType = 'details',
@@ -1680,7 +1439,7 @@ function HeaderPromotionContent({
       <Typography tone="inverse" web="b4M" mo="b8M">
         {message}
       </Typography>
-      <ButtonLink className={promotionLink} href={href} variant="link" size="sm">
+      <ButtonLink className={shellStyles.promotionLink} href={href} variant="link" size="sm">
         <Typography web="b6M" underline mo="b8M">
           <Typography as="span">
             {isMemberBenefits ? '회원 혜택 자세히 보기' : '자세히 보기'}
@@ -1690,26 +1449,7 @@ function HeaderPromotionContent({
     </PromotionStack>
   );
 }
-const promotionViewport = css({ minW: '0', h: '100%', gridColumn: '2', gridRow: '1' });
-const promotionControls = css({
-  display: 'contents',
-  '& button': {
-    w: '32px',
-    h: '32px',
-    gridRow: '1',
-    '--icon-carousel-circle-color': 'transparent',
-    '--icon-carousel-path-color': 'var(--hoka-white)',
-  },
-  '& button:first-child': { gridColumn: '1' },
-  '& button:last-child': { gridColumn: '3' },
-});
-const promotionSlide = css({
-  w: '100%',
-  overflow: 'hidden',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-});
+
 /** Own the promotion slides, viewport styling, and carousel behavior. */
 function HeaderPromotionCarousel({
   buttonType,
@@ -1728,7 +1468,7 @@ function HeaderPromotionCarousel({
         w="100%"
         h="100%"
         px="2"
-        css={{ '--promotion-frame-space': '16px' }}
+        css={shellStyles.headerPromotionFrame}
       >
         <HeaderPromotionContent
           message={item.message}
@@ -1781,8 +1521,8 @@ function PromotionCarouselFrame({
     >
       <CarouselViewport
         effect="fade"
-        className={promotionViewport}
-        slideClassName={promotionSlide}
+        className={shellStyles.promotionViewport}
+        slideClassName={shellStyles.promotionSlide}
         freeMode={false}
         showScrollbar={false}
       >
@@ -1798,7 +1538,7 @@ function PromotionCarouselFrame({
           />
         ))}
       </CarouselViewport>
-      <CarouselControls className={promotionControls} iconSize={24} />
+      <CarouselControls className={shellStyles.promotionControls} iconSize={24} />
     </Grid>
   );
 }
@@ -1813,33 +1553,13 @@ function HeaderPromotionBanner({ buttonType }: { buttonType?: HeaderPromotionBut
       h="50px"
       gap="10px"
       bg="var(--hoka-black)"
-      css={{ '&&': { color: 'var(--hoka-white)' } }}
+      css={shellStyles.headerPromotionBanner}
     >
       <HeaderPromotionCarousel buttonType={buttonType} />
     </HStack>
   );
 }
-const MegaMenuListStyles = {
-  title: css({
-    m: 0,
-    '&&': {
-      color: 'black',
-      textTransform: 'capitalize',
-    },
-  }),
-  featuredTitle: css({ lineHeight: '23.04px' }),
-  featuredItem: css({ lineHeight: '20.8px' }),
-  activeItemLabel: css({
-    '&&': { fontWeight: 'bold' },
-  }),
-  activeItemHeading: css({
-    '&&': {
-      fontSize: 'body.20',
-      fontWeight: 'bold',
-      lineHeight: 'body',
-    },
-  }),
-};
+
 type MegaMenuListProps = {
   columns: MegaMenu['columns'];
   onClose: () => void;
@@ -1858,8 +1578,8 @@ function MegaMenuList({ columns, onClose }: MegaMenuListProps) {
             web={column.title === 'Featured' ? 'h9B' : 'h10B'}
             mo="h8"
             className={cx(
-              MegaMenuListStyles.title,
-              column.title === 'Featured' && MegaMenuListStyles.featuredTitle,
+              shellStyles.MegaMenuListStyles.title,
+              column.title === 'Featured' && shellStyles.MegaMenuListStyles.featuredTitle,
             )}
           >
             {column.to ? (
@@ -1874,28 +1594,17 @@ function MegaMenuList({ columns, onClose }: MegaMenuListProps) {
             <Grid as="ul" m={0} p={0} listStyle="none" gap="30px">
               {column.items.map((item) => (
                 <li key={item.label}>
-                  <Link
-                    href={item.to}
-                    onClick={onClose}
-                    className={css({
-                      display: 'inline-flex',
-                      gap: '5px',
-                    })}
-                  >
+                  <Link href={item.to} onClick={onClose} className={shellStyles.megaMenuItemLink}>
                     <Typography
                       variant="b4"
                       tone={item.label === 'Sale' ? 'accent' : 'primary'}
                       className={cx(
-                        column.title === 'Featured' && MegaMenuListStyles.featuredItem,
-                        css({
-                          'a:hover > &, a:active > &, a:focus-visible > &': {
-                            fontWeight: 'bold',
-                          },
-                        }),
+                        column.title === 'Featured' && shellStyles.MegaMenuListStyles.featuredItem,
+                        shellStyles.megaMenuItemLabel,
                         currentPath === item.to
                           ? column.activeItemEmphasis === 'heading'
-                            ? MegaMenuListStyles.activeItemHeading
-                            : MegaMenuListStyles.activeItemLabel
+                            ? shellStyles.MegaMenuListStyles.activeItemHeading
+                            : shellStyles.MegaMenuListStyles.activeItemLabel
                           : undefined,
                       )}
                       data-sale={item.label === 'Sale'}
@@ -1935,22 +1644,7 @@ function MegaMenuContent({ menu, onClose }: MegaMenuContentProps) {
     </Grid>
   );
 }
-const MegaMenuPanelStyles = {
-  overlay: css({
-    appearance: 'none',
-    position: 'fixed',
-    display: 'block',
-    zIndex: -1,
-    inset: 'var(--layout-site-header-height) 0 0',
-    w: '100%',
-    h: 'calc(100dvh - var(--layout-site-header-height))',
-    border: 0,
-    p: 0,
-    cursor: 'pointer',
-    bg: 'color-mix(in srgb, var(--color-black-100) 52%, transparent)',
-    _mobile: { display: 'none' },
-  }),
-};
+
 type MegaMenuPanelProps = {
   menu: MegaMenu;
   onClose: () => void;
@@ -1963,7 +1657,7 @@ function MegaMenuPanel({ menu, onClose, onFocusBoundary }: MegaMenuPanelProps) {
         variant="unstyled"
         type="button"
         aria-label="메뉴 닫기"
-        className={MegaMenuPanelStyles.overlay}
+        className={shellStyles.MegaMenuPanelStyles.overlay}
         onMouseEnter={onClose}
         onClick={onClose}
         tabIndex={-1}
@@ -1997,24 +1691,17 @@ function MegaMenuPanel({ menu, onClose, onFocusBoundary }: MegaMenuPanelProps) {
     </>
   );
 }
-const logo = css({
-  display: 'flex',
-  alignItems: 'center',
-  flexShrink: 0,
-  w: '85px',
-  h: '23px',
-  _mobile: { order: 0, w: '74px', h: '5' },
-});
+
 type HeaderLogoProps = {
   onClick?: MouseEventHandler<HTMLAnchorElement>;
 };
 function HeaderLogo({ onClick }: HeaderLogoProps) {
   return (
-    <Link className={logo} href="/" onClick={onClick} aria-label="HOKA 홈으로">
+    <Link className={shellStyles.headerLogo} href="/" onClick={onClick} aria-label="HOKA 홈으로">
       <Image
         src="/images/header/logo-primary.svg"
         alt="HOKA"
-        className={css({ display: 'block', w: '100%', h: '100%', objectFit: 'contain' })}
+        className={shellStyles.headerLogoImage}
         width={88}
         height={24}
         sizes="(max-width: 1024px) 74px, 85px"
@@ -2022,15 +1709,7 @@ function HeaderLogo({ onClick }: HeaderLogoProps) {
     </Link>
   );
 }
-const iconLink = css({
-  position: 'relative',
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  w: '34px',
-  h: '9',
-  '& img': { display: 'block' },
-});
+
 type HeaderIconProps = {
   desktopSrc: IconAssetName;
   mobileSrc?: IconAssetName;
@@ -2073,7 +1752,7 @@ function HeaderIconLink({
     <Link
       href={to}
       aria-label={ariaLabel}
-      className={[iconLink, className].filter(Boolean).join(' ')}
+      className={[shellStyles.headerIconLink, className].filter(Boolean).join(' ')}
     >
       {iconSlot ?? (icon ? <HeaderIcon {...icon} /> : null)}
       {children}
@@ -2114,23 +1793,14 @@ function NotificationCount({
         tone={tone}
         {...props}
         aria-hidden="true"
-        className={[css({ '&&': { fontSize: 'body.10', lineHeight: 'body' } }), className]
-          .filter(Boolean)
-          .join(' ')}
+        className={[shellStyles.notificationCountLabel, className].filter(Boolean).join(' ')}
       >
         {displayCount}
       </Typography>
     </Circle>
   );
 }
-const notificationIcon = css({
-  position: 'relative',
-  display: 'inline-flex',
-  flexShrink: '0',
-  width: 'var(--notification-icon-size)',
-  height: 'var(--notification-icon-size)',
-  color: 'icon.default',
-});
+
 const notificationAssetByVariant = {
   bag: 'hoka-bag-shopping-regular',
   user: 'hoka-user-regular',
@@ -2164,7 +1834,7 @@ function NotificationIcon({
       {...props}
       aria-hidden={label ? undefined : true}
       aria-label={label}
-      className={[notificationIcon, className].filter(Boolean).join(' ')}
+      className={[shellStyles.notificationIcon, className].filter(Boolean).join(' ')}
       role={label ? 'img' : undefined}
       style={
         {
@@ -2179,7 +1849,7 @@ function NotificationIcon({
     </span>
   );
 }
-const loginLink = css({ _mobile: { display: 'none' } });
+
 type HeaderAccountProps = {
   isLoggedIn: boolean;
   wishlistCount: number;
@@ -2190,7 +1860,7 @@ function HeaderAccount({ isLoggedIn }: HeaderAccountProps) {
       <HeaderIconLink
         to="/login"
         ariaLabel="로그인"
-        className={loginLink}
+        className={shellStyles.headerLoginLink}
         iconSlot={<NotificationIcon variant="user" />}
       />
     );
@@ -2283,20 +1953,7 @@ function HeaderSearch({
               );
             }
           }}
-          className={css({
-            '&&': {
-              minW: '0',
-              minH: '0',
-              h: '100%',
-              p: '0',
-              border: '0',
-              borderRadius: '0',
-              bg: 'transparent',
-              fontSize: 'body.14',
-              outline: 'none!',
-              '&::-webkit-search-cancel-button': { display: 'none' },
-            },
-          })}
+          className={shellStyles.headerSearchInput}
         />
         <Button
           variant="icon"
@@ -2315,7 +1972,7 @@ function HeaderSearch({
     <Button
       variant="icon"
       size="36px"
-      className={css({ '&&': { w: '34px', minW: '34px', color: 'black.100' } })}
+      className={shellStyles.headerSearchButton}
       onClick={onSearch}
       aria-label="검색"
     >
@@ -2418,67 +2075,7 @@ function SiteHeaderContent({ primary, actions }: { primary: ReactNode; actions: 
     </Flex>
   );
 }
-const megaNavigationStyles = {
-  item: cva({
-    base: {
-      position: 'relative',
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      h: '58px',
-      minH: '0 !important',
-      border: '0 !important',
-      borderRadius: 0,
-      px: '18px',
-      pt: '0 !important',
-      pb: '1 !important',
-      bg: 'transparent !important',
-      _after: {
-        position: 'absolute',
-        left: '50%',
-        bottom: 0,
-        w: '65px',
-        h: '1',
-        bgImage: "url('/images/header/nav-active-line.svg')",
-        bgPosition: 'center',
-        bgRepeat: 'no-repeat',
-        bgSize: '100% 100%',
-        content: '""',
-        opacity: 0,
-        transform: 'translateX(-50%)',
-        transition: 'opacity 0.18s ease',
-      },
-      _hover: {
-        _after: {
-          opacity: 1,
-        },
-      },
-      _focusVisible: {
-        _after: {
-          opacity: 1,
-        },
-      },
-      '&&': {
-        '--button-padding-x': '0px',
-        color: 'var(--hoka-black)',
-      },
-    },
-    variants: {
-      active: {
-        true: {
-          _after: {
-            opacity: 1,
-          },
-        },
-        false: {},
-      },
-    },
-  }),
-  itemLabel: css({
-    fontSize: '17px',
-    whiteSpace: 'nowrap',
-  }),
-};
+
 type HeaderMegaMenuNavigationProps = {
   activeMenu: MegaMenu['id'] | null;
   onEnterMenu: (id: MegaMenu['id']) => void;
@@ -2509,7 +2106,7 @@ function HeaderMegaMenuNavigation({
         <Button
           key={menu.id}
           variant="plain"
-          className={megaNavigationStyles.item({ active: activeMenu === menu.id })}
+          className={shellStyles.megaNavigationStyles.item({ active: activeMenu === menu.id })}
           aria-expanded={activeMenu === menu.id}
           aria-controls={`mega-menu-${menu.id}`}
           data-mega-menu-trigger={menu.id}
@@ -2528,7 +2125,11 @@ function HeaderMegaMenuNavigation({
             onEnterMenu(menu.id);
           }}
         >
-          <Typography variant="b3S" language="ko" className={megaNavigationStyles.itemLabel}>
+          <Typography
+            variant="b3S"
+            language="ko"
+            className={shellStyles.megaNavigationStyles.itemLabel}
+          >
             {menu.label}
           </Typography>
         </Button>
@@ -2536,15 +2137,7 @@ function HeaderMegaMenuNavigation({
     </HStack>
   );
 }
-const menuButtonStyles = css({
-  order: 2,
-  '&&': { w: '34px', minW: '34px', color: 'black.100' },
-  p: 0,
-  border: 0,
-  bg: 'transparent',
-  color: 'var(--hoka-black)',
-  lineHeight: 'body',
-});
+
 type HeaderMenuButtonProps = {
   onClick: () => void;
 };
@@ -2554,7 +2147,7 @@ function HeaderMenuButton({ onClick }: HeaderMenuButtonProps) {
   return (
     <Button
       variant="icon"
-      className={menuButtonStyles}
+      className={shellStyles.menuButtonStyles}
       size="36px"
       onClick={onClick}
       aria-label="전체 메뉴"
@@ -2855,15 +2448,7 @@ function AppLayout({
   if (pathname === '/screen-index' || pathname === '/screen-review') return <>{children}</>;
   return (
     <>
-      <div
-        className={css({
-          '&:has(main[data-fill-available])': {
-            minH: '100dvh',
-            display: 'flex',
-            flexDirection: 'column',
-          },
-        })}
-      >
+      <div className={shellStyles.shopShellContent}>
         <SiteHeader
           fixedOnScroll={platform === 'mobile' && pathname === '/products'}
           cart={cart}
