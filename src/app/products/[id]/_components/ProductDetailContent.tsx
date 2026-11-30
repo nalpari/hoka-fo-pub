@@ -107,6 +107,7 @@ import {
 import { type CartItem } from '@/types/cart';
 
 import {
+  apparelProductInformationPreviewLines,
   editorialDesktopImageSizes,
   pdpPurchaseActionsRecipe,
   pdpStyles,
@@ -947,14 +948,17 @@ type ProductDetailNavigationProps = {
   ref?: Ref<HTMLElement>;
   items: readonly ProductDetailAnchor[];
   activeId?: string;
+  apparel: boolean;
 };
 /** The measured native nav keeps its HTMLElement ref contract. */
-function ProductDetailNavigation({ ref, items, activeId }: ProductDetailNavigationProps) {
+function ProductDetailNavigation({ ref, items, activeId, apparel }: ProductDetailNavigationProps) {
   return (
     <nav
       ref={ref}
       aria-label="상품 상세 정보"
-      className={pdpStyles.navigation.root}
+      className={[pdpStyles.navigation.root, apparel && pdpStyles.navigation.apparel]
+        .filter(Boolean)
+        .join(' ')}
       style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
     >
       {items.map((item) => (
@@ -981,8 +985,9 @@ function ProductDetailNavigation({ ref, items, activeId }: ProductDetailNavigati
 type ProductDetailScrollSpyProps = {
   items: readonly ProductDetailAnchor[];
   children: ReactNode;
+  apparel: boolean;
 };
-function ProductDetailScrollSpy({ items, children }: ProductDetailScrollSpyProps) {
+function ProductDetailScrollSpy({ items, children, apparel }: ProductDetailScrollSpyProps) {
   const [activeSection, setActiveSection] = useState(items[0]?.id);
   const [navigationHeight, setNavigationHeight] = useState(64);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -1028,7 +1033,12 @@ function ProductDetailScrollSpy({ items, children }: ProductDetailScrollSpyProps
   } as CSSProperties;
   return (
     <Stack gap="10" ref={rootRef} style={layoutStyle}>
-      <ProductDetailNavigation ref={navigationRef} items={items} activeId={activeSection} />
+      <ProductDetailNavigation
+        ref={navigationRef}
+        items={items}
+        activeId={activeSection}
+        apparel={apparel}
+      />
       {children}
     </Stack>
   );
@@ -1358,7 +1368,7 @@ function ProductDetailSections({
   const measurementChart = getProductMeasurementChart(product);
   const anchors = measurementChart ? productDetailAnchorsWithSize : productDetailAnchors;
   return (
-    <ProductDetailScrollSpy items={anchors}>
+    <ProductDetailScrollSpy items={anchors} apparel={apparel}>
       <Stack gap="96px" _mobile={{ gap: '12' }}>
         <Stack
           id="product-details"
@@ -1486,6 +1496,7 @@ function ProductColorSelector({
       options={options}
       value={value}
       onValueChange={onValueChange}
+      showDetailLabelPrefix={!apparelMobile}
       selectedLabelProps={
         apparelMobile
           ? { language: 'ko', className: pdpStyles.options.apparelColorLabel }
@@ -1721,6 +1732,7 @@ function ProductSizeSelector({
   const [guideOpen, setGuideOpen] = useState(initialSizeGuideOpen);
   const [guideUnit, setGuideUnit] = useState<Unit>('cm');
   const guideButton = useRef<HTMLButtonElement>(null);
+  const platform = usePlatform();
   const guide =
     guideKind === 'socks' ? socksSizeGuide : guideKind === 'apparel' ? apparelSizeGuide : shoeGuide;
   const chart = guideGender ? guide?.charts[guideGender]?.[guideUnit] : undefined;
@@ -1734,7 +1746,7 @@ function ProductSizeSelector({
             <Button
               ref={guideButton}
               variant="link"
-              size="md"
+              size={guideKind === 'apparel' && platform === 'mobile' ? 'sm' : 'md'}
               aria-haspopup="dialog"
               onClick={() => {
                 setGuideUnit('cm');
@@ -1930,6 +1942,10 @@ function formatCliftonDescription(content: string) {
 
 /** 상품 설명 섹션과 규격 정보를 의미 있는 목록으로 표시합니다. (Displays product description sections and specifications as a semantic list.) */
 function ProductInformation({ apparel, id, sections, specifications }: ProductInformationProps) {
+  const mobileApparel = usePlatform() === 'mobile' && apparel;
+  const previewLines = mobileApparel
+    ? apparelProductInformationPreviewLines
+    : productInformationPreviewLines;
   const [description, ...features] = sections;
   const [expansion, setExpansion] = useState<{ content: string; expanded: boolean } | null>(null);
   const expanded = expansion?.content === description?.content && expansion?.expanded === true;
@@ -1947,7 +1963,10 @@ function ProductInformation({ apparel, id, sections, specifications }: ProductIn
     mo: apparel ? ('b4' as const) : productInformationDescriptionProps.mo,
     className: [
       productInformationDescriptionProps.className,
-      !expanded && pdpStyles.information.clampedDescription,
+      !expanded &&
+        (mobileApparel
+          ? pdpStyles.information.clampedApparelDescription
+          : pdpStyles.information.clampedDescription),
       description?.formatContent &&
         (expanded
           ? pdpStyles.information.expandedMixedDescription
@@ -1971,7 +1990,7 @@ function ProductInformation({ apparel, id, sections, specifications }: ProductIn
     const measure = () => {
       if (!active) return;
       const lineHeight = Number.parseFloat(getComputedStyle(paragraph).lineHeight);
-      setOverflows(paragraph.scrollHeight > lineHeight * productInformationPreviewLines + 1);
+      setOverflows(paragraph.scrollHeight > lineHeight * previewLines + 1);
     };
     const observer = new ResizeObserver(measure);
     observer.observe(root);
@@ -1986,7 +2005,7 @@ function ProductInformation({ apparel, id, sections, specifications }: ProductIn
       window.removeEventListener('resize', measure);
       document.fonts.removeEventListener('loadingdone', measure);
     };
-  }, [description?.content]);
+  }, [description?.content, previewLines]);
 
   return (
     <ContentSection
@@ -2066,10 +2085,10 @@ function ProductInformation({ apparel, id, sections, specifications }: ProductIn
           labelWidth="var(--product-information-label-width)"
           termProps={{
             web: 'b5S',
-            mo: 'b6S',
+            mo: apparel ? 'b4S' : 'b6S',
             language: 'ko',
           }}
-          descriptionProps={{ web: 'b5', mo: 'b6', language: 'ko' }}
+          descriptionProps={{ web: 'b5', mo: apparel ? 'b4' : 'b6', language: 'ko' }}
           slotStyles={pdpStyles.information.specificationSlots}
         />
       </Stack>
@@ -3084,7 +3103,8 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
       ? '300'
       : '',
   );
-  const [selectedSize, setSelectedSize] = useState(preview === 'apparel' ? 'M' : '');
+  const [requestedSize, setRequestedSize] = useState<string>();
+  const selectedSize = requestedSize ?? (preview === 'apparel' && platform === 'web' ? 'M' : '');
   const [selectedItems, setSelectedItems] = useState<(CartItem & { amount?: number })[]>(() =>
     getSelectedOptionsPreview(preview).map((option) => ({
       ...option,
@@ -3152,7 +3172,7 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
   const onColorChange = (nextColor: string) => {
     setRestockSize('');
     setColor(nextColor);
-    setSelectedSize('');
+    setRequestedSize('');
     setWidth('');
   };
   const onWidthChange = (nextWidth: string) => {
@@ -3167,7 +3187,7 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
       return;
     }
     setRestockSize('');
-    if (apparel || accessories) setSelectedSize(nextSize);
+    if (apparel || accessories) setRequestedSize(nextSize);
     setSelectedItems((items) => {
       const matches = (item: CartItem) =>
         item.color === color && item.width === width && item.size === nextSize;

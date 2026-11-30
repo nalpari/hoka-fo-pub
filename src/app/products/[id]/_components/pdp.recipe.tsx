@@ -16,6 +16,13 @@ export const editorialDesktopImageSizes =
 
 export const productInformationPreviewLines = 4;
 
+export const apparelProductInformationPreviewLines = 5;
+
+const clampedProductDescription = css.raw({
+  // Keep glyphs that extend past the trimmed text box visible.
+  '&&': { overflow: 'clip', overflowClipMargin: '3px' },
+});
+
 export const pdpStyles = {
   layout: {
     page: css({ w: '100%', pt: '14', pb: '24', _mobile: { pt: 0 } }),
@@ -165,6 +172,9 @@ export const pdpStyles = {
   },
 
   navigation: {
+    apparel: css({
+      _mobile: { mx: '-16px', '& > a': { py: '12.5px' } },
+    }),
     root: css({
       pos: 'sticky',
       top: 'var(--layout-site-header-height)',
@@ -337,10 +347,11 @@ export const pdpStyles = {
         translate: '0 0.5px',
       },
     }),
-    clampedDescription: css({
+    clampedDescription: css(clampedProductDescription, {
       lineClamp: productInformationPreviewLines,
-      // Keep glyphs that extend past the trimmed text box visible.
-      '&&': { overflow: 'clip', overflowClipMargin: '3px' },
+    }),
+    clampedApparelDescription: css(clampedProductDescription, {
+      lineClamp: apparelProductInformationPreviewLines,
     }),
     // Keep the English font's metrics from changing the mobile Korean line spacing.
     modelSuffix: css({ '&&': { transform: 'none', _mobile: { lineHeight: '1' } } }),

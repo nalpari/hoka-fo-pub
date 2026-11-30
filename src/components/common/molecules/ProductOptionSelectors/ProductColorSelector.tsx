@@ -81,6 +81,8 @@ export type ProductColorSelectorProps = {
   value: string;
   onValueChange: (color: string) => void;
   appearance?: 'detail' | 'cart';
+  /** Detail labels include the colour prefix by default. */
+  showDetailLabelPrefix?: boolean;
   selectedLabelProps?: Pick<TypographyProps, 'className' | 'language'>;
 };
 
@@ -90,6 +92,7 @@ export function ProductColorSelector({
   value,
   onValueChange,
   appearance = 'detail',
+  showDetailLabelPrefix = true,
   selectedLabelProps,
 }: ProductColorSelectorProps) {
   const platform = usePlatform();
@@ -116,7 +119,7 @@ export function ProductColorSelector({
           </>
         ) : (
           <>
-            컬러:{' '}
+            {showDetailLabelPrefix ? '컬러: ' : null}
             <Typography variant="b6" {...selectedLabelProps}>
               {value}
             </Typography>
