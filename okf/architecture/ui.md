@@ -6557,3 +6557,5 @@ ELITE·ADVANCED·RUNNER의 할인 쿠폰은 월 1회로 표시한다. 무료 반
 OrderActionBar는 PC에서 투명 배경으로 상위 주문내역 패널 색을 드러내고, 모바일 고정 영역은 흰 배경을 사용한다.
 
 공통 Button 텍스트의 줄높이는 기본 Button·Typography 스타일을 따른다. 작성 가능한 리뷰와 내가 작성한 리뷰의 버튼은 개별 1.3 줄높이 지정 없이 공통 스타일을 사용한다.
+
+공통 ModalDialog의 일반 안내 본문 제목은 messageSize 기본값 default를 사용한다. large는 PC 28px·모바일 20px Black(900)을 적용한다. 아이디 찾기 결과형은 전용 스타일을 사용한다.

@@ -3232,3 +3232,7 @@ PC는 상품 정보(상품명·옵션·평점), 리뷰 본문, 구매일, 수정
 상품리뷰 목록의 리뷰 작성과 수정하기 버튼은 PC·모바일 공통 Button의 기본 줄높이를 사용한다.
 
 작성 가능한 리뷰와 내가 작성한 리뷰의 행 위·아래 패딩은 PC 24px, 모바일 16px을 적용한다. 출처는 PC·모바일 리뷰 행 시안과 `ReviewsContent.tsx`다.
+
+계정 잠금 안내 팝업의 본문 제목은 PC 28px·모바일 20px Black, 설명은 공통 16px Regular, 확인 버튼은 PC 16px·모바일 15px Bold를 사용한다. 출처는 계정 잠금 팝업 시안과 `AccountLockedContent.tsx`다.
+
+계정 잠금 화면은 공통 ModalDialog의 messageSize="large"로 본문 제목을 표시한다.

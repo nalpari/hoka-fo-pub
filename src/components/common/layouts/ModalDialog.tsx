@@ -86,6 +86,8 @@ type ModalDialogBaseProps = {
 type ModalDialogContentProps =
   | {
       variant?: 'alert' | 'confirm';
+      /** Body heading scale. Defaults to the standard notice heading. */
+      messageSize?: 'default' | 'large';
       message: ReactNode;
       description?: ReactNode;
       feedback?: ReactNode;
@@ -96,6 +98,7 @@ type ModalDialogContentProps =
   | {
       variant: 'confirm';
       noticeLayout: 'result';
+      messageSize?: never;
       intro: ReactNode;
       message: ReactNode;
       description?: ReactNode;
@@ -107,6 +110,7 @@ type ModalDialogContentProps =
       variant?: ModalDialogVariant;
       children: ReactNode;
       message?: never;
+      messageSize?: never;
       description?: never;
       feedback?: never;
       intro?: never;
@@ -174,6 +178,7 @@ export function ModalDialog({
   feedback,
   intro,
   noticeLayout,
+  messageSize = 'default',
   closeLabel,
   footer,
   actions,
@@ -222,6 +227,7 @@ export function ModalDialog({
       structured,
       formLayout,
       noticeLayout,
+      messageSize,
     },
     { header: headerProps?.css, footer: footerProps?.css },
   );
