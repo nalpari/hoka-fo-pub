@@ -39,12 +39,6 @@ const productHistoryGridMetrics = css({
 const restockListStyles = {
   mobileDate: css({ display: 'none', _mobile: { display: 'block', mt: '6px' } }),
   dateCell: css({ textAlign: 'center', _mobile: { srOnly: true } }),
-  removeButton: css({
-    position: 'absolute',
-    insetInlineEnd: '0',
-    top: '32px',
-    _mobile: { top: '24px' },
-  }),
 };
 
 const restockPreview = {
@@ -67,6 +61,7 @@ function MyPageRestockList({ items, entries }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const deleteTrigger = useRef<HTMLButtonElement>(null);
   const preview = restockPreview[platform];
+  const removeIconSize = platform === 'mobile' ? 18 : 20;
   const list = dataListRecipe({
     top: 'thinSubtle',
     columnGap: 'metadataColumns',
@@ -103,7 +98,6 @@ function MyPageRestockList({ items, entries }: Props) {
             }}
             alignItems="center"
             data-list-item
-            position="relative"
             rowGap="0"
             py="32px"
             _mobile={{ py: '24px' }}
@@ -140,22 +134,31 @@ function MyPageRestockList({ items, entries }: Props) {
             >
               {requestedAt}
             </Typography>
-            <Box role="cell" textAlign="center" _mobile={{ alignSelf: 'center', pe: '28px' }}>
-              <Typography variant="b4" tone="subtle">
+            <Box
+              role="cell"
+              display="grid"
+              gridTemplateColumns="minmax(0, 1fr) auto"
+              alignItems="center"
+              alignSelf="stretch"
+              textAlign="center"
+              ps={{ _web: '20px' }}
+              _mobile={{ columnGap: '16px' }}
+            >
+              <Typography variant="b4" mo="b6" tone="subtle">
                 {sent ? '발송완료' : '알림대기'}
               </Typography>
               <Button
                 type="button"
                 variant="icon"
-                size={20}
+                size={removeIconSize}
+                className={css({ alignSelf: 'start' })}
                 aria-label={`${name} 재입고 알림 삭제`}
-                className={restockListStyles.removeButton}
                 onClick={(event) => {
                   deleteTrigger.current = event.currentTarget;
                   setSelectedId(id);
                 }}
               >
-                <Icon name="xmark-regular" size={20} />
+                <Icon name="xmark-regular" size={removeIconSize} />
               </Button>
             </Box>
           </Grid>
