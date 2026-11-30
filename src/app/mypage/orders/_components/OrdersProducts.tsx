@@ -149,7 +149,8 @@ export function OrderCard({ order, ...actions }: { order: OrderRecord } & OrderC
       as="li"
       gap={{ base: '16px', _mobile: '0' }}
       py={{ base: '32px', _mobile: '0' }}
-      borderBottom={{ base: '1px solid var(--colors-black-20)', _mobile: '0' }}
+      borderBottom="1px solid token(colors.black.100)"
+      _last={{ borderBottomWidth: '0' }}
       listStyleType="none"
     >
       {platform === 'mobile' ? (
@@ -180,7 +181,10 @@ export function OrderCard({ order, ...actions }: { order: OrderRecord } & OrderC
           key={String(index)}
           gap="16px"
           py={{ base: '0', _mobile: '24px' }}
-          borderBottom={{ base: '0', _mobile: '1px solid var(--color-border-subtle)' }}
+          _mobile={{
+            borderBottom: '1px solid var(--color-border-subtle)',
+            _last: { borderBottomWidth: '0' },
+          }}
         >
           <Stack
             gap="16px"

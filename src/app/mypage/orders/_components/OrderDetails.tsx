@@ -4,7 +4,7 @@ import { css } from 'styled-system/css';
 import { Box, Grid, HStack, Stack } from 'styled-system/jsx';
 
 import { Button, ButtonLink } from '@/components/common/atoms/Button';
-import { dataListBoundaryRecipe, dataListRecipe } from '@/components/common/atoms/DataList.recipe';
+import { dataListRecipe } from '@/components/common/atoms/DataList.recipe';
 import {
   DescriptionList,
   type DescriptionListItem,
@@ -84,8 +84,10 @@ function DetailTableHeader({ labels }: { labels: readonly string[] }) {
 const detailSectionTitle = css({
   w: '100%',
   pb: { base: '24px', _mobile: '16px' },
-  borderBottom: '1px solid var(--color-black-20)',
+  borderBottom: '1px solid token(colors.black.100)',
 });
+
+const orderDate = css({ _web: { lineHeight: '1' } });
 
 function DetailSectionTitle({ children }: { children: string }) {
   return (
@@ -134,37 +136,37 @@ export function OrderDetail({ display, onList, ...actions }: OrderDetailProps) {
   const mobile = usePlatform() === 'mobile';
   return (
     <Stack gap="0">
-      <Stack
-        gap="0"
-        className={mobile ? undefined : dataListBoundaryRecipe({ top: 'thinSubtle' })}
-        borderBottom={{ base: '1px solid var(--colors-black-20)', _mobile: '0' }}
-      >
+      <Stack gap="0">
         <HStack
-          gap="8px"
-          py={{ base: '32px', _mobile: '16px' }}
-          borderBottom={{ base: '0', _mobile: '1px solid var(--colors-black-20)' }}
+          gap={{ base: '12px', _mobile: '2px' }}
+          flexWrap="wrap"
+          pb={{ base: '24px', _mobile: '16px' }}
+          borderBottom="1px solid token(colors.black.100)"
         >
-          <Typography variant="b6S">
-            {display.date}
-            {mobile ? (
-              <>
-                {' '}
-                <Typography as="span" variant="b6M">
-                  주문
-                </Typography>
-              </>
-            ) : (
-              ''
-            )}
-          </Typography>
-          <Typography variant="b6" tone="tertiary">
-            · 주문번호 {display.orderNumber}
-          </Typography>
+          <HStack gap="4px">
+            <Typography web="b2B" mo="b6M" language="en" className={orderDate}>
+              {display.date}
+            </Typography>
+            {mobile && <Typography variant="b6M">주문</Typography>}
+          </HStack>
+          {mobile && (
+            <Box aria-hidden="true" w="8px" textAlign="center" color="black.60">
+              ·
+            </Box>
+          )}
+          <HStack gap="4px">
+            <Typography web="b4" mo="b6" tone="tertiary">
+              주문번호
+            </Typography>
+            <Typography web="b4" mo="b6" tone="tertiary" language="en">
+              {display.orderNumber}
+            </Typography>
+          </HStack>
         </HStack>
         {display.activeItems.length ? (
           <Stack
             gap={{ base: '16px', _mobile: '12px' }}
-            py={{ base: '16px', _mobile: '24px' }}
+            py="24px"
             borderBottom="1px solid var(--colors-black-20)"
           >
             <Stack gap={{ base: '24px', _mobile: '12px' }}>

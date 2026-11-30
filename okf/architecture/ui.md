@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-11-30T17:48:34+09:00'
+updated: '2026-11-30T18:09:17+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -5803,7 +5803,7 @@ recipe의 생략·명시적 undefined는 defaultVariants의 subtle을 사용한�
 
 ### 공통 목록 머리글 숨김 (2026-11-26)
 
-`dataListRecipe`의 `headerVisibility` 기본값은 `visuallyHidden`이다. `header` 슬롯은 시각적 공간을 차지하지 않으며 기존 DOM과 접근성 노출 규칙을 유지한다. 화면에 머리글을 표시하는 호출부는 `visible`을 명시한다. 주문/배송 조회도 공통 헤더 슬롯을 사용하고 PC 상단 2px 선은 목록 본체가 맡는다.
+`dataListRecipe`의 `headerVisibility` 기본값은 `visuallyHidden`이다. `header` 슬롯은 시각적 공간을 차지하지 않으며 기존 DOM과 접근성 노출 규칙을 유지한다. 화면에 머리글을 표시하는 호출부는 `visible`을 명시한다. 주문/배송 조회는 공통 헤더 슬롯을 사용하며 PC 시작선은 11월 30일 검수에서 제거했다.
 
 재입고 알림 목록은 표·행·열 머리글·셀 역할을 연결한다. 모바일에서 상품정보 아래에 표시하는 신청일은 시각용이며, 보조 기술은 같은 행의 신청일 셀을 읽는다.
 
@@ -6625,3 +6625,9 @@ OrderActionBar는 PC에서 투명 배경으로 상위 주문내역 패널 색을
 공통 ProductCard의 history variant는 상품명·성별을 PC 16px Medium, 모바일 13px Medium으로 표시하고 가격도 같은 크기 기준을 적용한다. 관심상품과 최근 본 상품에 동일하게 적용한다.
 
 OrderProductSummary의 inquiry variant는 PC·모바일 모두 이미지 64px, 상품명 13px Medium(500), 옵션 12px Regular(400)를 사용한다.
+
+## 주문 취소와 배송조회 팝업 검수 (2026-11-30)
+
+주문 취소 신청의 상품 선택과 배송조회 팝업의 기본정보·상품추적 제목은 PC·모바일 16px/600을 사용한다. 상품 선택은 모달 레시피의 claim 스타일이며 보유 쿠폰 조회의 제목 스타일은 coupon에서 관리한다. 출처는 [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)의 검수 보드와 모달 레시피 작업 트리다.
+
+Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 주문 취소 신청·배송조회 제목을 확인했다.

@@ -278,7 +278,14 @@ export const modalProductSelectionContentRecipe = sva({
         summaryBody: { px: '20px' },
         summaryTotal: { px: '20px' },
       },
-      claim: {},
+      claim: {
+        sectionTitle: {
+          '&&': {
+            fontSize: 'body.16',
+            _mobile: { fontSize: 'body.16', fontWeight: '600' },
+          },
+        },
+      },
     },
   },
   defaultVariants: { content: 'claim' },
@@ -552,9 +559,9 @@ export const modalTrackingContentRecipe = sva({
       m: '0',
       pb: '12px',
       fontFamily: 'ko',
-      fontSize: 'heading.22',
+      fontSize: 'body.16',
       fontWeight: '600',
-      lineHeight: 'koreanHeading',
+      lineHeight: 'body',
       _mobile: { pb: '16px' },
     },
     information: { m: '0', borderTop: '1px solid var(--color-black-20)' },
