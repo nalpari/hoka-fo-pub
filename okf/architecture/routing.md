@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-11-30T18:09:17+09:00'
+updated: '2026-11-30T18:22:33+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -2257,6 +2257,8 @@ Codex는 브라우저에서 PC 1440px와 모바일 375px의 직접 진입·새�
 상품 선택 입력 글꼴 검수에서는 기존 취소·반품·쿠폰 경로와 상태를 유지하고, 신청 화면의 준비된 금액 문자열을 숫자/원 표시로만 분리했다. 요청·계산·제출 연결 변경은 없다.
 
 ## FAQ 검색 영역 디자인 보정 (2026-11-17)
+
+`/support/faq`의 검색 결과 없음과 `/support/faq/preview-no-results`는 같은 빈 상태를 표시한다. 11월 30일부터 두 경로에 공통 EmptyState 여백을 적용한다. [FAQ 검색 결과 없음 여백](ui.md#faq-검색-결과-없음-여백-2026-11-30).
 
 사용자 지정 [FAQ 검색 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)의 PC·모바일 검색 노드를 기준으로 FaqContent 내부 검색 필드를 PC520px·모바일 가변 폭과 높이56px로 적용했다. 입력 옆 검색 버튼은 PC48px/MO42px 높이·좌우24px·반경52px, 필드와 간격12px/8px이다. placeholder는 Pretendard16px·400·행간24px·#777777, 버튼은16px/15px·400·행간1.3을 사용한다. 모바일 좌우16px은 기존 고객센터 레이아웃이 소유한다.
 

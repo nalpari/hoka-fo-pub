@@ -202,8 +202,7 @@ export const emptyStateRecipe = sva({
           _mobile: { minH: '190px' },
         },
       },
-      // Preserve the measured zero padding; the former spacing token 15 was not generated.
-      faq: { root: { py: '0' } },
+      faq: {},
       orderSummary: { root: { borderBottom: '1px solid var(--colors-black-20)' } },
       orders: {
         root: {

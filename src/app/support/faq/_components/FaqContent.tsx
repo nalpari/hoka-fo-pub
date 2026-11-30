@@ -220,7 +220,7 @@ function FaqList({ entries, openQuestion, onToggle }: FaqListProps) {
           }))}
         />
       ) : (
-        <EmptyState layout="faq" variant="plain" title="검색 결과가 없습니다." />
+        <EmptyState layout="faq" title="검색 결과가 없습니다." />
       )}
     </Box>
   );

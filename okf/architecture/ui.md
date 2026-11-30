@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-11-30T18:09:17+09:00'
+updated: '2026-11-30T18:22:33+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -5559,7 +5559,13 @@ layout은 default, history, wishlist, restock, address, embeddedAddress, reviews
 
 Panda Stack/Grid/Box의 기본값과 충돌하지 않도록 recipe.raw의 root/text/icon/action 스타일을 기존 primitive의 css에 병합한다. 이 primitive는 최종 DOM className을 생성한다. title/description은 recipe 슬롯을 css로 생성해 기존 Typography className에 적용한다. 기본/예외 atomic 클래스를 따로 만들어 같은 속성으로 경쟁시키지 않는다. Typography의 별도 소유권 때문에 필요한 제목 예외는 좁은 && 범위를 사용한다. 주문 모바일400은 같은 모바일 조건에서 명시하고, 러닝세션은 padding shorthand 대신 pt/pb/px=0을 지정해 standard 기본 padding이 남지 않게 했다.
 
-FAQ의 이전 미생성 py15는 실제 화면의 상하0px으로 명시했다. 런칭 모바일 굵기는 실제600을 명시하고 PC900·MO22px을 보존했다. 이는 기존 화면 보존을 위한 값이며 원본 시안의 여백/굵기 재확정 작업은 아니다. 상위 영역이 소유하는 간격·부모 최소높이와 외부 action 안의 버튼/너비는 해당 소유자에 유지한다.
+당시 FAQ의 미생성 py15는 실제 화면의 상하 0px으로 명시했다. 이후 11월 30일 FAQ 검수에서 기본 여백을 적용했다. 런칭 모바일 굵기는 실제600을 명시하고 PC900·MO22px을 보존했다. 상위 영역이 소유하는 간격·부모 최소높이와 외부 action 안의 버튼/너비는 해당 소유자에 유지한다. [FAQ 검색 결과 없음 여백](#faq-검색-결과-없음-여백-2026-11-30).
+
+### FAQ 검색 결과 없음 여백 (2026-11-30)
+
+FAQ 검색 결과 없음은 `EmptyState`의 기본 `standard` 스타일을 사용한다. `faq` 레이아웃은 기존 안내문 글자 크기 PC 14px·모바일 12px을 적용하고 상하 여백은 공통 기본값인 위 96px·아래 160px을 따른다. 출처는 사용자 브라우저 코멘트와 `EmptyState.recipe.tsx` 작업 트리다.
+
+Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 기본 FAQ 검색과 빈 상태 미리보기의 여백·글자 크기, 가로 넘침 없음을 확인했다.
 
 19개 기존 상태 URL의 PC1440×900/MO375×900 총38개 경우에서 root/title/직접 자식의 측정 위치·치수·스타일이 변경 직전과 일치했고 가로 넘침이 없었다. 상품 목록 PC·러닝세션/주문/런칭 모바일 스크린샷을 직접 확인했다. 전체 TypeScript, 대상 ESLint·Prettier, Panda 생성과 EmptyState/ModalDialog 타입 검사2개를 통과했다. 전체 lint는 변경하지 않은 tests/wh-file-summary.test.mjs의 URL/Request/Response no-undef8건으로 실패했다. 미연결 embedded 빈 배송지와 InquiryBoard default 분기는 소스/타입만 검토했으며 런타임 검증으로 기록하지 않는다. 출처: 사용자 요청, 두 EmptyState 및 변경 호출부의 현재 작업 트리, Codex 실제 검사.
 
