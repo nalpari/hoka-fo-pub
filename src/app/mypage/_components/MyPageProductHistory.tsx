@@ -295,6 +295,7 @@ const config = {
     title: '최근 본 상품',
     empty: '최근 본 상품\n목록이 비어있습니다',
     emptyDescription: '상품 페이지를 방문하시면\n이곳에 표시됩니다.',
+    note: '* 최근 본 상품은 최근에 본 순서대로 최대 50개까지의 상품을 보여드리며, 14일간 유지됩니다.',
   },
   'restock-alerts': {
     title: '재입고 알림 상품',
@@ -411,7 +412,14 @@ export function MyPageProductHistory({
                     </Typography>
                   </Box>
                 </Box>
-              ) : undefined
+              ) : (
+                <Stack gap="16px" _mobile={{ px: '16px' }}>
+                  <Divider />
+                  <Typography as="p" variant="b6" tone="tertiary">
+                    {config.recent.note}
+                  </Typography>
+                </Stack>
+              )
             }
             header={null}
           >
