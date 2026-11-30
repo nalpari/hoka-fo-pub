@@ -12,6 +12,15 @@ import { mobileOrderRecommendations, orderRecommendations } from '@/mocks/orderR
 
 import { CartEmptyState } from './CartEmptyState';
 
+const styles = {
+  recommendationSection: css({
+    '--layout-web-content-inline-space': '144px',
+    '--layout-web-content-max-width': '1776px',
+    _mobile: { '--layout-mobile-content-inline-space': '0px' },
+  }),
+  recommendationSlide: css({ w: '160px!', '& > *': { w: '100%' } }),
+};
+
 /** 빈 장바구니 안내와 추천 상품 영역을 함께 표시합니다. (Displays the empty cart message with recommended products.) */
 export function CartEmptyContent() {
   const platform = usePlatform();
@@ -29,12 +38,8 @@ export function CartEmptyContent() {
         desktopCenteredItemCount={5}
         desktopItemGutter={8}
         mobileItemGutter={5}
-        slideClassName={css({ w: '160px!', '& > *': { w: '100%' } })}
-        className={css({
-          '--layout-web-content-inline-space': '144px',
-          '--layout-web-content-max-width': '1776px',
-          '--layout-mobile-content-inline-space': '32px',
-        })}
+        slideClassName={styles.recommendationSlide}
+        className={styles.recommendationSection}
         spacing="tight"
       >
         {recommendations.map((item) => (

@@ -103,6 +103,7 @@ function CartProductItem({
       </Box>
       <Stack
         gridColumn="3"
+        pl={{ _mobile: '8px' }}
         gap="6px"
         alignSelf={{ base: 'center', _mobile: 'start' }}
       >
@@ -138,6 +139,7 @@ function CartProductItem({
         gridRow={{ base: '1', _mobile: '2' }}
         alignSelf={{ base: 'center', _mobile: 'end' }}
         mt={{ base: '0', _mobile: '16px' }}
+        pl={{ _mobile: '8px' }}
         justifyContent="space-between"
         gap="8px"
       >

@@ -22,7 +22,7 @@ export function CheckoutSummary({ rows }: { rows: readonly CheckoutRow[] }) {
   return (
     <ContentSection
       as="section"
-      gap="24px"
+      gap={{ base: '24px', _mobile: '12px' }}
       title="주문상품 정보 및 할인 적용"
       headerProps={{ titleAs: 'h2', titleProps: { web: 'h8', mo: 'h8' } }}
     >
