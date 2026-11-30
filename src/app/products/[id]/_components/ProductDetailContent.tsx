@@ -47,6 +47,7 @@ import { ContentHeader } from '@/components/common/molecules/ContentHeader';
 import { HelpTooltip } from '@/components/common/molecules/HelpTips';
 import {
   ProductCard,
+  type ProductCardProduct,
   ProductIdentity,
 } from '@/components/common/molecules/ProductCard/ProductCard';
 import { ProductDetailImage } from '@/components/common/molecules/ProductDetailImage';
@@ -72,6 +73,7 @@ import {
   type ProductTechnicalScaleData,
 } from '@/app/products/[id]/productDetailPresentation';
 import {
+  apparelAlsoViewedProducts,
   apparelFeatures,
   getSelectedOptionsPreview,
   prepareProductDetailPreview,
@@ -3152,46 +3154,94 @@ const ProductDetailRecommendStyles = {
     '--layout-web-content-max-width': '1776px',
     '--layout-web-content-inline-space': '144px',
     '& h2': { fontSize: 'heading.36' },
-    _mobile: { '& h2': { fontSize: 'heading.22' } },
+    _mobile: { '& h2': { fontSize: 'var(--pdp-rail-heading-size, 22px)' } },
   }),
   mobileSlide: css({
-    w: 'calc(160px + var(--carousel-item-gutter) + var(--carousel-item-gutter))!',
+    w: 'calc(var(--pdp-rail-card-width, 160px) + var(--carousel-item-gutter) + var(--carousel-item-gutter))!',
     '& > *': { w: '100%' },
   }),
+  alsoViewed: css({
+    '--pdp-rail-card-width': '151px',
+    '--pdp-rail-heading-size': '20px',
+    '&& > div': { rowGap: '16px' },
+    '&& .card': { gap: '8px' },
+    '&& .card__content': { px: '0' },
+    '&& .card :is([data-product-name], [data-product-gender], [data-product-price] span)': {
+      fontSize: '14px',
+      lineHeight: '18.2px',
+      transform: 'none',
+    },
+    '&& :is([data-product-gender], [data-product-price] span)': { fontWeight: '500' },
+    '&& :is([data-product-name], [data-product-price] span > span)': { fontWeight: '600' },
+    '&& [data-product-price]': { mt: '4px' },
+  }),
+  alsoViewedRail: css({ '&& .swiper-wrapper': { px: '11px' } }),
 };
+type ProductDetailRecommendationProduct = ProductCardProduct & { href?: string | null };
+
 type ProductDetailRecommendProps = {
-  products: Product[];
+  products: readonly ProductDetailRecommendationProduct[];
   title?: string;
+  compactCards?: boolean;
 };
-function ProductDetailRecommend({ products, title = '추천 상품' }: ProductDetailRecommendProps) {
+
+function ProductDetailRecommend({
+  products,
+  title = '추천 상품',
+  compactCards = false,
+}: ProductDetailRecommendProps) {
   const platform = usePlatform();
   const isWeb = platform === 'web';
   return (
     <CarouselSection
-      className={ProductDetailRecommendStyles.section}
+      className={[
+        ProductDetailRecommendStyles.section,
+        compactCards && ProductDetailRecommendStyles.alsoViewed,
+      ]
+        .filter(Boolean)
+        .join(' ')}
       desktopCenteredItemCount={5}
       desktopItemGutter={8}
       itemCount={products.length}
       mobileItemGutter={5}
       platform={platform}
       mobileRail="bleed"
+      railClassName={compactCards ? ProductDetailRecommendStyles.alsoViewedRail : undefined}
       slideClassName={isWeb ? undefined : ProductDetailRecommendStyles.mobileSlide}
       spacing="compact"
       title={title}
       titleVariant="h4B"
-      mobileTitleVariant="h8"
+      mobileTitleVariant={compactCards ? 'h8B' : 'h8'}
     >
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} variant="showcase" />
+        <ProductCard
+          key={product.id}
+          href={product.href}
+          product={product}
+          variant={compactCards ? 'listing' : 'showcase'}
+        />
       ))}
     </CarouselSection>
   );
 }
 /** Owns the recommendation regions' leading space, common interval, and platform visibility. */
-function ProductDetailRecommendations({ products }: { products: Product[] }) {
+function ProductDetailRecommendations({
+  products,
+  alsoViewed,
+}: {
+  products: Product[];
+  alsoViewed?: readonly ProductDetailRecommendationProduct[];
+}) {
   return (
-    <Stack mt="24" gap="24" _mobile={{ mt: '10' }}>
+    <Stack mt="24" gap="24" _mobile={{ mt: '10', gap: '10' }}>
       <ProductDetailRecommend products={products} />
+      {alsoViewed?.length ? (
+        <ProductDetailRecommend
+          compactCards
+          products={alsoViewed}
+          title="다른 고객이 함께 본 상품"
+        />
+      ) : null}
     </Stack>
   );
 }
@@ -3200,10 +3250,12 @@ type ProductDetailFooterProps = {
   onRequestRestock?: MouseEventHandler<HTMLButtonElement>;
   restock?: boolean;
   recommendations: Product[];
+  alsoViewed?: readonly ProductDetailRecommendationProduct[];
 };
 
 /** Composes recommendations and the mobile fixed purchase controls without extra DOM. */
 function ProductDetailFooter({
+  alsoViewed,
   recommendations,
   restock,
   onOpenOptions,
@@ -3212,7 +3264,10 @@ function ProductDetailFooter({
   const platform = usePlatform();
   return (
     <>
-      <ProductDetailRecommendations products={recommendations} />
+      <ProductDetailRecommendations
+        products={recommendations}
+        alsoViewed={platform === 'mobile' ? alsoViewed : undefined}
+      />
       {platform === 'mobile' && (
         <ProductPurchaseActions
           restock={restock}
@@ -3408,7 +3463,10 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
       : product
         ? [product.primaryImage, product.hoverImage]
         : [];
-  const recommendations = catalogue.filter((item) => item.id !== product?.id).slice(0, 6);
+  const recommendationCandidates = catalogue.filter((item) => item.id !== product?.id);
+  const recommendations = recommendationCandidates.slice(0, 6);
+  // [ 개발팀 바인딩 ] 두 레일은 별도 표시 목록입니다. 의류 미리보기의 함께 본 상품은 시안의 전용 표시 데이터이며 상세 URL과 열람 이력을 연결하지 않습니다. 통합 소유자가 실제 상품 ID와 상세 URL을 포함한 조회 결과를 공급하고 로딩·오류·재시도와 서버 응답 교체를 처리합니다.
+  const alsoViewed = preview === 'apparel' ? apparelAlsoViewedProducts : undefined;
   // PC/MO는 문의 영역의 DOM 소유자가 달라 hydration 후 현재 fragment 대상을 찾습니다.
   useEffect(() => {
     if (preview && window.location.hash === '#product-inquiries') {
@@ -3491,6 +3549,7 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
         <ProductDetailFooter
           restock={restock}
           recommendations={recommendations}
+          alsoViewed={alsoViewed}
           onRequestRestock={onRequestRestock}
           onOpenOptions={
             revised

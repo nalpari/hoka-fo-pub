@@ -1,4 +1,56 @@
+import type { ProductCardProduct } from '@/components/common/molecules/ProductCard/ProductCard';
+
 import type { Product } from '@/mocks/products';
+
+const apparelAlsoViewedItems = [
+  {
+    id: 'preview-race-day-bra-top',
+    gender: 'Women’s',
+    name: 'Race Day 브라탑',
+    price: 169000,
+    primaryImage: '/images/products/everyrun/also-viewed/race-day-bra-top.webp',
+  },
+  {
+    id: 'preview-hoka-essential-hoodie',
+    gender: 'All Gender',
+    name: 'HOKA 에센셜 후디',
+    price: 99000,
+    primaryImage: '/images/products/everyrun/also-viewed/hoka-essential-hoodie.webp',
+  },
+  {
+    id: 'preview-woodland-hiking-pants',
+    gender: 'Women’s',
+    name: 'Woodland 하이킹 팬츠',
+    price: 89000,
+    primaryImage: '/images/products/everyrun/also-viewed/woodland-hiking-pants.webp',
+  },
+  {
+    id: 'preview-skyflow-windbreaker',
+    gender: 'Women’s',
+    name: 'SkyFlow 바람막이',
+    price: 89000,
+    primaryImage: '/images/products/everyrun/also-viewed/skyflow-windbreaker.webp',
+  },
+  {
+    id: 'preview-basecamp-fleece-pants',
+    gender: 'All Gender',
+    name: '베이스캠프 플리스 팬츠',
+    price: 109000,
+    primaryImage: '/images/products/everyrun/also-viewed/basecamp-fleece-pants.webp',
+  },
+  {
+    id: 'preview-elaro-crop-bra-top',
+    gender: 'Women’s',
+    name: 'Elaro 크롭 브라탑',
+    price: 89000,
+    primaryImage: '/images/products/everyrun/also-viewed/elaro-crop-bra-top.webp',
+  },
+] satisfies readonly ProductCardProduct[];
+
+export const apparelAlsoViewedProducts = apparelAlsoViewedItems.map((product) => ({
+  ...product,
+  href: null,
+}));
 
 export const restockPhoneRequiredNotice = {
   variant: 'confirm',

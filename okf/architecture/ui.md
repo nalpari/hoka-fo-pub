@@ -4946,6 +4946,8 @@ Codex가 473px 모바일 목록과 검색 결과에서 Summit Pace 4의 색상 �
 
 검색·상품 목록에서 색상 칩은 현재 옵션 ID만 선택한다. 사진과 상품명 링크는 모바일 및 PC 미리보기에서 표시 중인 색상의 `href`를 함께 사용한다. 선택된 옵션이 없거나 색상별 주소가 비어 있으면 카드 `href`, 그 값도 생략하면 대표 상품 ID의 상세 경로로 연결한다. PC 미리보기를 닫으면 두 링크도 기존 카드 주소로 돌아간다. 목록 소유자가 색상별 상세 주소를 준비해 `product.colorThumbnails`에 전달한다.
 
+의류 PDP의 함께 본 상품처럼 연결할 상세 페이지가 없는 표시 예시는 `ProductCard`에 `href={null}`을 전달한다. 이미지와 상품명은 일반 콘텐츠로 렌더링된다. `href` 생략과 `undefined`는 기본 상품 링크를 사용한다. Codex가 375px 의류 PDP에서 여섯 카드의 이미지 로드와 링크 미생성을 확인했다.
+
 검증은 타입 검사, 변경 소스 ESLint, PC·모바일 렌더링 12개 사례를 통과했다. 임의의 옵션 ID, 상세 주소 미제공, 현재 옵션 교체·제거, PC 미리보기 닫힘, 추천 카드 링크를 확인했다. 로컬 브라우저에서 검증 페이지의 초기 HTML은 렌더됐으나 클라이언트 초기화가 완료되지 않아 실제 클릭 이동은 확인하지 못했다.
 
 출처는 사용자 요청과 `src/components/common/molecules/ProductCard/ProductCard.tsx`, `src/components/common/molecules/ProductOptionList.tsx`, `src/mocks/products.ts` 작업 트리다. 기록은 Codex, 2026-11-26이다.

@@ -2690,9 +2690,11 @@ PC 신발의 Tech Specs와 특징 섹션 영문 제목은 28px/900/30.72px이다
 
 모바일 PDP 고정 구매 영역은 장바구니·구매하기에 높이 44px을 적용한다. 두 버튼의 간격은 8px이고 고정 영역은 92px이다. 모바일 의류 특징 섹션은 제목 영역 24px, 제목에서 첫 카드까지 16px, 이미지와 캡션 사이 24px, 카드 사이 48px, 마지막 카드에서 IMC까지 72px이다. 한 줄 캡션의 Pretendard 18px/800/27px에서 바깥 행간 7px씩을 제외해 시안과 같은 13px의 공간을 차지한다.
 
-후속 검증에서 Codex가 375px 브라우저 기준 고정 버튼 44px, 고정 영역 92px, 특징 카드 네 장의 각 465.03px 높이와 마지막 카드에서 IMC까지 72px을 실측했다. 고정 장바구니에서 옵션 바텀시트 열림을 확인했다. PC 신발 1920px에서는 구매 버튼 높이 48px을 확인했다. 후속 작업 트리 출처는 `ProductDetailContent.tsx`다.
+모바일 의류 미리보기의 ‘다른 고객이 함께 본 상품’은 Figma 순서에 따라 Race Day 브라탑, HOKA 에센셜 후디, Woodland 하이킹 팬츠, SkyFlow 바람막이, 베이스캠프 플리스 팬츠, Elaro 크롭 브라탑을 표시한다. 사진과 가격은 모바일 의류 시안에서 가져왔다. 제목은 20px/900/24px, 카드 폭은 151px, 가로 간격은 10px이며 텍스트는 14px/18.2px이다. 두 추천 레일의 데이터는 독립적이다. 상세 URL이 없는 의류 예시는 표시 전용이고 실제 열람 이력과 상품 주소는 상품 상세 통합 소유자가 연결한다.
 
-출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 PC 신발 접힘, 모바일 의류, 모바일 고정 CTA 및 [ProductDetailContent.tsx](../../src/app/products/[id]/_components/ProductDetailContent.tsx) 작업 트리다. Codex가 1920px·375px의 계산 스타일과 레이아웃을 실측하고 Figma와 브라우저 PNG를 비교했다. 모바일 사이즈 변경 조작을 확인했다.
+후속 검증에서 Codex가 375px 브라우저 기준 고정 버튼 44px, 고정 영역 92px, 특징 카드 네 장의 각 465.03px 높이와 마지막 카드에서 IMC까지 72px을 실측했다. 의류 6개 이미지의 로드와 레일 끝까지 이동, 고정 장바구니에서 옵션 바텀시트 열림을 확인했다. PC 신발 1920px에서는 구매 버튼 높이 48px을 확인했다. 후속 작업 트리 출처는 `ProductDetailContent.tsx`, `productDetailPreviews.ts`, `ProductCard.tsx`와 `public/images/products/everyrun/also-viewed/`이다.
+
+출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 PC 신발 접힘, 모바일 의류, 모바일 고정 CTA 및 [ProductDetailContent.tsx](../../src/app/products/[id]/_components/ProductDetailContent.tsx) 작업 트리다. Codex가 1920px·375px의 계산 스타일과 레이아웃을 실측하고 Figma와 브라우저 PNG를 비교했다. 모바일 사이즈 변경 조작과 PC의 두 번째 레일 미노출을 확인했다.
 
 ## 상품 정보 PC·모바일 타이포와 간격 (2026-11-27)
 

@@ -697,7 +697,7 @@ type ProductCardHeaderProps = {
   platform: Platform;
   selectedImage?: string;
   product: ProductCardProduct;
-  href: string;
+  href?: string;
   soldOut?: boolean;
   variant: ProductThumbnailVariant;
 };
@@ -710,36 +710,41 @@ function ProductCardHeader({
   soldOut = false,
   variant,
 }: ProductCardHeaderProps) {
+  const thumbnail = (
+    <>
+      <ProductThumbnail
+        alt={product.name}
+        hover
+        hoverImage={platform === 'web' ? (selectedImage ?? product.hoverImage) : product.hoverImage}
+        lazy
+        src={platform === 'mobile' ? (selectedImage ?? product.primaryImage) : product.primaryImage}
+        variant={variant}
+      />
+      {soldOut && (
+        <Grid
+          as="span"
+          pos="absolute"
+          inset="0"
+          placeItems="center"
+          bg="black.100/50"
+          pointerEvents="none"
+        >
+          <Typography as="span" web="h4B" mo="h8" tone="inverse">
+            Sold Out
+          </Typography>
+        </Grid>
+      )}
+    </>
+  );
   return (
     <Card.Header className={ProductCardHeaderRoot}>
-      <Link href={href} className={css({ pos: 'relative' })}>
-        <ProductThumbnail
-          alt={product.name}
-          hover
-          hoverImage={
-            platform === 'web' ? (selectedImage ?? product.hoverImage) : product.hoverImage
-          }
-          lazy
-          src={
-            platform === 'mobile' ? (selectedImage ?? product.primaryImage) : product.primaryImage
-          }
-          variant={variant}
-        />
-        {soldOut && (
-          <Grid
-            as="span"
-            pos="absolute"
-            inset="0"
-            placeItems="center"
-            bg="black.100/50"
-            pointerEvents="none"
-          >
-            <Typography as="span" web="h4B" mo="h8" tone="inverse">
-              Sold Out
-            </Typography>
-          </Grid>
-        )}
-      </Link>
+      {href ? (
+        <Link href={href} className={css({ pos: 'relative' })}>
+          {thumbnail}
+        </Link>
+      ) : (
+        <Box pos="relative">{thumbnail}</Box>
+      )}
     </Card.Header>
   );
 }
@@ -843,7 +848,8 @@ export type ProductCardProps = {
   onAddToCart?: () => void;
   options?: readonly ProductCardOption[];
   product: ProductCardProduct;
-  href?: string;
+  /** null이면 표시 전용 카드이며, 생략 또는 undefined이면 기본 상품 상세 링크를 사용합니다. */
+  href?: string | null;
   variant?: ProductCardVariant;
   thumbnailVariant?: ProductThumbnailVariant;
 };
@@ -852,7 +858,7 @@ export type ProductCardProps = {
  * [ 개발팀 바인딩 ] 검색·상품 목록 소유자가 대표 상품 ID와 product.colorThumbnails의 옵션 ID·이미지·선택적 상세 href를 전달합니다.
  * 추천 목록은 id/name/price/primaryImage와 선택적 gender/href만 전달할 수 있으며 미제공 활동·색상·스펙을 만들어 채우지 않습니다.
  * 선택 ID는 현재 옵션에서 찾으며, PC 미리보기·모바일에서 선택 이미지와 상세 링크를 함께 반영합니다.
- * 색상 URL이 없으면 카드 href 또는 대표 상품 ID 경로를 사용합니다. 고정 예시에는 실제 색상별 URL을 가정하지 않습니다.
+ * 색상 URL이 없으면 카드 href 또는 대표 상품 ID 경로를 사용합니다. 표시 전용 고정 예시는 href를 null로 전달합니다.
  * 칩 선택은 로컬 상태만 갱신하고, 이미지·목록 상품명 링크를 눌렀을 때 상세로 이동합니다.
  */
 /** 상품 이미지와 요약을 표시하고 목록에서 색상 미리보기를 제공합니다. (Displays product imagery, details, and color previews in listings.) */
@@ -888,7 +894,8 @@ export function ProductCard({
   const showColorPreview = platform === 'web' && canSelectColor && previewOpen;
   const previewColor =
     canSelectColor && (platform === 'mobile' || showColorPreview) ? selectedColor : undefined;
-  const detailHref = previewColor?.href || (href ?? `/products/${product.id}`);
+  const detailHref =
+    href === null ? undefined : previewColor?.href || (href ?? `/products/${product.id}`);
 
   return (
     <Card
