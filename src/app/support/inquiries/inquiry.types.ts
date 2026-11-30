@@ -7,6 +7,13 @@ export type InquiryView = {
   category: string;
   body: ReactNode;
   answer?: ReactNode;
+  answerDate?: string;
+  order?: {
+    number: string;
+    date: string;
+    href?: string;
+    products: readonly { id: string; name: string; image: string; optionText: string }[];
+  };
   attachments?: readonly {
     name: string;
     kind: 'image' | 'document';

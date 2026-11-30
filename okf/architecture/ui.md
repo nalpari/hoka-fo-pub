@@ -6563,3 +6563,5 @@ OrderActionBar는 PC에서 투명 배경으로 상위 주문내역 패널 색을
 공통 ProductPrice의 할인율 문구에는 모든 variant에서 accent 색상을 적용한다.
 
 공통 ProductCard의 history variant는 상품명·성별을 PC 16px Medium, 모바일 13px Medium으로 표시하고 가격도 같은 크기 기준을 적용한다. 관심상품과 최근 본 상품에 동일하게 적용한다.
+
+OrderProductSummary의 inquiry variant는 PC·모바일 모두 이미지 64px, 상품명 13px Medium(500), 옵션 12px Regular(400)를 사용한다.
