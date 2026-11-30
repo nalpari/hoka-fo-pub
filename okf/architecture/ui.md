@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-11-30T17:36:34+09:00'
+updated: '2026-11-30T17:41:42+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1054,6 +1054,12 @@ sources:
 ## 비활성 미선택 체크박스 (2026-11-30)
 
 비활성 미선택 체크박스는 16×16px이며 배경 #E9EAEB와 1.5px #B3B3B3 테두리를 표시한다. 공용 Checkbox는 이 아이콘에 추가 불투명도를 적용하지 않는다. PC 1440px·모바일 390px 장바구니에서 아이콘 크기와 불투명도, SVG의 배경과 테두리, 활성 체크 표시를 확인했다. [HOKA 디자인 시스템](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0).
+
+## 모바일 상품 쿠폰 선택 표시 (2026-11-30)
+
+모바일 상세형 Dropdown에서 현재 선택을 표시하는 접기 버튼은 투명 배경이며, 실제 선택 행에는 #F7F7F9 배경을 적용한다. 선택 행 외 항목과 비활성 항목에는 선택 배경을 적용하지 않는다.
+
+접기 버튼은 여러 줄 상품명과 금액을 상단에 정렬한다. 안내와 목록 사이 16px, 패널 하단 8px을 사용한다. 모바일 375px·510px·634px에서 클릭 후 재진입으로 선택 행 배경을 확인했고, 510px에서 방향키로 변경되는 선택 표시를 확인했다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql).
 
 ## 마이페이지 목록 탭 높이 통일 (2026-11-27)
 

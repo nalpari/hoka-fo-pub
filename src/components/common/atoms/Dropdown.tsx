@@ -110,13 +110,16 @@ const styles = {
     px: '12px',
     py: '16px',
     cursor: 'pointer',
-    '&[data-highlighted], &:hover': { bg: 'black.10' },
+    '&[role="option"][data-highlighted], &[role="option"]:hover': { bg: 'black.10' },
     '&[data-disabled]': { color: 'black.40', bg: 'transparent', cursor: 'not-allowed' },
     _focusVisible: { outline: '2px solid currentColor', outlineOffset: '-2px' },
   }),
   detailedSheetPreview: css({
     display: 'flex',
-    alignItems: 'center',
+    alignItems: 'flex-start',
+    bg: 'transparent',
+    textAlign: 'left',
+    '& > span:first-child': { alignItems: 'flex-start' },
     gap: '8px',
     w: '100%',
     px: '12px',
@@ -124,8 +127,10 @@ const styles = {
     border: '0',
     borderBottom: '1px solid #E9EAEB',
   }),
-  detailedSheetPanel: css({ border: '1px solid var(--color-black-40)' }),
+  detailedSheetIntro: css({ mb: '16px' }),
+  detailedSheetPanel: css({ border: '1px solid var(--color-black-40)', pb: '8px' }),
   detailedSheetList: css({ gap: '0' }),
+  detailedSheetSelectedItem: css({ '&:not([data-disabled])': { bg: 'black.10' } }),
   detail: css({ flexShrink: 0, whiteSpace: 'nowrap' }),
   indicator: css({ display: 'block', flexShrink: 0 }),
 };
@@ -265,7 +270,7 @@ export function Dropdown({
       }}
     >
       {isDetailed && mobileSheetHeading?.intro ? (
-        <div>{mobileSheetHeading.intro}</div>
+        <div className={styles.detailedSheetIntro}>{mobileSheetHeading.intro}</div>
       ) : null}
       <div ref={sheetOptionsRef} className={isDetailed ? styles.detailedSheetPanel : undefined}>
         {isDetailed && selectedOption ? (
@@ -282,6 +287,7 @@ export function Dropdown({
         <Radio
           variant={isDetailed ? 'custom' : 'default'}
           optionClassName={isDetailed ? styles.detailedItem : undefined}
+          selectedOptionClassName={isDetailed ? styles.detailedSheetSelectedItem : undefined}
           key={sheetLabel}
           ariaLabel={nextSelection?.ariaLabel ?? ariaLabel}
           value={draftValue}
