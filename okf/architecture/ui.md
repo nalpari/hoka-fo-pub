@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-11-30T19:07:31+09:00'
+updated: '2026-11-30T19:13:52+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -6648,6 +6648,8 @@ Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 주문 취소 신청
 `DateRangeSearch.dateFields`의 기본값은 `always`이며 생략·`undefined`에서도 날짜 입력과 조회를 항상 표시한다. `custom`을 지정하면 직접설정이 선택됐을 때 날짜 입력과 조회를 표시한다. 주문 상품 조회의 기간별 고정 미리보기 두 개가 이 옵션을 사용한다. 출처는 `DateRangeSearch.tsx`와 `InquiryOrderLookup.tsx` 작업 트리다. [시안 상태와 경로](inquiry-design-2026-11-02.md#11-문의-ia-상태-재검수-2026-11-30).
 
 PC 주문 상품명은 Typography의 EN B4M으로 16px/500·행간 24px·검정을 적용하고, 가운데 정렬된 flex 행으로 표시한다. 모바일 이름은 기존 20px/700·행간 24px이다. Codex가 PC 1548px·모바일 390px에서 계산 스타일을 확인했고 PC 한글 글리프는 Pretendard Medium으로 표시됐다. 출처는 사용자 브라우저 코멘트와 InquiryOrderLookup 및 모달 레시피 작업 트리다.
+
+후속 재검수에서 모바일 주문 상품명을 EN B7M(13px/500)으로, PC 주문 조회 팝업 제목을 24px/400으로 적용했다. 문의 유형의 기본 검정 외곽선과 오류 외곽선 #C00은 문의 등록 화면이 소유한다. 고객센터 문의 유의사항은 제목 14px/700과 PC 14px·모바일 13px 본문을 사용한다. [1:1 문의 적용 규격](inquiry-design-2026-11-02.md#11-문의-pc모바일-스타일-재검수-2026-11-30).
 
 ## 보유 쿠폰 조회 구분선과 할인 라벨 (2026-11-30)
 

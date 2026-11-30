@@ -197,45 +197,49 @@ export function InquiryOrderLookup({
                         </Typography>
                         {order.products.map((item) => (
                           <Flex key={item.id} css={styles.product}>
-                            <Checkbox
-                              label={
-                                <span className={classes.hidden}>
-                                  {item.code} {item.name} 선택
-                                </span>
-                              }
-                              disabled={!isSelected}
-                              checked={Boolean(
-                                selection?.products.some((product) => product.id === item.id),
-                              )}
-                              onCheckedChange={(checked) => toggleProduct(order, item.id, checked)}
-                            />
-                            <Box css={styles.summary}>
-                              <OrderProductSummary
-                                variant="cart"
-                                image={item.image}
-                                name={item.name}
-                                imageSize={{ web: 64, mobile: 64 }}
-                                content={
-                                  <div className={classes.productText}>
-                                    <Typography
-                                      variant="b6"
-                                      web="b4M"
-                                      language="en"
-                                      className={classes.productName}
-                                    >
-                                      {item.name}
-                                    </Typography>
-                                    <Typography
-                                      variant="b8"
-                                      language="ko"
-                                      className={classes.productOptions}
-                                    >
-                                      {formatProductOptions(item, item.quantity)}
-                                    </Typography>
-                                  </div>
+                            <Flex css={styles.productMain}>
+                              <Checkbox
+                                label={
+                                  <span className={classes.hidden}>
+                                    {item.code} {item.name} 선택
+                                  </span>
+                                }
+                                disabled={!isSelected}
+                                checked={Boolean(
+                                  selection?.products.some((product) => product.id === item.id),
+                                )}
+                                onCheckedChange={(checked) =>
+                                  toggleProduct(order, item.id, checked)
                                 }
                               />
-                            </Box>
+                              <Box css={styles.summary}>
+                                <OrderProductSummary
+                                  variant="cart"
+                                  image={item.image}
+                                  name={item.name}
+                                  imageSize={{ web: 64, mobile: 64 }}
+                                  content={
+                                    <div className={classes.productText}>
+                                      <Typography
+                                        web="b4M"
+                                        mo="b7M"
+                                        language="en"
+                                        className={classes.productName}
+                                      >
+                                        {item.name}
+                                      </Typography>
+                                      <Typography
+                                        variant="b8"
+                                        language="ko"
+                                        className={classes.productOptions}
+                                      >
+                                        {formatProductOptions(item, item.quantity)}
+                                      </Typography>
+                                    </div>
+                                  }
+                                />
+                              </Box>
+                            </Flex>
                             {item.statusLabel && (
                               <Badge
                                 visual="round"

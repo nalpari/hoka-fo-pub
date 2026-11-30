@@ -4,7 +4,7 @@ title: '1:1 문의 시안과 반응형 상태 연결'
 description: '문의 목록·등록·팝업·주문 조회의 변경 수치와 상태별 직접 URL을 설명한다.'
 tags: [support, inquiry, figma, responsive, preview]
 status: draft
-updated: '2026-11-30T18:56:40+09:00'
+updated: '2026-11-30T19:13:52+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T08:15:31Z'
@@ -16,6 +16,8 @@ working_tree_sources:
   - src/app/support/inquiries/new/order-products/preview-custom/page.tsx
   - src/app/support/inquiries/new/order-products/page.tsx
   - src/components/common/molecules/DateRangeSearch.tsx
+  - src/components/common/layouts/ModalDialog.recipe.tsx
+  - src/components/support/InquiryCautions.tsx
   - src/app/support/inquiries/_components/InquiryListLayout.tsx
   - src/app/support/inquiries/_components/InquiryListContent.tsx
   - src/app/support/inquiries/_components/InquiryListPreview.tsx
@@ -126,3 +128,20 @@ InquiryListPreview와 InquiryFormStatePreview는 준비 fixture와 초기 popup/
 첨부만 있는 답변완료 경로를 기존 목록 동적 진입점에 추가했다. 주문상품이 포함된 기존 경로에는 그 내용이 드러나는 라벨을 적용했다. 두 조회 미리보기에서는 첫 상품을 선택하며, 각각 1년과 직접설정을 초기 기간으로 사용한다. 미리보기의 날짜 입력과 조회는 직접설정에서 표시한다. 기본 문의 화면에서 직접 여는 조회 팝업의 초기 기간은 기존 직접설정을 사용한다. IA 187·210 목록과 189·211 등록 연결은 같은 상태 정의를 재사용한다. 문의 혼합 목록, 접수완료 첨부, 첨부 오류 3개, 조회 내역 없음의 기존 경로도 제공한다.
 
 Codex가 IA 구조도에 표시된 21개 경로를 PC 1548px·모바일 390px에서 각각 열었다. 첨부 두 상태의 주문상품 포함 여부와 조회 두 상태의 기간·날짜 필드·상품 선택을 확인했다.
+
+## 1:1 문의 PC·모바일 스타일 재검수 (2026-11-30)
+
+| 영역 | 적용 규격 |
+| --- | --- |
+| 목록·등록 공통 제목 | PC 36px·모바일 22px Bold |
+| 문의 목록 | Q/A PC 22px·모바일 20px Bold. 질문 제목 18/16px Medium, 질문·답변 본문 16/14px Regular. 질문 헤더와 답변의 열 간격 12px. 목록 구분선 #E9EAEB |
+| 첨부 목록 | 모바일 첨부 라벨 13px Regular, 주문 날짜 14px Medium. 첨부·주문 영역 구분선 #E9EAEB |
+| 등록 폼 | 고객정보 열 간격 PC 88px·모바일 8px. 문의 유형 기본 외곽선 1px #000, 오류 외곽선 2px #C00. 제목·내용 필드 기본 #B3B3B3, 오류 #C00 |
+| 등록 폼 첨부·상품 정보 | 파일 첨부 제목 PC 22px Black·모바일 16px Semibold. 모바일 상품 정보 제목 16px Semibold |
+| 유의사항 | 제목 14px Bold, 본문 PC 14px·모바일 13px Regular. 글자색 #777, 제목과 본문 간격 16px, 시작선 #E9EAEB |
+| 주문 상품 조회 | 팝업 제목 PC 24px Regular·모바일 20px Bold. 상품명 PC 16px·모바일 13px Medium. 체크박스와 상품 간격 16px, 상품과 배지 간격 4px. 목록 시작선 양쪽 #000, 주문 행 경계 PC #E9EAEB·모바일 #000, 펼친 상품 영역 시작선 #E9EAEB |
+| 안내 팝업 | 작성 취소 문구 PC 24px·모바일 18px Bold, 주문 선택 안내 문구 PC 28px·모바일 20px Black |
+
+출처는 [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)의 1:1 문의 섹션과 위 작업 트리다.
+
+Codex가 IA에 등록된 21개 경로를 PC 1920px과 모바일 375px에서 열었다. 적용된 제목·Q/A·본문·안내문 크기와 굵기, 문의 헤더·고객정보 열 간격, 기본·오류 필드와 주문 목록 외곽선을 계산 스타일로 확인했다.

@@ -23,6 +23,7 @@ import { ModalDialog } from '@/components/common/layouts/ModalDialog';
 import { modalImageContentRecipe } from '@/components/common/layouts/ModalDialog.recipe';
 
 import { type InquiryView } from '@/app/support/inquiries/inquiry.types';
+
 const inquiryMarker = css({ lineHeight: '1' });
 
 function InquiryQuestion({ item, open }: { item: InquiryListItemProps['item']; open: boolean }) {
@@ -32,7 +33,7 @@ function InquiryQuestion({ item, open }: { item: InquiryListItemProps['item']; o
       w="full"
       minW="0"
       alignItems="center"
-      columnGap="8px"
+      columnGap="12px"
       rowGap="8px"
       gridTemplateColumns={{
         base: 'auto auto minmax(0, 1fr) auto 24px',
@@ -44,7 +45,7 @@ function InquiryQuestion({ item, open }: { item: InquiryListItemProps['item']; o
       }}
     >
       <Box as="span" gridArea="marker">
-        <Typography variant="b2B" language="en" className={inquiryMarker} tone="primary">
+        <Typography web="h10" mo="b2B" language="en" className={inquiryMarker} tone="primary">
           Q
         </Typography>
       </Box>
@@ -58,14 +59,13 @@ function InquiryQuestion({ item, open }: { item: InquiryListItemProps['item']; o
           <Badge
             visual="round"
             variant={item.answered ? 'filled' : 'outlined'}
-            weight="medium"
             tone={item.answered ? 'tertiary' : 'primary'}
           >
             {item.answered ? '답변완료' : '접수완료'}
           </Badge>
         </Box>
         {item.date && (
-          <Box as="span" gridArea="date" pe={{ _web: '24px' }} whiteSpace="nowrap">
+          <Box as="span" gridArea="date" pe={{ _web: '20px' }} whiteSpace="nowrap">
             <Typography as="time" dateTime={item.date} variant="b6" language="en" tone="tertiary">
               {item.date}
             </Typography>
@@ -73,7 +73,7 @@ function InquiryQuestion({ item, open }: { item: InquiryListItemProps['item']; o
         )}
       </HStack>
       <Box as="span" gridArea="title" minW="0" overflowWrap="anywhere">
-        <Typography variant="b3M" tone="primary">
+        <Typography web="b3M" mo="b4M" tone="primary">
           {item.title}
         </Typography>
       </Box>
@@ -102,14 +102,19 @@ function InquiryAnswer({ content, date }: { content?: ReactNode; date?: string }
       alignItems="start"
       gridTemplateColumns={{ base: 'auto minmax(0, 1fr) auto', _mobile: 'auto minmax(0, 1fr)' }}
     >
-      <Typography variant="b2B" language="en" className={inquiryMarker} tone="subtle">
+      <Typography web="h10" mo="b2B" language="en" className={inquiryMarker} tone="subtle">
         A
       </Typography>
-      <Typography as="p" variant="b4" tone="subtle">
+      <Typography as="p" web="b4" mo="b6" tone="subtle">
         {content ?? '문의 내용 노출 영역 문의 내용 노출 영역 문의 내용 노출 영역'}
       </Typography>
       {date && (
-        <Box gridColumn={{ _mobile: '1 / -1' }} justifySelf="end" whiteSpace="nowrap">
+        <Box
+          gridColumn={{ _mobile: '1 / -1' }}
+          ps={{ _web: '12px' }}
+          justifySelf="end"
+          whiteSpace="nowrap"
+        >
           <Typography as="time" dateTime={date} variant="b6" language="en" tone="tertiary">
             {date}
           </Typography>
@@ -123,7 +128,9 @@ function InquiryOrder({ order }: { order: NonNullable<InquiryView['order']> }) {
   return (
     <Stack as="section" aria-label="주문 상품" gap="24px">
       <Stack gap="8px">
-        <Typography variant="b4M">{order.date}</Typography>
+        <Typography web="b4M" mo="b6M">
+          {order.date}
+        </Typography>
         <HStack gap="4px">
           <Typography variant="b6" tone="tertiary">
             주문번호
@@ -246,7 +253,7 @@ function InquiryReadAttachments({
     <>
       <Stack as="section" aria-label="첨부파일" gap={{ base: '2', _mobile: '3' }} m="0">
         <Typography
-          variant="b6"
+          variant="b7"
           className={css({ display: 'none', _mobile: { display: 'block' } })}
         >
           첨부파일
@@ -380,7 +387,13 @@ export function InquiryListItem({
         aria-label={item.answered ? '문의 답변' : undefined}
         hidden={item.answered && !answerOpen}
       >
-        <Typography as="p" variant="b4" tone="primary" className={css({ mt: '16px' })}>
+        <Typography
+          as="p"
+          web="b4"
+          mo="b6"
+          tone="primary"
+          className={css({ mt: { base: '16px', _mobile: '12px' } })}
+        >
           {item.body ?? '문의 내용 노출 영역 문의 내용 노출 영역 문의 내용 노출 영역'}
         </Typography>
         {(attachments.length > 0 || item.order) && (

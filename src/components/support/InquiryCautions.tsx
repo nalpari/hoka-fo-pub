@@ -34,10 +34,20 @@ export function InquiryCautions({ productInquiry = false }: { productInquiry?: b
     <Stack as="ul" gap="0" listStyleType="none">
       {items.map((item) => (
         <HStack as="li" key={item} alignItems="flex-start" gap="1">
-          <Typography as="span" variant="b8" tone="tertiary" aria-hidden="true">
+          <Typography
+            as="span"
+            variant={productInquiry ? 'b8' : 'b6'}
+            mo={productInquiry ? undefined : 'b7'}
+            tone="tertiary"
+            aria-hidden="true"
+          >
             -
           </Typography>
-          <Typography variant="b8" tone="tertiary">
+          <Typography
+            variant={productInquiry ? 'b8' : 'b6'}
+            mo={productInquiry ? undefined : 'b7'}
+            tone="tertiary"
+          >
             {item}
           </Typography>
         </HStack>
@@ -52,9 +62,9 @@ export function InquiryCautions({ productInquiry = false }: { productInquiry?: b
         aria-label="유의사항"
         borderTop="1px solid token(colors.black.20)"
         pt="5"
-        gap="3"
+        gap="4"
       >
-        <Typography as="h2" variant="b6M">
+        <Typography as="h2" variant="b6B" tone="tertiary">
           유의사항
         </Typography>
         {content}

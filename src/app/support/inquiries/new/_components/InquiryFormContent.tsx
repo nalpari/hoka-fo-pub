@@ -39,6 +39,17 @@ const attachmentPickerStyles = {
   label: css({ lineHeight: 'body!' }),
 };
 
+const inquiryFieldStyles = {
+  category: css({
+    '&&': { h: '63px', pb: '8px' },
+    '&&:not([data-invalid], [data-popup-open], :focus-visible, :disabled, [data-disabled])': {
+      boxShadow: 'inset 0 0 0 1px var(--colors-black-100)',
+    },
+    '&&&[data-invalid]': { boxShadow: 'inset 0 0 0 2px var(--colors-error)' },
+  }),
+  sectionTitle: css({ _mobile: { lineHeight: 'koreanHeading' } }),
+};
+
 type InquiryAttachmentListProps = {
   files: File[];
   onRemove: (index: number) => void;
@@ -130,8 +141,9 @@ export function InquiryAttachments({
         orientation: 'horizontal',
         gap: '8px',
         titleProps: {
-          web: 'h10',
-          mo: 'h8',
+          web: 'h10B',
+          mo: 'b4S',
+          className: inquiryFieldStyles.sectionTitle,
         },
         action: (
           <Button
@@ -294,7 +306,7 @@ export function InquiryCategoryFields({
       <Grid columns={2} gap="2" _mobile={{ gridTemplateColumns: '1fr', gap: '4' }}>
         <Dropdown
           ariaLabel="문의 유형"
-          className={css({ '&&': { h: '63px', pb: '8px' } })}
+          className={inquiryFieldStyles.category}
           label="문의 유형"
           disabled={productInquiry}
           required
@@ -318,7 +330,7 @@ export function InquiryCategoryFields({
         />
         <Dropdown
           ariaLabel="상세 유형"
-          className={css({ '&&': { h: '63px', pb: '8px' } })}
+          className={inquiryFieldStyles.category}
           label="상세 유형"
           required
           name="inquiry-detail-category"
@@ -427,7 +439,7 @@ export function InquiryOrderProducts({
 }: InquiryOrderProductsProps) {
   return selection ? (
     <Stack gap="16px" pt={{ base: '24px', _mobile: '8px' }} pb={{ base: '24px', _mobile: '8px' }}>
-      <Typography web="h10" mo="h8">
+      <Typography web="h10" mo="b4S" className={inquiryFieldStyles.sectionTitle}>
         상품 정보
       </Typography>
       <Box
