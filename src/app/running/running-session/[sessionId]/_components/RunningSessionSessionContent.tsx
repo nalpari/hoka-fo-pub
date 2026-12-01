@@ -221,19 +221,22 @@ export function RunningSessionSessionHero({
             descriptionProps={{ web: 'b2', mo: 'b4', language: 'ko' }}
           />
         </Stack>
+
         {upcoming && session.applicationOpeningLabel ? (
-          <Typography as="p" web="b4S" mo="b5S" language="ko" className={styles.opening}>
-            <Icon name="clock-ten" size={mobile ? '16px' : '18px'} />{' '}
-            {session.applicationOpeningLabel.split(/(\d+(?::\d+)*)/).map((part, index) =>
-              index % 2 === 1 ? (
-                <Typography key={index} web="b4M" mo="b5M" language="en">
-                  {part}
-                </Typography>
-              ) : (
-                part
-              ),
-            )}
-          </Typography>
+          <HStack className={styles.opening}>
+            <Icon name="clock-ten" size={mobile ? '16px' : '18px'} />
+            <Typography as="p" web="b4S" mo="b5S" language="ko">
+              {session.applicationOpeningLabel.split(/(\d+(?::\d+)*)/).map((part, index) =>
+                index % 2 === 1 ? (
+                  <Typography key={index} web="b4M" mo="b5M" language="en">
+                    {part}
+                  </Typography>
+                ) : (
+                  part
+                ),
+              )}
+            </Typography>
+          </HStack>
         ) : null}
         <RunningSessionFacts variant="hero" rows={rows} />
         <RunningSessionSessionNotes />
