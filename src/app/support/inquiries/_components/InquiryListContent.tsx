@@ -9,6 +9,7 @@ import { css } from 'styled-system/css';
 import { Box, Grid, HStack, Square, Stack } from 'styled-system/jsx';
 
 import { Badge } from '@/components/common/atoms/Badge';
+import { dataListBoundaryRecipe } from '@/components/common/atoms/DataList.recipe';
 import { Icon } from '@/components/common/atoms/Icon';
 import { Typography } from '@/components/common/atoms/Typography';
 
@@ -351,7 +352,7 @@ export function InquiryListItem({
       as="article"
       gap="0"
       py="4"
-      borderBottom="1px solid token(colors.black.20)"
+      className={dataListBoundaryRecipe({ bottom: 'subtle' })}
       _first={{ pt: '0' }}
       _last={{ borderBottom: '0', pb: '0' }}
     >

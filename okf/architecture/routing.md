@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-01T08:48:55+09:00'
+updated: '2026-12-01T09:03:53+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -3391,3 +3391,9 @@ IA 목록에 답변완료·첨부파일 상태를 별도 미리보기로 추가�
 마이페이지 메뉴와 주문 상세·목록 제목, 보유 쿠폰 조회의 상품 경계가 기존 공통 레시피를 사용한다. 쿠폰의 첫 상품은 검정 1px, 이후 상품은 회색 1px이다.
 
 Codex가 Chromium PC 1440px·모바일 390px에서 `/mypage`, `/mypage/orders`, `/mypage/orders/preview-detail`, `/mypage/rewards`, `/support/member-benefits`, `/checkout/preview-coupons`, `/support/inquiries/new/order-products/preview-custom`의 선 색상·두께·패딩·마진·행 간격·요소 크기를 작업 전후 비교했다. [공통 옵션](ui.md#목록-시작선과-제목-밑줄-공통화-2026-12-01).
+
+## 목록 행 회색 구분선 재사용 (2026-12-01)
+
+매장 찾기, 마이페이지 배송지 목록, 결제 배송지 선택 팝업, 러닝세션 신청내역, 1:1 문의에 기존 공통 행 하단선을 적용했다.
+
+Codex가 Chromium PC 1440px·모바일 390px에서 `/support/store`, `/mypage/addresses`, `/checkout/preview-address-change`, `/mypage/event-entries`, `/support/inquiries/preview-answered`, `/support/inquiries/preview-list`의 선 색상·두께·패딩·행 간격·행 크기가 작업 전후 일치함을 확인했다. 같은 목록 영역의 스크린샷 12쌍을 픽셀 단위로 대조해 차이 0픽셀을 확인했다. [공통 스타일](ui.md#목록-행-회색-구분선-재사용-2026-12-01).

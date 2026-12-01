@@ -7,6 +7,7 @@ import { Box, Stack, VStack } from 'styled-system/jsx';
 
 import { Badge } from '@/components/common/atoms/Badge';
 import { Button } from '@/components/common/atoms/Button';
+import { dataListBoundaryRecipe } from '@/components/common/atoms/DataList.recipe';
 import { EmptyState } from '@/components/common/atoms/EmptyState';
 import { Typography } from '@/components/common/atoms/Typography';
 
@@ -82,7 +83,7 @@ export function AddressList({
                   justifyContent="space-between"
                   gap="6"
                   pb="24px"
-                  borderBottom="1px solid var(--colors-black-20)"
+                  className={dataListBoundaryRecipe({ bottom: 'subtle' })}
                   _mobile={{
                     flexDirection: 'column',
                     alignItems: 'stretch',

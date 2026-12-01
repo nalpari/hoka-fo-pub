@@ -102,14 +102,7 @@ export function RunningSessionEntriesContent({
                 className={dataListRecipe({ top: 'thinSubtle' }).root}
               >
                 {items.map((entry) => (
-                  <Stack
-                    as="li"
-                    key={entry.id}
-                    gap="16px"
-                    py="32px"
-                    borderBottom="1px solid var(--color-black-20)"
-                    _mobile={{ py: '24px' }}
-                  >
+                  <Stack as="li" key={entry.id} gap="16px" py="32px" _mobile={{ py: '24px' }}>
                     <HStack justifyContent="space-between" h="28px" gap="12px">
                       <ContentHeader
                         title={entry.session.title}

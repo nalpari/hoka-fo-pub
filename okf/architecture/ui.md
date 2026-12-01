@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-01T08:48:55+09:00'
+updated: '2026-12-01T09:03:53+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -6682,3 +6682,7 @@ Codex가 Chromium PC 1548px·모바일 390px, DPR 1에서 실제 경계가 2픽�
 기존 요소의 검정 시작선과 밑줄은 `dataListBoundaryRecipe`에서 관리한다. 상단 `thinStrong`은 1px, `strong`은 2px이다. 하단 `strong`과 `thickStrong`은 각각 1px과 2px이며 `desktopThickStrong`은 PC에만 2px을 표시한다. `DataList`의 시작선과 경계 레시피의 기본값은 기존과 같다. 제목 패딩과 항목 조건은 화면 소유자가 관리한다.
 
 회원등급 제목, 보유 쿠폰 제목과 상품 시작선, 문의 주문 상품 조회 시작선에 공통 규격을 적용했다. `AccountDataList`의 2px 시작선은 기존 레시피로 교체했고 운영 호출처가 없어 소스와 생성 CSS를 확인했다. [경로와 브라우저 검증](routing.md#목록-시작선과-제목-밑줄-공통화-2026-12-01).
+
+## 목록 행 회색 구분선 재사용 (2026-12-01)
+
+매장 찾기·배송지·1:1 문의의 행 하단은 `dataListBoundaryRecipe({ bottom: "subtle" })`로 1px `#E9EAEB` 선을 적용한다. 러닝세션 신청내역은 이미 목록 루트에 적용한 `dataListRecipe`의 기본 `rowBorder: "subtle"`을 사용한다. 1:1 문의는 마지막 행에서 선과 아래 패딩을 생략한다. 화면별 행 패딩과 간격은 기존 소유자가 유지한다. [적용 경로](routing.md#목록-행-회색-구분선-재사용-2026-12-01).
