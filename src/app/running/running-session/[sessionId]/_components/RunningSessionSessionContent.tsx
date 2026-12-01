@@ -354,13 +354,13 @@ export function RunningSessionSessionImage() {
     <Center
       w="min(calc(100% - 110px), 1776px)"
       mx="auto"
-      my="96px"
+      mt="96px"
       aspectRatio="2.6667"
       bg="var(--color-black-40)"
       _mobile={{
         w: '100%',
         mx: '0',
-        my: '0',
+        mt: '0',
         aspectRatio: '1',
       }}
     >
@@ -381,7 +381,7 @@ export function RunningSessionRecommendations({
   platform,
 }: RunningSessionRecommendationsProps) {
   return (
-    <Box as="section" pb="192px" overflow="hidden" _mobile={{ py: '72px' }}>
+    <Box as="section" pt="96px" pb="192px" overflow="hidden" _mobile={{ py: '72px' }}>
       <ProductRecommendations platform={platform} products={products} title="로드 러닝 Essential" />
     </Box>
   );
