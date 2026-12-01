@@ -15,6 +15,8 @@ const media = css.raw({
 
 const cardInformation = css.raw({ gap: '16px', px: '8px', alignItems: 'start' });
 
+const cardCopy = css.raw({ gap: '16px', flex: '1', minW: '0' });
+
 export const launchCalendarStyles = {
   layout: (empty: boolean, feed: boolean) =>
     css({
@@ -33,7 +35,6 @@ export const launchCalendarStyles = {
     _mobile: { gap: '32px', alignItems: 'center', px: '16px', pb: '32px' },
   }),
   emptyHeading: css({ textAlign: 'center' }),
-  feedTitle: css({ '&&': { lineHeight: '30.72px' } }),
   tabs: css.raw({ gap: '16px', _mobile: { gap: '8px', justifyContent: 'center' } }),
   tab: css({
     w: '120px',
@@ -90,7 +91,8 @@ export const launchCalendarStyles = {
   compactCardInformation: css.raw(cardInformation, {
     _mobile: { flexDirection: 'column', gap: '24px', p: 0, minW: 0, flex: 1 },
   }),
-  cardCopy: css.raw({ gap: '16px', flex: '1', minW: '0' }),
+  cardCopy,
+  feedCardCopy: css.raw(cardCopy, { _mobile: { gap: '8px' } }),
   release: css({ _mobile: { fontSize: 'body.14', lineHeight: 'body' } }),
   feedRelease: css({ '&&': { fontSize: 'body.14', lineHeight: '21px' } }),
   releaseLatin: css({ fontFamily: 'en', letterSpacing: '0' }),
@@ -141,7 +143,6 @@ export const launchCalendarDetailStyles = {
     justifyContent: 'center',
     gap: '4px',
   }),
-  releaseLabel: css({ _mobile: { fontSize: 'body.16' } }),
   releaseInformation: css.raw({
     columnGap: '12px',
     rowGap: '30px',

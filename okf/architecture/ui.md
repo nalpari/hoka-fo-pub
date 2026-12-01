@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-01T14:23:50+09:00'
+updated: '2026-12-01T15:27:09+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -6714,6 +6714,14 @@ Codex가 PC 1548px에서 주문완료 캐러셀의 시작·끝 버튼 비활성�
 공통 `DataTable`의 `striped`에서는 행이 있는 `tbody`가 바로 뒤에 올 때 마지막 헤더 행의 아래쪽 테두리를 제거한다. 머리글과 본문 경계는 첫 행의 위쪽 1px 테두리로 그린다. 출처는 사이즈 가이드 브라우저 코멘트와 `DataTable.tsx` 작업 트리다.
 
 Codex가 Chromium PC 1548px·모바일 390px, DPR 1에서 실제 경계가 2픽셀에서 1픽셀로 줄어든 것을 확인했다. 모바일 DPR 2에서는 4픽셀에서 2픽셀로 줄었고, PC DPR 1.25에서는 본문 테두리만 남긴 비교 캡처와 경계 픽셀이 일치했다.
+
+## 런클럽 목록과 빈 화면 UI (2026-12-01)
+
+`/running/running-session`과 `/running/running-session/preview-empty`의 유형 필터는 공통 Button을 사용한다. PC는 120×40px, 모바일은 높이 32px의 둥근 버튼이다. 모바일 설명은 좌우 16px 여백 사이를 채우고 필터 오른쪽에 세션 신청 내역 링크를 둔다. PC 빈 화면에서는 신청 내역 링크를 제거했다.
+
+목록 카드의 Road·Trail 배지는 PC·모바일 모두 Bold(700)다. PC 이미지는 모서리 반경 0px과 날짜·장소·거리 32px을 사용하며, 제목에서 세션 정보까지 8px, 정보에서 자세히 보기까지 24px을 사용한다. 모바일은 카드 하단의 추가 패딩 48px을 제거해 정보에서 다음 이미지까지 32px을 사용한다. 모바일 간격은 수치가 없는 시안 주석을 기존 본문 패딩과 그리드 간격으로 해석했다.
+
+PC 1920px과 모바일 375px 브라우저에서 목록·빈 상태, 필터 전환, 링크 배치와 카드 계산값을 확인했다. 320px에서도 필터와 링크가 한 줄에 들어갔다. 해당 폭에서 공통 푸터의 사업자정보확인 링크로 인해 문서 스크롤 너비가 323px이었다. 작업 트리 출처는 `RunningSessionPage.tsx`와 `RunningSession.recipe.tsx`다. [HOKA 디자인의 HOKA Run Club 12월 1일 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
 
 ## 회원등급과 런클럽 레시피 소유권 (2026-11-30)
 

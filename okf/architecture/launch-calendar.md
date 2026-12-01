@@ -4,7 +4,7 @@ title: 런칭 캘린더
 description: 런칭 캘린더 시안과 직접 URL 및 표시 전용 인계 경계를 설명한다.
 tags: [launch-calendar, figma, publishing, ia]
 status: draft
-updated: '2026-11-17T06:00:00Z'
+updated: '2026-12-01T15:27:09+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-11T01:09:17Z'
@@ -21,6 +21,7 @@ working_tree_sources:
   - src/app/launch-calendar/clifton-11-gtx/preview-notified/page.tsx
   - src/app/launch-calendar/_components/LaunchCalendarContent.tsx
   - src/app/launch-calendar/_components/LaunchCalendarDetail.tsx
+  - src/app/launch-calendar/_components/LaunchCalendar.recipe.tsx
   - src/app/launch-calendar/launchCalendar.data.ts
   - src/app/screen-index/screenConnections.ts
   - src/app/screen-index/screenProgress.ts
@@ -28,6 +29,9 @@ working_tree_sources:
   - src/stories/features/launch-calendar/LaunchCalendar.Web.stories.tsx
   - src/stories/features/launch-calendar/LaunchCalendar.Mobile.stories.tsx
 sources:
+  - id: launch-calendar-december-feedback
+    resource: https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design
+    title: Launch Calendar 12월 1일 PC 탭 전환과 모바일 목록·상품 상세 수정
   - id: launch-calendar-revised-design
     resource: https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design
     title: Launch Calendar PC 수정 및 모바일 Feed·Upcoming·상세·알림 신청 팝업
@@ -37,6 +41,16 @@ sources:
 ---
 
 # 런칭 캘린더
+
+## 런칭 캘린더 목록과 상세 UI (2026-12-01)
+
+12월 1일 시안에 따라 PC Feed와 Upcoming 제목에 공통 Wide H1B의 44px 행간을 적용했다. 모바일 Feed 카드의 출시 문구에서 상품명까지는 8px이다.[^launch-calendar-december-feedback]
+
+모바일 상세 가격의 `원`은 Pretendard 16px Bold(700), 발매 안내는 16px SemiBold(600), 상품 정보 제목은 20px Black(900), 상품 설명 소제목은 15px Bold(700)로 표시한다. 가격의 숫자는 기존 가격 스타일을 사용한다. 표시 데이터와 알림 팝업의 연결 경계는 기존 컴포넌트에서 관리한다.
+
+PC 1920px에서 Feed → Upcoming → Feed 전환 시 제목의 시작 좌표와 44px 행간이 일치했다. 모바일 375px에서 카드의 8px과 상세 글꼴 계산값을 측정하고 알림 팝업을 열어 Escape로 닫은 뒤 CTA로 포커스가 돌아오는 것을 확인했다. 작업 트리 출처는 `LaunchCalendarContent.tsx`, `LaunchCalendarDetail.tsx`, `LaunchCalendar.recipe.tsx`다.
+
+[^launch-calendar-december-feedback]: [HOKA 디자인의 Launch Calendar 12월 1일 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
 
 ## 알림 신청 팝업 시안 적용 (2026-11-16)
 

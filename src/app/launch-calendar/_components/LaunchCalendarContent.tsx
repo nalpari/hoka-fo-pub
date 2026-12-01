@@ -81,7 +81,7 @@ function LaunchCalendarCard({
         </Link>
       </Box>
       <Flex css={compact ? styles.compactCardInformation : styles.cardInformation}>
-        <Stack css={styles.cardCopy}>
+        <Stack css={feed ? styles.feedCardCopy : styles.cardCopy}>
           {item.releaseLabel && (
             <Typography
               as="p"
@@ -180,11 +180,7 @@ export function LaunchCalendarContent({
               web: empty ? 'h2B' : 'h1B',
               mo: 'h5B',
               language: 'en',
-              className: empty
-                ? styles.emptyHeading
-                : mode === 'feed'
-                  ? styles.feedTitle
-                  : undefined,
+              className: empty ? styles.emptyHeading : undefined,
             }}
           />
           <HStack as="nav" aria-label="런칭 캘린더 목록" css={styles.tabs}>

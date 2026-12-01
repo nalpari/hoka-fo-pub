@@ -242,7 +242,18 @@ export function LaunchCalendarDetail({
               title={product.name}
               titleAs="h1"
               titleProps={{ web: 'h6B', mo: 'h5B', language: 'en' }}
-              description={product.priceLabel}
+              description={
+                mobile && product.priceLabel.endsWith('원') ? (
+                  <>
+                    {product.priceLabel.slice(0, -1)}
+                    <Typography variant="b4B" language="ko">
+                      원
+                    </Typography>
+                  </>
+                ) : (
+                  product.priceLabel
+                )
+              }
               descriptionProps={{ web: 'b3M', mo: 'b4M', language: 'en' }}
               gap="20px"
               _mobile={{ px: '16px', w: '100%', gap: '16px' }}
@@ -258,13 +269,7 @@ export function LaunchCalendarDetail({
               }}
             >
               <Icon name="clock-ten" size={mobile ? '16px' : '18px'} color="red.80" />
-              <Typography
-                as="p"
-                variant="b3M"
-                language="ko"
-                tone="accent"
-                className={launchCalendarDetailStyles.releaseLabel}
-              >
+              <Typography as="p" web="b3M" mo="b4S" language="ko" tone="accent">
                 {product.releaseLabel}
               </Typography>
             </HStack>
@@ -277,7 +282,7 @@ export function LaunchCalendarDetail({
               pt="32px"
               pb="40px"
               bg="var(--color-black-10)"
-              headerProps={{ titleProps: { web: 'h10B', mo: 'h8' } }}
+              headerProps={{ titleProps: { web: 'h10B', mo: 'h8B' } }}
               _mobile={{ px: '16px', pb: '32px', w: '100%' }}
             >
               <Stack gap="40px">
@@ -285,7 +290,7 @@ export function LaunchCalendarDetail({
                   <ContentHeader
                     title={product.descriptionTitle}
                     titleAs="h3"
-                    titleProps={{ variant: 'b4B' }}
+                    titleProps={{ web: 'b4B', mo: 'b5B' }}
                   />
                   <Typography as="p" variant="b4" language="ko">
                     {product.description}

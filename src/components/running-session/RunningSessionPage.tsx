@@ -31,34 +31,29 @@ import { runClubStyles } from './RunningSession.recipe';
 
 function RunningSessionHistoryLink({ compact = false }: { compact?: boolean }) {
   return (
-    <Flex css={compact ? runClubStyles.compactHistory : runClubStyles.history}>
-      <ButtonLink href="/mypage/event-entries" variant="link" size={compact ? 'sm' : 'lg'}>
-        <Typography web="b4S" mo="b8S" language="ko" className={runClubStyles.historyLabel}>
-          세션 신청 내역
-        </Typography>
-      </ButtonLink>
-    </Flex>
+    <ButtonLink href="/mypage/event-entries" variant="link" size={compact ? 'sm' : 'lg'}>
+      <Typography web="b4S" mo="b8S" language="ko" className={runClubStyles.historyLabel}>
+        세션 신청 내역
+      </Typography>
+    </ButtonLink>
   );
 }
+
 type RunningSessionFilter = 'all' | RunningSessionSession['category'];
+
 type RunningSessionFiltersProps = {
   filter: RunningSessionFilter;
   onFilterChange: (filter: RunningSessionFilter) => void;
-  empty?: boolean;
 };
+
 const filters = [
   { value: 'all', label: '전체보기', mobileLabel: '전체' },
   { value: 'Road', label: '로드 러닝', mobileLabel: '로드 러닝' },
   { value: 'Trail', label: '트레일 러닝', mobileLabel: '트레일 러닝' },
 ] as const;
 
-function RunningSessionFilters({
-  filter,
-  onFilterChange,
-  empty = false,
-}: RunningSessionFiltersProps) {
+function RunningSessionFilters({ filter, onFilterChange }: RunningSessionFiltersProps) {
   const mobile = usePlatform() === 'mobile';
-  const segmented = mobile || empty;
   const options = filters.map(({ value, label, mobileLabel }) => ({
     value,
     label: (
@@ -74,19 +69,11 @@ function RunningSessionFilters({
       options={options}
       value={filter}
       onValueChange={onFilterChange}
-      className={runClubStyles.filters(empty)}
-      itemClassName={(_, selected) =>
-        [runClubStyles.filterButton, segmented && runClubStyles.segmentedButton(selected)]
-          .filter(Boolean)
-          .join(' ')
-      }
-      itemRender={
-        segmented
-          ? undefined
-          : (option) => (
-              <Button size="short" variant={filter === option.value ? 'primary' : 'secondary'} />
-            )
-      }
+      className={runClubStyles.filters}
+      itemClassName={() => runClubStyles.filterButton}
+      itemRender={(option) => (
+        <Button size="short" variant={filter === option.value ? 'primary' : 'secondary'} />
+      )}
     />
   );
 }
@@ -95,6 +82,7 @@ type RunningSessionHeaderProps = {
   onFilterChange: (filter: RunningSessionFilter) => void;
   empty?: boolean;
 };
+
 function RunningSessionHeader({
   filter,
   onFilterChange,
@@ -117,8 +105,7 @@ function RunningSessionHeader({
         description: (
           <>
             경쾌한 도심의 로드 러닝부터 거친 트레일까지.
-            <br />
-            당신의 모든 러닝을{' '}
+            <br className={runClubStyles.desktopLineBreak} /> 당신의 모든 러닝을{' '}
             <Typography as="span" variant="b4" language="en">
               HOKA Run Club
             </Typography>
@@ -128,14 +115,12 @@ function RunningSessionHeader({
         descriptionProps: { variant: 'b4', language: 'ko' },
       }}
     >
-      <Stack css={runClubStyles.headerControls}>
+      <Flex css={empty ? runClubStyles.emptyHeaderControls : runClubStyles.headerControls}>
+        <RunningSessionFilters filter={filter} onFilterChange={onFilterChange} />
         <Box css={runClubStyles.mobileHistory}>
           <RunningSessionHistoryLink compact />
         </Box>
-        <Box css={empty ? runClubStyles.emptyFilterRegion : runClubStyles.filterRegion}>
-          <RunningSessionFilters filter={filter} onFilterChange={onFilterChange} empty={empty} />
-        </Box>
-      </Stack>
+      </Flex>
     </ContentSection>
   );
 }
@@ -150,9 +135,9 @@ function RunningSessionLayout({ header, children, empty = false }: RunningSessio
       {header}
       <Stack css={runClubStyles.body}>
         {!empty ? (
-          <Stack css={runClubStyles.desktopHistory}>
+          <Flex css={runClubStyles.desktopHistory}>
             <RunningSessionHistoryLink />
-          </Stack>
+          </Flex>
         ) : null}
         {children}
       </Stack>
@@ -184,14 +169,14 @@ function RunningSessionSessionCardImage({ session }: { session: RunningSessionSe
       />
       <Square css={runClubStyles.imageOverlay}>
         <VStack css={runClubStyles.overlayContent}>
-          <Typography variant="b1E" language="en">
+          <Typography web="h6B" mo="b1B" language="en">
             {session.overlayDate}
           </Typography>
           <HStack css={runClubStyles.overlayLocation}>
-            <Typography web="h4B" mo="h1B">
+            <Typography web="h6B" mo="h1B">
               {session.location}
             </Typography>
-            <Typography variant="b1E" language="en">
+            <Typography web="h6B" mo="b1B" language="en">
               {session.distance}
             </Typography>
           </HStack>
@@ -207,7 +192,13 @@ function RunningSessionSessionCardContent({ session }: { session: RunningSession
       header={
         <Stack css={runClubStyles.cardHeader}>
           <Flex css={runClubStyles.badgeLine}>
-            <Badge visual="square" {...categoryBadgeColors[session.category]} web="b6B" mo="b9B">
+            <Badge
+              visual="square"
+              {...categoryBadgeColors[session.category]}
+              web="b6"
+              mo="b9"
+              weight="bold"
+            >
               {session.category}
             </Badge>
           </Flex>
@@ -254,14 +245,9 @@ function RunningSessionSessionCard({ session }: { session: RunningSessionSession
   );
 }
 function RunningSessionEmptyState() {
-  const mobile = usePlatform() === 'mobile';
   return (
     <Box role="status">
-      <EmptyState
-        layout="runningSession"
-        title="현재 운영 중인 세션이 없습니다."
-        action={mobile ? undefined : <RunningSessionHistoryLink />}
-      />
+      <EmptyState layout="runningSession" title="현재 운영 중인 세션이 없습니다." />
     </Box>
   );
 }

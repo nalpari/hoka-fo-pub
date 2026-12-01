@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-01T14:23:50+09:00'
+updated: '2026-12-01T15:27:09+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -493,6 +493,10 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 런칭 캘린더 탭과 상품 상세 UI (2026-12-01)
+
+`/launch-calendar`와 `/launch-calendar/upcoming`은 독립 URL과 현재 탭 표시를 유지하며 같은 제목 스타일을 사용한다. `/launch-calendar/clifton-11-gtx`의 모바일 상세는 원 단위, 발매 안내, 상품 정보 및 설명 소제목의 타이포그래피를 조정했다. 구현과 PC·모바일 확인값은 [런칭 캘린더 목록과 상세 UI](launch-calendar.md#런칭-캘린더-목록과-상세-ui-2026-12-01)에 기록했다.
 
 ## 주문서 원가와 필수 동의 표시 (2026-12-01)
 
