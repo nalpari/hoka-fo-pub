@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-01T09:03:53+09:00'
+updated: '2026-12-01T09:13:36+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -3397,3 +3397,9 @@ Codex가 Chromium PC 1440px·모바일 390px에서 `/mypage`, `/mypage/orders`, 
 매장 찾기, 마이페이지 배송지 목록, 결제 배송지 선택 팝업, 러닝세션 신청내역, 1:1 문의에 기존 공통 행 하단선을 적용했다.
 
 Codex가 Chromium PC 1440px·모바일 390px에서 `/support/store`, `/mypage/addresses`, `/checkout/preview-address-change`, `/mypage/event-entries`, `/support/inquiries/preview-answered`, `/support/inquiries/preview-list`의 선 색상·두께·패딩·행 간격·행 크기가 작업 전후 일치함을 확인했다. 같은 목록 영역의 스크린샷 12쌍을 픽셀 단위로 대조해 차이 0픽셀을 확인했다. [공통 스타일](ui.md#목록-행-회색-구분선-재사용-2026-12-01).
+
+## 주문 상세 금액 행 공통화 (2026-12-01)
+
+`/mypage/orders/preview-detail`에서 결제 정보의 상품금액·할인금액과 모바일 취소·반품 이력의 환불금액 행이 공통 `AmountRow`를 사용한다. 각 금액은 조회 화면이 준비한 표시값이다. [공통 표시 옵션](ui.md#주문-상세-금액-행-공통화-2026-12-01).
+
+Codex가 Chromium PC 1440px·모바일 390px에서 `/cart`, `/checkout`, `/checkout/preview-coupons`, `/mypage/orders/preview-detail`의 금액 영역을 촬영해 전후 스크린샷 8쌍의 차이가 0픽셀임을 확인했다. Panda 생성, TypeScript, 대상 ESLint·Prettier, 장바구니·결제·주문 테스트 5건을 통과했다.

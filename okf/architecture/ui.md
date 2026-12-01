@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-01T09:03:53+09:00'
+updated: '2026-12-01T09:13:36+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -6686,3 +6686,7 @@ Codex가 Chromium PC 1548px·모바일 390px, DPR 1에서 실제 경계가 2픽�
 ## 목록 행 회색 구분선 재사용 (2026-12-01)
 
 매장 찾기·배송지·1:1 문의의 행 하단은 `dataListBoundaryRecipe({ bottom: "subtle" })`로 1px `#E9EAEB` 선을 적용한다. 러닝세션 신청내역은 이미 목록 루트에 적용한 `dataListRecipe`의 기본 `rowBorder: "subtle"`을 사용한다. 1:1 문의는 마지막 행에서 선과 아래 패딩을 생략한다. 화면별 행 패딩과 간격은 기존 소유자가 유지한다. [적용 경로](routing.md#목록-행-회색-구분선-재사용-2026-12-01).
+
+## 주문 상세 금액 행 공통화 (2026-12-01)
+
+`AmountRow.presentation`의 기본값은 `standard`이며 생략과 명시적 `undefined`가 같은 기본 스타일을 사용한다. `orderDetail`은 회색 `b6` 라벨, `b6M` 금액, 16px 기본 틈을 적용한다. 라벨과 금액을 행 양쪽에 놓는 HStack을 공유하고 기존 `labelWeight` 및 행 배치 오버라이드를 유지한다. 장바구니와 주문결제는 기본 표시를 사용한다. [적용 경로 및 검증](routing.md#주문-상세-금액-행-공통화-2026-12-01).

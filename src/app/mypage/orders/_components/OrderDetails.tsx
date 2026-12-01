@@ -11,6 +11,7 @@ import {
 } from '@/components/common/atoms/DescriptionList';
 import { Typography } from '@/components/common/atoms/Typography';
 
+import { AmountRow } from '@/components/common/molecules/AmountRow';
 import { OrderProductSummary } from '@/components/common/molecules/OrderProductSummary';
 
 import { ContentSection } from '@/components/common/layouts/ContentSection';
@@ -116,17 +117,6 @@ function DetailProduct({ line }: { line: OrderLine }) {
         {line.displayAmount === undefined ? '-' : `${line.displayAmount.toLocaleString()}원`}
       </Typography>
     </Grid>
-  );
-}
-
-function DetailAmountRow({ label, amount }: { label: string; amount: number }) {
-  return (
-    <HStack justifyContent="space-between" gap="16px">
-      <Typography variant="b6" tone="subtle">
-        {label}
-      </Typography>
-      <Typography variant="b6M">{amount.toLocaleString()}원</Typography>
-    </HStack>
   );
 }
 
@@ -326,10 +316,14 @@ export function OrderDetail({ display, onList, ...actions }: OrderDetailProps) {
             py={{ base: '32px', _mobile: '16px' }}
             pr={{ base: '32px', _mobile: '0' }}
           >
-            <DetailAmountRow label="상품금액" amount={display.productAmount} />
-            <DetailAmountRow label="할인금액" amount={display.discountAmount} />
+            <AmountRow presentation="orderDetail" label="상품금액" amount={display.productAmount} />
+            <AmountRow
+              presentation="orderDetail"
+              label="할인금액"
+              amount={display.discountAmount}
+            />
             {/* 무료배송 정책으로 배송비 행을 숨깁니다.
-            <DetailAmountRow label="배송비" amount={display.shippingAmount} />
+            <AmountRow presentation="orderDetail" label="배송비" amount={display.shippingAmount} />
             */}
           </Stack>
           <Stack
@@ -394,7 +388,7 @@ export function OrderDetail({ display, onList, ...actions }: OrderDetailProps) {
                       optionText={formatProductOptions(line, line.mobileQuantity ?? line.quantity)}
                     />
                   ))}
-                  <DetailAmountRow label="환불금액" amount={entry.refund} />
+                  <AmountRow presentation="orderDetail" label="환불금액" amount={entry.refund} />
                 </Stack>
               ) : (
                 <Stack
