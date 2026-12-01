@@ -4,12 +4,20 @@ title: '러닝세션 목록·상세 Figma 적용'
 description: '러닝세션 목록과 상세의 PC/MO 규격, 표시 데이터와 신청 상태 검증을 기록한다.'
 tags: [running-session, figma, responsive, binding]
 status: draft
-updated: '2026-11-25'
+updated: '2026-12-01T06:56:08Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T04:21:59.926Z'
 source_revision: 475a695edd648a64f9ab0f26c9f573bb279dba0d
 working_tree_sources:
+  - public/images/running-session/session-card-01.png
+  - public/images/running-session/session-card-02.png
+  - public/images/running-session/session-card-03.png
+  - public/images/running-session/session-card-04.png
+  - public/images/running-session/session-card-05.png
+  - public/images/running-session/session-card-06.png
+  - public/images/running-session/session-card-07.png
+  - public/images/running-session/session-card-08.png
   - src/components/common/atoms/EmptyState.tsx
   - src/components/running-session/RunningSessionPage.tsx
   - src/components/running-session/runningSession.data.ts
@@ -36,6 +44,12 @@ sources:
 
 # 러닝세션 목록·상세 Figma 적용
 
+## 목록 썸네일 원본 교체 (2026-12-01)
+
+기존 카드 PNG 8개에는 둥근 모서리의 투명 픽셀이 있었다. 데스크톱 Figma에서 저장한 PC 러닝세션 목록의 이미지 원본을 기존 사진의 구도에 맞춰 371×494px PNG로 내보내고, `public/images/running-session/session-card-01.png`부터 `session-card-08.png`까지 교체했다. 목록은 기존 이미지 경로와 0px 반경을 사용한다. 일부 상세 화면도 동일한 카드 파일을 참조한다. [Main / PLP / PDP 러닝세션 목록](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP).
+
+브라우저 PC 2039px과 모바일 375px에서 최적화된 이미지 8개씩을 디코딩해 네 모서리의 알파 255와 링크의 계산 반경 0px을 확인했다. 러닝세션 이미지 경로 테스트 2건도 통과했다.
+
 ## 신청 팝업 4종 Figma 적용 (2026-11-25)
 
 신청 확인은 이름·휴대폰번호·세션명·일시·장소와 취소·확인 버튼을 표시한다. 상세의 CTA로 열면 현재 세션 제목과 일시를 표시하고, IA의 확인 팝업 URL에서는 시안의 북악산 트레일 세션과 10월 30일 일시를 표시한다. 완료, 미성년자 제한과 모집 마감 안내는 확인 및 닫기 아이콘을 표시한다. 제한 문구는 시안과 상세 본문의 만 18세 기준을 사용한다. 신청 확인 모바일에는 닫기 아이콘을 표시하지 않는다.
@@ -59,6 +73,7 @@ PC 1440px·모바일 375px에서 네 상태 직접 진입, 문구, 규격, 닫�
 상세의 신청 예정 상태에서 ‘신청 시작’ 알림을 Figma 속성의 `Markdown/Red-100`(`#E10F00`)에 맞춰 기존 `--color-red-80`으로 표시한다. 목록의 세션 카드 이미지는 Figma 변경 코멘트에 맞춰 PC의 8px 반경을 0으로 바꾸고 모바일도 같은 0을 사용한다.[^figma-running-session-opening-color][^figma-running-session-card-corners]
 
 [^figma-running-session-opening-color]: 지정 노드의 변경 코멘트와 ‘신청 시작’ 텍스트 색상 속성.
+
 [^figma-running-session-card-corners]: 지정 목록 노드의 이미지 모서리 변경 코멘트.
 
 2026-11-02 사용자가 지정한 /running/running-session과 /running/running-session/yeouido-night에 적용했다. 원본 섹션에서 PC 목록·빈 목록·상세·신청예정, 모바일 목록·빈 목록·상세와 고정 CTA을 확인했다. 필요한 카드·신청 정보·안내·CTA 자식 노드도 읽었다. 동일 섹션의 모집 마감·모바일 미리보기는 기존 상태 표시와 공유 컴포넌트 경계를 유지했다. 헤더·일반 사이트 푸터의 추가 디자인 변경은 하지 않았다.[^figma-running-session]
