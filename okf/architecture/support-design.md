@@ -101,6 +101,12 @@ sources:
 
 # 고객센터 첨부 시안 반영
 
+## 고객센터 운영시간 제목 (2026-12-01)
+
+사용자 브라우저 코멘트에 따라 `/support`의 온라인 스토어 문의와 제품 및 매장 문의는 PC·모바일에서 같은 `운영시간` 제목을 표시한다. 작업 트리 출처는 `src/app/support/_components/SupportContacts.tsx`다.
+
+2026-12-01 Codex 검증에서 `/support`의 로컬 HTML 응답(200)에 `운영시간` 제목이 두 번 표시되는 것을 확인했다. 변경 컴포넌트의 ESLint 검사도 통과했다.
+
 ## 고객센터 PC 제목 굵기 (2026-11-27)
 
 PC 고객센터 메인 제목은 36px, `SUPPORT` 사이드바 제목은 28px, `제품 및 매장 문의`와 `온라인 스토어 문의`는 22px로 각각 Bold 700을 적용한다. 고객센터 하위 페이지의 주 제목, 문의 작성 양식의 소제목과 매장 목록 이름도 같은 굵기를 사용한다. 출처는 사용자 브라우저 코멘트와 `src/app/support/`, `src/components/support/CustomerCenterLayout.tsx`, `src/components/common/layouts/SidebarNavigationLayout.tsx` 작업 트리다.

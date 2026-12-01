@@ -18,7 +18,6 @@ type Props = {
   phone: string;
   phoneHref: string;
   note?: string;
-  operatingHoursTitle: string;
   operatingHours: string;
   lunchBreak: string;
   closedDays: string;
@@ -36,7 +35,6 @@ function SupportContactCard({
   phone,
   phoneHref,
   note,
-  operatingHoursTitle,
   operatingHours,
   lunchBreak,
   closedDays,
@@ -104,7 +102,7 @@ function SupportContactCard({
         </Stack>
 
         <Stack gap={{ base: '3', _mobile: '2' }}>
-          <Typography variant="b4M">{mobile ? '운영시간' : operatingHoursTitle}</Typography>
+          <Typography variant="b4M">운영시간</Typography>
           <Stack gap={{ base: '2', _mobile: note ? '10px' : '2' }}>
             <HStack gap="1" alignItems="baseline" flexWrap="wrap">
               {mobile && <Typography variant="b4M">평일</Typography>}
@@ -137,12 +135,7 @@ export function SupportContacts() {
   return (
     <Stack as="section" aria-label="고객센터 연락처" gap="2">
       {supportContacts.map((contact) => (
-        <SupportContactCard
-          key={contact.headingId}
-          {...contact}
-          {...supportContactHours}
-          operatingHoursTitle={contact.note ? '평일 일반 유선상담 운영시간' : '운영시간'}
-        />
+        <SupportContactCard key={contact.headingId} {...contact} {...supportContactHours} />
       ))}
     </Stack>
   );
