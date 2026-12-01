@@ -10,6 +10,7 @@ generated:
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/launch-calendar/_components/LaunchCalendar.recipe.tsx
   - src/app/_components/home.recipe.tsx
   - src/app/mypage/faq/page.tsx
   - src/app/mypage/inquiries/page.tsx
@@ -457,6 +458,10 @@ sources:
 
 IA는 동일 기능을 비교하는 상태를 Case 폴더로 표시한다. 폴더 제목은 기능명만 표시하고 구분 열에는 `Case`를 넣는다. 폴더는 두 상태 이상일 때 나타나며 열고 닫을 수 있다. 하위 상태의 링크·작업 파일·모달 유형은 기존 연결을 사용한다. 상품 상세의 발볼 선택기, 사이즈 재고와 입고 알림뿐 아니라 장바구니 옵션 변경, 주문·쿠폰, 회원 관련 상태, 1:1 문의, 런칭 캘린더와 러닝세션에도 적용한다. 출처는 `screenPreviewCaseGroups.ts`, `screenConnections.ts`, `IaStructurePage.tsx` 작업 트리다.
 
+## IA 활동별 신발 진입점 (2026-12-01)
+
+IA의 MEN·WOMEN 신발 활동과 SHOES 성별 활동 목록은 GNB와 같은 `menu=footwear`를 포함한다. 액티비티 목록의 기존 주소는 유지한다. 출처는 `src/app/screen-index/productListingIaRoute.ts` 작업 트리다. [현재 메뉴 표시](state.md#gnb-신발과-액티비티-활성-표시-2026-12-01).
+
 ## Featured Best·New 전용 목록 (2026-12-01)
 
 MEN·WOMEN Featured Best·New 목록은 `/products/featured/{men|women}/{best|new}`의 네 직접 경로에서 열린다. GNB와 IA 3·5·60·62는 전용 경로를 사용한다. `src/proxy.ts`는 정확히 한 성별과 한 분류가 일치하는 기존 `/products?gender=…&sort=popular|new` 요청을 쿼리 없는 신규 경로로 307 전환한다. 지원하지 않는 전용 경로는 404이며 성별 없는 Best와 기존 Sale·Coming Soon에는 일반 목록을 사용한다.
@@ -464,6 +469,12 @@ MEN·WOMEN Featured Best·New 목록은 `/products/featured/{men|women}/{best|ne
 네 전용 경로의 모바일 상품 그리드는 화면 양끝까지 표시한다. Breadcrumb와 제목 영역은 좌우 16px 여백을 사용한다. [상품 카드 표시 규격](ui.md#featured-상품-카드-컬러칩-2026-12-01).
 
 라우트 아래 `FeaturedProductResults`는 공통 Breadcrumb·Heading과 상품 카드 그리드를 표시한다. 상단의 플랫폼별 서체와 간격은 [Featured Breadcrumb·제목](ui.md#collection과-featured-페이지-제목-2026-12-01)을 따른다. PC 5열·16px, 모바일 2열·8px 열 간격과 공통 행 간격 40px을 사용한다. 고정 예시는 20개·12개씩 추가 표시한다. 운영 통합 소유자는 정렬된 상품·건수·다음 페이지 가능 여부와 요청 상태를 제공하고 추가 조회·재시도·최신 응답 반영을 연결한다. 출처는 [Featured 화면설계서](https://www.figma.com/design/4cJ1LkWUgme3lklyQ9U8qr/-%EC%9D%B4%EB%9E%9C%EB%93%9C--%ED%99%94%EB%A9%B4%EC%84%A4%EA%B3%84%EC%84%9C-%EC%A0%84%EC%B2%B4%EA%B3%B5%EC%9C%A0)와 작업 트리다.
+
+## 런칭 캘린더 상세 레시피 분리 (2026-12-01)
+
+`/launch-calendar/clifton-11-gtx` 및 같은 상세를 사용하는 알림 신청·신청 완료·번호 안내 미리보기는 `LaunchCalendarDetail`의 이미지, 페이지네이션, 알림 CTA 및 상품·발매 정보 스타일을 기존 `LaunchCalendar.recipe.tsx`의 `launchCalendarDetailStyles`에서 가져온다. 출처는 두 파일의 작업 트리다.
+
+Chromium PC 1440×900·모바일 390×844의 기본 상세 전후 캡처는 양쪽 모두 픽셀이 일치했다. 두 플랫폼에서 알림 열기, 출시 정시 선택 전후 신청 버튼 활성화와 Escape 닫기를 확인했다.
 
 ## 런칭 캘린더 Feed와 기획전 스타일 보정 (2026-11-30)
 
@@ -3453,6 +3464,10 @@ FAQ 답변과 1:1 문의 답변에 [공통 배경 토큰](ui.md#고객센터-답
 
 Codex가 Chromium PC 1440px·모바일 390px에서 `/support/faq/preview-expanded`, `/support/inquiries/preview-answered`, `/support/inquiries/preview-answered-attachments`의 답변 영역을 촬영했다. 변경 전후 스크린샷 6쌍의 차이는 0픽셀이었으며 배경색·패딩·답변일 표시와 Enter로 접기·펼치기를 확인했다. Panda 생성, TypeScript, 변경 파일 ESLint를 통과했다.
 
+## 메인 콘텐츠 카드 사용 경로 (2026-12-01)
+
+홈 `/`의 카테고리·Explore·신발 찾기와 `/publishing-guide?tab=carousel`의 카테고리 예제가 `MainContentCard`를 사용한다. `ProductListingPage`의 홍보 카드는 1차 개발 범위에서 주석 처리되어 있다. 홈과 가이드 모두 `home.recipe.tsx`에 둔 [카드 스타일](ui.md#메인-콘텐츠-카드-홈-레시피-통합-2026-12-01)을 참조한다.
+
 ## 홈 베스트셀러와 공통 카드 레시피 연결 2026-12-01
 
 홈 `/`의 `HomeContent`는 베스트셀러 카드에 `bodyPresentation="bestSeller"`를 전달한다. 홈의 제목·탭·캐러셀 폭은 `home.recipe.tsx`, 카드 내부 간격과 타이포는 [공통 레시피](ui.md#productcard-스타일-레시피-통합-2026-12-01)가 담당한다. 출처는 `HomeContent.tsx`, `home.recipe.tsx`와 PC·MO 전후 캡처다.
@@ -3502,13 +3517,21 @@ Codex가 로컬 PC의 사이드바에서 FAQ·1:1 문의·문의 작성까지 �
 
 Codex가 PC에서 주문·반품·취소 상세 진입과 브레드크럼을 눌러 목록에 복귀하는 흐름, 취소/반품내역에서 연 상세의 복귀, 고정 미리보기 3개에서 주문 목록으로 이동하는 흐름을 확인했다. 모바일 375px에서 주문·반품 상세 미리보기의 표시와 목록 링크, 가로 넘침 여부를 확인했다. 전체 TypeScript와 변경 파일 ESLint·Prettier를 통과했다. 출처는 사용자 브라우저 코멘트와 [OrdersContent](../../src/app/mypage/orders/_components/OrdersContent.tsx) 작업 트리다.
 
+## 런칭 카드 출시 문구의 한영 폰트 (2026-12-01)
+
+`/launch-calendar`와 `/launch-calendar/upcoming`은 동일한 카드 구현에서 출시 문구의 영문과 숫자를 분리한다. [타이포와 확인 결과](launch-calendar.md#런칭-카드-출시-문구의-한영-폰트-2026-12-01).
+
+## 문의 내용 접기와 답변 상시 표시 (2026-12-01)
+
+Codex가 Chromium PC 1440px·모바일 390px에서 `/mypage/inquiries/preview-attachments`, `/support/inquiries/preview-attachments`, `/mypage/inquiries/preview-answered`의 화살표 클릭과 Enter 조작을 확인했다. 문의 내용을 접어도 답변과 답변일이 유지되며, 다시 펼치면 본문과 첨부·주문 정보가 돌아온다. `/support/inquiries/preview-pending`은 접기 버튼과 답변을 표시하지 않는다. [공유 구현](ui.md#문의-내용-접기와-답변-상시-표시-2026-12-01).
+
 ## 내가 작성한 리뷰의 본문과 첨부사진 (2026-12-01)
 
 `/mypage/reviews/preview-written`과 상품리뷰의 작성한 리뷰 탭은 상품 정보 아래에 본문 한 줄과 선택적 첨부사진을 표시한다. 본문은 PC 16px, 모바일 14px이며 사진은 전달 순서대로 최대 4장이다. 사진 한 변은 PC 최대 180px, 모바일 최대 72px이고 사진 사이는 6px이다. 각 사진은 정사각형 프레임을 채우며 좁은 화면에서도 1:1 비율을 유지한다. 첨부사진이 없으면 사진 영역을 생략한다. 출처는 `ReviewsContent.tsx`, `reviews.types.ts`, `reviewFixtures.ts`다.
 
 두 리뷰 탭의 상품 옵션은 PC 16px, 모바일 12px Regular로 표시한다. 작성한 리뷰의 옵션과 별점 사이 간격은 PC 18px, 모바일 14px이다.
 
-두 리뷰 탭은 관심상품 상태와 변경 콜백을 상품 요약에 전달한다.
+두 리뷰 탭의 상품 썸네일은 공통 review 기본값인 PC·모바일 96px을 사용한다. 관심상품 버튼은 기존 제거 상태를 유지한다.
 
 ## 회원정보 마케팅 수신 동의 (2026-12-01)
 

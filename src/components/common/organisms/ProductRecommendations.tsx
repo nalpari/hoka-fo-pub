@@ -8,7 +8,8 @@ import {
 
 import {
   productRecommendationCarousel,
-  productRecommendationRecipe,
+  productRecommendationSection,
+  recommendationListRecipe,
 } from './ProductRecommendations.recipe';
 
 export type RecommendedProduct = ProductCardProduct & { href?: string | null };
@@ -19,7 +20,7 @@ type ProductRecommendationsProps = {
   title: string;
 };
 
-const styles = productRecommendationRecipe();
+const styles = recommendationListRecipe();
 
 /**
  * [ 개발팀 바인딩 ] 상품상세·러닝세션 소유자가 추천 표시 모델과 상품 ID를 전달합니다.
@@ -31,7 +32,7 @@ export function ProductRecommendations({ platform, products, title }: ProductRec
   return (
     <CarouselSection
       {...productRecommendationCarousel}
-      className={styles.section}
+      className={productRecommendationSection}
       itemCount={products.length}
       platform={platform}
       railClassName={styles.rail}
@@ -39,7 +40,13 @@ export function ProductRecommendations({ platform, products, title }: ProductRec
       title={title}
     >
       {products.map((product) => (
-        <ProductCard key={product.id} href={product.href} product={product} variant="showcase" />
+        <ProductCard
+          bodyPresentation="recommendation"
+          key={product.id}
+          href={product.href}
+          product={product}
+          variant="showcase"
+        />
       ))}
     </CarouselSection>
   );

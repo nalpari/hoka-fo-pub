@@ -93,6 +93,7 @@ export const launchCalendarStyles = {
   cardCopy: css.raw({ gap: '16px', flex: '1', minW: '0' }),
   release: css({ _mobile: { fontSize: 'body.14', lineHeight: 'body' } }),
   feedRelease: css({ '&&': { fontSize: 'body.14', lineHeight: '21px' } }),
+  releaseLatin: css({ fontFamily: 'en', letterSpacing: '0' }),
   productHeading: css.raw({ gap: '16px', _mobile: { gap: '8px' } }),
   productName: css({ _mobile: { fontSize: 'body.20', lineHeight: 'body' } }),
   feedProductName: css({ '&&': { lineHeight: '26px', _mobile: { fontSize: 'body.20' } } }),
@@ -110,4 +111,40 @@ export const launchCalendarStyles = {
             '--button-disabled-color': 'var(--color-black-40)',
           }),
     }) as CSSProperties,
+};
+
+export const launchCalendarDetailStyles = {
+  galleryImage: css({ objectFit: 'contain' }),
+  notificationAction: css({
+    '--button-disabled-bg': 'var(--color-black-20)',
+    '--button-disabled-color': 'var(--color-black-40)',
+    '& > span > span': { flexDirection: 'row-reverse' },
+  }),
+  notificationTiming: css({ gap: '16px' }),
+  maskedPhone: css({ fontFamily: 'en', fontSize: 'body.20' }),
+  phoneHint: css({ color: '#777777' }),
+  main: css({
+    _mobile: {
+      '& ~ footer::after': {
+        content: '""',
+        display: 'block',
+        height: 'calc(92px + env(safe-area-inset-bottom))',
+      },
+    },
+  }),
+  galleryPagination: css({
+    position: 'absolute',
+    zIndex: 2,
+    bottom: '16px',
+    insetInline: 0,
+    display: 'flex',
+    justifyContent: 'center',
+    gap: '4px',
+  }),
+  releaseLabel: css({ _mobile: { fontSize: 'body.16' } }),
+  releaseInformation: css.raw({
+    columnGap: '12px',
+    rowGap: '30px',
+    _mobile: { rowGap: '32px' },
+  }),
 };

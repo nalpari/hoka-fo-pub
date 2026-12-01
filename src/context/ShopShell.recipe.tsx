@@ -377,16 +377,6 @@ export const MegaMenuListStyles = {
   }),
   featuredTitle: css({ lineHeight: '23.04px' }),
   featuredItem: css({ lineHeight: '20.8px' }),
-  activeItemLabel: css({
-    '&&': { fontWeight: 'bold' },
-  }),
-  activeItemHeading: css({
-    '&&': {
-      fontSize: 'body.20',
-      fontWeight: 'bold',
-      lineHeight: 'body',
-    },
-  }),
 };
 
 export const megaMenuItemLink = css({
@@ -395,7 +385,7 @@ export const megaMenuItemLink = css({
 });
 
 export const megaMenuItemLabel = css({
-  'a:hover > &, a:active > &, a:focus-visible > &': {
+  'a[aria-current="page"] > &, a:hover > &, a:active > &, a:focus-visible > &': {
     fontWeight: 'bold',
   },
 });

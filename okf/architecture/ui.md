@@ -6745,6 +6745,12 @@ Codex가 Chromium PC 1548px·모바일 390px, DPR 1에서 실제 경계가 2픽�
 
 FAQ와 1:1 문의의 답변 배경은 Panda 의미 토큰 `surface.answer`를 사용한다. 토큰은 `black.10`을 참조해 기존 `#F7F7F9`를 표시한다. FAQ 답변의 패딩과 본문 배치, 1:1 문의의 PC·모바일 패딩과 답변일 위치는 각 답변 컴포넌트가 관리한다. [확인 경로](routing.md#고객센터-답변-패널-배경-공통화-2026-12-01).
 
+## 메인 콘텐츠 카드 홈 레시피 통합 (2026-12-01)
+
+`MainContentCard`의 기존 카드 유형별 Panda 스타일은 `home.recipe.tsx`의 `mainContentCardStyles`에서 관리한다. 홈 카테고리·Explore·신발 찾기의 섹션별 클래스는 같은 파일의 `homeStyles`에서 적용한다. 기존 variant 선언과 raw 헤더 스타일의 합성 순서를 유지했다. 출처는 `home.recipe.tsx`와 `MainContentCard.tsx`의 작업 트리다.
+
+Codex가 생성 CSS를 개별 선택자로 펼쳐 선언 5,030개가 일치함을 확인했다. Chromium PC 1440×900과 모바일 390×844에서 홈 Explore와 퍼블리싱 가이드 캐러셀을 이동 전후 비교했다. 모바일은 두 쌍의 모든 픽셀이 일치했고 PC는 각각 공통 헤더의 2픽셀과 6픽셀에 차이가 있었다. [사용 경로](routing.md#메인-콘텐츠-카드-사용-경로-2026-12-01).
+
 ## ProductCard 스타일 레시피 통합 2026-12-01
 
 [ProductCard.recipe.tsx](../../src/components/common/molecules/ProductCard/ProductCard.recipe.tsx)가 `listing`·`showcase`·`history`의 루트, 본문 타이포·간격, 관심상품 위치와 품절·장바구니 외형을 관리한다. 같은 모듈에 상품상세에서 사용하는 `ProductIdentity`·`ProductPrice` 스타일을 둔다. `ProductCard`는 표시 데이터와 옵션, 색상 미리보기 및 관심상품 동작을 조합한다.
@@ -6779,8 +6785,20 @@ Codex가 PC 1440×900과 MO 390×844에서 세 영역의 전후 스크린샷을 
 
 공통 Button의 카카오·네이버 로그인은 호버 시 브랜드 배경에 검정을 6% 혼합한다. 키보드 포커스 시 기본 배경과 글자색에 4px 회색 외곽선을 표시한다.
 
+## 추천상품 두 그룹의 목록 타이포와 간격 2026-12-01
+
+두 추천상품 캐러셀은 `recommendationListRecipe`와 `ProductCard.bodyPresentation="recommendation"`으로 상품 목록을 공유한다. 장바구니·빈 장바구니·주문완료 제목은 PC 32px Bold 700, 상품상세·러닝세션 추천 제목은 PC 36px Black 900이며 두 그룹의 MO 제목은 20px Bold 700이다. 의류 상품상세의 함께 본 상품은 MO에 표시한다.
+
+Figma 추천상품 프레임의 카드 사이 간격은 PC 16px·MO 10px다. 성별·상품명·판매가 숫자는 PC 16px·MO 13px Medium 500, 원 단위는 같은 크기에 Bold 700이다. 텍스트 행간은 150%로 PC 24px·MO 19.5px다. 성별과 상품명 사이 간격은 PC 0px·MO 2px, 상품명과 가격 사이 간격은 PC 8px·MO 6px다. Figma의 영문 Body Medium 스타일과 원 단위 Pretendard Bold를 기존 폰트 매핑에 연결한다. 썸네일은 기존 `showcase` 비율을 사용한다.
+
+Codex가 PC 1920×1080과 MO 375×844에서 11개 추천 영역의 제목·카드 간격·타이포를 실측하고 시안 캡처와 대조했다. PC 시안의 썸네일은 342×456px, 브라우저 장바구니는 약 339×425px다. 출처는 [HOKA Design](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)의 PC·MO 추천상품 프레임과 `ProductCard.recipe.tsx`, `ProductRecommendations.recipe.tsx`, `OrderRecommendations.recipe.tsx` 작업 트리다.
+
+## 문의 내용 접기와 답변 상시 표시 (2026-12-01)
+
+고객센터와 마이페이지의 1:1 문의는 같은 `InquiryListItem`을 사용한다. 답변 완료 항목의 제목 버튼은 문의 본문·첨부·주문 상품을 접고 펼친다. 답변과 답변일은 접히는 영역 밖에서 표시한다. 접수 완료 항목은 기존 정적 문의를 표시한다. 출처는 `InquiryListContent.tsx` 작업 트리다. [동작 확인 경로](routing.md#문의-내용-접기와-답변-상시-표시-2026-12-01).
+
 OrderProductSummary의 선택적 wishlist는 상품 이미지 오른쪽 위에 관심상품 토글을 표시한다. 전체 행을 버튼으로 쓰는 onClick과는 함께 사용할 수 없다.
 
 ## 마이페이지 회원등급 안내
 
-`MembershipRewards`의 마이페이지 회원등급 안내에서 이번 달 등급 문구의 회원 이름은 PC·모바일 모두 Medium(500)으로 표시한다.
+`MembershipRewards`의 마이페이지와 고객센터 공통 회원등급 요약은 이번 달 등급 문구의 회원 이름을 PC·모바일 모두 Medium(500)으로 표시한다.

@@ -74,9 +74,10 @@ export function getProductListingRoute(iaKey?: string) {
     const category = categoryValues[depth3 === '전체보기' ? depth2 : depth3];
     if (category) query.set('category', category);
 
-    if (depth2 === '신발') {
-      const activity = activityValues[depth3];
-      if (activity) query.set('activity', activity);
+    const shoeActivity = depth2 === '신발' ? activityValues[depth3] : undefined;
+    if (shoeActivity) {
+      query.set('activity', shoeActivity);
+      query.set('menu', 'footwear');
     }
     if (depth2 === '의류' && depth3 === '러닝웨어') query.set('activity', 'road-running');
     if (depth2 === '용품' && depth3 === '라이프스타일') {
@@ -95,7 +96,10 @@ export function getProductListingRoute(iaKey?: string) {
       if (models[depth3]) query.set('model', models[depth3]);
     }
     const activity = activityValues[depth3];
-    if (activity) query.set('activity', activity);
+    if (activity) {
+      query.set('activity', activity);
+      if (shoesGender) query.set('menu', 'footwear');
+    }
   }
 
   const queryString = query.toString();

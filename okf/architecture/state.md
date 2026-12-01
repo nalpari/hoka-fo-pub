@@ -250,6 +250,12 @@ sources:
     title: 'src/app/cart/page.tsx'
 ---
 
+## GNB 신발과 액티비티 활성 표시 (2026-12-01)
+
+PC 메가메뉴의 현재 링크는 경로와 정렬한 쿼리 키를 비교하며 `aria-current="page"`로 표시한다. 신발 활동 링크는 `menu=footwear`를 포함하고 액티비티 링크는 기존 주소를 쓴다. 활성 상태는 굵기 700만 적용해 기본 16px·24px 행간을 유지한다. Chromium PC 1440px에서 Women의 두 로드 러닝 링크를 왕복해 한 링크씩 활성화되는지, 상품 상세 링크 목록과 글자 크기·행간이 유지되는지 확인했다. 쿼리 순서를 바꾼 직접 진입도 확인했다.
+
+출처는 사용자 첨부 화면과 작업 트리의 `ShopShell.tsx`, `ShopShell.recipe.tsx`, `megaMenu.ts`다. 기록은 Codex, 2026-12-01T05:58:15+00:00.
+
 ## Featured 목록의 GNB 활성 표시 (2026-12-01)
 
 PC 헤더는 현재 경로가 GNB에 등록된 MEN·WOMEN Featured Best·New 주소와 일치할 때 해당 메뉴를 현재 위치로 표시한다. 열린 메가메뉴가 있으면 그 메뉴의 밑줄을 표시하고 닫으면 현재 경로의 밑줄이 돌아온다. `aria-current`는 현재 경로를, `aria-expanded`는 메뉴 패널의 열림을 표시한다. 출처는 `ShopShell.tsx` 작업 트리다.

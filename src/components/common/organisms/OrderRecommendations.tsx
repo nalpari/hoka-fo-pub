@@ -13,12 +13,13 @@ import type { OrderRecommendation } from '@/types/component-contracts/components
 
 import {
   orderRecommendationCarousel,
-  orderRecommendationRecipe,
+  orderRecommendationSection,
 } from './OrderRecommendations.recipe';
+import { recommendationListRecipe } from './ProductRecommendations.recipe';
 
 type OrderRecommendationLayout = 'compact' | 'carousel';
 
-const carouselStyles = orderRecommendationRecipe();
+const carouselStyles = recommendationListRecipe();
 
 export type OrderRecommendationsProps = {
   items: readonly OrderRecommendation[];
@@ -41,7 +42,7 @@ export function OrderRecommendations({
   const cards = items.map((item) => (
     <ProductCard
       key={item.id}
-      bodyPresentation={layout === 'compact' ? 'default' : 'plp'}
+      bodyPresentation={layout === 'compact' ? 'default' : 'recommendation'}
       href={item.href}
       product={{
         id: item.id,
@@ -81,7 +82,7 @@ export function OrderRecommendations({
   return (
     <CarouselSection
       {...orderRecommendationCarousel}
-      className={carouselStyles.section}
+      className={orderRecommendationSection}
       itemCount={items.length}
       platform={platform}
       railClassName={carouselStyles.rail}

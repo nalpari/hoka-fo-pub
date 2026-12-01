@@ -43,6 +43,19 @@ export const productCardRecipe = cva({
     },
     bodyPresentation: {
       default: {},
+      recommendation: {
+        _mobile: { gap: '3' },
+        '&& [data-product-identity-labels]': { gap: '0', _mobile: { gap: '0.5' } },
+        '&& [data-product-identity-details]': { gap: '1' },
+        '&& [data-product-price]': { pt: '1', _mobile: { pt: '0.5' } },
+        '&&& :is([data-product-gender], [data-product-name], [data-product-selling-price], [data-product-selling-price] > span)':
+          { fontSize: 'body.16', lineHeight: 'body', _mobile: { fontSize: 'body.13' } },
+        '&& :is([data-product-gender], [data-product-name], [data-product-selling-price])': {
+          fontFamily: 'en',
+          fontWeight: 'medium',
+        },
+        '&&& [data-product-selling-price] > span': { fontWeight: 'bold' },
+      },
       featured: {
         _mobile: {
           '& :is([data-product-gender][data-product-gender], [data-product-name][data-product-name], [data-product-promotion] > span:not([aria-hidden]))':
