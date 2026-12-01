@@ -1,3 +1,7 @@
+## 2026-12-01 런칭 캘린더 가격 원 단위 굵기 통일
+
+- 상세 가격의 원 단위를 PC·모바일 모두 Bold로 표시했다. [가격 표시와 검증](architecture/launch-calendar.md#런칭-캘린더-목록과-상세-ui-2026-12-01).
+
 ## 2026-12-01 홈 Find my HOKA 모바일 제목 크기 수정
 
 - 모바일에서 제목 크기를 30px로 적용하고 PC 44px과 모바일 30px을 브라우저에서 확인했다. [제목 검증](architecture/home-product-design.md#find-my-hoka-제목-2026-12-01).

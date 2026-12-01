@@ -4,7 +4,7 @@ title: 런칭 캘린더
 description: 런칭 캘린더 시안과 직접 URL 및 표시 전용 인계 경계를 설명한다.
 tags: [launch-calendar, figma, publishing, ia]
 status: draft
-updated: '2026-12-01T16:15:54+09:00'
+updated: '2026-12-01T16:22:19+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-11T01:09:17Z'
@@ -58,7 +58,7 @@ sources:
 
 12월 1일 시안에 따라 PC Feed와 Upcoming 제목에 공통 Wide H1B의 44px 행간을 적용했다. 모바일 Feed 카드의 출시 문구에서 상품명까지는 8px이다.[^launch-calendar-december-feedback]
 
-모바일 상세 가격의 `원`은 Pretendard 16px Bold(700), 발매 안내는 16px SemiBold(600), 상품 정보 제목은 20px Black(900), 상품 설명 소제목은 15px Bold(700)로 표시한다. 가격의 숫자는 기존 가격 스타일을 사용한다. 표시 데이터와 알림 팝업의 연결 경계는 기존 컴포넌트에서 관리한다.
+상세 가격의 `원`은 PC 18px·모바일 16px의 Pretendard Bold(700)이며, 숫자는 같은 크기의 Medium(500)이다. 사용자 브라우저 코멘트에 따라 PC 2039px과 모바일 496px에서 가격 글자의 크기와 굵기를 확인했다. 모바일 발매 안내는 16px SemiBold(600), 상품 정보 제목은 20px Black(900), 상품 설명 소제목은 15px Bold(700)로 표시한다. 표시 데이터와 알림 팝업의 연결 경계는 기존 컴포넌트에서 관리한다.
 
 PC 1920px에서 Feed → Upcoming → Feed 전환 시 제목의 시작 좌표와 44px 행간이 일치했다. 모바일 375px에서 카드의 8px과 상세 글꼴 계산값을 측정하고 알림 팝업을 열어 Escape로 닫은 뒤 CTA로 포커스가 돌아오는 것을 확인했다. 작업 트리 출처는 `LaunchCalendarContent.tsx`, `LaunchCalendarDetail.tsx`, `LaunchCalendar.recipe.tsx`다.
 

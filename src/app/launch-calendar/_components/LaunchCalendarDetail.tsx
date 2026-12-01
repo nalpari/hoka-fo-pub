@@ -238,10 +238,10 @@ export function LaunchCalendarDetail({
               titleAs="h1"
               titleProps={{ web: 'h6B', mo: 'h5B', language: 'en' }}
               description={
-                mobile && product.priceLabel.endsWith('원') ? (
+                product.priceLabel.endsWith('원') ? (
                   <>
                     {product.priceLabel.slice(0, -1)}
-                    <Typography variant="b4B" language="ko">
+                    <Typography web="b3B" mo="b4B" language="ko">
                       원
                     </Typography>
                   </>
