@@ -522,7 +522,7 @@ export function MembershipRewards({
               titleProps={account ? { web: 'h6', mo: 'h7' } : { web: 'h4B', mo: 'h1B' }}
               description={
                 <>
-                  <Typography as="span" web={account ? 'b4' : 'b4B'} mo={account ? 'b6' : 'b6B'}>
+                  <Typography as="span" web={account ? 'b4M' : 'b4B'} mo={account ? 'b6M' : 'b6B'}>
                     {summary?.name}
                   </Typography>
                   {summary ? '님의 이번 달 멤버십 등급' : null}
