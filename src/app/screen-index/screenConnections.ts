@@ -817,11 +817,16 @@ function getRegisteredConnection(screen: ScreenDefinition): ScreenConnection {
       ],
     };
   }
-  if (screen.screenCode === 'eland_hca_01')
-    return {
-      ...productConnections.listing,
-      route: getProductListingRoute(getProductListingIaKey(screen.iaNumber)),
-    };
+  if (screen.screenCode === 'eland_hca_01') {
+    const route = getProductListingRoute(getProductListingIaKey(screen.iaNumber));
+    if (route?.startsWith('/products/featured/')) {
+      return {
+        route,
+        sourceFiles: ['src/app/products/featured/[gender]/[listing]/page.tsx'],
+      };
+    }
+    return { ...productConnections.listing, route };
+  }
   if (screen.screenCode === 'eland_hca_02') {
     if (screen.iaNumber === 43 || screen.iaNumber === 100) {
       return {

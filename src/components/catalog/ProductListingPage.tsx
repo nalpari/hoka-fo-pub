@@ -12,13 +12,12 @@ import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
   type ReactNode,
-  useEffect,
   useId,
   useMemo,
-  useRef,
   useState,
 } from 'react';
 import { type Platform, usePlatform } from '@/context/platform';
+import { useListingLoadMore } from '@/lib/useListingLoadMore';
 import { useScrollPin } from '@/lib/useScrollPin';
 
 import { Box, Circle, Flex, Grid, HStack, Stack, VStack } from 'styled-system/jsx';
@@ -775,19 +774,7 @@ function ProductListingResults({
   shown,
   onReset,
 }: ProductListingResultsProps) {
-  const loadMoreRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const target = loadMoreRef.current;
-    if (!target || !hasMore || pending || error) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) onLoadMore();
-      },
-      { rootMargin: '240px 0px' },
-    );
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [hasMore, onLoadMore, pending, error]);
+  const loadMoreRef = useListingLoadMore(hasMore && !pending && !error, onLoadMore);
   return (
     <CatalogResults>
       {shown.length ? (

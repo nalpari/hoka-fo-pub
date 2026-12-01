@@ -2090,6 +2090,13 @@ function HeaderMegaMenuNavigation({
   onMenuOpen,
   onMenuToggle,
 }: HeaderMegaMenuNavigationProps) {
+  const pathname = usePathname();
+  const currentMenu = pathname.startsWith('/products/featured/')
+    ? megaMenus.find((menu) =>
+        menu.columns.some((column) => column.items.some((item) => item.to === pathname)),
+      )?.id
+    : undefined;
+
   return (
     <HStack
       as="nav"
@@ -2106,7 +2113,10 @@ function HeaderMegaMenuNavigation({
         <Button
           key={menu.id}
           variant="plain"
-          className={shellStyles.megaNavigationStyles.item({ active: activeMenu === menu.id })}
+          className={shellStyles.megaNavigationStyles.item({
+            active: (activeMenu ?? currentMenu) === menu.id,
+          })}
+          aria-current={currentMenu === menu.id ? true : undefined}
           aria-expanded={activeMenu === menu.id}
           aria-controls={`mega-menu-${menu.id}`}
           data-mega-menu-trigger={menu.id}

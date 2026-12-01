@@ -4,6 +4,8 @@
  * 현재 고정 메뉴에는 미리 만든 내부 링크와 Figma 프로모션 표시 이미지가 있습니다. 운영 메뉴 연결 시 label만 바꾸지 말고 목적지·프로모션 이미지도 같은 응답으로 갱신합니다.
  */
 
+import { featuredProductHref } from '@/lib/featuredProductRoutes';
+
 export type MegaMenuItem = {
   label: string;
   to: string;
@@ -52,8 +54,8 @@ const genderMenu = (gender: 'men' | 'women', label: string): MegaMenu => ({
     {
       title: 'Featured',
       items: [
-        { label: 'Best', to: productLink(`gender=${gender}&sort=popular`) },
-        { label: 'New', to: productLink(`gender=${gender}&sort=new`) },
+        { label: 'Best', to: featuredProductHref(gender, 'best') },
+        { label: 'New', to: featuredProductHref(gender, 'new') },
         { label: 'Coming Soon', to: productLink(`gender=${gender}&sort=coming-soon`) },
         { label: 'Triple Black', to: productLink(`gender=${gender}&color=black`) },
         { label: 'Ready for UTMB', to: productLink(`gender=${gender}&collection=utmb`) },

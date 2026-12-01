@@ -4,7 +4,7 @@ title: '변경 검증'
 description: '변경 범위에 맞는 정적 검사, 빌드와 수동 검증을 안내한다.'
 tags: [verification, testing, build]
 status: draft
-updated: '2026-11-30T18:58:51+09:00'
+updated: '2026-12-01T01:54:48Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -156,6 +156,20 @@ sources:
 ---
 
 # 변경 검증
+
+## Featured Best·New 상단 시안 검증 (2026-12-01)
+
+PC 1920px과 모바일 375px에서 MEN·WOMEN의 Best·New 네 화면을 검증했다. Breadcrumb은 14px·500·21px과 두 열 간격 4px, 현재 항목의 aria-current와 성별 링크를 확인했다. Heading은 PC Pretendard 32px·700·38.4px과 행 간격 8px, 모바일 The Future HOKA 22px·700·22px과 행 간격 10px을 확인했다. 상품 목록은 PC 5열·16px, 모바일 2열·8px이었다. 일반 상품 목록의 기본 Breadcrumb과 Collection 제목도 기존 계산값을 확인했다. Next 빌드에서 TypeScript와 Panda 생성을 통과했다.
+
+## Featured GNB와 제목 검증 (2026-12-01)
+
+1440px과 375px에서 Featured 네 화면의 제목과 Breadcrumb이 Best·New로 일치했다. Best 화면 시안 반영 전에는 Collection과 같은 계산 글꼴·900 굵기, PC 32px·41.6px 및 모바일 24px·28.8px을 확인했다. PC GNB 밑줄은 네 경로를 구분하고 다른 메뉴에 마우스를 올렸다가 벗어나면 현재 위치 표시가 돌아왔다. Next 빌드와 변경 파일 lint·Prettier를 통과했다.
+
+## Featured Best·New 진입점과 목록 검증 (2026-12-01)
+
+PC 1440px·모바일 375px에서 네 전용 목록의 Breadcrumb·Heading, 5열·2열, 첫 상품 20개·12개와 추가 표시를 확인했다. 1024/1025px·1199/1200px의 기존 플랫폼 전환과 PC 최소 캔버스 동작도 확인했다. HTTP 요청으로 기존 네 주소의 307 및 잘못된 전용 경로의 404를 확인했다. PC·모바일 GNB와 IA의 신규 링크, 일반 목록·검색·Collection 진입을 확인했다. Featured 첫 카드에서 PC 호버 시 상품명·가격·활동·대표 이미지를 유지하며 6 Colors 영역만 컬러칩으로 전환되는 것을 확인했다. 모바일은 컬러칩을 처음부터 표시했고 두 플랫폼 모두 칩 선택으로 대표 이미지가 바뀌었다. PC 키보드 포커스로 칩을 열고 Escape로 닫아 대표 이미지 링크로 포커스가 돌아오는 것도 확인했다. 기존 상품 목록·검색·Collection에는 보조 이미지가 렌더링된다.
+
+별도 컴포넌트 검증에서 준비 목록 외 상품 ID와 뒤늦은 응답 교체, 모바일 12개를 초과하는 실제 응답 전체 표시, 중복 호출 방지와 요청 중·실패·재시도·완료 표시를 확인했다. 운영 API는 미연결이다. IA·GNB·리다이렉트 경로 일치는 `tests/preview-links.test.mjs`에서 검사한다.
 
 ## main 변경 보고와 IA 이력 검증 (2026-11-04)
 

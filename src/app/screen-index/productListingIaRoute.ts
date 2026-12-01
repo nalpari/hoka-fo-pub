@@ -1,4 +1,5 @@
 import { screens } from '@/data/screenRegistry';
+import { getLegacyFeaturedProductHref } from '@/lib/featuredProductRoutes';
 
 const activityValues: Record<string, string> = {
   로드러닝: 'road-running',
@@ -60,6 +61,8 @@ export function getProductListingRoute(iaKey?: string) {
 
   if (depth2 === 'Featured') {
     const sort = featuredSortValues[depth3];
+    const featuredHref = getLegacyFeaturedProductHref(resolvedGender, sort);
+    if (featuredHref) return featuredHref;
     if (sort) query.set('sort', sort);
     if (depth3 === 'Triple Black') query.set('color', 'black');
     if (depth3 === 'Ready for UTMB') query.set('collection', 'utmb');

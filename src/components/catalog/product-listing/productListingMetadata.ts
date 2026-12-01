@@ -26,8 +26,8 @@ const genderFeaturedTitleLabels: Record<string, string> = {
 
 const featuredListingMetadata = new Map(
   Object.entries({
-    popular: { breadcrumb: 'Best Sellers', title: 'Running Best Sellers' },
-    new: { breadcrumb: 'New Arrivals', title: 'New Arrivals' },
+    popular: { breadcrumb: 'Best', title: 'Running Best Sellers' },
+    new: { breadcrumb: 'New', title: 'New Arrivals' },
     'coming-soon': { breadcrumb: 'Coming Soon', title: 'Coming Soon' },
     sale: { breadcrumb: 'Sale', title: 'Sale' },
   }),

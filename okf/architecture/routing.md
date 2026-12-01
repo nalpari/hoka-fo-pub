@@ -11,6 +11,10 @@ generated:
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
   - src/app/checkout/_components/CheckoutAgreement.tsx
+  - src/proxy.ts
+  - src/lib/featuredProductRoutes.ts
+  - src/app/products/featured/[gender]/[listing]/page.tsx
+  - src/app/products/featured/[gender]/[listing]/_components/FeaturedProductResults.tsx
   - src/app/mypage/coupons/_components/CouponManagement.recipe.tsx
   - src/app/support/store/page.tsx
   - src/app/checkout/_components/CheckoutComplete.tsx
@@ -432,6 +436,12 @@ sources:
     resource: https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design?node-id=2780-94996
     title: '장바구니 추가 완료'
 ---
+
+## Featured Best·New 전용 목록 (2026-12-01)
+
+MEN·WOMEN Featured Best·New 목록은 `/products/featured/{men|women}/{best|new}`의 네 직접 경로에서 열린다. GNB와 IA 3·5·60·62는 전용 경로를 사용한다. `src/proxy.ts`는 정확히 한 성별과 한 분류가 일치하는 기존 `/products?gender=…&sort=popular|new` 요청을 쿼리 없는 신규 경로로 307 전환한다. 지원하지 않는 전용 경로는 404이며 성별 없는 Best와 기존 Sale·Coming Soon에는 일반 목록을 사용한다.
+
+라우트 아래 `FeaturedProductResults`는 공통 Breadcrumb·Heading과 상품 카드 그리드를 표시한다. 상단의 플랫폼별 서체와 간격은 [Featured Breadcrumb·제목](ui.md#collection과-featured-페이지-제목-2026-12-01)을 따른다. PC 5열·16px, 모바일 2열·8px 열 간격과 공통 행 간격 40px을 사용한다. 고정 예시는 20개·12개씩 추가 표시한다. 운영 통합 소유자는 정렬된 상품·건수·다음 페이지 가능 여부와 요청 상태를 제공하고 추가 조회·재시도·최신 응답 반영을 연결한다. 출처는 [Featured 화면설계서](https://www.figma.com/design/4cJ1LkWUgme3lklyQ9U8qr/-%EC%9D%B4%EB%9E%9C%EB%93%9C--%ED%99%94%EB%A9%B4%EC%84%A4%EA%B3%84%EC%84%9C-%EC%A0%84%EC%B2%B4%EA%B3%B5%EC%9C%A0)와 작업 트리다.
 
 ## 런칭 캘린더 Feed와 기획전 스타일 보정 (2026-11-30)
 

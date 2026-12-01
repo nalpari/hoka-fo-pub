@@ -2,31 +2,50 @@
 
 import Link from 'next/link';
 
-import { css } from 'styled-system/css';
+import { css, sva } from 'styled-system/css';
 import { Box, HStack } from 'styled-system/jsx';
 
 import { Icon } from '@/components/common/atoms/Icon';
 import { Typography } from '@/components/common/atoms/Typography';
 
-const style = {
-  link: css({
-    display: 'flex',
-    alignItems: 'center',
-    _hover: {
-      textDecoration: 'underline',
+const linkStyle = css({
+  display: 'flex',
+  alignItems: 'center',
+  _hover: { textDecoration: 'underline' },
+});
+
+const breadcrumbStyles = sva({
+  slots: ['item', 'label'],
+  base: {
+    item: { _mobile: { flexShrink: '0' } },
+    label: { display: 'flex', alignItems: 'center' },
+  },
+  variants: {
+    variant: {
+      standard: {
+        item: { gap: '2', _mobile: { gap: '2px' } },
+        label: { lineHeight: '1 !important' },
+      },
+      featured: { item: { gap: '4px' } },
     },
-  }),
-  label: css({
-    display: 'flex',
-    alignItems: 'center',
-    lineHeight: '1 !important',
-  }),
-};
+  },
+  defaultVariants: { variant: 'standard' },
+});
 
 export type BreadcrumbItem = { label: string; href?: string };
 
+type BreadcrumbProps = {
+  items: BreadcrumbItem[];
+  /** 기본값은 standard입니다. featured는 PC·모바일에서 같은 라벨 스타일과 구분 간격을 사용합니다. */
+  variant?: 'standard' | 'featured';
+};
+
 /** 현재 페이지의 탐색 경로를 표시합니다. (Displays the navigation path to the current page.) */
-export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
+export function Breadcrumb({ items, variant = 'standard' }: BreadcrumbProps) {
+  const styles = breadcrumbStyles({ variant });
+  const itemStyle = breadcrumbStyles.raw({ variant }).item;
+  const mobileLabel = variant === 'featured' ? 'b6M' : 'b8M';
+
   return (
     <Box
       pt="24px"
@@ -39,32 +58,25 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
     >
       <HStack as="nav" gap="4px" alignItems="center" minH="24px" aria-label="현재 위치">
         {items.map((item, index) => (
-          <HStack
-            as="span"
-            key={`${item.label}-${index}`}
-            gap="2"
-            alignItems="center"
-            _mobile={{ gap: '2px', flexShrink: '0' }}
-          >
+          <HStack as="span" key={`${item.label}-${index}`} alignItems="center" css={itemStyle}>
             {index > 0 && (
               <HStack as="span" w="13px" h="11px" justifyContent="center" aria-hidden="true">
                 <Icon name="chevron-right" size="12px" color="black.50" />
               </HStack>
             )}
             {item.href && index < items.length - 1 ? (
-              <Link className={style.link} href={item.href}>
-                <Typography web="b6M" mo="b8M" className={style.label}>
+              <Link className={linkStyle} href={item.href}>
+                <Typography web="b6M" mo={mobileLabel} className={styles.label}>
                   {item.label}
                 </Typography>
               </Link>
             ) : (
               <Typography
                 web="b6M"
-                mo="b8M"
+                mo={mobileLabel}
                 tone="tertiary"
-
                 aria-current={index === items.length - 1 ? 'page' : undefined}
-                className={style.label}
+                className={styles.label}
               >
                 {item.label}
               </Typography>

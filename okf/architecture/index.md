@@ -4,6 +4,10 @@
 
 - [주문서 원가·동의 오류와 상품 옵션](ui.md#주문서-원가동의-오류와-상품-옵션-2026-12-01) - PC·모바일 공통 색상과 옵션 굵기.
 
+- [Collection 제목과 Featured Breadcrumb·제목](ui.md#collection과-featured-페이지-제목-2026-12-01) · [Featured GNB 활성 표시](state.md#featured-목록의-gnb-활성-표시-2026-12-01).
+
+- [Featured Best·New 전용 목록](routing.md#featured-bestnew-전용-목록-2026-12-01) · [Featured 상품 카드 컬러칩](ui.md#featured-상품-카드-컬러칩-2026-12-01) - MEN·WOMEN 주소, 상품 배치, 컬러칩 전환.
+
 - [고객센터 답변 패널 배경](ui.md#고객센터-답변-패널-배경-공통화-2026-12-01) - FAQ와 1:1 문의의 공통 회색 토큰.
 - [목록 더보기 배치 공통화](ui.md#목록-더보기-배치-공통화-2026-12-01) - DataList의 24px 여백과 가운데 정렬.
 - [주문 상세 금액 행 공통화](ui.md#주문-상세-금액-행-공통화-2026-12-01) - AmountRow 표시 옵션과 검증 경로.

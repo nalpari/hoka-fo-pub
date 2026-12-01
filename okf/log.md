@@ -1,3 +1,7 @@
+## 2026-12-01 Featured Breadcrumb과 Heading 시안 적용
+
+- Best·New 네 화면의 Breadcrumb과 플랫폼별 제목 스타일을 Best 시안에 맞췄다. [시안 수치와 적용 소유자](architecture/ui.md#collection과-featured-페이지-제목-2026-12-01) · [브라우저 검증](development/verification.md#featured-bestnew-상단-시안-검증-2026-12-01).
+
 ## 2026-12-01 상품 목록 홍보 카드 미노출
 
 - 상품 목록과 검색 결과의 데일리 러닝화 가이드 카드 삽입을 주석 처리했다. [적용 범위](architecture/ui.md#상품-목록-홍보-카드-미노출-2026-12-01).
@@ -5,6 +9,14 @@
 ## 2026-12-01 주문서 원가·동의 오류와 상품 옵션
 
 - PC·모바일 원가와 필수 동의 오류 색상을 맞추고 상품 옵션에 Regular를 적용했다. [표시 규격과 검증](architecture/ui.md#주문서-원가동의-오류와-상품-옵션-2026-12-01).
+
+## 2026-12-01 Featured 화면 보정
+
+- Featured 전용 목록에 현재 성별 GNB 표시와 Best·New Breadcrumb·제목을 적용했다. 초기에는 Collection 제목 스타일을 적용했다. [GNB](architecture/state.md#featured-목록의-gnb-활성-표시-2026-12-01) · [페이지 제목](architecture/ui.md#collection과-featured-페이지-제목-2026-12-01).
+
+## 2026-12-01 Featured Best·New 전용 목록
+
+- MEN·WOMEN Best·New 목록을 네 전용 경로에 연결했다. 기존 주소 리다이렉트, PC·모바일 상품 그리드와 컬러칩 동작을 반영했다. [라우팅](architecture/routing.md#featured-bestnew-전용-목록-2026-12-01) · [상품 카드](architecture/ui.md#featured-상품-카드-컬러칩-2026-12-01) · [검증](development/verification.md#featured-bestnew-진입점과-목록-검증-2026-12-01).
 
 ## 2026-12-01 기획전 제목 스타일 분리
 

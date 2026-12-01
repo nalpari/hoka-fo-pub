@@ -169,7 +169,7 @@ test('every linked screen has one default STATE and private files belong to its 
   assert.ok(files.every((file) => file.includes('/_components/')));
   assert.equal(new Set(files).size, files.length);
   const orders = getScreenConnection(screens.find((screen) => screen.iaNumber === 178));
-  const listing = getScreenConnection(screens.find((screen) => screen.iaNumber === 3));
+  const listing = getScreenConnection(screens.find((screen) => screen.iaNumber === 7));
   assert.ok(
     getScreenComponentFiles(listing, true).includes(
       'src/components/catalog/ProductListingPage.tsx',
@@ -192,6 +192,36 @@ test('every linked screen has one default STATE and private files belong to its 
     }),
     [{ label: '기본', href: '/same' }],
   );
+});
+
+test('Featured Best and New use the same dedicated routes in the menu, IA and legacy redirect', () => {
+  const { megaMenus } = load('src/data/megaMenu.ts');
+  const { getLegacyFeaturedProductHref } = load('src/lib/featuredProductRoutes.ts');
+  const pageFile = 'src/app/products/featured/[gender]/[listing]/page.tsx';
+  const resultsFile =
+    'src/app/products/featured/[gender]/[listing]/_components/FeaturedProductResults.tsx';
+
+  for (const [ia, gender, listing, sort, label] of [
+    [3, 'men', 'best', 'popular', 'Best'],
+    [5, 'men', 'new', 'new', 'New'],
+    [60, 'women', 'best', 'popular', 'Best'],
+    [62, 'women', 'new', 'new', 'New'],
+  ]) {
+    const href = `/products/featured/${gender}/${listing}`;
+    const connection = getScreenConnection(screens.find((screen) => screen.iaNumber === ia));
+    const menu = megaMenus.find(({ id }) => id === gender);
+    const item = menu.columns
+      .find(({ title }) => title === 'Featured')
+      .items.find((entry) => entry.label === label);
+    assert.equal(connection.route, href);
+    assert.equal(connection.sourceFiles[0], pageFile);
+    assert.ok(getScreenComponentFiles(connection).includes(resultsFile));
+    assert.equal(item.to, href);
+    assert.equal(getLegacyFeaturedProductHref(gender, sort), href);
+  }
+  assert.equal(getLegacyFeaturedProductHref(undefined, 'popular'), undefined);
+  assert.equal(getLegacyFeaturedProductHref('men', 'coming-soon'), undefined);
+  assert.equal(getLegacyFeaturedProductHref('women', 'sale'), undefined);
 });
 
 test('state files follow their own static, dynamic and query/hash routes', () => {

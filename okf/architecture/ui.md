@@ -10,8 +10,11 @@ generated:
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
-  - src/components/catalog/catalogHeading.recipe.tsx
+  - src/components/common/molecules/Breadcrumb.tsx
   - src/app/checkout/_components/CheckoutAgreement.tsx
+  - src/components/catalog/catalogHeading.recipe.tsx
+  - src/lib/useListingLoadMore.ts
+  - src/app/products/featured/[gender]/[listing]/_components/FeaturedProductResults.tsx
   - src/components/running-session/RunningSession.recipe.tsx
   - src/components/membership/MembershipRewards.recipe.tsx
   - src/app/cart/_components/CartContent.tsx
@@ -1060,7 +1063,15 @@ PC 1440px·모바일 390px에서 남성 Coming Soon, 여성 상품 목록, 검�
 
 ## Collection과 Featured 페이지 제목 (2026-12-01)
 
-Collection은 `catalogHeading`의 The Future HOKA Black을 사용하며 PC 32px·41.6px, 모바일 24px·28.8px로 표시한다. 출처는 `SpecialExhibitionContent.tsx`와 `catalogHeading.recipe.tsx` 작업 트리다.
+Collection은 `catalogHeading`의 The Future HOKA Black을 사용하며 PC 32px·41.6px, 모바일 24px·28.8px로 표시한다. Featured Best·New는 [HOKA Design의 Best 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)에 따라 PC Pretendard Bold 32px·38.4px, 모바일 The Future HOKA Bold 22px·22px을 사용한다. 제목 행의 열 간격은 PC 8px, 모바일 10px이다. 제목과 Breadcrumb 마지막 항목은 `Best` 또는 `New`로 표시한다.
+
+Breadcrumb의 기본값은 `standard`다. Featured 네 화면에서 사용하는 `featured`는 PC·모바일 모두 The Future HOKA Medium 14px·500·21px을 적용한다. 항목 간격과 구분자 프레임에서 다음 라벨까지의 간격은 각각 4px이다. 출처는 `FeaturedProductResults.tsx`, `Breadcrumb.tsx`, `catalogHeading.recipe.tsx` 작업 트리다.
+
+## Featured 상품 카드 컬러칩 (2026-12-01)
+
+Best·New는 `ProductCard.thumbnailInteraction="color-chips"`와 `listing` 프레임을 사용한다. 대표 이미지 영역에 포인터가 들어오거나 키보드 포커스가 카드에 들어오면 PC의 `n Colors` 영역을 컬러칩으로 바꾼다. 활동명과 상품명·가격은 계속 표시한다. 모바일은 색상 썸네일이 제공되면 컬러칩을 처음부터 표시한다. 컬러칩을 선택하면 대표 이미지가 바뀌고 상세 주소는 제공된 색상 경로 또는 대표 상품 경로를 사용한다. `thumbnailInteraction` 생략·undefined 및 `hover-image`는 기존 호버 이미지와 옵션 요약 전환을 사용한다.
+
+일반 목록과 Featured는 추가 조회 감지용 `useListingLoadMore`를 공유한다. Featured의 운영 목록은 전달된 현재 상품 배열을 모두 표시하며 요청 중 상태, 실패 후 기존 목록·재시도, 완료 빈 목록을 구분한다. 출처는 `ProductCard.tsx`, `FeaturedProductResults.tsx`, `useListingLoadMore.ts`의 작업 트리다.
 
 ## 모바일 상세 드롭다운 외곽선 (2026-11-30)
 
