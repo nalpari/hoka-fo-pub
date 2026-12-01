@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-01T16:07:17+09:00'
+updated: '2026-12-01T16:25:54+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -493,6 +493,8 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+`/login/account-locked`, `/support/inquiries/new/preview-order-required`와 러닝세션 결과 Alert 미리보기는 [공통 Alert 본문 크기](ui.md#공통-alert-본문-크기-2026-12-01)를 사용한다.
 
 `/running/running-session/[sessionId]`의 공통 상세는 일정·장소·거리 요약과 주소·예약금 안내의 반응형 타이포그래피, 정보 표의 행 간격, 추천 섹션 상단 여백과 모바일 신청 바의 구분선을 적용한다. [분류 배지와 상세 정보 UI](running-session-design.md#분류-배지와-상세-정보-ui-2026-12-01).
 

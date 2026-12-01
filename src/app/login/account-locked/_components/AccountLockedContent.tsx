@@ -21,7 +21,6 @@ export function AccountLockedContent({ onClose, onConfirm }: Props) {
       closeLabel="안내 닫기"
 
       actions={{ kind: 'single', onConfirm: onConfirm }}
-      messageSize="large"
       message="계정 잠금상태입니다"
       description={
         <>

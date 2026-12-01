@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-01T16:07:17+09:00'
+updated: '2026-12-01T16:25:54+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1119,6 +1119,12 @@ Chromium PC 1440px·모바일 390px에서 신청내역 기본 화면과 작성�
 ## SegmentedControl 단위 버튼 (2026-11-27)
 
 `SegmentedControl`의 `variant` 기본값은 `default`다. 고객센터와 상품 상세 사이즈 가이드는 짧은 단위 라벨을 위해 `compactPill`을 명시한다. 이 표현은 Base UI Toggle 버튼에서 12px/600 라벨을 가로·세로 중앙에 배치하고 선택 버튼을 흰색으로 표시한다. 값을 관리하는 곳은 각 화면이다. [사용처와 실측](size-guide.md#고객센터와-상품-상세-단위-버튼-통일-2026-11-27).
+
+## 공통 Alert 본문 크기 (2026-12-01)
+
+공통 `ModalDialog`의 `alert` 본문 `message`는 PC 20px·모바일 18px으로 표시한다. `variant` 생략과 명시적 `undefined`에도 동일한 값이 적용된다. `messageSize`는 `confirm` 본문 크기를 선택할 때 사용한다. 제목과 보조 설명은 각 슬롯의 기존 스타일을 사용한다.
+
+PC 2039px과 모바일 496px에서 러닝세션 결과 Alert 3종, 계정 잠금, 문의 주문번호 선택, 런칭 캘린더 휴대폰 번호 안내를 확인했다. 러닝세션 신청 확인의 `selection` 본문도 기존 16px으로 확인했다. 모달 타입 계약 테스트와 TypeScript가 통과했다. 출처는 사용자 브라우저 코멘트와 `ModalDialog.tsx` 및 각 사용처의 작업 트리다.
 
 ## 공통 모달 오버레이 (2026-11-27)
 

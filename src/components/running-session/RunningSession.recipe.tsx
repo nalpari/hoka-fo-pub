@@ -187,10 +187,8 @@ export const runClubApplicationNoticeStyles = {
   }),
   alertContent: css({
     '& > h3': {
-      fontSize: 'heading.22',
       fontWeight: '500',
       lineHeight: 'koreanHeading',
-      _mobile: { fontSize: 'heading.20' },
     },
   }),
 };
