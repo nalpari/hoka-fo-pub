@@ -4,12 +4,13 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-01T10:49:26+09:00'
+updated: '2026-12-01T01:54:48Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/components/catalog/catalogHeading.recipe.tsx
   - src/app/checkout/_components/CheckoutAgreement.tsx
   - src/components/running-session/RunningSession.recipe.tsx
   - src/components/membership/MembershipRewards.recipe.tsx
@@ -1056,6 +1057,10 @@ PC 1440px·모바일 390px에서 남성 Coming Soon, 여성 상품 목록, 검�
 할인 전 원가는 PC·모바일 모두 취소선과 tertiary 색상 `#777`을 사용한다. 필수 동의 오류 문구는 error 색상 `#C00`을 사용한다. 상품 옵션은 양쪽 모두 Regular(400)로 표시한다. PC 주문서는 `OrderProductSummary.optionWeight`에 Regular를 전달하며 옵션을 생략한 주문내역 호출부는 Medium을 사용한다.
 
 출처는 사용자 첨부 주문/결제 수정 이미지와 `CheckoutSummary.tsx`, `CheckoutAgreement.tsx`, `OrderProductSummary.tsx` 작업 트리다. 주문 오류 미리보기를 PC 1440px·모바일 390px에서 열어 원가 취소선과 색상, 오류 문구 색상, 옵션 굵기의 계산값을 확인했다.
+
+## Collection과 Featured 페이지 제목 (2026-12-01)
+
+Collection은 `catalogHeading`의 The Future HOKA Black을 사용하며 PC 32px·41.6px, 모바일 24px·28.8px로 표시한다. 출처는 `SpecialExhibitionContent.tsx`와 `catalogHeading.recipe.tsx` 작업 트리다.
 
 ## 모바일 상세 드롭다운 외곽선 (2026-11-30)
 

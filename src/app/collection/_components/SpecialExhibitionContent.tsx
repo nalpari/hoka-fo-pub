@@ -10,6 +10,8 @@ import { Typography } from '@/components/common/atoms/Typography';
 
 import { ProductCard } from '@/components/common/molecules/ProductCard/ProductCard';
 
+import { catalogHeading } from '@/components/catalog/catalogHeading.recipe';
+
 import { collectionStyles } from './Collection.recipe';
 import { specialExhibitionCategories } from './specialExhibition.data';
 
@@ -49,7 +51,7 @@ export function SpecialExhibitionContent() {
 
       <Stack css={collectionStyles.body}>
         <Box css={collectionStyles.titleRegion}>
-          <Typography as="h1" className={collectionStyles.title}>
+          <Typography as="h1" className={catalogHeading}>
             Winter Trail Collection
           </Typography>
         </Box>
