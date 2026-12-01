@@ -161,11 +161,11 @@ sources:
 
 PC 1920px과 모바일 375px에서 MEN·WOMEN의 Best·New 네 화면을 검증했다. Breadcrumb은 14px·500·21px과 두 열 간격 4px, 현재 항목의 aria-current와 성별 링크를 확인했다. Heading은 PC Pretendard 32px·700·38.4px과 행 간격 8px, 모바일 The Future HOKA 22px·700·22px과 행 간격 10px을 확인했다. 상품 목록은 PC 5열·16px, 모바일 2열·8px이었다. 일반 상품 목록의 기본 Breadcrumb과 Collection 제목도 기존 계산값을 확인했다. Next 빌드에서 TypeScript와 Panda 생성을 통과했다.
 
-## IA Case 폴더와 Featured 제목 검증 (2026-12-01)
+## IA Case 폴더와 Featured·홈 제목 검증 (2026-12-01)
 
 `/screen-index`에서 상품 목록 진입점 이름 6개, Case 폴더 행 37개, 발볼 상태 5개의 접기·펼치기와 표시 이름 검색을 확인했다. 공통 분류표의 상태 링크 88개가 활성 IA에 연결되고 서로 중복되지 않는지도 확인했다.
 
-1440px과 375px에서 Featured 네 화면의 제목과 Breadcrumb이 Best·New로 일치했다. Best 화면 시안 반영 전에는 Collection과 같은 계산 글꼴·900 굵기, PC 32px·41.6px 및 모바일 24px·28.8px을 확인했다. PC GNB 밑줄은 네 경로를 구분하고 다른 메뉴에 마우스를 올렸다가 벗어나면 현재 위치 표시가 돌아왔다. Next 빌드와 변경 파일 lint·Prettier를 통과했다.
+1440px과 375px에서 Featured 네 화면의 제목과 Breadcrumb이 Best·New로 일치했다. Best 화면 시안 반영 전에는 Collection과 같은 계산 글꼴·900 굵기, PC 32px·41.6px 및 모바일 24px·28.8px을 확인했다. PC GNB 밑줄은 네 경로를 구분하고 다른 메뉴에 마우스를 올렸다가 벗어나면 현재 위치 표시가 돌아왔다. 홈 Find my HOKA는 PC 44px, 모바일 28px로 확인했다. Next 빌드와 변경 파일 lint·Prettier를 통과했다.
 
 ## Featured Best·New 진입점과 목록 검증 (2026-12-01)
 

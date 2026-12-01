@@ -14,6 +14,7 @@
 
 - 상품 목록 진입점에 식별 이름을 붙이고 기능별 상태를 Case 폴더로 묶었다. [IA 표시와 검색](architecture/routing.md#상품-ia-상태-이름과-case-폴더-2026-12-01).
 - Featured 전용 목록에 현재 성별 GNB 표시와 Best·New Breadcrumb·제목을 적용했다. 초기에는 Collection 제목 스타일을 적용했다. [GNB](architecture/state.md#featured-목록의-gnb-활성-표시-2026-12-01) · [페이지 제목](architecture/ui.md#collection과-featured-페이지-제목-2026-12-01).
+- 홈 Find my HOKA의 PC 제목을 44px로 조정했다. [홈 제목](architecture/home-product-design.md#find-my-hoka-제목-2026-12-01).
 
 ## 2026-12-01 Featured Best·New 전용 목록
 

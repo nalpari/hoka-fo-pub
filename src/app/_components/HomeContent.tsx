@@ -654,7 +654,7 @@ function HomeShoeFinderSection({ platform, variant = 'imagePill' }: HomeShoeFind
       mobileRail="bleed"
       slideClassName={isWeb ? undefined : homeStyles.shoeFinderMobileSlide}
       title="Find my HOKA"
-      titleVariant="d4"
+      titleVariant="h1B"
       mobileTitleVariant="h5B"
     >
       {previewItems.map(({ images, description, mobileDescription, ...item }, index) => (
