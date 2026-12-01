@@ -4,7 +4,7 @@ title: 런칭 캘린더
 description: 런칭 캘린더 시안과 직접 URL 및 표시 전용 인계 경계를 설명한다.
 tags: [launch-calendar, figma, publishing, ia]
 status: draft
-updated: '2026-12-01T15:27:09+09:00'
+updated: '2026-12-01T15:39:29+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-11T01:09:17Z'
@@ -41,6 +41,12 @@ sources:
 ---
 
 # 런칭 캘린더
+
+## 모바일 알림 바의 푸터 경계 (2026-12-01)
+
+상품 상세의 `main`에 기획전 영역과 모바일 알림 바를 배치한다. 바는 `position: sticky`와 `bottom: 0`으로 붙고, 공통 푸터가 화면에 들어오면 푸터 바로 위에서 함께 올라간다. 바는 본문 흐름에 높이를 확보하므로 기존 푸터 하단 여백을 제거했다. 세이프 에어리어 패딩과 기존 팝업 트리거를 사용한다.
+
+브라우저 541×1261px과 375×815px에서 본문·기획전 구간의 하단 고정, 푸터 진입 시 겹침 방지, 위로 스크롤할 때 재고정을 확인했다. 모바일 알림 팝업의 Escape 닫기와 포커스 복귀, 신청 완료 CTA의 비활성 상태, PC 1920px 상세의 본문 CTA도 확인했다. 출처는 사용자 브라우저 코멘트와 `LaunchCalendarDetail.tsx`, `LaunchCalendar.recipe.tsx`의 작업 트리다.
 
 ## 런칭 캘린더 목록과 상세 UI (2026-12-01)
 

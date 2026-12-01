@@ -194,20 +194,15 @@ export function LaunchCalendarDetail({
           </Stack>
         </Stack>
       </ModalDialog>
-      <Box
-        as="main"
-        pt="56px"
-        pb="96px"
-        className={launchCalendarDetailStyles.main}
-        _mobile={{ pt: 0, pb: '72px' }}
-      >
+      <Box as="main" pt="56px" _mobile={{ pt: 0 }}>
         <Grid
           w="min(calc(100% - 144px), 1532px)"
           mx="auto"
           gridTemplateColumns="minmax(0, 1016fr) minmax(340px, 484fr)"
           gap="32px"
           alignItems="start"
-          _mobile={{ w: '100%', display: 'flex', flexDirection: 'column', gap: '40px' }}
+          pb="96px"
+          _mobile={{ w: '100%', display: 'flex', flexDirection: 'column', gap: '40px', pb: '72px' }}
         >
           <Box
             pos="relative"
@@ -309,39 +304,38 @@ export function LaunchCalendarDetail({
             </ContentSection>
           </Stack>
         </Grid>
-      </Box>
-      <Box
-        aria-label="기획전 이미지 준비 영역"
-        display="grid"
-        placeItems="center"
-        aspectRatio="1920 / 980"
-        bg="var(--color-black-10)"
-        _mobile={{ aspectRatio: '1' }}
-      >
-        <Typography web="h8" mo="h7">
-          {product.campaignPlaceholder}
-        </Typography>
-      </Box>
-      {mobile && (
-        <HStack
-          aria-label="발매 알림 신청"
-          pos="fixed"
-          bottom="0"
-          insetInline="0"
-          zIndex="50"
-          gap="16px"
-          pt="16px"
-          px="16px"
-          pb="max(32px, env(safe-area-inset-bottom))"
-          bg="white"
-          borderTop="1px solid var(--color-black-20)"
+        <Box
+          aria-label="기획전 이미지 준비 영역"
+          display="grid"
+          placeItems="center"
+          aspectRatio="1920 / 980"
+          bg="var(--color-black-10)"
+          _mobile={{ aspectRatio: '1' }}
         >
-          <Button type="button" variant="icon" size="32px" aria-label="공유하기">
-            <Icon name="arrow-up-from-bracket-regular" size="22px" />
-          </Button>
-          {action}
-        </HStack>
-      )}
+          <Typography web="h8" mo="h7">
+            {product.campaignPlaceholder}
+          </Typography>
+        </Box>
+        {mobile && (
+          <HStack
+            aria-label="발매 알림 신청"
+            pos="sticky"
+            bottom="0"
+            zIndex="50"
+            gap="16px"
+            pt="16px"
+            px="16px"
+            pb="max(32px, env(safe-area-inset-bottom))"
+            bg="white"
+            borderTop="1px solid var(--color-black-20)"
+          >
+            <Button type="button" variant="icon" size="32px" aria-label="공유하기">
+              <Icon name="arrow-up-from-bracket-regular" size="22px" />
+            </Button>
+            {action}
+          </HStack>
+        )}
+      </Box>
     </>
   );
 }

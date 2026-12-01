@@ -125,15 +125,6 @@ export const launchCalendarDetailStyles = {
   notificationTiming: css({ gap: '16px' }),
   maskedPhone: css({ fontFamily: 'en', fontSize: 'body.20' }),
   phoneHint: css({ color: '#777777' }),
-  main: css({
-    _mobile: {
-      '& ~ footer::after': {
-        content: '""',
-        display: 'block',
-        height: 'calc(92px + env(safe-area-inset-bottom))',
-      },
-    },
-  }),
   galleryPagination: css({
     position: 'absolute',
     zIndex: 2,
