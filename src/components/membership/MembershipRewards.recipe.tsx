@@ -113,7 +113,10 @@ export const membershipStyles = {
   }),
   accountBenefitDescription: css({ _mobile: { pl: '28px' } }),
   accountBenefitTitle: css({ _mobile: { '&&': { lineHeight: '1.4' }, whiteSpace: 'pre-line' } }),
-  accountNotices: css({ _web: { borderTopWidth: '0' } }),
+  accountNotices: css({
+    _web: { borderTopWidth: '0' },
+    _mobile: { pt: '19px' }, // The 1px border completes the 20px spacing.
+  }),
   accountValidity: css({ color: '#707070' }),
   progressNotice: css({
     _web: { gridColumn: '1 / -1', mt: '4px' },

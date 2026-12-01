@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-01T04:11:42Z'
+updated: '2026-12-01T04:17:30Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -6562,9 +6562,11 @@ PC와 모바일 모두 ‘현재 운영 중인 세션이 없습니다.’로 표
 
 마이페이지 회원등급의 일반 혜택은 PC에서 40px 간격의 2열 행으로 배치한다. 행의 위아래 여백은 32px, 아이콘과 문구 사이 간격은 12px이다. 일반 혜택과 쿠폰의 1×60px 세로 구분선은 각 행의 중앙에 정렬하고 `#E9EAEB`를 사용한다. 모바일에서는 제목 아래 24px부터 한 열로 표시한다. 각 행의 위아래 여백은 20px, 아이콘과 문구의 간격은 8px이며 1px 가로선으로 구분한다. PC 문구는 Pretendard Medium 20px과 30px 행간, 모바일은 Bold 20px과 28px 행간을 사용한다. 회원·배송 아이콘은 공통 `Icon`의 20px `blue.100`으로 표시한다.
 
-마이페이지 PC는 쿠폰 목록 바로 뒤에 안내사항을 배치하고 안내사항 자체의 상단선을 숨긴다. 쿠폰 목록의 마지막 구분선과 안내사항 제목 위 20px 안쪽 여백을 유지한다. 모바일 마이페이지, 고객센터 회원등급 및 1:1 문의는 안내사항의 기본 상단선을 사용한다.
+마이페이지 PC와 모바일은 쿠폰 목록 끝에서 안내사항 제목까지 20px을 둔다. PC에는 쿠폰 목록의 마지막 구분선이 있고, 모바일은 안내사항 상단선 1px을 20px 간격에 포함한다. 고객센터 회원등급과 1:1 문의는 공통 안내사항의 기본 배치를 사용한다.
 
 2026-12-01 KST에 프로덕션 빌드의 마이페이지 기본·유지 프리뷰를 PC 1401px과 모바일 390px에서 확인했다. PC의 세 세로선은 공통 혜택 영역 왼쪽 기준 x=421px에 정렬됐고, 쿠폰 목록과 안내사항 사이의 외부 간격은 0px이었다. 모바일과 고객센터 회원등급·1:1 문의에서는 기본 상단선 1px을 확인했다. 출처는 사용자 브라우저 코멘트와 작업 트리의 `MembershipRewards.tsx`, `MembershipRewards.recipe.tsx`, `CautionSection.tsx`다.
+
+후속 간격 요청에 따라 PC 1335px과 모바일 390px에서 쿠폰 목록 끝부터 안내사항 제목 배치까지 20px을 확인했다. 제목의 공통 Typography 시각 보정 1px은 배치 간격 계산에서 제외했다. 고객센터 로그인 전 화면의 기존 상단선과 목록 간격도 확인했다.
 
 `memberPerks`는 기존 문자열과 아이콘을 지정한 `{ title, icon }`을 받는다. 아이콘은 마이페이지 배치에서 사용하며 고객센터는 같은 문구를 기존 세로 목록으로 표시한다. 출처는 [HOKA 디자인의 PC·모바일 공통 혜택](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)과 `MembershipRewards.tsx`, `MembershipRewards.recipe.tsx`, `rewards-data.ts`, `Icon.assets.ts` 작업 트리다. [실행 검증](../development/verification.md#마이페이지-일반-혜택-디자인-검증-2026-12-01).
 

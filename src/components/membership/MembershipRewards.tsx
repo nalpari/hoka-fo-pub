@@ -67,13 +67,17 @@ function RewardBenefits({
   const hasAccountNotices = account && Boolean(notices?.length);
   const accountMobile = usePlatform() === 'mobile' && account;
   return (
-    <Stack gap={hasAccountNotices ? '0' : '48px'} _mobile={{ gap: account ? '60px' : '16px' }}>
+    <Stack
+      gap={hasAccountNotices ? '0' : '48px'}
+      _mobile={{ gap: hasAccountNotices ? '0' : account ? '60px' : '16px' }}
+    >
       <ContentSection
         as="section"
         gap="0"
         aria-label="등급 안내"
         title="등급 안내"
         _web={hasAccountNotices ? { mb: '48px' } : undefined}
+        _mobile={hasAccountNotices ? { mb: '60px' } : undefined}
         headerProps={{
           titleAs: 'h2',
           titleProps: {
