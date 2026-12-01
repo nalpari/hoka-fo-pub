@@ -13,6 +13,7 @@ import { Box, Center, Grid, HStack, Stack } from 'styled-system/jsx';
 import { Badge } from '@/components/common/atoms/Badge';
 import { Button } from '@/components/common/atoms/Button';
 import { DescriptionList } from '@/components/common/atoms/DescriptionList';
+import { Icon } from '@/components/common/atoms/Icon';
 import { Typography } from '@/components/common/atoms/Typography';
 
 import { CarouselSection } from '@/components/common/molecules/CarouselSection';
@@ -110,6 +111,7 @@ export type RunningSessionFact = {
   label: string;
   value: ReactNode;
   detail?: ReactNode;
+  mobileDetailVariant?: 'b5' | 'b6';
   mobileOnly?: boolean;
 };
 
@@ -123,13 +125,19 @@ function RunningSessionFacts({
 }) {
   return (
     <DescriptionList
-      items={rows.map(({ label, value, detail, mobileOnly }) => ({
+      items={rows.map(({ label, value, detail, mobileDetailVariant, mobileOnly }) => ({
         term: label,
         description: (
           <>
             {value}
             {detail ? (
-              <Typography as="span" variant="b6" tone="tertiary" className={styles.detailText}>
+              <Typography
+                as="span"
+                web={variant === 'guide' ? 'b4' : 'b6'}
+                mo={mobileDetailVariant ?? (variant === 'guide' ? 'b5' : 'b6')}
+                tone="tertiary"
+                className={styles.detailText}
+              >
                 {detail}
               </Typography>
             ) : null}
@@ -215,8 +223,17 @@ export function RunningSessionSessionHero({
           />
         </Stack>
         {upcoming && session.applicationOpeningLabel ? (
-          <Typography as="p" variant="b6B" className={styles.opening}>
-            ⓘ {session.applicationOpeningLabel}
+          <Typography as="p" web="b4S" mo="b5S" language="ko" className={styles.opening}>
+            <Icon name="clock-ten" size={mobile ? '16px' : '18px'} />{' '}
+            {session.applicationOpeningLabel.split(/(\d+(?::\d+)*)/).map((part, index) =>
+              index % 2 === 1 ? (
+                <Typography key={index} web="b4M" mo="b5M" language="en">
+                  {part}
+                </Typography>
+              ) : (
+                part
+              ),
+            )}
           </Typography>
         ) : null}
         <RunningSessionFacts variant="hero" rows={rows} />
@@ -254,7 +271,7 @@ function RunningSessionSessionPoster({ session }: Props) {
         gap: '40px',
         _mobile: { gap: '20px' },
         eyebrow: <>Hoka Run Club</>,
-        eyebrowProps: { variant: 'b1E', language: 'en' },
+        eyebrowProps: { variant: 'b1E', language: 'en', className: styles.posterEyebrow },
         titleAs: 'h2',
         titleProps: {
           web: 'd1',
@@ -308,6 +325,7 @@ function RunningSessionSessionGuideContent({
 export type RunningSessionGuideRow = {
   label: string;
   value: string;
+  detail?: string;
 };
 type RunningSessionSessionGuideProps = {
   session: RunningSessionSession;
@@ -640,17 +658,23 @@ export function RunningSessionDetailContent({
   const recommendedProducts = products.slice(0, 6);
   const heroRows: readonly RunningSessionFact[] = [
     { label: '일시', value: session.schedule },
-    { label: '장소', value: runningSessionVenue, detail: runningSessionAddress },
+    {
+      label: '장소',
+      value: runningSessionVenue,
+      detail: runningSessionAddress,
+      mobileDetailVariant: 'b5',
+    },
     { label: '정원', value: '20명' },
     {
       label: '예약금',
       value: '5,000원',
       detail: '노쇼 방지를 위해 예약금을 받고 있습니다. 현장 출석 확인 후 자동 취소 됩니다.',
+      mobileDetailVariant: 'b5',
     },
     { label: '신청 기간', value: '1월 23일 (토) - 1월 29일 (금)' },
   ];
   const guideRows: readonly RunningSessionGuideRow[] = [
-    { label: '장소', value: `${runningSessionVenue} · ${runningSessionAddress}` },
+    { label: '장소', value: runningSessionVenue, detail: runningSessionAddress },
     { label: '체크인', value: '세션 시작 20분 전부터' },
     { label: '소요시간', value: '약 1시간 30분 소요' },
     { label: '코스', value: session.location },
