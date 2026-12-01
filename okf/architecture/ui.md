@@ -6531,7 +6531,7 @@ PC와 모바일 모두 ‘현재 운영 중인 세션이 없습니다.’로 표
 
 회원등급 안내 목록은 모바일에서 맨 위와 각 등급 하단에 1px 구분선을 두고 행 안쪽에 상하 24px, 좌우 16px 여백을 둔다. PC는 제목 아래 2px 선과 각 행 하단의 1px 선을 사용한다. 출처는 `src/components/membership/MembershipRewards.tsx`와 [회원등급 안내 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)이다.
 
-회원등급 개인 요약은 모바일과 PC에서 같은 크기의 등급 배지를 등급명 왼쪽에 표시한다. RUNNER 배지는 63px × 72px이고 등급명은 36px, 이름과 안내 문구는 PC 16px·모바일 14px이며 이름의 굵기는 700이다. 아래 등급 안내 목록은 모바일용 작은 배지를 사용한다. 출처는 `src/components/membership/MembershipRewards.tsx`와 [회원등급 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)이다.
+회원등급 개인 요약은 모바일과 PC에서 같은 크기의 등급 배지를 등급명 왼쪽에 표시한다. RUNNER 배지는 63px × 72px이고 등급명은 36px, 이름과 안내 문구는 PC 16px·모바일 14px이며 이름의 당시 굵기는 700이었다. 현재는 [마이페이지 회원등급 PC·모바일 디자인](#마이페이지-회원등급-pc모바일-디자인-2026-11-27)의 Medium(500)을 적용한다. 아래 등급 안내 목록은 모바일용 작은 배지를 사용한다. 출처는 `src/components/membership/MembershipRewards.tsx`와 [회원등급 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)이다.
 
 ## 회원등급 혜택 문구와 공통 안내사항 (2026-12-01)
 
@@ -6592,6 +6592,8 @@ PC 1440×900과 모바일 360×768에서 버튼 높이 40px, 빈 화면 비활�
 DataList.recipe.tsx의 thinTertiary는 목록과 상세 영역에서 공유하는 1px solid 구분선이며 색상은 color/text/tertiary다.
 
 ## 마이페이지 회원등급 PC·모바일 디자인 2026-11-27
+
+2026-12-01 사용자 브라우저 코멘트에 따라 공통 개인 요약의 회원 이름에 PC 16px·모바일 14px Medium(500)을 적용한다. 뒤 안내 문구는 Regular(400)다. Chromium PC 1440px·모바일 390px에서 마이페이지와 고객센터의 계산 스타일을 모두 확인했다. 출처는 `MembershipRewards.tsx` 작업 트리다.
 
 사용자 브라우저 코멘트에 따라 마이페이지 산정 안내는 첫 문장 뒤에서 줄을 나누고, `※`로 시작하는 실제 구매금액 안내 문장은 쉼표 뒤 강제 줄바꿈 없이 이어서 표시한다. 좁은 화면에서는 영역 너비에 맞춰 자연스럽게 줄바꿈한다. `MembershipRewards.tsx`의 마이페이지 공통 안내에 적용한다.
 

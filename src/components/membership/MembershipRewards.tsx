@@ -430,7 +430,7 @@ export function MembershipRewards({
               titleProps={{ web: 'h6', mo: 'h7' }}
               description={
                 <>
-                  <Typography as="span" web="b4" mo="b6">
+                  <Typography as="span" web="b4M" mo="b6M">
                     {summary?.name}
                   </Typography>
                   {summary ? '님의 이번 달 멤버십 등급' : null}
