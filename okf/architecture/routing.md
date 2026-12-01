@@ -3516,3 +3516,7 @@ Codex가 PC에서 주문·반품·취소 상세 진입과 브레드크럼을 눌
 ## 런칭 카드 출시 문구의 한영 폰트 (2026-12-01)
 
 `/launch-calendar`와 `/launch-calendar/upcoming`은 동일한 카드 구현에서 출시 문구의 영문과 숫자를 분리한다. [타이포와 확인 결과](launch-calendar.md#런칭-카드-출시-문구의-한영-폰트-2026-12-01).
+
+## 문의 내용 접기와 답변 상시 표시 (2026-12-01)
+
+Codex가 Chromium PC 1440px·모바일 390px에서 `/mypage/inquiries/preview-attachments`, `/support/inquiries/preview-attachments`, `/mypage/inquiries/preview-answered`의 화살표 클릭과 Enter 조작을 확인했다. 문의 내용을 접어도 답변과 답변일이 유지되며, 다시 펼치면 본문과 첨부·주문 정보가 돌아온다. `/support/inquiries/preview-pending`은 접기 버튼과 답변을 표시하지 않는다. [공유 구현](ui.md#문의-내용-접기와-답변-상시-표시-2026-12-01).
