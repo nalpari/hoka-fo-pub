@@ -6772,3 +6772,9 @@ OrderProductSummary의 선택적 wishlist는 상품 이미지 오른쪽 위에 �
 ## 마이페이지 회원등급 안내
 
 `MembershipRewards`의 마이페이지 회원등급 안내에서 이번 달 등급 문구의 회원 이름은 PC·모바일 모두 Medium(500)으로 표시한다.
+
+## 호카 런 클럽 목록 카드
+
+PC 목록의 필터 버튼은 120px이고, 세션 사진은 직각 프레임을 채운다. 이미지 위 날짜·장소·거리는 32px, 제목과 일정 사이는 8px, 자세히 보기 위는 24px이다. 공통 Badge 기본 굵기는 Bold(700)이며 명시적인 weight를 우선한다. 출처는 RunningSessionPage, RunningSession.recipe와 Badge다.
+
+세션 유무와 관계없이 같은 필터와 신청 내역 링크를 사용한다. PC는 라운드 탭 아래 오른쪽, 모바일은 러닝 유형 필터 위에 링크를 표시한다.

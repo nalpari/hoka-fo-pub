@@ -9,7 +9,7 @@ const layout = css.raw({
 
 export const runClubStyles = {
   layout: css.raw(layout, { gap: '4', pb: '96px', _mobile: { pb: '72px' } }),
-  emptyLayout: css.raw(layout, { gap: '0', pb: '160px', _mobile: { pb: '0' } }),
+  emptyLayout: css.raw(layout, { gap: '4', pb: '160px', _mobile: { pb: '0' } }),
   body: css.raw({ w: '100%', gap: '32px', _mobile: { gap: '0' } }),
   header: css.raw({
     gap: '10',
@@ -36,17 +36,14 @@ export const runClubStyles = {
   compactHistory: css.raw({ justifyContent: 'flex-start' }),
   historyLabel: css({ display: 'block' }),
   filterRegion: css.raw({ _mobile: { pt: '16px', pb: '24px' } }),
-  emptyFilterRegion: css.raw({ _mobile: { pt: '16px', pb: '16px' } }),
-  filters: (empty: boolean) =>
-    css({
-      display: 'flex',
-      alignItems: 'center',
-      gap: empty ? '0' : '8px',
-      w: empty ? '484px' : undefined,
-      maxW: '100%',
-      bg: empty ? 'black.20' : undefined,
-      _mobile: { w: '100%', gap: '0', bg: 'black.20' },
-    }),
+  filters: css({
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    maxW: '100%',
+    _mobile: { w: '100%', gap: '0', bg: 'black.20' },
+  }),
+  desktopFilterWidth: css({ width: '120px' }),
   filterButton: css({
     minW: '0',
     '& > span': { w: '100%' },
@@ -95,14 +92,14 @@ export const runClubStyles = {
     _mobile: { aspectRatio: '1' },
     '&::before': { bg: 'rgba(0, 0, 0, 0.3)' },
   }),
-  cardImage: css({ w: '100%', h: '100%', objectFit: 'cover' }),
+  // The source PNGs have transparent rounded corners. Crop those edges inside the image link.
+  cardImage: css({ w: '100%', h: '100%', objectFit: 'cover', transform: 'scale(1.025)' }),
   imageOverlay: css.raw({ pos: 'absolute', left: '0', top: '0', w: '100%', h: '100%' }),
   overlayContent: css.raw({ gap: '8px', color: 'white.0' }),
   overlayLocation: css.raw({ gap: '8px' }),
-  cardContent: css.raw({ gap: '26px', _mobile: { p: '16px' } }),
+  cardContent: css.raw({ gap: '24px', _mobile: { p: '16px' } }),
   cardHeader: css.raw({ gap: '14px', _mobile: { gap: '16px' } }),
   badgeLine: css.raw({ justifyContent: 'flex-start' }),
-  cardText: css.raw({ gap: '16px', _mobile: { gap: '2' } }),
   cardTitleFont: { fontFamily: 'var(--font-family-korean)' },
   cardAction: css({ w: '140px', '& > span': { w: '100%' }, _mobile: { display: 'none' } }),
 };

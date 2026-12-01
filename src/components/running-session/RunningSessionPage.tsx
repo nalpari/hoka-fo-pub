@@ -44,7 +44,6 @@ type RunningSessionFilter = 'all' | RunningSessionSession['category'];
 type RunningSessionFiltersProps = {
   filter: RunningSessionFilter;
   onFilterChange: (filter: RunningSessionFilter) => void;
-  empty?: boolean;
 };
 const filters = [
   { value: 'all', label: '전체보기', mobileLabel: '전체' },
@@ -52,13 +51,8 @@ const filters = [
   { value: 'Trail', label: '트레일 러닝', mobileLabel: '트레일 러닝' },
 ] as const;
 
-function RunningSessionFilters({
-  filter,
-  onFilterChange,
-  empty = false,
-}: RunningSessionFiltersProps) {
+function RunningSessionFilters({ filter, onFilterChange }: RunningSessionFiltersProps) {
   const mobile = usePlatform() === 'mobile';
-  const segmented = mobile || empty;
   const options = filters.map(({ value, label, mobileLabel }) => ({
     value,
     label: (
@@ -74,17 +68,21 @@ function RunningSessionFilters({
       options={options}
       value={filter}
       onValueChange={onFilterChange}
-      className={runClubStyles.filters(empty)}
+      className={runClubStyles.filters}
       itemClassName={(_, selected) =>
-        [runClubStyles.filterButton, segmented && runClubStyles.segmentedButton(selected)]
+        [runClubStyles.filterButton, mobile && runClubStyles.segmentedButton(selected)]
           .filter(Boolean)
           .join(' ')
       }
       itemRender={
-        segmented
+        mobile
           ? undefined
           : (option) => (
-              <Button size="short" variant={filter === option.value ? 'primary' : 'secondary'} />
+              <Button
+                className={runClubStyles.desktopFilterWidth}
+                size="short"
+                variant={filter === option.value ? 'primary' : 'secondary'}
+              />
             )
       }
     />
@@ -93,13 +91,8 @@ function RunningSessionFilters({
 type RunningSessionHeaderProps = {
   filter: RunningSessionFilter;
   onFilterChange: (filter: RunningSessionFilter) => void;
-  empty?: boolean;
 };
-function RunningSessionHeader({
-  filter,
-  onFilterChange,
-  empty = false,
-}: RunningSessionHeaderProps) {
+function RunningSessionHeader({ filter, onFilterChange }: RunningSessionHeaderProps) {
   return (
     <ContentSection
       as="header"
@@ -112,7 +105,7 @@ function RunningSessionHeader({
           web: 'h1B',
           mo: 'h5B',
           language: 'en',
-          className: empty ? undefined : runClubStyles.pageTitle,
+          className: runClubStyles.pageTitle,
         },
         description: (
           <>
@@ -132,8 +125,8 @@ function RunningSessionHeader({
         <Box css={runClubStyles.mobileHistory}>
           <RunningSessionHistoryLink compact />
         </Box>
-        <Box css={empty ? runClubStyles.emptyFilterRegion : runClubStyles.filterRegion}>
-          <RunningSessionFilters filter={filter} onFilterChange={onFilterChange} empty={empty} />
+        <Box css={runClubStyles.filterRegion}>
+          <RunningSessionFilters filter={filter} onFilterChange={onFilterChange} />
         </Box>
       </Stack>
     </ContentSection>
@@ -149,11 +142,9 @@ function RunningSessionLayout({ header, children, empty = false }: RunningSessio
     <VStack as="main" css={empty ? runClubStyles.emptyLayout : runClubStyles.layout}>
       {header}
       <Stack css={runClubStyles.body}>
-        {!empty ? (
-          <Stack css={runClubStyles.desktopHistory}>
-            <RunningSessionHistoryLink />
-          </Stack>
-        ) : null}
+        <Stack css={runClubStyles.desktopHistory}>
+          <RunningSessionHistoryLink />
+        </Stack>
         {children}
       </Stack>
     </VStack>
@@ -184,14 +175,14 @@ function RunningSessionSessionCardImage({ session }: { session: RunningSessionSe
       />
       <Square css={runClubStyles.imageOverlay}>
         <VStack css={runClubStyles.overlayContent}>
-          <Typography variant="b1E" language="en">
+          <Typography web="h6B" mo="h3B" language="en">
             {session.overlayDate}
           </Typography>
           <HStack css={runClubStyles.overlayLocation}>
-            <Typography web="h4B" mo="h1B">
+            <Typography web="h6B" mo="h3B">
               {session.location}
             </Typography>
-            <Typography variant="b1E" language="en">
+            <Typography web="h6B" mo="h3B" language="en">
               {session.distance}
             </Typography>
           </HStack>
@@ -212,7 +203,7 @@ function RunningSessionSessionCardContent({ session }: { session: RunningSession
             </Badge>
           </Flex>
           <ContentHeader
-            css={runClubStyles.cardText}
+            gap="8px"
             titleAs="h2"
             title={<>{session.title}</>}
             titleProps={{
@@ -254,14 +245,9 @@ function RunningSessionSessionCard({ session }: { session: RunningSessionSession
   );
 }
 function RunningSessionEmptyState() {
-  const mobile = usePlatform() === 'mobile';
   return (
     <Box role="status">
-      <EmptyState
-        layout="runningSession"
-        title="현재 운영 중인 세션이 없습니다."
-        action={mobile ? undefined : <RunningSessionHistoryLink />}
-      />
+      <EmptyState layout="runningSession" title="현재 운영 중인 세션이 없습니다." />
     </Box>
   );
 }
@@ -302,13 +288,7 @@ export function RunningSessionPage({ sessions = runningSessionSessions }: Runnin
   return (
     <RunningSessionLayout
       empty={visibleSessions.length === 0}
-      header={
-        <RunningSessionHeader
-          filter={filter}
-          onFilterChange={setFilter}
-          empty={visibleSessions.length === 0}
-        />
-      }
+      header={<RunningSessionHeader filter={filter} onFilterChange={setFilter} />}
     >
       {<RunningSessionResults sessions={visibleSessions} entries={entries} />}
     </RunningSessionLayout>
