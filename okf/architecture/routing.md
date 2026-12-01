@@ -596,7 +596,7 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 `src/app/screen-index/sourceGraph.generated.json`의 주문 상세 연결 목록을 현재 import 관계로 갱신해 사용하지 않는 `BottomSheet.tsx`를 제외했다. `OrderDetails.tsx`의 참조와 `npm run screen-files` 재실행 결과를 확인했으며 화면 URL과 라우트 동작에는 영향이 없다.
 
-홈 `/`의 PC 섹션 순서는 Hero → Shop by category → Find my HOKA → Explore → Best sellers다. [Find my HOKA 제목](home-product-design.md#find-my-hoka-제목-2026-12-01)은 PC 44px의 공통 영문 Heading을 사용한다. 모바일 순서는 Hero → Shop by category → Best sellers → Explore → Find my HOKA다. `HomeContent.tsx`가 플랫폼과 순서를 결정하며, 동일한 키로 각 섹션의 상태를 보존한다. Hero 행동 링크와 Best sellers 카테고리 라벨의 줄높이는 PC·모바일 모두 1이다. [메인 시안과 검증](home-product-design.md#메인-섹션-실측-2026-11-27).
+홈 `/`의 PC 섹션 순서는 Hero → Shop by category → Find my HOKA → Explore → Best sellers다. [Find my HOKA 제목](home-product-design.md#find-my-hoka-제목-2026-12-01)은 PC 44px·모바일 30px의 공통 영문 Heading을 사용한다. 모바일 순서는 Hero → Shop by category → Best sellers → Explore → Find my HOKA다. `HomeContent.tsx`가 플랫폼과 순서를 결정하며, 동일한 키로 각 섹션의 상태를 보존한다. Hero 행동 링크와 Best sellers 카테고리 라벨의 줄높이는 PC·모바일 모두 1이다. [메인 시안과 검증](home-product-design.md#메인-섹션-실측-2026-11-27).
 
 홈 전용 Panda 스타일과 반응형 변수의 소유자는 `src/app/_components/home.recipe.tsx`다.
 

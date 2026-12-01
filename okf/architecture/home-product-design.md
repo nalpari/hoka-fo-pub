@@ -4,7 +4,7 @@ title: '메인과 상품 상세 Figma 적용'
 description: '메인과 상품 상세의 PC·모바일 디자인 수치, 기존 데이터 경계와 실제 검증을 기록한다.'
 tags: [figma, home, product, responsive, panda-css]
 status: draft
-updated: '2026-12-01T01:44:40Z'
+updated: '2026-12-01T07:21:04Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T05:18:16Z'
@@ -34,7 +34,7 @@ sources:
 
 ## Find my HOKA 제목 (2026-12-01)
 
-브라우저 주석에 따라 PC 섹션 제목을 영문 Heading H1B의 44px·900으로 표시한다. 모바일은 기존 H5B 28px·900을 사용한다. 출처는 `HomeContent.tsx` 작업 트리다.
+PC 섹션 제목은 영문 Wide Heading H1B 44px·900, 모바일은 Compact Heading H4B 30px·900을 사용한다. 사용자 브라우저 코멘트에 따라 모바일 제목을 수정하고 PC 2039px·모바일 496px에서 계산값을 확인했다. 출처는 `HomeContent.tsx` 작업 트리다.
 
 ## 메인 홍보 팝업 (2026-11-25)
 

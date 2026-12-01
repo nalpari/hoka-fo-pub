@@ -74,7 +74,7 @@
 
 - [메인 PC·모바일 시안과 스타일](home-product-design.md#메인-섹션-실측-2026-11-27) - Hero, 카테고리, Explore, Best sellers 실측과 홈 전용 Panda 스타일.
 
-- [Find my HOKA 제목](home-product-design.md#find-my-hoka-제목-2026-12-01) · [메인 Find my HOKA 카드](home-product-design.md#find-my-hoka-카드-2026-11-27) - PC·모바일 카드 크기, 이미지 대비 제목 위치와 모바일 Black 제목.
+- [Find my HOKA 제목](home-product-design.md#find-my-hoka-제목-2026-12-01) · [메인 Find my HOKA 카드](home-product-design.md#find-my-hoka-카드-2026-11-27) - PC 44px·모바일 30px 제목과 카드 규격.
 
 - [양말 상품 상세와 사이즈 가이드](routing.md#양말-상품-상세와-사이즈-가이드-2026-11-27) - PC 모달·모바일 바텀시트 규격, 고객센터 공용 차트와 IA 43·100 연결.
 
