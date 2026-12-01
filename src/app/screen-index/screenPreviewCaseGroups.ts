@@ -109,5 +109,5 @@ const groupByHref = new Map<string, string>(
 );
 
 export function getScreenPreviewCaseGroup(href: string) {
-  return groupByHref.get(href);
+  return groupByHref.get(href.replace(/^\/mypage\/inquiries\//, '/support/inquiries/'));
 }

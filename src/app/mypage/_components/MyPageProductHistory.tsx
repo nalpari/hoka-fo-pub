@@ -334,7 +334,7 @@ export function MyPageProductHistory({
     <MyPageFrame
       fillAvailable={!items.length}
       activePath={`/mypage/${kind}`}
-      breadcrumbs={[{ label: '상품내역', href: '/mypage' }, { label: current.title }]}
+      breadcrumbs={[{ label: current.title }]}
     >
       <Stack
         className={productHistoryGridMetrics}

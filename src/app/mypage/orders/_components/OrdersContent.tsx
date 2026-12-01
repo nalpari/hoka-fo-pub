@@ -1,3 +1,5 @@
+import { usePathname } from 'next/navigation';
+
 import type { ReactNode } from 'react';
 import { usePlatform } from '@/context/platform';
 
@@ -44,7 +46,11 @@ export function OrdersContent({
   onList,
   ...props
 }: OrdersContentProps) {
+  const pathname = usePathname();
   const platform = usePlatform();
+  const listPage = returns
+    ? { label: '취소/반품내역', href: '/mypage/returns' }
+    : { label: '주문/배송조회', href: '/mypage/orders' };
   const title =
     view === 'claim'
       ? selectedClaim?.kind === 'cancel'
@@ -52,13 +58,16 @@ export function OrdersContent({
         : '반품 상세'
       : view === 'detail'
         ? '주문 상세'
-        : returns
-          ? '취소/반품내역'
-          : '주문/배송조회';
+        : listPage.label;
   return (
     <MyPageFrame
-      activePath={returns ? '/mypage/returns' : '/mypage/orders'}
-      breadcrumbs={[{ label: title }]}
+      activePath={listPage.href}
+      breadcrumbs={view === 'list' ? [{ label: title }] : [listPage, { label: title }]}
+      onBreadcrumbNavigate={({ href }) => {
+        if (view === 'list' || href !== listPage.href || pathname !== listPage.href) return false;
+        onList();
+        return true;
+      }}
     >
       <Stack gap="0">
         <ContentSection

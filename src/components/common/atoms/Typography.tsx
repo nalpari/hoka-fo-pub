@@ -31,7 +31,7 @@ export type { TypographyTone } from './Typography.tone';
 
 const typographyTone = cva({ variants: { tone: typographyTones } });
 
-const typographyBase = css({ transform: 'translateY(1px)' });
+// const typographyBase = css({ transform: 'translateY(1px)' });
 
 const inheritedWeight = css({ fontWeight: 'inherit' });
 
@@ -137,7 +137,7 @@ export function Typography<T extends ElementType = 'span'>({
       {...props}
       style={tone && !namedTone ? { color: resolveToneColor(tone), ...style } : style}
       className={cx(
-        textStyle && typographyBase,
+        // textStyle && typographyBase,
         textStyle && css({ textStyle }),
         namedTone && typographyTone({ tone: namedTone }),
         textStyle && weight === 'inherit' && inheritedWeight,

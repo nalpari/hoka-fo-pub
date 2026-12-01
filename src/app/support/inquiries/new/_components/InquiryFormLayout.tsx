@@ -8,11 +8,17 @@ import { css } from 'styled-system/css';
 
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
 
-import { supportNavigation } from '@/app/support/support.navigation';
+import { getHelpNavigation, type HelpSection } from '@/app/support/support.navigation';
 import { CustomerCenterLayout } from '@/components/support/CustomerCenterLayout';
 
 /** 문의 작성 기본·고정 상태의 제목과 탐색을 공유합니다. (Shares headings and navigation across inquiry form states.) */
-export function InquiryFormLayout({ children }: { children: ReactNode }) {
+export function InquiryFormLayout({
+  children,
+  section = 'support',
+}: {
+  children: ReactNode;
+  section?: HelpSection;
+}) {
   const fromMyPage = useSearchParams().get('from') === 'mypage';
   return (
     <CustomerCenterLayout
@@ -38,15 +44,7 @@ export function InquiryFormLayout({ children }: { children: ReactNode }) {
           }}
         />
       }
-      activePath="/support/inquiries"
-      breadcrumbItems={[
-        { label: 'Home', href: '/' },
-        fromMyPage
-          ? { label: '마이페이지', href: '/mypage' }
-          : { label: '고객센터', href: '/support' },
-        { label: '1:1문의' },
-      ]}
-      groups={supportNavigation}
+      {...getHelpNavigation(section, 'inquiries', fromMyPage)}
     >
       {children}
     </CustomerCenterLayout>

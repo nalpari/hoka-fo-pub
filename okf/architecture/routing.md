@@ -11,6 +11,11 @@ generated:
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
   - src/app/_components/home.recipe.tsx
+  - src/app/mypage/faq/page.tsx
+  - src/app/mypage/inquiries/page.tsx
+  - src/app/mypage/inquiries/new/page.tsx
+  - src/app/mypage/_components/MyPageFrame.tsx
+  - src/app/support/support.navigation.ts
   - src/app/checkout/_components/CheckoutAgreement.tsx
   - src/app/screen-index/screenPreviewCaseGroups.ts
   - src/proxy.ts
@@ -572,7 +577,7 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 `src/app/screen-index/sourceGraph.generated.json`의 주문 상세 연결 목록을 현재 import 관계로 갱신해 사용하지 않는 `BottomSheet.tsx`를 제외했다. `OrderDetails.tsx`의 참조와 `npm run screen-files` 재실행 결과를 확인했으며 화면 URL과 라우트 동작에는 영향이 없다.
 
-홈 `/`의 PC 섹션 순서는 Hero → Shop by category → Find my HOKA → Explore → Best sellers다. [Find my HOKA 제목](home-product-design.md#find-my-hoka-제목-2026-12-01)은 PC 44px의 공통 영문 Heading을 사용한다. 모바일 순서는 Hero → Shop by category → Best sellers → Explore → Find my HOKA다. `HomeContent.tsx`가 플랫폼과 순서를 결정하며, 동일한 키로 각 섹션의 상태를 보존한다. [메인 시안과 검증](home-product-design.md#메인-섹션-실측-2026-11-27).
+홈 `/`의 PC 섹션 순서는 Hero → Shop by category → Find my HOKA → Explore → Best sellers다. [Find my HOKA 제목](home-product-design.md#find-my-hoka-제목-2026-12-01)은 PC 44px의 공통 영문 Heading을 사용한다. 모바일 순서는 Hero → Shop by category → Best sellers → Explore → Find my HOKA다. `HomeContent.tsx`가 플랫폼과 순서를 결정하며, 동일한 키로 각 섹션의 상태를 보존한다. Hero 행동 링크와 Best sellers 카테고리 라벨의 줄높이는 PC·모바일 모두 1이다. [메인 시안과 검증](home-product-design.md#메인-섹션-실측-2026-11-27).
 
 홈 전용 Panda 스타일과 반응형 변수의 소유자는 `src/app/_components/home.recipe.tsx`다.
 
@@ -3242,15 +3247,15 @@ IA 195의 기본 화면은 RUNNER다. 개발용 `/screen-index`와 검수용 `/s
 
 사용자 화면검수 코멘트에 따라 회원등급 조회 중·조회 실패의 전용 미리보기와 IA 연결을 제거했다. 로컬에서 두 주소의 404 응답, 기본·하락 예정 경로의 200 응답 및 Chromium에서 개발용·검수용 IA의 산정 케이스 네 개를 확인했다. 실제 조회 상태와 재시도는 마이페이지 통합 소유자가 연결한다.
 
-| 상태 | 주소 | 노출 조건 | 노출 기간 | 고정 화면 안내 예시 |
-| --- | --- | --- | --- | --- |
-| 상향 예정 | `/mypage/rewards/preview/upgrade-scheduled` | 상위 등급 기준 금액을 초과하는 주문이 구매 확정됨 | 상위 등급 기준 금액 충족 시점부터 다음 달 3일 등급 산정 완료까지 | 12월 3일 ADVANCED로 변경될 예정이에요. |
-| 유지 | `/mypage/rewards/preview/maintained` | 현재 등급 기준 이상이고 상위 등급 기준 미만 | 매월 3일 등급 산정 완료 후부터 다음 달 2일까지 | 12월 3일에도 ADVANCED 등급이 유지될 예정이에요. |
-| 하락 위험 | `/mypage/rewards/preview/downgrade-risk` | 구매금액이 현재 등급 유지 기준 미만 | 매월 3일 등급 산정 완료 후부터 해당 월 말일까지 | 말일까지 720,000원 더 구매 확정하면 현재 등급이 유지돼요. |
-| 하락 예정 | `/mypage/rewards/preview/downgrade-scheduled` | 하락 위험 상태에서 해당 월 말일까지 현재 등급 유지 기준을 충족하지 못함 | 다음 달 1일부터 3일 등급 산정 완료까지 | 12월 3일 RUNNER로 변경될 예정이에요. |
-| 기본 RUNNER | `/mypage/rewards` | 현재 RUNNER이며 ADVANCED 기준 300,000원 미만 | 상시 | 200,000원 더 구매 확정하면 ADVANCED가 돼요. |
-| ELITE 달성 | `/mypage/rewards/preview/elite-achieved` | 매월 3일 등급 산정 결과 ELITE로 변경됨 | ELITE로 변경된 시점부터 다음 달 3일 등급 산정 완료까지 | ELITE 달성! |
-| ELITE 유지 | `/mypage/rewards/preview/elite-maintained` | ELITE 달성 안내 기간 종료 후 ELITE를 유지함 | ELITE 달성 후 다음 달 3일 등급 산정 완료부터 | 현재 ELITE 등급 혜택을 이용 중이에요! |
+| 상태        | 주소                                          | 노출 조건                                                               | 노출 기간                                                        | 고정 화면 안내 예시                                       |
+| ----------- | --------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------- |
+| 상향 예정   | `/mypage/rewards/preview/upgrade-scheduled`   | 상위 등급 기준 금액을 초과하는 주문이 구매 확정됨                       | 상위 등급 기준 금액 충족 시점부터 다음 달 3일 등급 산정 완료까지 | 12월 3일 ADVANCED로 변경될 예정이에요.                    |
+| 유지        | `/mypage/rewards/preview/maintained`          | 현재 등급 기준 이상이고 상위 등급 기준 미만                             | 매월 3일 등급 산정 완료 후부터 다음 달 2일까지                   | 12월 3일에도 ADVANCED 등급이 유지될 예정이에요.           |
+| 하락 위험   | `/mypage/rewards/preview/downgrade-risk`      | 구매금액이 현재 등급 유지 기준 미만                                     | 매월 3일 등급 산정 완료 후부터 해당 월 말일까지                  | 말일까지 720,000원 더 구매 확정하면 현재 등급이 유지돼요. |
+| 하락 예정   | `/mypage/rewards/preview/downgrade-scheduled` | 하락 위험 상태에서 해당 월 말일까지 현재 등급 유지 기준을 충족하지 못함 | 다음 달 1일부터 3일 등급 산정 완료까지                           | 12월 3일 RUNNER로 변경될 예정이에요.                      |
+| 기본 RUNNER | `/mypage/rewards`                             | 현재 RUNNER이며 ADVANCED 기준 300,000원 미만                            | 상시                                                             | 200,000원 더 구매 확정하면 ADVANCED가 돼요.               |
+| ELITE 달성  | `/mypage/rewards/preview/elite-achieved`      | 매월 3일 등급 산정 결과 ELITE로 변경됨                                  | ELITE로 변경된 시점부터 다음 달 3일 등급 산정 완료까지           | ELITE 달성!                                               |
+| ELITE 유지  | `/mypage/rewards/preview/elite-maintained`    | ELITE 달성 안내 기간 종료 후 ELITE를 유지함                             | ELITE 달성 후 다음 달 3일 등급 산정 완료부터                     | 현재 ELITE 등급 혜택을 이용 중이에요!                     |
 
 이 주소들은 `rewardsPreviews.ts`와 `preview/[state]/page.tsx`에서 고정 표시 데이터를 읽는다. 상태 판정·날짜 계산·실제 요청은 통합 소유자의 책임이다. PC에는 기존 마이페이지 요약 배치를 사용하고, 모바일 예시에서 읽은 문구와 상태를 두 플랫폼에 적용했다. 출처는 사용자 브라우저 코멘트와 [HOKA 설계서의 회원등급 산정 케이스](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)다.
 
@@ -3459,3 +3464,40 @@ Codex가 Chromium PC 1440px·모바일 390px에서 `/support/faq/preview-expande
 ## 러닝세션과 상품상세의 추천상품 연결 2026-12-01
 
 `/running/running-session/yeouido-night`, `/products/shoe-1`, `/products/pdp-preview/apparel`의 추천 영역은 [러닝세션 기준 공통 레시피](ui.md#러닝세션-기준-추천상품-공통-레시피-2026-12-01)를 사용한다. 의류 상품상세의 ‘다른 고객이 함께 본 상품’은 MO에서만 표시되며 준비된 표시 전용 상품의 `href: null`을 그대로 전달한다. Codex가 PC 미노출, MO 링크 부재, 공통 캐러셀의 탐색을 확인했다. 출처는 각 진입 화면과 `ProductRecommendations.tsx` 작업 트리다.
+
+## 마이페이지와 SUPPORT 브레드크럼 계층 (2026-12-01)
+
+사용자가 제공한 경로 표를 기준으로 기존 화면과 고정 상태 화면의 브레드크럼에 다음 계층을 적용한다.
+
+| 화면                                   | 표시 경로                                   |
+| -------------------------------------- | ------------------------------------------- |
+| 마이페이지의 FAQ·1:1문의               | Home > 마이페이지 > Q&A > FAQs 또는 1:1문의 |
+| 주문/배송조회·취소/반품내역·상품리뷰   | Home > 마이페이지 > 구매내역 > 화면명       |
+| 관심상품·최근 본 상품·재입고 알림 상품 | Home > 마이페이지 > 상품내역 > 화면명       |
+| 회원등급·쿠폰·러닝세션 신청내역        | Home > 마이페이지 > My HOKA > 화면명        |
+| 회원정보 관리·배송지 관리              | Home > 마이페이지 > 계정 관리 > 화면명      |
+| 고객센터에서 진입하는 표 대상 화면     | Home > SUPPORT > 화면명                     |
+
+`MyPageFrame`은 활성 메뉴 경로가 속한 그룹을 사이드바와 같은 탐색 데이터에서 찾고 각 화면이 전달한 마지막 항목 앞에 배치한다. 구매내역은 `/mypage/orders`, 상품내역은 `/mypage/wishlist`, My HOKA는 `/mypage/rewards`로 연결한다. 고객센터의 경로는 `getSupportBreadcrumbItems`가 만들고 각 화면이 마지막 항목을 전달한다. 공지사항 상세는 목록과 같은 항목명을 사용하며 약관의 두 탭도 같은 경로를 사용한다.
+
+Codex가 로컬 PC 1280px에서 기본·상태 페이지 27개에 직접 진입해 경로 문구·순서와 `aria-current="page"`를 확인했다. 모바일 375px에서 대표 10개 경로의 문구와 페이지 가로 넘침 여부, 마이페이지 진입 문의의 작성 링크에 `from=mypage`가 유지되는 것을 확인했다. 전체 TypeScript와 변경 소스 ESLint를 통과했다. FAQ·공지사항 파일의 기존 Prettier 경고는 HEAD에서도 재현했다.
+
+구매내역과 상품내역의 후속 변경은 PC 1280px에서 목록·상세·빈 상태를 포함한 18개 경로의 그룹명, 링크, 현재 페이지 표시를 확인했다. PC 1280px과 모바일 375px에서 취소/반품내역의 구매내역 링크와 재입고 알림 상품의 상품내역 링크를 각각 클릭해 주문/배송조회와 관심상품으로 이동하는 것을 확인했다. 전체 TypeScript와 후속 변경 파일의 ESLint·Prettier를 통과했다.
+
+출처는 사용자 첨부 경로 표와 후속 지시, 작업 트리의 [마이페이지 프레임](../../src/app/mypage/_components/MyPageFrame.tsx), [마이페이지 탐색 데이터](../../src/app/mypage/mypage.data.ts), [고객센터 탐색 데이터](../../src/app/support/support.navigation.ts) 및 이를 호출하는 화면이다.
+
+## 마이페이지 Q&A 경로 (2026-12-01)
+
+마이페이지 홈과 사이드바가 `/mypage/faq`와 `/mypage/inquiries`에 연결된다. 1:1 문의 목록의 PC·모바일 작성 링크는 `/mypage/inquiries/new`로 이동한다. 문의 작성에서도 목록과 동일한 1:1 문의 메뉴가 활성화된다. 고객센터의 기존 URL은 SUPPORT 프레임을 사용하며 기존 `from=mypage`가 붙은 주소도 이전 표시 계약을 유지한다.
+
+IA 185의 FAQ, 187의 문의 목록, 189의 문의 작성과 고정 상태를 마이페이지 아래로 연결했다. 고객센터의 IA 207·210·211에 해당하는 링크는 기존 고객센터 경로를 사용한다. [고객지원 본문과 탐색 프레임](ui.md#고객지원-본문과-탐색-프레임-2026-12-01).
+
+Codex가 로컬 PC의 사이드바에서 FAQ·1:1 문의·문의 작성까지 이동하고, 쿠폰에서 My HOKA를 클릭해 회원등급으로 이동하는 것을 확인했다. 모바일 375px에서 마이페이지 홈의 두 메뉴와 문의 작성 링크를 확인했으며 가로 넘침이 없었다. 마이페이지 고정 상태 21개와 고객센터의 기본·기존 쿼리 경로에서 브레드크럼을 확인했다.
+
+변경 파일 ESLint·Prettier, 전체 TypeScript, IA 링크·소스 그래프 테스트 16건을 통과했다.
+
+## 주문·취소·반품 상세의 목록 경로 (2026-12-01)
+
+`OrdersContent`는 주문/배송조회에서 연 주문·취소·반품 상세와 해당 고정 미리보기에서 `Home > 마이페이지 > 구매내역 > 주문/배송조회 > 상세 화면명`을 표시한다. 취소/반품내역에서 연 상세는 `취소/반품내역`을 중간 경로로 사용한다. 목록 링크가 현재 경로이면 기존 목록 상태로 돌아간다. 고정 미리보기의 목록 링크는 실제 목록 URL을 연다. [공통 브레드크럼 링크](ui.md#브레드크럼의-현재-경로-링크-2026-12-01).
+
+Codex가 PC에서 주문·반품·취소 상세 진입과 브레드크럼을 눌러 목록에 복귀하는 흐름, 취소/반품내역에서 연 상세의 복귀, 고정 미리보기 3개에서 주문 목록으로 이동하는 흐름을 확인했다. 모바일 375px에서 주문·반품 상세 미리보기의 표시와 목록 링크, 가로 넘침 여부를 확인했다. 전체 TypeScript와 변경 파일 ESLint·Prettier를 통과했다. 출처는 사용자 브라우저 코멘트와 [OrdersContent](../../src/app/mypage/orders/_components/OrdersContent.tsx) 작업 트리다.

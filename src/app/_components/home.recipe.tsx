@@ -47,7 +47,7 @@ export const homeStyles = {
 
   bestSellerTab: css({
     '&&': { height: '35px' },
-    '& > span': { fontSize: 'body.16', lineHeight: '1.3' },
+    '& > span': { fontSize: 'body.16', lineHeight: '1' },
     _mobile: {
       '&&': { height: '30px', px: '15px' },
       '& > span': { fontSize: 'body.12' },
@@ -148,8 +148,8 @@ export const homeStyles = {
   heroTechnology: css({ fontFamily: 'en' }),
 
   heroAction: css({
-    '& > span > span': { textStyle: 'ko-common-b4S', lineHeight: '1.3' },
-    _mobile: { '& > span > span': { textStyle: 'ko-common-b6B', lineHeight: '1.3' } },
+    '&& > span > span': { textStyle: 'ko-common-b4S', lineHeight: '1' },
+    _mobile: { '&& > span > span': { textStyle: 'ko-common-b6B', lineHeight: '1' } },
   }),
 
   heroPaginationButton: css({

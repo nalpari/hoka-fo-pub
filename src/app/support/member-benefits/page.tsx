@@ -1,6 +1,6 @@
 import { Box } from 'styled-system/jsx';
 
-import { supportNavigation } from '@/app/support/support.navigation';
+import { getSupportBreadcrumbItems, supportNavigation } from '@/app/support/support.navigation';
 import { CustomerCenterLayout } from '@/components/support/CustomerCenterLayout';
 
 import { MemberBenefitsContent } from './_components/MemberBenefitsContent';
@@ -13,11 +13,7 @@ export default function Page() {
     <CustomerCenterLayout
       title={title}
       activePath="/support/member-benefits"
-      breadcrumbItems={[
-        { label: 'Home', href: '/' },
-        { label: '고객센터', href: '/support' },
-        { label: title },
-      ]}
+      breadcrumbItems={getSupportBreadcrumbItems(title)}
       groups={supportNavigation}
     >
       <Box mt="48px" _mobile={{ mt: '32px', pb: '24px' }}>

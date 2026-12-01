@@ -11,21 +11,23 @@ import { ButtonLink } from '@/components/common/atoms/Button';
 
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
 
-import { supportNavigation } from '@/app/support/support.navigation';
+import { getHelpNavigation, type HelpSection } from '@/app/support/support.navigation';
 import { CustomerCenterLayout } from '@/components/support/CustomerCenterLayout';
 
 /** 문의 기본·고정 상태에 동일한 제목과 탐색을 제공합니다. (Shares headings and navigation across inquiry list states.) */
 export function InquiryListLayout({
   children,
   empty = false,
+  section = 'support',
 }: {
   children: ReactNode;
   empty?: boolean;
+  section?: HelpSection;
 }) {
   const fromMyPage = useSearchParams().get('from') === 'mypage';
-  const newInquiryHref = fromMyPage
-    ? '/support/inquiries/new?from=mypage'
-    : '/support/inquiries/new';
+  const navigation = getHelpNavigation(section, 'inquiries', fromMyPage);
+  const legacyQuery = section === 'support' && fromMyPage ? '?from=mypage' : '';
+  const newInquiryHref = `${navigation.activePath}/new${legacyQuery}`;
 
   return (
     <CustomerCenterLayout
@@ -64,15 +66,7 @@ export function InquiryListLayout({
           }}
         />
       }
-      activePath="/support/inquiries"
-      breadcrumbItems={[
-        { label: 'Home', href: '/' },
-        fromMyPage
-          ? { label: '마이페이지', href: '/mypage' }
-          : { label: '고객센터', href: '/support' },
-        { label: '1:1 문의' },
-      ]}
-      groups={supportNavigation}
+      {...navigation}
       footerAction={{
         kind: 'link',
         label: '1:1 문의하기',

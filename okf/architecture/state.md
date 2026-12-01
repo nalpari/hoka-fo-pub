@@ -10,6 +10,7 @@ generated:
   at: '2026-11-02T09:59:35Z'
 source_revision: 84b1d96781349d795089b9e2f737aad11a02172d
 working_tree_sources:
+  - src/context/ShopShell.recipe.tsx
   - src/components/catalog/ProductListingPage.tsx
   - src/app/screen-index/screenProgress.ts
   - src/app/support/member-benefits/_components/MemberBenefitsContent.tsx
@@ -915,3 +916,5 @@ PC와 모바일 검색 패널에서 최근 검색어를 한꺼번에 지우는 �
 ## IA 검수 목록의 공통 셸 2026-11-27
 
 ShopShell의 AppLayout은 /screen-index와 /screen-review에서 공통 쇼핑 헤더·푸터를 생략하고 독립 IA 목록을 표시한다. 두 경로 모두 기존 플랫폼 컨텍스트로 반응형 스타일을 적용한다. 출처는 src/context/ShopShell.tsx 작업 트리다.
+
+헤더 알림 개수 라벨은 ShopShell 레시피에서 body.10 크기와 줄높이 1을 적용한다.
