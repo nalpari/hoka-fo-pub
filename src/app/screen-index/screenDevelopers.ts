@@ -70,7 +70,7 @@ const assignments: (DeveloperAssignment & { iaNumbers: number[] })[] = [
   { iaNumbers: [184], area: '재입고 알림 상품', name: '반자은', wbs: '5.3.2.1.4.2.3', row: 293 },
   { iaNumbers: [185], area: 'FAQ', name: '송지은', wbs: '5.3.2.1.4.3.1', row: 295 },
   { iaNumbers: [187, 189], area: '1:1 문의', name: '송지은', wbs: '5.3.2.1.4.3.2', row: 296 },
-  { iaNumbers: [191, 192, 193], area: '상품리뷰', name: '송지은', wbs: '5.3.2.1.4.3.3', row: 297 },
+  { iaNumbers: [191], area: '상품리뷰', name: '송지은', wbs: '5.3.2.1.4.3.3', row: 297 },
   { iaNumbers: [195], area: '회원등급', name: '성인환', wbs: '5.3.2.1.4.4.1', row: 299 },
   { iaNumbers: [196, 197], area: '쿠폰 화면', name: '송지은', wbs: '5.3.2.1.4.4.2', row: 300 },
   { iaNumbers: [200], area: '러닝세션 신청내역', name: '송지은', wbs: '5.3.2.1.4.4.4', row: 302 },

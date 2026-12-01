@@ -285,6 +285,24 @@ test('IA Case folders come from the assigned preview links and leave primary rou
   }
 });
 
+test('review list keeps its IA states without the removed review dialogs', () => {
+  assert.ok(!screens.some(({ iaNumber }) => iaNumber === 192 || iaNumber === 193));
+  const list = getScreenConnection(screens.find(({ iaNumber }) => iaNumber === 191));
+  assert.deepEqual(
+    Array.from(getScreenStatePreviews(list), ({ href }) => href),
+    [
+      '/mypage/reviews',
+      '/mypage/reviews/preview-ready',
+      '/mypage/reviews/preview-empty',
+      '/mypage/reviews/preview-written',
+      '/mypage/reviews/preview-written-empty',
+    ],
+  );
+  for (const name of ['new', 'edit', 'error']) {
+    assert.equal(getScreenStateModalVariants(`/mypage/reviews/preview-${name}`).length, 0);
+  }
+});
+
 test('state files follow their own static, dynamic and query/hash routes', () => {
   const detail = getScreenConnection(
     screens.find((screen) => screen.screenCode === 'eland_hca_02'),

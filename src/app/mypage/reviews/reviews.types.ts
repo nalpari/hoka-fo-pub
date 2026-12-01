@@ -1,7 +1,7 @@
 /**
- * [개발팀 바인딩]
+ * [ 개발팀 바인딩 ]
  * ReviewListEntry.id에 실제 구매/리뷰 식별자를 전달하고 product/purchasedAt/review와 선택적 리뷰 건수를 같은 행으로 매핑합니다.
- * 현재 WrittenReview 제출 계약은 rating/body입니다. 파일 업로드 계약은 없으므로 사진 리뷰를 연동할 경우 소유자 계약을 먼저 확장해야 합니다.
+ * WrittenReview는 목록에 표시할 별점·본문·선택적 건수입니다. 작성·수정 화면과 제출 계약은 리뷰 통합 소유자가 담당합니다.
  */
 
 export type ReviewTab = 'ready' | 'written';

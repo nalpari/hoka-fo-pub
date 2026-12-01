@@ -105,22 +105,6 @@ const connections: Record<number, ScreenConnection> = {
       'src/app/mypage/addresses/preview-error/page.tsx',
     ],
   },
-  '193': {
-    route: '/mypage/reviews/preview-edit',
-    previewRoutes: [{ label: '입력 오류', href: '/mypage/reviews/preview-error' }],
-    sourceFiles: [
-      'src/app/mypage/reviews/preview-edit/page.tsx',
-      'src/app/mypage/reviews/preview-error/page.tsx',
-    ],
-  },
-  '192': {
-    route: '/mypage/reviews/preview-new',
-    previewRoutes: [{ label: '입력 오류', href: '/mypage/reviews/preview-error' }],
-    sourceFiles: [
-      'src/app/mypage/reviews/preview-new/page.tsx',
-      'src/app/mypage/reviews/preview-error/page.tsx',
-    ],
-  },
   '181': {
     route: '/mypage/orders/preview-cancel-detail',
     routeLabel: '취소 상세',
@@ -335,9 +319,6 @@ const connections: Record<number, ScreenConnection> = {
       { label: '작성 가능한 리뷰 목록 없음', href: '/mypage/reviews/preview-empty' },
       { label: '내가 작성한 리뷰', href: '/mypage/reviews/preview-written' },
       { label: '내가 작성한 리뷰 목록 없음', href: '/mypage/reviews/preview-written-empty' },
-      { label: '작성', href: '/mypage/reviews/preview-new' },
-      { label: '수정', href: '/mypage/reviews/preview-edit' },
-      { label: '입력 오류', href: '/mypage/reviews/preview-error' },
     ],
     sourceFiles: [
       'src/app/mypage/reviews/page.tsx',
@@ -345,9 +326,6 @@ const connections: Record<number, ScreenConnection> = {
       'src/app/mypage/reviews/preview-written/page.tsx',
       'src/app/mypage/reviews/preview-empty/page.tsx',
       'src/app/mypage/reviews/preview-written-empty/page.tsx',
-      'src/app/mypage/reviews/preview-new/page.tsx',
-      'src/app/mypage/reviews/preview-edit/page.tsx',
-      'src/app/mypage/reviews/preview-error/page.tsx',
     ],
   },
   '195': {
@@ -974,7 +952,7 @@ const stateModalVariants: Readonly<Record<string, readonly ModalDialogVariant[]>
   '/checkout/preview-address-change': ['form'],
   '/checkout/preview-address-edit': ['form'],
   '/checkout/preview-address-new': ['form'],
-  // MyPageContent, OrdersPage, ReviewsContent and their dialog owners.
+  // MyPageContent, OrdersPage and their dialog owners.
   '/mypage/preview-logout': ['confirm'],
   '/mypage/orders/preview-cancel-request': ['productSelection'],
   '/mypage/orders/preview-return-request': ['productSelection'],
@@ -984,9 +962,6 @@ const stateModalVariants: Readonly<Record<string, readonly ModalDialogVariant[]>
   '/mypage/orders/preview-delete-blocked': ['alert'],
   '/mypage/orders/preview-cart-sold-out': ['alert'],
   '/mypage/orders/preview-cart-added': ['alert'],
-  '/mypage/reviews/preview-new': ['form'],
-  '/mypage/reviews/preview-edit': ['form'],
-  '/mypage/reviews/preview-error': ['form'],
   '/mypage/coupons/preview-detail': ['detail'],
   '/mypage/coupons/preview-complete': ['alert'],
   '/mypage/event-entries/preview-cancel': ['confirm'],

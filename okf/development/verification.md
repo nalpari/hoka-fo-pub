@@ -157,6 +157,10 @@ sources:
 
 # 변경 검증
 
+## 상품리뷰 팝업 제거 검증 (2026-12-01)
+
+PC 1440px과 모바일 375px에서 작성·수정 버튼 클릭 후 목록 URL과 탭을 유지하고 dialog가 없는 것을 확인했다. 제거한 작성·수정·오류 주소는 HTTP 404를 반환했다. IA 구조도에서 상품리뷰 목록의 보기 링크가 표시되고 세 팝업의 링크가 없는 것을 확인했다. 회귀 테스트는 IA 192·193의 제외, IA 191의 목록·빈 상태 링크와 팝업 등록 제거를 검증한다.
+
 ## Featured Best·New 상단 시안 검증 (2026-12-01)
 
 PC 1920px과 모바일 375px에서 MEN·WOMEN의 Best·New 네 화면을 검증했다. Breadcrumb은 14px·500·21px과 두 열 간격 4px, 현재 항목의 aria-current와 성별 링크를 확인했다. Heading은 PC Pretendard 32px·700·38.4px과 행 간격 8px, 모바일 The Future HOKA 22px·700·22px과 행 간격 10px을 확인했다. 상품 목록은 PC 5열·16px, 모바일 2열·8px이었다. 일반 상품 목록의 기본 Breadcrumb과 Collection 제목도 기존 계산값을 확인했다. Next 빌드에서 TypeScript와 Panda 생성을 통과했다.

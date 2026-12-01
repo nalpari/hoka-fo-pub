@@ -10,91 +10,18 @@ import { Button } from '@/components/common/atoms/Button';
 import { dataListBoundaryRecipe, dataListRecipe } from '@/components/common/atoms/DataList.recipe';
 import { Dropdown } from '@/components/common/atoms/Dropdown';
 import { EmptyState } from '@/components/common/atoms/EmptyState';
-import { FormField } from '@/components/common/atoms/FormField';
 import { RatingStars } from '@/components/common/atoms/RatingStars';
 import { SegmentedControl } from '@/components/common/atoms/SegmentedControl';
 import { Typography } from '@/components/common/atoms/Typography';
 import { Wishlist } from '@/components/common/atoms/Wishlist';
 
-import { TextFormField } from '@/components/common/molecules/FormFields/TextFormField';
 import { OrderProductSummary } from '@/components/common/molecules/OrderProductSummary';
 
 import { ContentSection } from '@/components/common/layouts/ContentSection';
-import { ModalDialog } from '@/components/common/layouts/ModalDialog';
 
 import { MyPageFrame } from '@/app/mypage/_components/MyPageFrame';
-import {
-  demoWrittenReview,
-  reviewListPreview,
-  reviewPagePreview,
-  reviewStatePreview,
-} from '@/app/mypage/reviews/reviewFixtures';
+import { emptyReviewListPreview, reviewPagePreview } from '@/app/mypage/reviews/reviewFixtures';
 import type { ReviewListEntry, ReviewTab } from '@/app/mypage/reviews/reviews.types';
-import type { RatingValue } from '@/types/component-contracts/components-common-atoms-RatingStars-RatingStars';
-
-type ReviewDialogProps = {
-  open: boolean;
-  productName: string;
-  title: string;
-  rating: RatingValue;
-  body: string;
-  invalid: boolean;
-  onOpenChange: (open: boolean) => void;
-  onRatingChange: (value: RatingValue) => void;
-  onBodyChange: (value: string) => void;
-};
-
-/** 리뷰 작성 입력과 제출 상태를 표시합니다. (Displays review inputs and submission status.) */
-function ReviewDialog({
-  productName,
-  open,
-  title,
-  rating,
-  body,
-  invalid,
-  onOpenChange,
-  onRatingChange,
-  onBodyChange,
-}: ReviewDialogProps) {
-  return (
-    <ModalDialog
-      variant="form"
-      closeLabel="리뷰 작성창 닫기"
-      onOpenChange={onOpenChange}
-      open={open}
-
-      title={title}
-      actions={{
-        kind: 'single',
-        label: '저장',
-      }}
-    >
-      <Stack gap="20px">
-        <Typography as="p" variant="b4">
-          {productName}은(는) 어떠셨나요?
-        </Typography>
-        <FormField htmlFor="review-rating" error={invalid ? '별점을 선택해 주세요.' : undefined}>
-          <RatingStars ariaLabel="상품 만족도" value={rating} onValueChange={onRatingChange} />
-        </FormField>
-        <TextFormField
-          id="review-body"
-          error={invalid ? '리뷰 내용을 입력해 주세요.' : undefined}
-          inputProps={{
-            'aria-label': '리뷰 내용',
-            multiline: true,
-            value: body,
-            onChange: (event) => onBodyChange(event.target.value),
-          }}
-        />
-        {invalid ? (
-          <Typography variant="b8" tone="error">
-            별점과 리뷰 내용을 입력해 주세요.
-          </Typography>
-        ) : null}
-      </Stack>
-    </ModalDialog>
-  );
-}
 
 const styles = {
   reviewText: css({ lineClamp: 1 }),
@@ -102,12 +29,11 @@ const styles = {
 
 type ReviewItemProps = {
   entry: ReviewListEntry;
-  onEdit?: () => void;
 };
 
 const writtenReviewColumns = 'minmax(220px, 304fr) minmax(0, 320fr) 140px 80px';
 
-function WrittenReviewItem({ entry: { product, purchasedAt, review }, onEdit }: ReviewItemProps) {
+function WrittenReviewItem({ entry: { product, purchasedAt, review } }: ReviewItemProps) {
   const mobile = usePlatform() === 'mobile';
   const [favorite, setFavorite] = useState(false);
   const date = (
@@ -179,14 +105,14 @@ function WrittenReviewItem({ entry: { product, purchasedAt, review }, onEdit }: 
           {date}
         </>
       )}
-      <Button variant="secondary" size="short" fullWidth={mobile} onClick={onEdit}>
+      <Button variant="secondary" size="short" fullWidth={mobile} type="button">
         수정하기
       </Button>
     </Grid>
   );
 }
 
-function ReadyReviewItem({ entry: { product, purchasedAt }, onEdit }: ReviewItemProps) {
+function ReadyReviewItem({ entry: { product, purchasedAt } }: ReviewItemProps) {
   const mobile = usePlatform() === 'mobile';
   const [favorite, setFavorite] = useState(false);
   const date = (
@@ -242,40 +168,32 @@ function ReadyReviewItem({ entry: { product, purchasedAt }, onEdit }: ReviewItem
         </Box>
       </Box>
       {!mobile && date}
-      <Button variant="primary" size="short" fullWidth={mobile} onClick={onEdit}>
+      <Button variant="primary" size="short" fullWidth={mobile} type="button">
         리뷰 작성
       </Button>
     </Flex>
   );
 }
 
-/** 리뷰 목록·빈 상태와 작성·수정 오류를 고정 표시합니다. (Displays prepared review lists, empty states, and editing errors.)
- * [ 개발팀 바인딩 ] 디자인 목록·빈 결과·편집 오류 fixture이며 저장·조회·페이지 추가 요청은 실행하지 않습니다. 두 목록의 더보기는 표시용 카운터입니다. 리뷰 목록의 관심상품 토글은 화면 내 표시 상태이며 저장하지 않습니다. 목록 버튼은 고정 예시 팝업을 열며 실제 리뷰/구매 ID, 관심상품 상태와 요청·목록 갱신은 통합 소유자가 연결합니다. PC·모바일 목록과 총 건수는 시안별 fixture입니다. 이 preview의 편집은 저장 성공을 표시하거나 데이터를 갱신하지 않습니다.
+/**
+ * 리뷰 목록과 빈 상태를 표시합니다. (Displays review lists and empty states.)
+ * [ 개발팀 바인딩 ] PC·모바일의 목록·건수·더보기는 고정 표시 데이터입니다. 작성·수정 버튼의 연결은 리뷰 통합 소유자가 실제 구매·리뷰 ID로 구성합니다.
+ * 정렬·조회·저장과 최신 목록 갱신은 통합 소유자가 담당하며 관심상품 토글은 화면 내 표시 상태입니다.
  */
 export function ReviewsContent({
   state,
 }: {
-  state: 'ready-list' | 'written-list' | 'empty' | 'written-empty' | 'new' | 'edit' | 'error';
+  state: 'ready-list' | 'written-list' | 'empty' | 'written-empty';
 }) {
   const platform = usePlatform();
-  const list = state === 'ready-list' || state === 'written-list';
   const empty = state === 'empty' || state === 'written-empty';
   const [tab, setTab] = useState<ReviewTab>(
-    state === 'written-list' || state === 'written-empty' || state === 'edit' ? 'written' : 'ready',
+    state === 'written-list' || state === 'written-empty' ? 'written' : 'ready',
   );
   const written = tab === 'written';
   const Item = written ? WrittenReviewItem : ReadyReviewItem;
-  const [open, setOpen] = useState(!list && !empty);
   const [sort, setSort] = useState('recent');
-  const [rating, setRating] = useState<RatingValue>(
-    state === 'edit' ? demoWrittenReview.rating : 0,
-  );
-  const [body, setBody] = useState(state === 'edit' ? demoWrittenReview.body : '');
-  const display = empty
-    ? reviewStatePreview.empty
-    : list
-      ? reviewPagePreview[platform][tab]
-      : reviewStatePreview[state === 'edit' ? 'edit' : 'new'];
+  const display = empty ? emptyReviewListPreview : reviewPagePreview[platform][tab];
   const { items, totalCount, more } = display;
   return (
     <MyPageFrame
@@ -368,15 +286,7 @@ export function ReviewsContent({
                   className={dataListRecipe({ top: !written ? 'thinSubtle' : 'unchanged' }).root}
                 >
                   {items.map((entry) => (
-                    <Item
-                      key={entry.id}
-                      entry={entry}
-                      onEdit={() => {
-                        setRating(written ? demoWrittenReview.rating : 0);
-                        setBody(written ? demoWrittenReview.body : '');
-                        setOpen(true);
-                      }}
-                    />
+                    <Item key={entry.id} entry={entry} />
                   ))}
                 </Stack>
               </Stack>
@@ -399,17 +309,6 @@ export function ReviewsContent({
           )}
         </Box>
       </ContentSection>
-      <ReviewDialog
-        open={open}
-        productName={items[0]?.product.name ?? reviewListPreview.ready.items[0].product.name}
-        title={state === 'edit' || (list && tab === 'written') ? '상품리뷰 수정' : '상품리뷰 작성'}
-        rating={rating}
-        body={body}
-        invalid={state === 'error'}
-        onOpenChange={setOpen}
-        onRatingChange={setRating}
-        onBodyChange={setBody}
-      />
     </MyPageFrame>
   );
 }
