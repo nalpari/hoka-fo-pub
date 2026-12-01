@@ -1,5 +1,7 @@
 'use client';
 
+import Image from 'next/image';
+
 import { useState } from 'react';
 import { usePlatform } from '@/context/platform';
 
@@ -13,7 +15,6 @@ import { EmptyState } from '@/components/common/atoms/EmptyState';
 import { RatingStars } from '@/components/common/atoms/RatingStars';
 import { SegmentedControl } from '@/components/common/atoms/SegmentedControl';
 import { Typography } from '@/components/common/atoms/Typography';
-import { Wishlist } from '@/components/common/atoms/Wishlist';
 
 import { OrderProductSummary } from '@/components/common/molecules/OrderProductSummary';
 
@@ -31,7 +32,7 @@ type ReviewItemProps = {
   entry: ReviewListEntry;
 };
 
-const writtenReviewColumns = 'minmax(220px, 304fr) minmax(0, 320fr) 140px 80px';
+const writtenReviewColumns = 'minmax(0, 1fr) 200px 80px';
 
 function WrittenReviewItem({ entry: { product, purchasedAt, review } }: ReviewItemProps) {
   const mobile = usePlatform() === 'mobile';
@@ -46,69 +47,84 @@ function WrittenReviewItem({ entry: { product, purchasedAt, review } }: ReviewIt
       </Typography>
     </HStack>
   );
-  const reviewText = review?.body && (
-    <Typography as="p" web="b6" mo="b8" className={styles.reviewText}>
-      {review.body}
-    </Typography>
+  const attachments = review?.attachments?.slice(0, 4);
+  const editButton = (
+    <Button variant="secondary" size="short" fullWidth={mobile} type="button">
+      수정하기
+    </Button>
   );
 
   return (
-    <Grid
-      as="li"
-      gridTemplateColumns={{ base: writtenReviewColumns, _mobile: 'minmax(0, 1fr)' }}
-      alignItems="center"
-      gap={{ base: '0', _mobile: '12px' }}
-      py={{ base: '24px', _mobile: '16px' }}
-    >
-      <Box pos="relative" minW="0">
+    <Stack as="li" gap={{ base: '32px', _mobile: '16px' }} py={{ base: '24px', _mobile: '16px' }}>
+      <Grid
+        gridTemplateColumns={{ base: writtenReviewColumns, _mobile: 'minmax(0, 1fr)' }}
+        alignItems="center"
+        gap="0"
+      >
         <OrderProductSummary
           variant="review"
+          wishlist={{ active: favorite, onActiveChange: setFavorite }}
           name={product.name}
           image={product.imageSrc}
-          imageSize={{ web: 96, mobile: 96 }}
           content={
-            <Stack gap="6px" minW="0" flex="1">
-              {mobile && date}
-              <Typography web="b4M" mo="b7M">
-                {product.name}
-              </Typography>
-              <Typography web="b6" mo="b8" tone="subtle">
-                {product.optionLabel}
-              </Typography>
+            <Stack gap={{ base: '18px', _mobile: '14px' }} minW="0" flex="1">
+              <Stack gap="6px">
+                {mobile && date}
+                <Stack gap="4px">
+                  <Typography web="b4M" mo="b7M">
+                    {product.name}
+                  </Typography>
+                  <Typography web="b4" mo="b8" tone="subtle">
+                    {product.optionLabel}
+                  </Typography>
+                </Stack>
+              </Stack>
               {review && (
-                <HStack gap="8px" pt={mobile ? '4px' : '0'}>
+                <HStack gap="8px" alignItems="flex-start">
                   <RatingStars value={review.rating} size={16} />
                   {review.count !== undefined && (
                     <Typography variant="b8">({review.count})</Typography>
                   )}
                 </HStack>
               )}
-              {mobile && reviewText}
             </Stack>
           }
         />
-        <Box pos="absolute" top="0" left="64px">
-          <Wishlist
-            active={favorite}
-            ariaLabel={`${product.name} 관심상품`}
-            iconSize="16px"
-            size="32px"
-            onActiveChange={setFavorite}
-          />
-        </Box>
-      </Box>
-      {!mobile && (
-        <>
-          <Box minW="0" px="16px">
-            {reviewText}
-          </Box>
-          {date}
-        </>
+        {!mobile && date}
+        {!mobile && editButton}
+      </Grid>
+      {(review?.body || !!attachments?.length) && (
+        <Stack gap={{ base: '20px', _mobile: '8px' }}>
+          {review?.body && (
+            <Typography as="p" web="b4" mo="b6" className={styles.reviewText}>
+              {review.body}
+            </Typography>
+          )}
+          {!!attachments?.length && (
+            <Grid
+              gridTemplateColumns={{
+                base: 'repeat(4, minmax(0, 180px))',
+                _mobile: 'repeat(4, minmax(0, 72px))',
+              }}
+              gap="6px"
+            >
+              {attachments.map(({ id, src, alt }) => (
+                <Box key={id} position="relative" aspectRatio="1" width="100%">
+                  <Image
+                    fill
+                    src={src}
+                    alt={alt}
+                    sizes="(max-width: 1024px) 72px, 180px"
+                    className={css({ objectFit: 'cover' })}
+                  />
+                </Box>
+              ))}
+            </Grid>
+          )}
+        </Stack>
       )}
-      <Button variant="secondary" size="short" fullWidth={mobile} type="button">
-        수정하기
-      </Button>
-    </Grid>
+      {mobile && editButton}
+    </Stack>
   );
 }
 
@@ -138,9 +154,10 @@ function ReadyReviewItem({ entry: { product, purchasedAt } }: ReviewItemProps) {
       py={{ base: '24px', _mobile: '16px' }}
       _mobile={{ flexDirection: 'column', alignItems: 'stretch', gap: '12px' }}
     >
-      <Box pos="relative" flex="1" minW="0">
+      <Box flex="1" minW="0">
         <OrderProductSummary
           variant="review"
+          wishlist={{ active: favorite, onActiveChange: setFavorite }}
           name={product.name}
           image={product.imageSrc}
           content={
@@ -157,15 +174,6 @@ function ReadyReviewItem({ entry: { product, purchasedAt } }: ReviewItemProps) {
             </Stack>
           }
         />
-        <Box pos="absolute" top="0" left="64px">
-          <Wishlist
-            active={favorite}
-            ariaLabel={`${product.name} 관심상품`}
-            iconSize="16px"
-            size="32px"
-            onActiveChange={setFavorite}
-          />
-        </Box>
       </Box>
       {!mobile && date}
       <Button variant="primary" size="short" fullWidth={mobile} type="button">
@@ -275,7 +283,6 @@ export function ReviewsContent({
                     )}
                   >
                     <span data-list-cell>상품정보</span>
-                    <span data-list-cell>리뷰</span>
                     <span data-list-cell>구매일</span>
                   </Grid>
                 )}
