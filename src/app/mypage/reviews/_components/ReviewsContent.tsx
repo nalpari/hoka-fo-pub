@@ -13,7 +13,6 @@ import { EmptyState } from '@/components/common/atoms/EmptyState';
 import { RatingStars } from '@/components/common/atoms/RatingStars';
 import { SegmentedControl } from '@/components/common/atoms/SegmentedControl';
 import { Typography } from '@/components/common/atoms/Typography';
-import { Wishlist } from '@/components/common/atoms/Wishlist';
 
 import { OrderProductSummary } from '@/components/common/molecules/OrderProductSummary';
 
@@ -35,7 +34,6 @@ const writtenReviewColumns = 'minmax(220px, 304fr) minmax(0, 320fr) 140px 80px';
 
 function WrittenReviewItem({ entry: { product, purchasedAt, review } }: ReviewItemProps) {
   const mobile = usePlatform() === 'mobile';
-  const [favorite, setFavorite] = useState(false);
   const date = (
     <HStack gap="2px" justifyContent={mobile ? 'flex-start' : 'center'}>
       <Typography web="b6M" mo="b7M" language="en">
@@ -60,7 +58,7 @@ function WrittenReviewItem({ entry: { product, purchasedAt, review } }: ReviewIt
       gap={{ base: '0', _mobile: '12px' }}
       py={{ base: '24px', _mobile: '16px' }}
     >
-      <Box pos="relative" minW="0">
+      <Box minW="0">
         <OrderProductSummary
           variant="review"
           name={product.name}
@@ -87,15 +85,6 @@ function WrittenReviewItem({ entry: { product, purchasedAt, review } }: ReviewIt
             </Stack>
           }
         />
-        <Box pos="absolute" top="0" left="64px">
-          <Wishlist
-            active={favorite}
-            ariaLabel={`${product.name} 관심상품`}
-            iconSize="16px"
-            size="32px"
-            onActiveChange={setFavorite}
-          />
-        </Box>
       </Box>
       {!mobile && (
         <>
@@ -114,7 +103,6 @@ function WrittenReviewItem({ entry: { product, purchasedAt, review } }: ReviewIt
 
 function ReadyReviewItem({ entry: { product, purchasedAt } }: ReviewItemProps) {
   const mobile = usePlatform() === 'mobile';
-  const [favorite, setFavorite] = useState(false);
   const date = (
     <HStack
       gap="2px"
@@ -138,7 +126,7 @@ function ReadyReviewItem({ entry: { product, purchasedAt } }: ReviewItemProps) {
       py={{ base: '24px', _mobile: '16px' }}
       _mobile={{ flexDirection: 'column', alignItems: 'stretch', gap: '12px' }}
     >
-      <Box pos="relative" flex="1" minW="0">
+      <Box flex="1" minW="0">
         <OrderProductSummary
           variant="review"
           name={product.name}
@@ -157,15 +145,6 @@ function ReadyReviewItem({ entry: { product, purchasedAt } }: ReviewItemProps) {
             </Stack>
           }
         />
-        <Box pos="absolute" top="0" left="64px">
-          <Wishlist
-            active={favorite}
-            ariaLabel={`${product.name} 관심상품`}
-            iconSize="16px"
-            size="32px"
-            onActiveChange={setFavorite}
-          />
-        </Box>
       </Box>
       {!mobile && date}
       <Button variant="primary" size="short" fullWidth={mobile} type="button">
@@ -178,7 +157,7 @@ function ReadyReviewItem({ entry: { product, purchasedAt } }: ReviewItemProps) {
 /**
  * 리뷰 목록과 빈 상태를 표시합니다. (Displays review lists and empty states.)
  * [ 개발팀 바인딩 ] PC·모바일의 목록·건수·더보기는 고정 표시 데이터입니다. 작성·수정 버튼의 연결은 리뷰 통합 소유자가 실제 구매·리뷰 ID로 구성합니다.
- * 정렬·조회·저장과 최신 목록 갱신은 통합 소유자가 담당하며 관심상품 토글은 화면 내 표시 상태입니다.
+ * 정렬·조회·저장과 최신 목록 갱신은 통합 소유자가 담당합니다.
  */
 export function ReviewsContent({
   state,
