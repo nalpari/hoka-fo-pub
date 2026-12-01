@@ -25,8 +25,14 @@ const style = {
 
 export type BreadcrumbItem = { label: string; href?: string };
 
+export type BreadcrumbProps = {
+  items: BreadcrumbItem[];
+  /** 현재 화면에서 링크를 처리했으면 true를 반환합니다. (Returns true when a link is handled locally.) */
+  onNavigate?: (item: BreadcrumbItem) => boolean;
+};
+
 /** 현재 페이지의 탐색 경로를 표시합니다. (Displays the navigation path to the current page.) */
-export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
+export function Breadcrumb({ items, onNavigate }: BreadcrumbProps) {
   return (
     <Box
       pt="24px"
@@ -52,7 +58,13 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
               </HStack>
             )}
             {item.href && index < items.length - 1 ? (
-              <Link className={style.link} href={item.href}>
+              <Link
+                className={style.link}
+                href={item.href}
+                onNavigate={(event) => {
+                  if (onNavigate?.(item)) event.preventDefault();
+                }}
+              >
                 <Typography web="b6M" mo="b8M" className={style.label}>
                   {item.label}
                 </Typography>
@@ -62,7 +74,6 @@ export function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
                 web="b6M"
                 mo="b8M"
                 tone="tertiary"
-
                 aria-current={index === items.length - 1 ? 'page' : undefined}
                 className={style.label}
               >

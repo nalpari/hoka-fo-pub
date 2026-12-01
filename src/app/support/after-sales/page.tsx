@@ -12,7 +12,7 @@ import { Stack } from 'styled-system/jsx';
 
 import { SupportTabs } from '@/components/common/molecules/SupportTabs';
 
-import { supportNavigation } from '@/app/support/support.navigation';
+import { getSupportBreadcrumbItems, supportNavigation } from '@/app/support/support.navigation';
 import { CustomerCenterLayout } from '@/components/support/CustomerCenterLayout';
 
 import { tabs } from './_components/AfterSalesContent';
@@ -28,11 +28,7 @@ export default function Page() {
       className={styles.layout}
       title="배송 및 반품안내"
       activePath="/support/after-sales"
-      breadcrumbItems={[
-        { label: 'Home', href: '/' },
-        { label: '고객센터', href: '/support' },
-        { label: '배송 및 반품안내' },
-      ]}
+      breadcrumbItems={getSupportBreadcrumbItems('배송 및 반품 안내')}
       groups={supportNavigation}
     >
       <Stack mt={{ base: '10', _mobile: '6' }} minH={{ base: '677px', _mobile: '546px' }}>

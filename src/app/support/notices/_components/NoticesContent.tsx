@@ -8,7 +8,7 @@ import { Button } from '@/components/common/atoms/Button';
 import { dataListRecipe } from '@/components/common/atoms/DataList.recipe';
 
 import { notices } from '@/app/support/notices/notices.data';
-import { supportNavigation } from '@/app/support/support.navigation';
+import { getSupportBreadcrumbItems, supportNavigation } from '@/app/support/support.navigation';
 import { CustomerCenterLayout } from '@/components/support/CustomerCenterLayout';
 
 import { NoticesList } from './NoticesList';
@@ -32,11 +32,7 @@ export function NoticesContent({ previewEmpty = false }: { previewEmpty?: boolea
       })}
       title="공지사항"
       activePath="/support/notices"
-      breadcrumbItems={[
-        { label: 'Home', href: '/' },
-        { label: '고객센터', href: '/support' },
-        { label: '공지사항' },
-      ]}
+      breadcrumbItems={getSupportBreadcrumbItems('공지사항')}
       groups={supportNavigation}
       footer={
         more ? (

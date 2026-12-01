@@ -4,12 +4,14 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-01T09:44:00+09:00'
+updated: '2026-12-01T10:58:37+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/components/common/molecules/Breadcrumb.tsx
+  - src/components/support/CustomerCenterLayout.tsx
   - src/components/running-session/RunningSession.recipe.tsx
   - src/components/membership/MembershipRewards.recipe.tsx
   - src/app/cart/_components/CartContent.tsx
@@ -6698,3 +6700,11 @@ Codex가 Chromium PC 1548px·모바일 390px, DPR 1에서 실제 경계가 2픽�
 ## 고객센터 답변 패널 배경 공통화 (2026-12-01)
 
 FAQ와 1:1 문의의 답변 배경은 Panda 의미 토큰 `surface.answer`를 사용한다. 토큰은 `black.10`을 참조해 기존 `#F7F7F9`를 표시한다. FAQ 답변의 패딩과 본문 배치, 1:1 문의의 PC·모바일 패딩과 답변일 위치는 각 답변 컴포넌트가 관리한다. [확인 경로](routing.md#고객센터-답변-패널-배경-공통화-2026-12-01).
+
+## 고객지원 본문과 탐색 프레임 (2026-12-01)
+
+`CustomerCenterLayout`은 FAQ와 문의의 공통 제목·설명·본문·하단 액션을 구성한다. 마이페이지 진입점은 `section="mypage"`와 활성 메뉴·마지막 경로 이름을 전달해 `MyPageFrame`에서 표시한다. 기본 고객센터 호출부는 기존 SUPPORT 탐색 레이아웃을 사용한다. 문의의 목록·첨부·주문 선택은 기존 화면과 표시 데이터를 두 경로가 공유한다. [적용 경로 및 검증](routing.md#마이페이지-qa-경로-2026-12-01).
+
+## 브레드크럼의 현재 경로 링크 (2026-12-01)
+
+`Breadcrumb`의 선택적 `onNavigate`가 목록 복귀 같은 로컬 화면 전환을 처리하고 `true`를 반환하면 Next.js의 클라이언트 탐색을 취소한다. 각 항목의 `href`는 유지되므로 새 탭에서 목록 주소를 열 수 있다. 주문 화면은 현재 목록 URL에서 연 상세에만 기존 목록 복귀 동작을 연결한다. [적용 경로 및 검증](routing.md#주문취소반품-상세의-목록-경로-2026-12-01).

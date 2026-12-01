@@ -13,7 +13,7 @@ import { Stack } from 'styled-system/jsx';
 
 import { SupportTabs } from '@/components/common/molecules/SupportTabs';
 
-import { supportNavigation } from '@/app/support/support.navigation';
+import { getSupportBreadcrumbItems, supportNavigation } from '@/app/support/support.navigation';
 import { CustomerCenterLayout } from '@/components/support/CustomerCenterLayout';
 
 import { TermsDocument } from './_components/TermsDocument';
@@ -43,11 +43,7 @@ export default function Page() {
       className={css({ '&&': { _mobile: { pb: '16' } } })}
       title="약관"
       activePath="/support/terms"
-      breadcrumbItems={[
-        { label: 'Home', href: '/' },
-        { label: '고객센터', href: '/support' },
-        { label: '약관' },
-      ]}
+      breadcrumbItems={getSupportBreadcrumbItems('약관')}
       groups={supportNavigation}
     >
       <Stack mt={{ base: '10', _mobile: '6' }}>

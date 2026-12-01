@@ -14,6 +14,7 @@ import {
   type InquiryLookupPreview,
   InquiryOrderLookup,
 } from '@/app/support/inquiries/new/order-products/_components/InquiryOrderLookup';
+import type { HelpSection } from '@/app/support/support.navigation';
 import { InquiryCautions } from '@/components/support/InquiryCautions';
 
 import {
@@ -30,6 +31,7 @@ import { InquiryFormLayout } from './InquiryFormLayout';
 export function InquiryFormStatePreview({
   state,
   lookupPreview,
+  section = 'support',
 }: {
   state:
     | 'form'
@@ -43,6 +45,7 @@ export function InquiryFormStatePreview({
     | 'attachment-size'
     | 'attachment-count';
   lookupPreview?: InquiryLookupPreview;
+  section?: HelpSection;
 }) {
   const [lookupOpen, setLookupOpen] = useState(Boolean(lookupPreview));
   const lookupTrigger = useRef<HTMLButtonElement>(null);
@@ -82,7 +85,7 @@ export function InquiryFormStatePreview({
             ? 'count'
             : undefined;
   return (
-    <InquiryFormLayout>
+    <InquiryFormLayout section={section}>
       <form
         className={css({ mt: { base: '10', _mobile: '8' } })}
         noValidate

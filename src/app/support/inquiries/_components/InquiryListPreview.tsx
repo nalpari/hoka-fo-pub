@@ -8,6 +8,7 @@ import { Divider } from '@/components/common/atoms/Divider';
 import { EmptyState } from '@/components/common/atoms/EmptyState';
 
 import type { inquiryListPreviews } from '@/app/support/inquiries/inquiryPreviews';
+import type { HelpSection } from '@/app/support/support.navigation';
 import { InquiryCautions } from '@/components/support/InquiryCautions';
 import { formatProductOptions } from '@/lib/formatProductOptions';
 
@@ -61,9 +62,11 @@ const previewInquiries: readonly InquiryListItemProps['item'][] = [
 export function InquiryListPreview({
   items = previewInquiries,
   state,
+  section = 'support',
 }: {
   items?: readonly InquiryListItemProps['item'][];
   state?: 'empty' | (typeof inquiryListPreviews)[number]['state'];
+  section?: HelpSection;
 }) {
   const platform = usePlatform();
   const empty = state === 'empty';
@@ -104,7 +107,7 @@ export function InquiryListPreview({
         ]
       : displayed;
   return (
-    <InquiryListLayout empty={empty}>
+    <InquiryListLayout empty={empty} section={section}>
       <Divider variant="subtle" />
       <Stack gap="0" pt={{ base: '8', _mobile: '6' }} pb="8">
         {empty && (

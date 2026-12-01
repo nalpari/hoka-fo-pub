@@ -276,55 +276,46 @@ const connections: Record<number, ScreenConnection> = {
     ],
   },
   '185': {
-    route: '/support/faq',
+    route: '/mypage/faq',
     defaultStateLabel: '검색 결과 있음',
     previewRoutes: [
-      { label: '검색 결과 없음', href: '/support/faq/preview-no-results' },
-      { label: '답변 펼침', href: '/support/faq/preview-expanded' },
+      { label: '검색 결과 없음', href: '/mypage/faq/preview-no-results' },
+      { label: '답변 펼침', href: '/mypage/faq/preview-expanded' },
     ],
-    sourceFiles: [
-      'src/app/support/faq/page.tsx',
-      'src/app/support/faq/preview-no-results/page.tsx',
-      'src/app/support/faq/preview-expanded/page.tsx',
-    ],
+    sourceFiles: ['src/app/mypage/faq/page.tsx', 'src/app/mypage/faq/[preview]/page.tsx'],
   },
   '187': {
-    route: '/support/inquiries/preview-list',
+    route: '/mypage/inquiries/preview-list',
     defaultStateLabel: '목록 있음',
-    previewRoutes: [{ label: '없음', href: '/support/inquiries' }],
+    previewRoutes: [{ label: '없음', href: '/mypage/inquiries' }],
     sourceFiles: [
-      'src/app/support/inquiries/page.tsx',
-      'src/app/support/inquiries/preview-list/page.tsx',
+      'src/app/mypage/inquiries/page.tsx',
+      'src/app/mypage/inquiries/[preview]/page.tsx',
     ],
   },
   '189': {
-    route: '/support/inquiries/new',
+    route: '/mypage/inquiries/new',
     previewRoutes: [
-      { label: '입력 오류', href: '/support/inquiries/new/preview-error' },
-      { label: '주문 선택 안내', href: '/support/inquiries/new/preview-order-required' },
+      { label: '입력 오류', href: '/mypage/inquiries/new/preview-error' },
+      { label: '주문 선택 안내', href: '/mypage/inquiries/new/preview-order-required' },
       {
         label: '첨부 방법 선택 (모바일)',
-        href: '/support/inquiries/new/preview-attachment-picker',
+        href: '/mypage/inquiries/new/preview-attachment-picker',
       },
-      { label: '첨부 형식 오류', href: '/support/inquiries/new/preview-attachment-type' },
-      { label: '첨부 크기 오류', href: '/support/inquiries/new/preview-attachment-size' },
-      { label: '첨부 개수 오류', href: '/support/inquiries/new/preview-attachment-count' },
-      { label: '주문 상품 조회 · 1년', href: '/support/inquiries/new/order-products' },
+      { label: '첨부 형식 오류', href: '/mypage/inquiries/new/preview-attachment-type' },
+      { label: '첨부 크기 오류', href: '/mypage/inquiries/new/preview-attachment-size' },
+      { label: '첨부 개수 오류', href: '/mypage/inquiries/new/preview-attachment-count' },
+      { label: '주문 상품 조회 · 1년', href: '/mypage/inquiries/new/order-products' },
       {
         label: '조회 내역 없음',
-        href: '/support/inquiries/new/order-products/preview-empty',
+        href: '/mypage/inquiries/new/order-products/preview-empty',
       },
     ],
     sourceFiles: [
-      'src/app/support/inquiries/new/page.tsx',
-      'src/app/support/inquiries/new/preview-error/page.tsx',
-      'src/app/support/inquiries/new/preview-order-required/page.tsx',
-      'src/app/support/inquiries/new/preview-attachment-picker/page.tsx',
-      'src/app/support/inquiries/new/preview-attachment-type/page.tsx',
-      'src/app/support/inquiries/new/preview-attachment-size/page.tsx',
-      'src/app/support/inquiries/new/preview-attachment-count/page.tsx',
-      'src/app/support/inquiries/new/order-products/page.tsx',
-      'src/app/support/inquiries/new/order-products/preview-empty/page.tsx',
+      'src/app/mypage/inquiries/new/page.tsx',
+      'src/app/mypage/inquiries/new/[preview]/page.tsx',
+      'src/app/mypage/inquiries/new/order-products/page.tsx',
+      'src/app/mypage/inquiries/new/order-products/[preview]/page.tsx',
     ],
   },
   '191': {
@@ -783,38 +774,47 @@ function getRegisteredConnection(screen: ScreenDefinition): ScreenConnection {
   if (isScreenDeleted(screen)) return { sourceFiles: [] };
   const connection = connections[screen.iaNumber];
   if (connection) {
+    const inquirySectionRoute = connection.route?.replace(/^\/mypage\//, '/support/');
     const group =
-      connection.route === '/support/inquiries/new'
+      inquirySectionRoute === '/support/inquiries/new'
         ? 'form'
-        : connection.route === '/support/inquiries/preview-list'
+        : inquirySectionRoute === '/support/inquiries/preview-list'
           ? 'list'
           : undefined;
     if (!group) return connection;
+    const isMyPage = connection.route?.startsWith('/mypage/');
+    const additionalPreviews: NonNullable<ScreenConnection['previewRoutes']> = (
+      group === 'list' ? inquiryListPreviews : inquiryFormPreviews
+    ).map(({ label, href }) => ({
+      label,
+      href,
+    }));
+    if (group === 'form') {
+      additionalPreviews.push({
+        label: '주문 상품 조회 · 직접설정',
+        href: '/support/inquiries/new/order-products/preview-custom',
+      });
+    }
     return {
       ...connection,
       previewRoutes: [
         ...(connection.previewRoutes ?? []),
-        ...(group === 'list' ? inquiryListPreviews : inquiryFormPreviews).map(
-          ({ label, href }) => ({ label, href }),
-        ),
-        ...(group === 'form'
-          ? [
-              {
-                label: '주문 상품 조회 · 직접설정',
-                href: '/support/inquiries/new/order-products/preview-custom',
-              },
-            ]
-          : []),
+        ...additionalPreviews.map(({ label, href }) => ({
+          label,
+          href: isMyPage ? href.replace('/support/', '/mypage/') : href,
+        })),
       ],
-      sourceFiles: [
-        ...connection.sourceFiles,
-        ...(group === 'list'
-          ? ['src/app/support/inquiries/[preview]/page.tsx']
-          : [
-              'src/app/support/inquiries/new/[preview]/page.tsx',
-              'src/app/support/inquiries/new/order-products/preview-custom/page.tsx',
-            ]),
-      ],
+      sourceFiles: isMyPage
+        ? connection.sourceFiles
+        : [
+            ...connection.sourceFiles,
+            ...(group === 'list'
+              ? ['src/app/support/inquiries/[preview]/page.tsx']
+              : [
+                  'src/app/support/inquiries/new/[preview]/page.tsx',
+                  'src/app/support/inquiries/new/order-products/preview-custom/page.tsx',
+                ]),
+          ],
     };
   }
   if (screen.screenCode === 'eland_hca_01')
@@ -1023,7 +1023,8 @@ const stateModalVariants: Readonly<Record<string, readonly ModalDialogVariant[]>
 
 /** 지정 STATE URL에서 처음 열리는 모달 유형을 반환합니다. */
 export function getScreenStateModalVariants(href: string): readonly ModalDialogVariant[] {
-  return stateModalVariants[href] ?? [];
+  const stateHref = href.replace(/^\/mypage\/inquiries\//, '/support/inquiries/');
+  return stateModalVariants[stateHref] ?? [];
 }
 
 export function getScreenModalSearchText(connection: ScreenConnection): string {

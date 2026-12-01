@@ -7,7 +7,7 @@
 
 import { SizeGuidePanel } from '@/app/support/size-guide/_components/SizeGuidePanel';
 import { guideCategories } from '@/app/support/size-guide/size-guide.data';
-import { supportNavigation } from '@/app/support/support.navigation';
+import { getSupportBreadcrumbItems, supportNavigation } from '@/app/support/support.navigation';
 import { CustomerCenterLayout } from '@/components/support/CustomerCenterLayout';
 
 /** 상품 사이즈 선택을 위한 안내를 표시합니다. (Displays guidance for selecting product sizes.) */
@@ -16,11 +16,7 @@ export default function Page() {
     <CustomerCenterLayout
       title="사이즈 가이드"
       activePath="/support/size-guide"
-      breadcrumbItems={[
-        { label: 'Home', href: '/' },
-        { label: '고객센터', href: '/support' },
-        { label: '사이즈 가이드' },
-      ]}
+      breadcrumbItems={getSupportBreadcrumbItems('사이즈 가이드')}
       groups={supportNavigation}
     >
       <SizeGuidePanel categories={guideCategories} />

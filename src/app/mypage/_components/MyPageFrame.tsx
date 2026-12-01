@@ -3,7 +3,11 @@ import { type ReactNode } from 'react';
 import { css } from 'styled-system/css';
 import { Box, Grid } from 'styled-system/jsx';
 
-import { Breadcrumb, type BreadcrumbItem } from '@/components/common/molecules/Breadcrumb';
+import {
+  Breadcrumb,
+  type BreadcrumbItem,
+  type BreadcrumbProps,
+} from '@/components/common/molecules/Breadcrumb';
 
 import { SideNavigation } from '@/components/common/layouts/SidebarNavigationLayout';
 
@@ -14,8 +18,10 @@ type MyPageFrameLayout = 'sidebar' | 'centered';
 type MyPageFrameProps = {
   activePath: string;
   breadcrumbs?: BreadcrumbItem[];
+  onBreadcrumbNavigate?: BreadcrumbProps['onNavigate'];
   layout?: MyPageFrameLayout;
   children: ReactNode;
+  className?: string;
   fillAvailable?: boolean;
 };
 
@@ -23,13 +29,21 @@ type MyPageFrameProps = {
 export function MyPageFrame({
   activePath,
   breadcrumbs = [],
+  onBreadcrumbNavigate,
   layout = 'sidebar',
   children,
+  className,
   fillAvailable = false,
 }: MyPageFrameProps) {
+  const group = myPageNavigation.find(({ items }) => items.some(({ to }) => to === activePath));
+  const groupBreadcrumb = group
+    ? { label: group.breadcrumbLabel ?? group.heading, href: group.breadcrumbHref }
+    : undefined;
+
   return (
     <Box
       as="main"
+      className={className}
       data-fill-available={fillAvailable ? 'true' : undefined}
       flex={fillAvailable ? '1' : undefined}
       display={fillAvailable ? 'flex' : undefined}
@@ -40,9 +54,11 @@ export function MyPageFrame({
       _mobile={{ w: '100%', px: '16px', pb: '64px' }}
     >
       <Breadcrumb
+        onNavigate={onBreadcrumbNavigate}
         items={[
           { label: 'Home', href: '/' },
           { label: '마이페이지', href: '/mypage' },
+          ...(groupBreadcrumb ? [groupBreadcrumb] : []),
           ...breadcrumbs,
         ]}
       />

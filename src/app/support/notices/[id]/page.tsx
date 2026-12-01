@@ -13,7 +13,7 @@ import { ContentHeader } from '@/components/common/molecules/ContentHeader';
 import { SystemStatusPage } from '@/components/common/organisms/SystemStatusPage';
 
 import { notices } from '@/app/support/notices/notices.data';
-import { supportNavigation } from '@/app/support/support.navigation';
+import { getSupportBreadcrumbItems, supportNavigation } from '@/app/support/support.navigation';
 import { CustomerCenterLayout } from '@/components/support/CustomerCenterLayout';
 /** 경로에 해당하는 공지 상세 내용을 표시합니다. (Displays notice details for the current route.) */
 export default function Page() {
@@ -28,11 +28,7 @@ export default function Page() {
       className={css({ _mobile: { pb: '72px!' } })}
       title="공지사항"
       activePath="/support/notices"
-      breadcrumbItems={[
-        { label: 'Home', href: '/' },
-        { label: '고객센터', href: '/support' },
-        { label: '공지사항', href: '/support/notices' },
-      ]}
+      breadcrumbItems={getSupportBreadcrumbItems('공지사항')}
       groups={supportNavigation}
       footerAction={{
         kind: 'link',

@@ -1,4 +1,35 @@
+import type { BreadcrumbItem } from '@/components/common/molecules/Breadcrumb';
+
 import type { SidebarNavigationGroup } from '@/components/common/layouts/SidebarNavigationLayout';
+
+export type HelpSection = 'support' | 'mypage';
+
+export function getHelpNavigation(
+  section: HelpSection,
+  screen: 'faq' | 'inquiries',
+  fromMyPage: boolean,
+) {
+  const label = screen === 'faq' ? 'FAQs' : '1:1문의';
+
+  return section === 'mypage'
+    ? { activePath: `/mypage/${screen}`, section, breadcrumbLabel: label }
+    : {
+        activePath: `/support/${screen}`,
+        section,
+        breadcrumbItems: getSupportBreadcrumbItems(label, fromMyPage),
+        groups: supportNavigation,
+      };
+}
+
+export function getSupportBreadcrumbItems(label: string, fromMyPage = false): BreadcrumbItem[] {
+  return [
+    { label: 'Home', href: '/' },
+    ...(fromMyPage
+      ? [{ label: '마이페이지', href: '/mypage' }, { label: 'Q&A' }]
+      : [{ label: 'SUPPORT', href: '/support' }]),
+    { label },
+  ];
+}
 
 export const supportNavigation: SidebarNavigationGroup[] = [
   {

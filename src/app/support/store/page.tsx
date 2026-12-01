@@ -3,7 +3,7 @@
 import { css } from 'styled-system/css';
 import { Box } from 'styled-system/jsx';
 
-import { supportNavigation } from '@/app/support/support.navigation';
+import { getSupportBreadcrumbItems, supportNavigation } from '@/app/support/support.navigation';
 import { CustomerCenterLayout } from '@/components/support/CustomerCenterLayout';
 
 import { StoreResults } from './_components/StoreContent';
@@ -18,11 +18,7 @@ export default function Page() {
       title="매장 찾기"
       className={styles.page}
       activePath="/support/store"
-      breadcrumbItems={[
-        { label: 'Home', href: '/' },
-        { label: '고객센터', href: '/support' },
-        { label: '매장 찾기' },
-      ]}
+      breadcrumbItems={getSupportBreadcrumbItems('매장찾기')}
       groups={supportNavigation}
     >
       <Box mt={{ base: '10', _mobile: '0' }} mx={{ _mobile: '-4' }}>

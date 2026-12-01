@@ -12,7 +12,7 @@ import { Box } from 'styled-system/jsx';
 
 import { SupportTabs } from '@/components/common/molecules/SupportTabs';
 
-import { supportNavigation } from '@/app/support/support.navigation';
+import { getSupportBreadcrumbItems, supportNavigation } from '@/app/support/support.navigation';
 import { CustomerCenterLayout } from '@/components/support/CustomerCenterLayout';
 
 import { CareContent } from './_components/CareContent';
@@ -35,11 +35,7 @@ export default function Page() {
       className={styles.layout}
       title="세탁 및 손질 방법 안내"
       activePath="/support/care"
-      breadcrumbItems={[
-        { label: 'Home', href: '/' },
-        { label: '고객센터', href: '/support' },
-        { label: '세탁 및 손질 방법 안내' },
-      ]}
+      breadcrumbItems={getSupportBreadcrumbItems('세탁 및 손질 방법 안내')}
       groups={supportNavigation}
     >
       <Box mt={{ base: '10', _mobile: '6' }}>

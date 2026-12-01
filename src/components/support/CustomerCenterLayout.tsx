@@ -13,13 +13,26 @@ import {
   SidebarNavigationLayout,
 } from '@/components/common/layouts/SidebarNavigationLayout';
 
+import { MyPageFrame } from '@/app/mypage/_components/MyPageFrame';
+
 type LayoutProps = {
   className?: string;
   activePath: string;
-  breadcrumbItems: BreadcrumbItem[];
   children: ReactNode;
-  groups: SidebarNavigationGroup[];
-};
+} & (
+  | {
+      section?: 'support';
+      breadcrumbItems: BreadcrumbItem[];
+      groups: SidebarNavigationGroup[];
+      breadcrumbLabel?: never;
+    }
+  | {
+      section: 'mypage';
+      breadcrumbLabel: string;
+      breadcrumbItems?: never;
+      groups?: never;
+    }
+);
 
 type FooterActionPresentation = {
   label: ReactNode;
@@ -105,9 +118,9 @@ function CustomerCenterFooter({ action }: { action: CustomerCenterFooterAction }
   );
 }
 
-/** 고객센터 탐색과 본문 프레임을 구성합니다 (Displays the customer center layout composition). */
+/** 고객지원 본문을 진입 메뉴의 프레임에 배치합니다. (Places help content in the entry section’s layout.) */
 export function CustomerCenterLayout(props: Props) {
-  const { activePath, breadcrumbItems, children, className, footer, footerAction, groups } = props;
+  const { activePath, children, className, footer, footerAction } = props;
   const resolvedFooter = footerAction ? <CustomerCenterFooter action={footerAction} /> : footer;
   const headingProps =
     props.header !== undefined
@@ -122,19 +135,35 @@ export function CustomerCenterLayout(props: Props) {
           },
         };
 
+  const content = (
+    <ContentSection minW="0" gap="0" footer={resolvedFooter} {...headingProps}>
+      {children}
+    </ContentSection>
+  );
+
+  if (props.section === 'mypage') {
+    return (
+      <MyPageFrame
+        activePath={activePath}
+        breadcrumbs={[{ label: props.breadcrumbLabel }]}
+        className={className}
+      >
+        {content}
+      </MyPageFrame>
+    );
+  }
+
   return (
     <SidebarNavigationLayout
       className={className}
       activePath={activePath}
       appearance="support"
-      breadcrumbItems={breadcrumbItems}
-      groups={groups}
+      breadcrumbItems={props.breadcrumbItems}
+      groups={props.groups}
       title="SUPPORT"
       titleTo="/support"
     >
-      <ContentSection minW="0" gap="0" footer={resolvedFooter} {...headingProps}>
-        {children}
-      </ContentSection>
+      {content}
     </SidebarNavigationLayout>
   );
 }

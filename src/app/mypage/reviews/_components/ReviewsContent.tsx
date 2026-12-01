@@ -281,7 +281,7 @@ export function ReviewsContent({
     <MyPageFrame
       fillAvailable={items.length === 0}
       activePath="/mypage/reviews"
-      breadcrumbs={[{ label: '구매내역', href: '/mypage/orders' }, { label: '상품리뷰' }]}
+      breadcrumbs={[{ label: '상품리뷰' }]}
     >
       <ContentSection
         flex={items.length === 0 ? '1' : undefined}
