@@ -2,7 +2,7 @@
 
 import { usePlatform } from '@/context/platform';
 
-import { Stack } from 'styled-system/jsx';
+import { Box, Stack } from 'styled-system/jsx';
 
 import { OrderRecommendations } from '@/components/common/organisms/OrderRecommendations';
 
@@ -17,8 +17,10 @@ export function CartEmptyContent() {
 
   return (
     <Stack gap={{ base: '96px', _mobile: '72px' }}>
-      <CartEmptyState />
-      <OrderRecommendations items={recommendations} layout="emptyCart" title="추천 상품" />
+      <Box px={{ base: '34px', _mobile: '16px' }}>
+        <CartEmptyState />
+      </Box>
+      <OrderRecommendations items={recommendations} layout="carousel" title="추천 상품" />
     </Stack>
   );
 }

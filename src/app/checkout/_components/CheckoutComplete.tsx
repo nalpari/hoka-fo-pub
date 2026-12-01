@@ -25,7 +25,7 @@ export function CheckoutComplete() {
         as="section"
         alignItems="center"
         alignSelf="center"
-        w={{ base: '500px', _mobile: '100%' }}
+        w={{ base: '500px', _mobile: 'calc(100% - 32px)' }}
         pt="0"
         gap="8"
         textAlign="center"
@@ -51,7 +51,7 @@ export function CheckoutComplete() {
         </ButtonLink>
       </Stack>
       {/* 추천 상품 */}
-      <OrderRecommendations items={recommendations} layout="checkout" title="추천 상품" />
+      <OrderRecommendations items={recommendations} layout="carousel" title="추천 상품" />
     </Stack>
   );
 }

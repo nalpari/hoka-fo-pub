@@ -36,7 +36,7 @@ export function CartContent() {
         <CartOrderActions />
       </Grid>
       {/* [ 개발팀 바인딩 ] 추천 상품은 준비된 fixture이며 실제 조회와 로딩·오류 처리는 장바구니 연결 소유자가 담당합니다. */}
-      <OrderRecommendations items={recommendations} layout="cart" title="추천 상품" />
+      <OrderRecommendations items={recommendations} layout="carousel" title="추천 상품" />
     </Box>
   );
 }
