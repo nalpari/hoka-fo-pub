@@ -158,25 +158,6 @@ const iconButton = css.raw({
   },
 });
 
-const socialLogin = cva({
-  variants: {
-    provider: {
-      kakao: {
-        '--button-bg': '#fae100!',
-        '--button-color': 'token(colors.black.100)!',
-        '--button-bg-hover': '#fae100!',
-        '--button-color-hover': 'token(colors.black.100)!',
-      },
-      naver: {
-        '--button-bg': '#03c75a!',
-        '--button-color': 'token(colors.white.0)!',
-        '--button-bg-hover': '#03c75a!',
-        '--button-color-hover': 'token(colors.white.0)!',
-      },
-    },
-  },
-});
-
 export type ButtonLoadMore = (
   | { remaining: number; counter?: never; count?: never }
   | { remaining?: never; counter: { current: number; total: number }; count?: never }
@@ -581,7 +562,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       '--button-border-width': '0.9px',
     });
   if (invalid) variables['--button-border-color'] = 'var(--color-red-100)';
-  if (social?.appearance === 'signup')
+  if (social) {
     Object.assign(variables, {
       '--button-bg': social.provider === 'kakao' ? '#FAE100' : '#03C75A',
       '--button-color':
@@ -589,6 +570,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       '--button-border-color': social.provider === 'kakao' ? '#FAE100' : '#03C75A',
       '--button-border-width': '0px',
     });
+    if (social.appearance !== 'signup')
+      Object.assign(variables, {
+        '--button-bg-hover': 'color-mix(in srgb, var(--button-bg) 94%, black)',
+        '--button-color-hover': 'var(--button-color)',
+        '--button-bg-active': 'var(--button-bg)',
+        '--button-color-active': 'var(--button-color)',
+      });
+  }
   return (
     <BaseButton
       {...buttonProps}
@@ -608,9 +597,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
           }),
           variant === 'secondary' && secondaryContentColor,
           variant === 'link' && { textDecoration: 'underline', textUnderlineOffset: '3px' },
-          social &&
-            social.appearance !== 'signup' &&
-            socialLogin.raw({ provider: social.provider }),
         ),
         loadMore && loadMoreStyles.root,
         className,
