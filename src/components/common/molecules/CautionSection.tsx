@@ -31,14 +31,16 @@ export function CautionList({ items, compact }: CautionListProps) {
 type CautionSectionProps = {
   title: string;
   items: readonly string[];
+  className?: string;
 };
 
 /** 제목과 안내 목록을 항상 펼쳐진 섹션으로 표시합니다. (Displays a heading and guidance list in an always-visible section.) */
-export function CautionSection({ title, items }: CautionSectionProps) {
+export function CautionSection({ title, items, className }: CautionSectionProps) {
   return (
     <Stack
       as="section"
       aria-label={title}
+      className={className}
       borderTop="1px solid token(colors.black.20)"
       pt="5"
       gap="4"

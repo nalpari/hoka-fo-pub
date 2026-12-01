@@ -64,14 +64,16 @@ function RewardBenefits({
 }) {
   const { tiers, memberPerks, commonBenefits, notices } = display;
   const hasAccountPerks = account && Boolean(memberPerks?.length);
+  const hasAccountNotices = account && Boolean(notices?.length);
   const accountMobile = usePlatform() === 'mobile' && account;
   return (
-    <Stack gap="48px" _mobile={{ gap: account ? '60px' : '16px' }}>
+    <Stack gap={hasAccountNotices ? '0' : '48px'} _mobile={{ gap: account ? '60px' : '16px' }}>
       <ContentSection
         as="section"
         gap="0"
         aria-label="등급 안내"
         title="등급 안내"
+        _web={hasAccountNotices ? { mb: '48px' } : undefined}
         headerProps={{
           titleAs: 'h2',
           titleProps: {
@@ -230,7 +232,7 @@ function RewardBenefits({
           columns={2}
           rowGap="0"
           columnGap={account ? '40px' : '0'}
-          pb="40px"
+          pb={hasAccountNotices ? '0' : '40px'}
           _mobile={{
             gridTemplateColumns: '1fr',
             columnGap: '0',
@@ -288,7 +290,13 @@ function RewardBenefits({
           })}
         </Grid>
       </ContentSection>
-      {notices?.length ? <CautionSection title="안내사항" items={notices} /> : null}
+      {notices?.length ? (
+        <CautionSection
+          title="안내사항"
+          items={notices}
+          className={account ? styles.accountNotices : undefined}
+        />
+      ) : null}
     </Stack>
   );
 }

@@ -53,6 +53,17 @@ export const membershipBadge = cva({
 
 export const sideBadgeInitial = css({ _mobile: { '&&': { fontSize: '29.7px' } } });
 
+const accountBenefitDivider = {
+  content: '""',
+  position: 'absolute',
+  insetInlineEnd: '-20px',
+  top: '50%',
+  transform: 'translateY(-50%)',
+  w: '1px',
+  h: '60px',
+  bg: 'black.20',
+} as const;
+
 export const membershipStyles = {
   accountPurchaseLabel: css({ _web: { alignSelf: 'flex-start' } }),
   supportBody: css({ '&&': { lineHeight: 'body' } }),
@@ -74,16 +85,7 @@ export const membershipStyles = {
     _web: {
       position: 'relative',
       minH: '60px',
-      '&:nth-child(odd):not(:last-child)::after': {
-        content: '""',
-        position: 'absolute',
-        insetInlineEnd: '0',
-        top: '50%',
-        transform: 'translateY(-50%)',
-        w: '1px',
-        h: '60px',
-        bg: 'offWhite.100',
-      },
+      '&:nth-child(odd):not(:last-child)::after': accountBenefitDivider,
     },
     _mobile: { py: '20px' },
   }),
@@ -91,16 +93,7 @@ export const membershipStyles = {
     _web: {
       py: '32px',
       borderBottom: '1px solid var(--color-border-subtle)',
-      '&:nth-child(odd):not(:last-child)::after': {
-        content: '""',
-        position: 'absolute',
-        right: '-20px',
-        top: '50%',
-        transform: 'translateY(-50%)',
-        w: '1px',
-        h: '60px',
-        bg: 'black.20',
-      },
+      '&:nth-child(odd):not(:last-child)::after': accountBenefitDivider,
       '&:nth-child(odd):not(:last-child)::before': {
         content: '""',
         position: 'absolute',
@@ -120,6 +113,7 @@ export const membershipStyles = {
   }),
   accountBenefitDescription: css({ _mobile: { pl: '28px' } }),
   accountBenefitTitle: css({ _mobile: { '&&': { lineHeight: '1.4' }, whiteSpace: 'pre-line' } }),
+  accountNotices: css({ _web: { borderTopWidth: '0' } }),
   accountValidity: css({ color: '#707070' }),
   progressNotice: css({
     _web: { gridColumn: '1 / -1', mt: '4px' },
