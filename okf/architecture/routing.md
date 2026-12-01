@@ -2529,7 +2529,7 @@ Table.recipe를 DataList.recipe로 이전하고 기존 목록·합계·상세·�
 
 ## 상품리뷰 목록 썸네일
 
-작성 가능한 리뷰와 내가 작성한 리뷰 목록은 `OrderProductSummary`의 `imageSize`에 PC·모바일 모두 96px를 전달한다. 썸네일은 96×96px 영역에서 상품 이미지 비율을 유지한다.
+작성 가능한 리뷰와 내가 작성한 리뷰 목록은 `OrderProductSummary`의 `review` 기본 이미지 크기를 사용한다. 썸네일은 96×96px 영역에서 상품 이미지 비율을 유지한다.
 
 출처는 사용자 브라우저 댓글·후속 요청과 `src/app/mypage/reviews/_components/ReviewsContent.tsx`의 작업 트리다. Codex가 2026-11-26에 `/mypage/reviews`와 `/mypage/reviews/preview-written`의 PC 1440px, 모바일 390px·320px에서 모든 행의 썸네일 크기와 리뷰 버튼 배치를 확인했다. 320px의 페이지 가로 넘침 3px은 기존 64px 크기를 적용한 비교에서도 같은 값이었다.
 
@@ -3038,9 +3038,9 @@ IA 183의 기본 페이지 `/mypage/recent`와 고정 상태 `/mypage/recent/pre
 
 마이페이지 구매내역의 ‘주문/배송조회’와 ‘취소/반품내역’ 메뉴는 PC와 모바일에서 같은 문구를 사용한다. 두 링크는 `src/app/mypage/mypage-home-data.ts`에서 관리한다.
 
-회원 이름 아래의 ‘멤버십 바코드 보기’는 모바일에서만 표시하며 바텀시트를 연다. 확인 또는 닫기를 누르면 버튼으로 포커스가 돌아간다. PC로 전환하면 바코드 버튼과 열린 바텀시트가 제거된다. 바코드는 시안의 샘플 이미지이며 실제 회원별 발급은 연동 대상이다. 모바일에서는 등급명 옆에 등급안내를 배치하고, 메뉴 제목의 구분선 아래에 첫 항목을 바로 배치한다.
+회원 이름 아래의 ‘멤버십 바코드 보기’는 모바일에서만 표시하며 바텀시트를 연다. 확인 또는 닫기를 누르면 버튼으로 포커스가 돌아간다. PC로 전환하면 바코드 버튼과 열린 바텀시트가 제거된다. 바코드는 원본 불투명도로 표시하는 시안의 샘플 이미지이며 실제 회원별 발급은 연동 대상이다. 모바일에서는 등급명 옆에 등급안내를 배치하고, 메뉴 제목의 구분선 아래에 첫 항목을 바로 배치한다.
 
-출처는 모바일 마이페이지·바코드 시안과 사용자 브라우저 코멘트, `src/app/mypage/_components/MyPageContent.tsx`, `public/images/mypage/membership-barcode.png`다.
+출처는 모바일 마이페이지·바코드 시안과 사용자 브라우저 코멘트, `src/app/mypage/_components/MyPageContent.tsx`, `public/images/mypage/membership-barcode-centered.png`다.
 
 ## 목록·정보 영역 시작선 색상 (2026-11-26)
 
@@ -3524,3 +3524,15 @@ Codex가 PC에서 주문·반품·취소 상세 진입과 브레드크럼을 눌
 ## 문의 내용 접기와 답변 상시 표시 (2026-12-01)
 
 Codex가 Chromium PC 1440px·모바일 390px에서 `/mypage/inquiries/preview-attachments`, `/support/inquiries/preview-attachments`, `/mypage/inquiries/preview-answered`의 화살표 클릭과 Enter 조작을 확인했다. 문의 내용을 접어도 답변과 답변일이 유지되며, 다시 펼치면 본문과 첨부·주문 정보가 돌아온다. `/support/inquiries/preview-pending`은 접기 버튼과 답변을 표시하지 않는다. [공유 구현](ui.md#문의-내용-접기와-답변-상시-표시-2026-12-01).
+
+## 내가 작성한 리뷰의 본문과 첨부사진 (2026-12-01)
+
+`/mypage/reviews/preview-written`과 상품리뷰의 작성한 리뷰 탭은 상품 정보 아래에 본문 한 줄과 선택적 첨부사진을 표시한다. 본문은 PC 16px, 모바일 14px이며 사진은 전달 순서대로 최대 4장이다. 사진 한 변은 PC 최대 180px, 모바일 최대 72px이고 사진 사이는 6px이다. 각 사진은 정사각형 프레임을 채우며 좁은 화면에서도 1:1 비율을 유지한다. 첨부사진이 없으면 사진 영역을 생략한다. 출처는 `ReviewsContent.tsx`, `reviews.types.ts`, `reviewFixtures.ts`다.
+
+두 리뷰 탭의 상품 옵션은 PC 16px, 모바일 12px Regular로 표시한다. 작성한 리뷰의 옵션과 별점 사이 간격은 PC 18px, 모바일 14px이다.
+
+두 리뷰 탭의 상품 썸네일은 공통 review 기본값인 PC·모바일 96px을 사용한다. 관심상품 버튼은 기존 제거 상태를 유지한다.
+
+## 회원정보 마케팅 수신 동의 (2026-12-01)
+
+회원정보 조회와 편집 화면은 이메일·문자 다음에 카카오톡 알림톡 수신 여부를 표시한다. 편집 폼은 기존 `kakaoPreference`와 `onKakaoPreferenceChange`를 사용한다.

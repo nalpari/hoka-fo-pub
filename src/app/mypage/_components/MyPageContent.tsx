@@ -111,7 +111,7 @@ const styles = {
       '& button > span > span': { fontWeight: '400' },
     },
   }),
-  barcodeImage: css({ display: 'block', maxW: 'full', h: 'auto', opacity: 0.2 }),
+  barcodeImage: css({ display: 'block', maxW: 'full', h: 'auto' }),
   benefitText: css({ '&&': { lineHeight: 'body' } }),
   profileName: css({ '&&': { lineHeight: 'body', _mobile: { lineHeight: '1.2' } } }),
   menuHeader: css({
@@ -257,7 +257,7 @@ function MyPageMembershipBarcode() {
         <Stack alignItems="center" gap="16px" textAlign="center">
           {/* [ 개발팀 바인딩 ] 회원별 바코드는 회원정보 연동 시 교체합니다. 현재 이미지는 디자인 시안의 표시용 샘플입니다. */}
           <Image
-            src="/images/mypage/membership-barcode.png"
+            src="/images/mypage/membership-barcode-centered.png"
             alt="멤버십 바코드 예시"
             width={280}
             height={98}
