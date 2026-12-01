@@ -111,7 +111,7 @@ const styles = {
       '& button > span > span': { fontWeight: '400' },
     },
   }),
-  barcodeImage: css({ display: 'block', maxW: 'full', h: 'auto', opacity: 0.2 }),
+  barcodeImage: css({ display: 'block', maxW: 'full', h: 'auto' }),
   benefitText: css({ '&&': { lineHeight: 'body' } }),
   profileName: css({ '&&': { lineHeight: 'body', _mobile: { lineHeight: '1.2' } } }),
   menuHeader: css({
