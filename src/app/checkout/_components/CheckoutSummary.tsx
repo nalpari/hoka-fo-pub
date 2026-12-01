@@ -67,7 +67,7 @@ export function CheckoutSummary({ rows }: { rows: readonly CheckoutRow[] }) {
                         {originalAmount ? (
                           <Typography
                             variant="b8"
-                            tone="subtle"
+                            tone="tertiary"
                             className={css({ textDecoration: 'line-through' })}
                           >
                             {originalAmount.toLocaleString()}원
@@ -77,7 +77,11 @@ export function CheckoutSummary({ rows }: { rows: readonly CheckoutRow[] }) {
                       </Stack>
                     ),
                   }
-                : { optionText: formatProductOptions(item), hideAmount: true })}
+                : {
+                    optionText: formatProductOptions(item),
+                    optionWeight: 'regular',
+                    hideAmount: true,
+                  })}
               name={product.name}
             />
             {!mobile ? (
@@ -89,7 +93,7 @@ export function CheckoutSummary({ rows }: { rows: readonly CheckoutRow[] }) {
                   {originalAmount ? (
                     <Typography
                       variant="b6"
-                      tone="subtle"
+                      tone="tertiary"
                       className={css({ textDecoration: 'line-through' })}
                     >
                       {originalAmount.toLocaleString()}원

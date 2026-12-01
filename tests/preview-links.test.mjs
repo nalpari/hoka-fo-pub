@@ -169,7 +169,7 @@ test('every linked screen has one default STATE and private files belong to its 
   assert.ok(files.every((file) => file.includes('/_components/')));
   assert.equal(new Set(files).size, files.length);
   const orders = getScreenConnection(screens.find((screen) => screen.iaNumber === 178));
-  const listing = getScreenConnection(screens.find((screen) => screen.iaNumber === 3));
+  const listing = getScreenConnection(screens.find((screen) => screen.iaNumber === 7));
   assert.ok(
     getScreenComponentFiles(listing, true).includes(
       'src/components/catalog/ProductListingPage.tsx',
@@ -192,6 +192,116 @@ test('every linked screen has one default STATE and private files belong to its 
     }),
     [{ label: '기본', href: '/same' }],
   );
+});
+
+test('Featured Best and New use the same dedicated routes in the menu, IA and legacy redirect', () => {
+  const { megaMenus } = load('src/data/megaMenu.ts');
+  const { getLegacyFeaturedProductHref } = load('src/lib/featuredProductRoutes.ts');
+  const pageFile = 'src/app/products/featured/[gender]/[listing]/page.tsx';
+  const resultsFile =
+    'src/app/products/featured/[gender]/[listing]/_components/FeaturedProductResults.tsx';
+
+  for (const [ia, gender, listing, sort, label] of [
+    [3, 'men', 'best', 'popular', 'Best'],
+    [5, 'men', 'new', 'new', 'New'],
+    [60, 'women', 'best', 'popular', 'Best'],
+    [62, 'women', 'new', 'new', 'New'],
+  ]) {
+    const href = `/products/featured/${gender}/${listing}`;
+    const connection = getScreenConnection(screens.find((screen) => screen.iaNumber === ia));
+    const menu = megaMenus.find(({ id }) => id === gender);
+    const item = menu.columns
+      .find(({ title }) => title === 'Featured')
+      .items.find((entry) => entry.label === label);
+    assert.equal(connection.route, href);
+    assert.equal(
+      getScreenStatePreviews(connection, connection.defaultStateLabel)[0].label,
+      `${gender.toUpperCase()} · ${label}`,
+    );
+    assert.equal(connection.sourceFiles[0], pageFile);
+    assert.ok(getScreenComponentFiles(connection).includes(resultsFile));
+    assert.equal(item.to, href);
+    assert.equal(getLegacyFeaturedProductHref(gender, sort), href);
+  }
+  assert.equal(getLegacyFeaturedProductHref(undefined, 'popular'), undefined);
+  assert.equal(getLegacyFeaturedProductHref('men', 'coming-soon'), undefined);
+  assert.equal(getLegacyFeaturedProductHref('women', 'sale'), undefined);
+});
+
+test('product listing and search defaults have distinct names and retain their preview links', () => {
+  for (const [ia, label, alternate] of [
+    [7, '일반 상품 목록', '/products/preview-no-results'],
+    [247, '검색 결과 있음', '/search/preview-no-results'],
+  ]) {
+    const connection = getScreenConnection(screens.find((screen) => screen.iaNumber === ia));
+    const states = getScreenStatePreviews(connection, connection.defaultStateLabel);
+    assert.equal(states[0].label, label);
+    assert.equal(states[0].href, connection.route);
+    assert.ok(states.some(({ href }) => href === alternate));
+  }
+});
+
+test('product detail groups the five width selector cases under one heading', () => {
+  const connection = getScreenConnection(screens.find((screen) => screen.iaNumber === 4));
+  const states = getScreenStatePreviews(connection);
+  assert.deepEqual(
+    Array.from(
+      states.filter(({ group }) => group === '발볼 선택기'),
+      ({ href }) => href,
+    ),
+    [
+      'width-single',
+      'width-double',
+      'width-double-sold-out',
+      'width-triple',
+      'width-triple-sold-out',
+    ].map((state) => `/products/pdp-preview/${state}`),
+  );
+  assert.equal(states.find(({ href }) => href === '/products/pdp-preview/sale').group, undefined);
+});
+
+test('IA Case folders come from the assigned preview links and leave primary routes alone', () => {
+  const examples = [
+    [4, '/products/pdp-preview/partial-stock', '사이즈 재고'],
+    [159, '/launch-calendar/clifton-11-gtx/preview-notified', '입고 알림'],
+    [170, '/cart/preview-options-apparel', '옵션 변경'],
+    [178, '/mypage/orders/preview-delete-blocked', '주문 내역 삭제'],
+    [189, '/mypage/inquiries/new/preview-attachment-type', '첨부파일'],
+    [211, '/support/inquiries/new/preview-attachment-type', '첨부파일'],
+    [195, '/mypage/rewards/preview/maintained', '회원등급 산정'],
+    [213, '/support/member-benefits?preview=logged-out', '회원 로그인 상태'],
+    [234, '/signup/verify/phone/preview-expired', '인증번호 확인'],
+    [259, '/running/running-session/yeouido-night', '러닝세션 모집 상태'],
+  ];
+  for (const [ia, href, label] of examples) {
+    const connection = getScreenConnection(screens.find((screen) => screen.iaNumber === ia));
+    const previews = getScreenStatePreviews(connection);
+    const group = previews.filter((preview) => preview.group === label);
+    assert.ok(
+      group.some((preview) => preview.href === href),
+      href,
+    );
+    assert.ok(group.length > 1, label);
+    if (connection.route) assert.equal(previews[0].group, undefined);
+  }
+});
+
+test('review list keeps its IA states without the removed review dialogs', () => {
+  assert.ok(!screens.some(({ iaNumber }) => iaNumber === 192 || iaNumber === 193));
+  const list = getScreenConnection(screens.find(({ iaNumber }) => iaNumber === 191));
+  assert.deepEqual(
+    Array.from(getScreenStatePreviews(list), ({ href }) => href),
+    [
+      '/mypage/reviews',
+      '/mypage/reviews/preview-ready',
+      '/mypage/reviews/preview-empty',
+      '/mypage/reviews/preview-written',
+      '/mypage/reviews/preview-written-empty',
+    ],
+  );
+  for (const name of ['new', 'edit', 'error']) {
+    assert.equal(getScreenStateModalVariants(`/mypage/reviews/preview-${name}`).length, 0);
+  }
 });
 
 test('state files follow their own static, dynamic and query/hash routes', () => {

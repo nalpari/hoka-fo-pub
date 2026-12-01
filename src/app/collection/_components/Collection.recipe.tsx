@@ -16,14 +16,6 @@ export const collectionStyles = {
     pt: '88px',
     _mobile: { w: '100%', px: '16px', pt: '72px' },
   }),
-  title: css({
-    fontFamily: 'en',
-    fontSize: 'heading.32',
-    fontWeight: '900',
-    letterSpacing: '0',
-    lineHeight: '41.6px',
-    _mobile: { fontSize: 'heading.24', lineHeight: '28.8px' },
-  }),
   tabsBar: css.raw({
     pos: 'sticky',
     top: 'var(--layout-site-header-height)',

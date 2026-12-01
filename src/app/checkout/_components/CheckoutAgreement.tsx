@@ -55,7 +55,7 @@ export function CheckoutAgreement({ showError = false }: { showError?: boolean }
         </ButtonLink>
       </Flex>
       {showError ? (
-        <Typography as="p" variant="b8" className={css({ color: 'red.100' })} role="alert">
+        <Typography as="p" variant="b8" tone="error" role="alert">
           필수 항목에 동의해 주세요.
         </Typography>
       ) : null}

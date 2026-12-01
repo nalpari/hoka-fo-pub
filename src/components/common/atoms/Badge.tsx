@@ -60,7 +60,7 @@ const badgeTypography = {
   square: { filled: { variant: 'b6' }, outlined: { web: 'b6', mo: 'b8' } },
 } as const;
 
-export type Promotion = 'Best' | 'New' | 'Exclusive';
+export type Promotion = 'Best' | 'New' | 'Exclusive' | 'Goretex';
 
 export type Promotions = Promotion | readonly Promotion[];
 

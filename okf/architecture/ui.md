@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-01T10:58:37+09:00'
+updated: '2026-12-01T03:57:30Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -12,6 +12,14 @@ source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
   - src/components/common/molecules/Breadcrumb.tsx
   - src/components/support/CustomerCenterLayout.tsx
+  - src/components/common/atoms/Icon.assets.ts
+  - public/images/icon/user-hair-solid.svg
+  - public/images/icon/truck-solid.svg
+  - src/components/common/molecules/CautionSection.tsx
+  - src/app/checkout/_components/CheckoutAgreement.tsx
+  - src/components/catalog/catalogHeading.recipe.tsx
+  - src/lib/useListingLoadMore.ts
+  - src/app/products/featured/[gender]/[listing]/_components/FeaturedProductResults.tsx
   - src/components/running-session/RunningSession.recipe.tsx
   - src/components/membership/MembershipRewards.recipe.tsx
   - src/app/cart/_components/CartContent.tsx
@@ -1045,6 +1053,34 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## 상품리뷰 목록의 작성·수정 버튼 (2026-12-01)
+
+상품리뷰 목록의 작성·수정 버튼은 기존 레이블, 공통 Button 외형과 행 배치를 사용한다. 팝업 열기와 입력 상태를 제거했으며 운영 버튼 연결 책임은 리뷰 통합 소유자에게 있다. 작성 가능·작성한 리뷰의 탭·정렬·건수·빈 상태·관심상품 표현을 유지한다. 출처는 `ReviewsContent.tsx`와 `reviewFixtures.ts` 작업 트리다.
+
+## 상품 목록 홍보 카드 미노출 (2026-12-01)
+
+1차 개발 범위의 상품 목록과 검색 결과에서는 데일리 러닝화 가이드 카드를 표시하지 않는다. `ProductListingPage.tsx`에서 목록 중간과 모바일 목록 하단의 카드 삽입을 주석 처리했다. 공통 결과 그리드는 상품만 원래 순서로 표시한다.
+
+PC 1440px·모바일 390px에서 남성 Coming Soon, 여성 상품 목록, 검색 결과, 남성 Best를 열어 카드 제목과 이미지가 표시되지 않는 것을 확인했다. 남성 Coming Soon에는 두 화면 모두 상품 8개가 표시됐다.
+
+## 주문서 원가·동의 오류와 상품 옵션 (2026-12-01)
+
+할인 전 원가는 PC·모바일 모두 취소선과 tertiary 색상 `#777`을 사용한다. 필수 동의 오류 문구는 error 색상 `#C00`을 사용한다. 상품 옵션은 양쪽 모두 Regular(400)로 표시한다. PC 주문서는 `OrderProductSummary.optionWeight`에 Regular를 전달하며 옵션을 생략한 주문내역 호출부는 Medium을 사용한다.
+
+출처는 사용자 첨부 주문/결제 수정 이미지와 `CheckoutSummary.tsx`, `CheckoutAgreement.tsx`, `OrderProductSummary.tsx` 작업 트리다. 주문 오류 미리보기를 PC 1440px·모바일 390px에서 열어 원가 취소선과 색상, 오류 문구 색상, 옵션 굵기의 계산값을 확인했다.
+
+## Collection과 Featured 페이지 제목 (2026-12-01)
+
+Collection은 `catalogHeading`의 The Future HOKA Black을 사용하며 PC 32px·41.6px, 모바일 24px·28.8px로 표시한다. Featured Best·New는 [HOKA Design의 Best 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)에 따라 PC Pretendard Bold 32px·38.4px, 모바일 The Future HOKA Bold 22px·22px을 사용한다. 제목 행의 열 간격은 PC 8px, 모바일 10px이다. 제목과 Breadcrumb 마지막 항목은 `Best` 또는 `New`로 표시한다.
+
+Breadcrumb의 기본값은 `standard`다. Featured 네 화면에서 사용하는 `featured`는 PC·모바일 모두 The Future HOKA Medium 14px·500·21px을 적용한다. 항목 간격과 구분자 프레임에서 다음 라벨까지의 간격은 각각 4px이다. 출처는 `FeaturedProductResults.tsx`, `Breadcrumb.tsx`, `catalogHeading.recipe.tsx` 작업 트리다.
+
+## Featured 상품 카드 컬러칩 (2026-12-01)
+
+Best·New는 `ProductCard.thumbnailInteraction="color-chips"`와 `listing` 프레임을 사용한다. 대표 이미지 영역에 포인터가 들어오거나 키보드 포커스가 카드에 들어오면 PC의 `n Colors` 영역을 컬러칩으로 바꾼다. 활동명과 상품명·가격은 계속 표시한다. 모바일은 색상 썸네일이 제공되면 컬러칩을 처음부터 표시한다. 컬러칩을 선택하면 대표 이미지가 바뀌고 상세 주소는 제공된 색상 경로 또는 대표 상품 경로를 사용한다. `thumbnailInteraction` 생략·undefined 및 `hover-image`는 기존 호버 이미지와 옵션 요약 전환을 사용한다.
+
+일반 목록과 Featured는 추가 조회 감지용 `useListingLoadMore`를 공유한다. Featured의 운영 목록은 전달된 현재 상품 배열을 모두 표시하며 요청 중 상태, 실패 후 기존 목록·재시도, 완료 빈 목록을 구분한다. 출처는 `ProductCard.tsx`, `FeaturedProductResults.tsx`, `useListingLoadMore.ts`의 작업 트리다.
 
 ## 모바일 상세 드롭다운 외곽선 (2026-11-30)
 
@@ -6507,9 +6543,27 @@ PC와 모바일 모두 ‘현재 운영 중인 세션이 없습니다.’로 표
 
 마이페이지와 고객센터가 공유하는 `MembershipRewards`는 전달받은 공통 혜택을 목록으로 표시한다. 웹 2열과 모바일 개별 카드의 타이포그래피와 구분선은 [회원 공통 혜택 개정](support-design.md#회원-공통-혜택-개정-2026-11-26)을 따른다.
 
+현재 표시 문구와 안내사항은 [회원등급 혜택 문구와 공통 안내사항](#회원등급-혜택-문구와-공통-안내사항-2026-12-01)을 따른다.
+
 회원등급 안내 목록은 모바일에서 맨 위와 각 등급 하단에 1px 구분선을 두고 행 안쪽에 상하 24px, 좌우 16px 여백을 둔다. PC는 제목 아래 2px 선과 각 행 하단의 1px 선을 사용한다. 출처는 `src/components/membership/MembershipRewards.tsx`와 [회원등급 안내 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)이다.
 
 회원등급 개인 요약은 모바일과 PC에서 같은 크기의 등급 배지를 등급명 왼쪽에 표시한다. RUNNER 배지는 63px × 72px이고 등급명은 36px, 이름과 안내 문구는 PC 16px·모바일 14px이며 이름의 굵기는 700이다. 아래 등급 안내 목록은 모바일용 작은 배지를 사용한다. 출처는 `src/components/membership/MembershipRewards.tsx`와 [회원등급 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)이다.
+
+## 회원등급 혜택 문구와 공통 안내사항 (2026-12-01)
+
+마이페이지 회원등급과 고객센터 온라인 회원등급 안내에 등급 할인 쿠폰은 분기별 1회, 무료 반품 쿠폰은 ELITE 3장·ADVANCED 2장·RUNNER 1장을 각각 연 1회 지급으로 표시한다. RUNNER의 가입 조건은 ‘회원 가입 즉시’이며 ELITE의 ‘스페셜 래플 응모 기회 제공’을 유지한다. 고객센터 개인 요약의 산정일은 매월 3일이다.
+
+‘HOKA KOREA 회원 공통 혜택’은 회원 전용 상품 구매와 무료배송을 쿠폰 목록 앞에 표시한다. 신규 가입 쿠폰은 가입 즉시 발급하고 최초 1회, 재가입 제외, 유효 기간 1년을 안내한다. 첫 구매 감사 쿠폰은 구매 확정 후 24시간 내 발급하며 유효 기간은 3개월이다. 생일 쿠폰은 당일 발급과 6개월을, 카카오 친구 쿠폰은 친구 추가 시 최초 1회 발급과 6개월을 안내한다. `MembershipBenefitsDisplay`의 선택형 `memberPerks`와 `notices`는 전달된 순서대로 표시하며 각 목록이 없거나 비면 해당 영역을 생략한다.
+
+회원등급 하단 안내사항과 1:1 문의 유의사항은 `CautionSection`을 공유한다. 상단 1px 구분선, 위 여백 20px, 제목과 목록 사이 16px, 하이픈과 본문 사이 4px을 적용한다. 제목은 700이고 본문은 PC 14px·모바일 13px이다. 상품 문의는 기본으로 펼쳐진 기존 아코디언 안에서 작은 본문 크기의 `CautionList`를 사용한다.
+
+출처는 [회원등급 화면설계서](https://www.figma.com/design/4cJ1LkWUgme3lklyQ9U8qr/), 사용자 제공 안내사항, `MembershipRewards.tsx`, `rewards-data.ts`, `CautionSection.tsx`, `InquiryCautions.tsx` 작업 트리다. [실행 검증](../development/verification.md#회원등급-혜택과-공통-안내사항-검증-2026-12-01).
+
+### 마이페이지 일반 혜택 디자인
+
+마이페이지 회원등급의 일반 혜택은 PC에서 40px 간격의 2열 행으로 배치한다. 행의 위아래 여백은 32px, 중앙 세로선은 1×60px `#E8EDF3`, 아이콘과 문구 사이 간격은 12px이다. 모바일에서는 제목 아래 24px부터 한 열로 표시한다. 각 행의 위아래 여백은 20px, 아이콘과 문구의 간격은 8px이며 1px 가로선으로 구분한다. PC 문구는 Pretendard Medium 20px과 30px 행간, 모바일은 Bold 20px과 28px 행간을 사용한다. 회원·배송 아이콘은 공통 `Icon`의 20px `blue.100`으로 표시한다.
+
+`memberPerks`는 기존 문자열과 아이콘을 지정한 `{ title, icon }`을 받는다. 아이콘은 마이페이지 배치에서 사용하며 고객센터는 같은 문구를 기존 세로 목록으로 표시한다. 출처는 [HOKA 디자인의 PC·모바일 공통 혜택](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)과 `MembershipRewards.tsx`, `MembershipRewards.recipe.tsx`, `rewards-data.ts`, `Icon.assets.ts` 작업 트리다. [실행 검증](../development/verification.md#마이페이지-일반-혜택-디자인-검증-2026-12-01).
 
 상품리뷰의 작성 가능 목록과 작성한 목록은 `OrderProductSummary`의 review 설정을 공유하며 PC와 모바일 모두 96px × 96px 썸네일을 사용한다.
 

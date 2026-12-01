@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-01T10:58:37+09:00'
+updated: '2026-12-01T01:54:48Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -15,6 +15,12 @@ working_tree_sources:
   - src/app/mypage/inquiries/new/page.tsx
   - src/app/mypage/_components/MyPageFrame.tsx
   - src/app/support/support.navigation.ts
+  - src/app/checkout/_components/CheckoutAgreement.tsx
+  - src/app/screen-index/screenPreviewCaseGroups.ts
+  - src/proxy.ts
+  - src/lib/featuredProductRoutes.ts
+  - src/app/products/featured/[gender]/[listing]/page.tsx
+  - src/app/products/featured/[gender]/[listing]/_components/FeaturedProductResults.tsx
   - src/app/mypage/coupons/_components/CouponManagement.recipe.tsx
   - src/app/support/store/page.tsx
   - src/app/checkout/_components/CheckoutComplete.tsx
@@ -437,11 +443,27 @@ sources:
     title: '장바구니 추가 완료'
 ---
 
+## 상품리뷰 팝업과 IA 연결 제거 (2026-12-01)
+
+상품리뷰 IA 191은 기본 목록, 작성 가능·작성한 리뷰와 각 빈 상태 주소를 유지한다. 작성·수정·입력 오류 팝업의 직접 주소와 IA 연결을 제거했다. 등록·수정 행 IA 192·193은 현재 구조도에서 제외하고 원본 FO 기록은 보존한다. 출처는 리뷰 라우트, `screenConnections.ts`, `screenRegistry.ts` 작업 트리다.
+
+## 상품 IA 상태 이름과 Case 폴더 (2026-12-01)
+
+상품 목록 대표 행 아래에서 MEN·WOMEN Best·New 네 전용 주소, 일반 상품 목록, 검색 결과 있음을 각각 이름으로 구분한다. 화면 검색은 이 이름과 상태 URL을 사용한다. 상품 목록의 조건 없음, 품절, 검색 결과 없음은 각각 기존 직접 링크를 유지한다.
+
+IA는 동일 기능을 비교하는 상태를 Case 폴더로 표시한다. 폴더 제목은 기능명만 표시하고 구분 열에는 `Case`를 넣는다. 폴더는 두 상태 이상일 때 나타나며 열고 닫을 수 있다. 하위 상태의 링크·작업 파일·모달 유형은 기존 연결을 사용한다. 상품 상세의 발볼 선택기, 사이즈 재고와 입고 알림뿐 아니라 장바구니 옵션 변경, 주문·쿠폰, 회원 관련 상태, 1:1 문의, 런칭 캘린더와 러닝세션에도 적용한다. 출처는 `screenPreviewCaseGroups.ts`, `screenConnections.ts`, `IaStructurePage.tsx` 작업 트리다.
+
+## Featured Best·New 전용 목록 (2026-12-01)
+
+MEN·WOMEN Featured Best·New 목록은 `/products/featured/{men|women}/{best|new}`의 네 직접 경로에서 열린다. GNB와 IA 3·5·60·62는 전용 경로를 사용한다. `src/proxy.ts`는 정확히 한 성별과 한 분류가 일치하는 기존 `/products?gender=…&sort=popular|new` 요청을 쿼리 없는 신규 경로로 307 전환한다. 지원하지 않는 전용 경로는 404이며 성별 없는 Best와 기존 Sale·Coming Soon에는 일반 목록을 사용한다.
+
+라우트 아래 `FeaturedProductResults`는 공통 Breadcrumb·Heading과 상품 카드 그리드를 표시한다. 상단의 플랫폼별 서체와 간격은 [Featured Breadcrumb·제목](ui.md#collection과-featured-페이지-제목-2026-12-01)을 따른다. PC 5열·16px, 모바일 2열·8px 열 간격과 공통 행 간격 40px을 사용한다. 고정 예시는 20개·12개씩 추가 표시한다. 운영 통합 소유자는 정렬된 상품·건수·다음 페이지 가능 여부와 요청 상태를 제공하고 추가 조회·재시도·최신 응답 반영을 연결한다. 출처는 [Featured 화면설계서](https://www.figma.com/design/4cJ1LkWUgme3lklyQ9U8qr/-%EC%9D%B4%EB%9E%9C%EB%93%9C--%ED%99%94%EB%A9%B4%EC%84%A4%EA%B3%84%EC%84%9C-%EC%A0%84%EC%B2%B4%EA%B3%B5%EC%9C%A0)와 작업 트리다.
+
 ## 런칭 캘린더 Feed와 기획전 스타일 보정 (2026-11-30)
 
 `/launch-calendar` 목록의 레이아웃과 카드 스타일은 `LaunchCalendar.recipe.tsx`에 둔다. Feed 제목의 줄높이는 PC·모바일 30.72px, 상품명의 줄높이는 26px이다. 출시 문구는 둘 다 14px·400·21px이며 모바일 기존 값을 유지한다. Upcoming·In Stock과 빈 목록은 기존 타이포그래피 분기를 유지한다.
 
-`/collection`의 대표 준비 영역, 고정 앵커 탭, 카테고리·상품 격자 스타일은 `Collection.recipe.tsx`에 둔다. PC·모바일 열 간격은 16px·8px이다. 페이지 제목은 각각 32px·900·41.6px과 24px·900·28.8px, 카테고리 제목은 24px·900·28.8px과 20px·900·30px이다. 콘텐츠 폭 1920px에서 PC 5열, 모바일 375px에서 2열과 기존 상품 구성을 확인했다.
+`/collection`의 대표 준비 영역, 고정 앵커 탭, 카테고리·상품 격자 스타일은 `Collection.recipe.tsx`에 둔다. 페이지 제목 스타일은 `catalogHeading.recipe.tsx`가 소유한다. PC·모바일 열 간격은 16px·8px이다. 페이지 제목은 각각 32px·900·41.6px과 24px·900·28.8px, 카테고리 제목은 24px·900·28.8px과 20px·900·30px이다. 콘텐츠 폭 1920px에서 PC 5열, 모바일 375px에서 2열과 기존 상품 구성을 확인했다.
 
 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Launch Calendar Feed·기획전 프레임, 두 목록 컴포넌트와 전용 레시피 작업 트리다. Codex는 2026-11-30 KST에 PC·모바일 기본 목록을 실측하고 Feed 빈 상태와 Upcoming의 PC 격자·모바일 날짜별 목록을 확인했다. TypeScript와 Panda 생성, App Router·IA 링크·러닝 세션 이미지 관련 기존 검사 20개가 통과했다.
 
@@ -454,6 +476,10 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 주문서 원가와 필수 동의 표시 (2026-12-01)
+
+`/checkout`의 상품 원가와 옵션 및 `/checkout/preview-error`의 필수 동의 안내에 PC·모바일 공통 표시 기준을 적용한다. [표시 규격과 브라우저 확인](ui.md#주문서-원가동의-오류와-상품-옵션-2026-12-01).
 
 ## 주문 결제와 쿠폰 팝업 경계선 (2026-11-30)
 
@@ -545,7 +571,7 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 `src/app/screen-index/sourceGraph.generated.json`의 주문 상세 연결 목록을 현재 import 관계로 갱신해 사용하지 않는 `BottomSheet.tsx`를 제외했다. `OrderDetails.tsx`의 참조와 `npm run screen-files` 재실행 결과를 확인했으며 화면 URL과 라우트 동작에는 영향이 없다.
 
-홈 `/`의 PC 섹션 순서는 Hero → Shop by category → Find my HOKA → Explore → Best sellers다. 모바일 순서는 Hero → Shop by category → Best sellers → Explore → Find my HOKA다. `HomeContent.tsx`가 플랫폼과 순서를 결정하며, 동일한 키로 각 섹션의 상태를 보존한다. [메인 시안과 검증](home-product-design.md#메인-섹션-실측-2026-11-27).
+홈 `/`의 PC 섹션 순서는 Hero → Shop by category → Find my HOKA → Explore → Best sellers다. [Find my HOKA 제목](home-product-design.md#find-my-hoka-제목-2026-12-01)은 PC 44px의 공통 영문 Heading을 사용한다. 모바일 순서는 Hero → Shop by category → Best sellers → Explore → Find my HOKA다. `HomeContent.tsx`가 플랫폼과 순서를 결정하며, 동일한 키로 각 섹션의 상태를 보존한다. [메인 시안과 검증](home-product-design.md#메인-섹션-실측-2026-11-27).
 
 홈 전용 Panda 스타일과 반응형 변수의 소유자는 `src/app/_components/home.recipe.tsx`다.
 

@@ -7,6 +7,7 @@ import { Box, Grid, HStack, Stack } from 'styled-system/jsx';
 import { Icon } from '@/components/common/atoms/Icon';
 import { Typography } from '@/components/common/atoms/Typography';
 
+import { CautionSection } from '@/components/common/molecules/CautionSection';
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
 
 import { ContentSection } from '@/components/common/layouts/ContentSection';
@@ -61,7 +62,8 @@ function RewardBenefits({
   display: MembershipBenefitsDisplay;
   account: boolean;
 }) {
-  const { tiers, commonBenefits } = display;
+  const { tiers, memberPerks, commonBenefits, notices } = display;
+  const hasAccountPerks = account && Boolean(memberPerks?.length);
   const accountMobile = usePlatform() === 'mobile' && account;
   return (
     <Stack gap="48px" _mobile={{ gap: account ? '60px' : '16px' }}>
@@ -173,8 +175,8 @@ function RewardBenefits({
       <ContentSection
         as="section"
         gap="0"
-        _mobile={{ gap: account ? '24px' : '16px' }}
-        title="HOKA 회원 공통 혜택"
+        _mobile={{ gap: account ? (hasAccountPerks ? '0' : '24px') : '16px' }}
+        title="HOKA KOREA 회원 공통 혜택"
         headerProps={{
           titleAs: 'h2',
           titleProps: {
@@ -184,8 +186,47 @@ function RewardBenefits({
           },
         }}
       >
+        {memberPerks?.length ? (
+          <Grid
+            as="ul"
+            columns={account ? 2 : 1}
+            columnGap={account ? '40px' : '0'}
+            rowGap={account ? '0' : '8px'}
+            listStyleType="none"
+            className={account ? styles.accountPerks : undefined}
+            data-has-coupons={commonBenefits.length ? '' : undefined}
+            _web={account ? undefined : { pt: '16px' }}
+            _mobile={{ gridTemplateColumns: '1fr' }}
+          >
+            {memberPerks.map((perk) => {
+              const title = typeof perk === 'string' ? perk : perk.title;
+              return (
+                <HStack
+                  as="li"
+                  key={title}
+                  gap="12px"
+                  minW="0"
+                  className={account ? styles.accountPerk : undefined}
+                  _mobile={{ gap: '8px' }}
+                >
+                  {account && typeof perk !== 'string' ? (
+                    <Icon name={perk.icon} size={20} color="blue.100" />
+                  ) : null}
+                  <Typography
+                    web="b2M"
+                    mo={account ? 'b2B' : 'b4B'}
+                    className={account ? styles.accountBenefitTitle : undefined}
+                  >
+                    {title}
+                  </Typography>
+                </HStack>
+              );
+            })}
+          </Grid>
+        ) : null}
         <Grid
           as="ul"
+          data-follows-member-perks={hasAccountPerks ? '' : undefined}
           columns={2}
           rowGap="0"
           columnGap={account ? '40px' : '0'}
@@ -218,7 +259,7 @@ function RewardBenefits({
                   <Typography
                     web="b2M"
                     mo={account ? 'b2B' : 'b4B'}
-                    className={account ? styles.accountCouponTitle : undefined}
+                    className={account ? styles.accountBenefitTitle : undefined}
                   >
                     {mobile?.titleLines?.join('\n') ?? benefit.title}
                   </Typography>
@@ -247,6 +288,7 @@ function RewardBenefits({
           })}
         </Grid>
       </ContentSection>
+      {notices?.length ? <CautionSection title="안내사항" items={notices} /> : null}
     </Stack>
   );
 }
@@ -448,7 +490,7 @@ type MembershipRewardsProps = {
   layout?: 'standard' | 'account';
 };
 
-/** [ 개발팀 바인딩 ] 두 경로가 같은 개인 요약·등급·혜택 본문을 공유합니다. summary/benefits는 현재 props를 읽고 생략 시 고정 예시를 사용합니다. 공통 혜택의 accountMobile은 마이페이지 모바일에 준비된 줄 구성을 선택하며 생략하면 title/description을 그대로 표시합니다. 고객센터 소유자가 셸의 로그인 표시 상태를 showSummary로 전달합니다. 인증·정책 조회·쿠폰 지급은 없으며 운영 조회·갱신·실패 처리는 각 통합 소유자가 연결해야 합니다. */
+/** [ 개발팀 바인딩 ] 두 경로가 같은 개인 요약·등급·혜택 본문을 공유합니다. summary/benefits는 현재 props를 읽고 생략 시 고정 예시를 사용합니다. benefits를 전달하는 통합 소유자는 등급·쿠폰과 함께 일반 혜택(memberPerks) 및 하단 정책 문구(notices)를 표시 순서대로 전달합니다. 일반 혜택은 문구 또는 마이페이지에서 사용할 장식 아이콘이 지정된 문구를 받습니다. 선택 목록을 생략하거나 비우면 해당 영역을 표시하지 않습니다. 공통 혜택의 accountMobile은 마이페이지 모바일에 준비된 줄 구성을 선택하며 생략하면 title/description을 그대로 표시합니다. 고객센터 소유자가 셸의 로그인 표시 상태를 showSummary로 전달합니다. 인증·정책 조회·쿠폰 지급은 없으며 운영 조회·갱신·실패 처리는 각 통합 소유자가 연결해야 합니다. */
 /** 개인 회원등급 요약과 공통 혜택 본문을 표시합니다. (Displays the shared personal membership summary and tier benefits.) */
 export function MembershipRewards({
   summary = rewardPreview,
@@ -551,7 +593,7 @@ export function MembershipRewards({
               </Typography>
             ) : (
               <Typography as="p" web="b6" mo="b7" tone="tertiary">
-                * 매월 1일, 전월 말일자부터 최근 1년 내 구매 금액으로 산정
+                * 매월 3일, 전월 말일을 기준으로 최근 1년간의 구매 금액으로 산정
               </Typography>
             )}
           </Stack>

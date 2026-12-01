@@ -7,6 +7,7 @@ import {
   getProductListingIaKey,
   getProductListingRoute,
 } from '@/app/screen-index/productListingIaRoute';
+import { getScreenPreviewCaseGroup } from '@/app/screen-index/screenPreviewCaseGroups';
 import { inquiryFormPreviews, inquiryListPreviews } from '@/app/support/inquiries/inquiryPreviews';
 import type { ScreenDefinition } from '@/data/screenRegistry';
 
@@ -102,22 +103,6 @@ const connections: Record<number, ScreenConnection> = {
     sourceFiles: [
       'src/app/mypage/addresses/preview-new/page.tsx',
       'src/app/mypage/addresses/preview-error/page.tsx',
-    ],
-  },
-  '193': {
-    route: '/mypage/reviews/preview-edit',
-    previewRoutes: [{ label: '입력 오류', href: '/mypage/reviews/preview-error' }],
-    sourceFiles: [
-      'src/app/mypage/reviews/preview-edit/page.tsx',
-      'src/app/mypage/reviews/preview-error/page.tsx',
-    ],
-  },
-  '192': {
-    route: '/mypage/reviews/preview-new',
-    previewRoutes: [{ label: '입력 오류', href: '/mypage/reviews/preview-error' }],
-    sourceFiles: [
-      'src/app/mypage/reviews/preview-new/page.tsx',
-      'src/app/mypage/reviews/preview-error/page.tsx',
     ],
   },
   '181': {
@@ -325,9 +310,6 @@ const connections: Record<number, ScreenConnection> = {
       { label: '작성 가능한 리뷰 목록 없음', href: '/mypage/reviews/preview-empty' },
       { label: '내가 작성한 리뷰', href: '/mypage/reviews/preview-written' },
       { label: '내가 작성한 리뷰 목록 없음', href: '/mypage/reviews/preview-written-empty' },
-      { label: '작성', href: '/mypage/reviews/preview-new' },
-      { label: '수정', href: '/mypage/reviews/preview-edit' },
-      { label: '입력 오류', href: '/mypage/reviews/preview-error' },
     ],
     sourceFiles: [
       'src/app/mypage/reviews/page.tsx',
@@ -335,16 +317,13 @@ const connections: Record<number, ScreenConnection> = {
       'src/app/mypage/reviews/preview-written/page.tsx',
       'src/app/mypage/reviews/preview-empty/page.tsx',
       'src/app/mypage/reviews/preview-written-empty/page.tsx',
-      'src/app/mypage/reviews/preview-new/page.tsx',
-      'src/app/mypage/reviews/preview-edit/page.tsx',
-      'src/app/mypage/reviews/preview-error/page.tsx',
     ],
   },
   '195': {
     previewRoutes: rewardsPreviews.map(({ label, state }) => ({
       label,
       href: `/mypage/rewards/preview/${state}`,
-      group: '회원등급 산정 케이스',
+      group: '회원등급 산정',
     })),
     route: '/mypage/rewards',
     sourceFiles: [
@@ -732,7 +711,7 @@ const connections: Record<number, ScreenConnection> = {
 };
 const productConnections: Record<'listing' | 'detail', ScreenConnection> = {
   listing: {
-    defaultStateLabel: '조건 결과 있음',
+    defaultStateLabel: '일반 상품 목록',
     previewRoutes: [
       { label: '조건 결과 없음', href: '/products/preview-no-results' },
       { label: '품절 표시 예시', href: '/products/preview-sold-out' },
@@ -817,11 +796,18 @@ function getRegisteredConnection(screen: ScreenDefinition): ScreenConnection {
           ],
     };
   }
-  if (screen.screenCode === 'eland_hca_01')
-    return {
-      ...productConnections.listing,
-      route: getProductListingRoute(getProductListingIaKey(screen.iaNumber)),
-    };
+  if (screen.screenCode === 'eland_hca_01') {
+    const route = getProductListingRoute(getProductListingIaKey(screen.iaNumber));
+    if (route?.startsWith('/products/featured/')) {
+      const [gender, , listing] = screen.depths;
+      return {
+        route,
+        defaultStateLabel: `${gender} · ${listing.toLowerCase() === 'best' ? 'Best' : 'New'}`,
+        sourceFiles: ['src/app/products/featured/[gender]/[listing]/page.tsx'],
+      };
+    }
+    return { ...productConnections.listing, route };
+  }
   if (screen.screenCode === 'eland_hca_02') {
     if (screen.iaNumber === 43 || screen.iaNumber === 100) {
       return {
@@ -927,11 +913,15 @@ export function getScreenConnection(screen: ScreenDefinition): ScreenConnection 
 
 export function getScreenStatePreviews(
   connection: ScreenConnection | undefined,
+  defaultLabel = '기본',
 ): NonNullable<ScreenConnection['previewRoutes']> {
-  const previews = connection?.previewRoutes ?? [];
+  const previews = (connection?.previewRoutes ?? []).map((preview) => {
+    const group = preview.group ?? getScreenPreviewCaseGroup(preview.href);
+    return group ? { ...preview, group } : preview;
+  });
   return connection?.route
     ? [
-        { label: '기본', href: connection.route },
+        { label: defaultLabel, href: connection.route },
         ...previews.filter(({ href }) => href !== connection.route),
       ]
     : previews;
@@ -962,7 +952,7 @@ const stateModalVariants: Readonly<Record<string, readonly ModalDialogVariant[]>
   '/checkout/preview-address-change': ['form'],
   '/checkout/preview-address-edit': ['form'],
   '/checkout/preview-address-new': ['form'],
-  // MyPageContent, OrdersPage, ReviewsContent and their dialog owners.
+  // MyPageContent, OrdersPage and their dialog owners.
   '/mypage/preview-logout': ['confirm'],
   '/mypage/orders/preview-cancel-request': ['productSelection'],
   '/mypage/orders/preview-return-request': ['productSelection'],
@@ -972,9 +962,6 @@ const stateModalVariants: Readonly<Record<string, readonly ModalDialogVariant[]>
   '/mypage/orders/preview-delete-blocked': ['alert'],
   '/mypage/orders/preview-cart-sold-out': ['alert'],
   '/mypage/orders/preview-cart-added': ['alert'],
-  '/mypage/reviews/preview-new': ['form'],
-  '/mypage/reviews/preview-edit': ['form'],
-  '/mypage/reviews/preview-error': ['form'],
   '/mypage/coupons/preview-detail': ['detail'],
   '/mypage/coupons/preview-complete': ['alert'],
   '/mypage/event-entries/preview-cancel': ['confirm'],

@@ -4,12 +4,13 @@ title: '프로젝트 개요'
 description: '서비스 목적, 기술 버전과 구현 범위를 설명한다.'
 tags: [hoka, frontend, overview]
 status: draft
-updated: '2026-11-27T06:49:57Z'
+updated: '2026-12-01T01:28:28Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
 source_revision: c9e8b1a75bdd4a2d52308410b8ce77773464a9e6
 working_tree_sources:
+  - src/app/products/featured/[gender]/[listing]/featuredProductFixture.ts
   - src/app/cart/cart-preview.ts
   - src/app/checkout/checkout-summary.ts
   - src/components/orders/orders.data.ts
@@ -100,6 +101,14 @@ sources:
     resource: https://github.com/nalpari/hoka-fo-pub/blob/b3f7243062b500eb4909961667ad142cc368ff91/src/data/screenRegistry.ts
     title: 'src/data/screenRegistry.ts'
 ---
+
+## 상품리뷰 팝업 범위 변경 (2026-12-01)
+
+사용자 요청에 따라 현재 IA에서 상품리뷰 등록·수정 행을 제외했다. 상품리뷰 목록은 퍼블리싱 표시 데이터로 제공하며 실제 작성·수정 연동은 리뷰 통합 소유자가 맡는다. FO 원본에는 기존 행의 출처를 보존한다.
+
+## Featured Best·New 퍼블리싱 데이터 (2026-12-01)
+
+MEN 예시는 남성·공용, WOMEN 예시는 여성의 기존 상품에서 색상 썸네일이 준비된 항목을 사용한다. 추가 표시를 검수할 수 있도록 색상별 예시 카드를 포함하며 모두 대응하는 기존 상품 상세로 연결한다. New 목록의 New 뱃지는 고정 확인용이며 운영 Best 선정, 승인 후 14일 판정, 뱃지와 관심상품 저장은 향후 통합 소유자가 관리한다. 공통 GNB 데이터는 네 전용 목록 주소를 사용한다. 출처는 `featuredProductFixture.ts`와 `megaMenu.ts`의 작업 트리다.
 
 ## 기획전 목록 fixture와 IA 원복 (2026-11-16)
 

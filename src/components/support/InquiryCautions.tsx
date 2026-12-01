@@ -1,10 +1,12 @@
 'use client';
 
 import { css } from 'styled-system/css';
-import { Box, HStack, Stack } from 'styled-system/jsx';
+import { Box } from 'styled-system/jsx';
 
 import { Accordion } from '@/components/common/atoms/Accordion';
 import { Typography } from '@/components/common/atoms/Typography';
+
+import { CautionList, CautionSection } from '@/components/common/molecules/CautionSection';
 
 const cautions = [
   '특정 상품에 대한 문의는 상품 정보 상세 페이지를 이용해 주시기 바랍니다.',
@@ -29,47 +31,8 @@ const panel = css({ pt: '3' });
 
 /** 문의 유형에 맞는 유의사항을 표시합니다. (Displays cautions for the current inquiry type.) */
 export function InquiryCautions({ productInquiry = false }: { productInquiry?: boolean }) {
-  const items = productInquiry ? productCautions : cautions;
-  const content = (
-    <Stack as="ul" gap="0" listStyleType="none">
-      {items.map((item) => (
-        <HStack as="li" key={item} alignItems="flex-start" gap="1">
-          <Typography
-            as="span"
-            variant={productInquiry ? 'b8' : 'b6'}
-            mo={productInquiry ? undefined : 'b7'}
-            tone="tertiary"
-            aria-hidden="true"
-          >
-            -
-          </Typography>
-          <Typography
-            variant={productInquiry ? 'b8' : 'b6'}
-            mo={productInquiry ? undefined : 'b7'}
-            tone="tertiary"
-          >
-            {item}
-          </Typography>
-        </HStack>
-      ))}
-    </Stack>
-  );
-
   if (!productInquiry) {
-    return (
-      <Stack
-        as="section"
-        aria-label="유의사항"
-        borderTop="1px solid token(colors.black.20)"
-        pt="5"
-        gap="4"
-      >
-        <Typography as="h2" variant="b6B" tone="tertiary">
-          유의사항
-        </Typography>
-        {content}
-      </Stack>
-    );
+    return <CautionSection title="유의사항" items={cautions} />;
   }
 
   return (
@@ -88,7 +51,7 @@ export function InquiryCautions({ productInquiry = false }: { productInquiry?: b
                 유의사항
               </Typography>
             ),
-            content,
+            content: <CautionList items={productCautions} compact />,
           },
         ]}
       />

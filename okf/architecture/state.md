@@ -4,7 +4,7 @@ title: '공통 상태와 데모 데이터'
 description: '로그인, 장바구니와 목 데이터의 수명 및 제약을 설명한다.'
 tags: [react, state, mock-data]
 status: draft
-updated: '2026-11-27T10:57:43+09:00'
+updated: '2026-12-01T01:41:38Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -248,6 +248,10 @@ sources:
     resource: https://github.com/nalpari/hoka-fo-pub/blob/b3f7243062b500eb4909961667ad142cc368ff91/src/app/cart/page.tsx
     title: 'src/app/cart/page.tsx'
 ---
+
+## Featured 목록의 GNB 활성 표시 (2026-12-01)
+
+PC 헤더는 현재 경로가 GNB에 등록된 MEN·WOMEN Featured Best·New 주소와 일치할 때 해당 메뉴를 현재 위치로 표시한다. 열린 메가메뉴가 있으면 그 메뉴의 밑줄을 표시하고 닫으면 현재 경로의 밑줄이 돌아온다. `aria-current`는 현재 경로를, `aria-expanded`는 메뉴 패널의 열림을 표시한다. 출처는 `ShopShell.tsx` 작업 트리다.
 
 ## 공통 Back to Top의 표시 상태 (2026-11-16)
 

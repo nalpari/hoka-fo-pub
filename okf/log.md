@@ -11,6 +11,41 @@
 - 이어서 구매내역은 주문/배송조회, 상품내역은 관심상품으로 연결했다. 각 그룹의 하위 화면에서 같은 링크를 사용한다.
 - 첨부 경로 표에 따라 마이페이지 메뉴 그룹과 SUPPORT 경로를 반영하고 FAQ·1:1문의의 진입 경로를 구분했다. [화면별 경로와 PC·모바일 확인](architecture/routing.md#마이페이지와-support-브레드크럼-계층-2026-12-01).
 
+## 2026-12-01 회원등급 혜택 문구와 공통 안내사항
+
+- 회원등급 두 경로의 등급·쿠폰 문구를 갱신하고 일반 혜택 두 항목과 하단 안내사항 다섯 항목을 추가했다. 1:1 문의와 정적 안내 섹션을 공유한다. [표시 계약과 스타일](architecture/ui.md#회원등급-혜택-문구와-공통-안내사항-2026-12-01) · [실행 검증](development/verification.md#회원등급-혜택과-공통-안내사항-검증-2026-12-01).
+- 마이페이지 일반 혜택에 회원·배송 아이콘과 PC 2열·모바일 구분선 디자인을 적용했다. [디자인과 표시 계약](architecture/ui.md#마이페이지-일반-혜택-디자인) · [실행 검증](development/verification.md#마이페이지-일반-혜택-디자인-검증-2026-12-01).
+
+## 2026-12-01 상품리뷰 팝업과 IA 연결 제거
+
+- 작성·수정·입력 오류 팝업과 IA 연결을 제거했다. 기존 작성 가능·작성한 리뷰와 빈 목록 경로를 유지한다. [화면과 IA](architecture/routing.md#상품리뷰-팝업과-ia-연결-제거-2026-12-01).
+
+## 2026-12-01 Featured Breadcrumb과 Heading 시안 적용
+
+- Best·New 네 화면의 Breadcrumb과 플랫폼별 제목 스타일을 Best 시안에 맞췄다. [시안 수치와 적용 소유자](architecture/ui.md#collection과-featured-페이지-제목-2026-12-01) · [브라우저 검증](development/verification.md#featured-bestnew-상단-시안-검증-2026-12-01).
+
+## 2026-12-01 상품 목록 홍보 카드 미노출
+
+- 상품 목록과 검색 결과의 데일리 러닝화 가이드 카드 삽입을 주석 처리했다. [적용 범위](architecture/ui.md#상품-목록-홍보-카드-미노출-2026-12-01).
+
+## 2026-12-01 주문서 원가·동의 오류와 상품 옵션
+
+- PC·모바일 원가와 필수 동의 오류 색상을 맞추고 상품 옵션에 Regular를 적용했다. [표시 규격과 검증](architecture/ui.md#주문서-원가동의-오류와-상품-옵션-2026-12-01).
+
+## 2026-12-01 IA Case 폴더와 Featured 화면 보정
+
+- 상품 목록 진입점에 식별 이름을 붙이고 기능별 상태를 Case 폴더로 묶었다. [IA 표시와 검색](architecture/routing.md#상품-ia-상태-이름과-case-폴더-2026-12-01).
+- Featured 전용 목록에 현재 성별 GNB 표시와 Best·New Breadcrumb·제목을 적용했다. 초기에는 Collection 제목 스타일을 적용했다. [GNB](architecture/state.md#featured-목록의-gnb-활성-표시-2026-12-01) · [페이지 제목](architecture/ui.md#collection과-featured-페이지-제목-2026-12-01).
+- 홈 Find my HOKA의 PC 제목을 44px로 조정했다. [홈 제목](architecture/home-product-design.md#find-my-hoka-제목-2026-12-01).
+
+## 2026-12-01 Featured Best·New 전용 목록
+
+- MEN·WOMEN Best·New 목록을 네 전용 경로에 연결했다. 기존 주소 리다이렉트, PC·모바일 상품 그리드와 컬러칩 동작을 반영했다. [라우팅](architecture/routing.md#featured-bestnew-전용-목록-2026-12-01) · [상품 카드](architecture/ui.md#featured-상품-카드-컬러칩-2026-12-01) · [검증](development/verification.md#featured-bestnew-진입점과-목록-검증-2026-12-01).
+
+## 2026-12-01 기획전 제목 스타일 분리
+
+- 기획전 제목 스타일을 카탈로그 레시피로 옮겼다. [기획전 제목](architecture/ui.md#collection과-featured-페이지-제목-2026-12-01).
+
 ## 2026-12-01 고객센터 답변 패널 배경 공통화
 
 - FAQ와 1:1 문의의 답변 배경을 Panda 의미 토큰에 연결했다. [공통 토큰](architecture/ui.md#고객센터-답변-패널-배경-공통화-2026-12-01) · [변경 전후 검증](architecture/routing.md#고객센터-답변-패널-배경-공통화-2026-12-01).

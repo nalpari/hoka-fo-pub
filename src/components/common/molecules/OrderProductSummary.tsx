@@ -12,7 +12,7 @@ import { token } from 'styled-system/tokens';
 
 import { Button } from '@/components/common/atoms/Button';
 import { RatingStars } from '@/components/common/atoms/RatingStars';
-import { Typography } from '@/components/common/atoms/Typography';
+import { Typography, type TypographyWeight } from '@/components/common/atoms/Typography';
 
 type SummaryVariant = 'cart' | 'checkout' | 'coupon' | 'history' | 'inquiry' | 'review';
 
@@ -57,6 +57,8 @@ type OrderProductSummaryContentProps = {
   children?: ReactNode;
   hideAmount?: boolean;
   optionTone?: 'primary' | 'subtle';
+  /** Defaults to Medium for history and the registered option style elsewhere. */
+  optionWeight?: TypographyWeight;
   rating?: number;
   review?: string;
 };
@@ -73,6 +75,7 @@ function OrderProductSummaryContent({
   children,
   hideAmount = false,
   optionTone,
+  optionWeight,
   orderDate,
   statusText,
   cartAction,
@@ -132,7 +135,7 @@ function OrderProductSummaryContent({
                 <Typography
                   web={isInquiry ? 'b8' : isHistory ? 'b4' : 'b6'}
                   mo={isInquiry ? 'b8' : 'b6'}
-                  weight={isHistory ? 'medium' : undefined}
+                  weight={optionWeight ?? (isHistory ? 'medium' : undefined)}
                   tone={optionTone ?? (variant === 'coupon' ? 'primary' : 'subtle')}
                 >
                   {optionText}
@@ -218,6 +221,7 @@ export type OrderProductSummaryProps = SummaryImageProps & {
         children?: never;
         hideAmount?: never;
         optionTone?: never;
+        optionWeight?: never;
         orderDate?: never;
         statusText?: never;
         cartAction?: never;
@@ -253,6 +257,7 @@ export function OrderProductSummary({
   children,
   hideAmount,
   optionTone,
+  optionWeight,
   orderDate,
   rating,
   review,
@@ -313,6 +318,7 @@ export function OrderProductSummary({
           variant={variant}
           hideAmount={hideAmount}
           optionTone={optionTone}
+          optionWeight={optionWeight}
           orderDate={orderDate}
           statusText={statusText}
           cartAction={cartAction}

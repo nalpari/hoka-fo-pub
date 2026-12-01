@@ -2,7 +2,7 @@
 /** [ 개발팀 바인딩 ] 현재는 준비된 표시 데이터와 고정 상태의 마크업입니다. 입력·선택·열람·열기/닫기만 로컬로 처리하며 인증·조회·저장·삭제·결제·완료 전환은 실행하지 않습니다. 실제 상품 연결 소유자가 표시 모델과 식별자·입력/선택 payload, 요청 중/실패/성공/재시도 및 응답 갱신을 별도로 구현해야 합니다. */
 import Link from 'next/link';
 
-import { useState } from 'react';
+import { type PointerEventHandler, useState } from 'react';
 import { type Platform, usePlatform } from '@/context/platform';
 
 import { css, cva } from 'styled-system/css';
@@ -469,9 +469,13 @@ function ProductVariantSummary({
     widths: `${widthCount} widths`,
     'colors-widths': `${colorCount} colors, ${widthCount} widths`,
   }[display];
-  if (display === 'colors' || (platform === 'web' && !history)) {
+  if ((display === 'colors' && !colorSelection) || (platform === 'web' && !history)) {
     return (
-      <Typography variant="b6" tone="subtle">
+      <Typography
+        variant="b6"
+        tone="subtle"
+        data-product-color-count={display === 'colors' || undefined}
+      >
         {summaryText}
       </Typography>
     );
@@ -508,26 +512,25 @@ function ProductDetailsOptions({
   colorPreview,
   variantSummaryDisplay,
 }: ProductDetailsOptionsProps) {
-  const summary = (
-    <>
-      {activities && activities.length > 0 && (
-        <ProductActivity activities={activities} variant={variant} />
-      )}
-      <ProductVariantSummary
-        colorCount={colorCount}
-        colorSelection={platform === 'mobile' ? colorPreview : undefined}
-        display={variantSummaryDisplay}
-        history={variant === 'history'}
-        options={optionThumbnails}
-        platform={platform}
-        widthCount={widthCount}
-      />
-    </>
+  const activity = activities?.length ? (
+    <ProductActivity activities={activities} variant={variant} />
+  ) : null;
+  const colorSummary = (
+    <ProductVariantSummary
+      colorCount={colorCount}
+      colorSelection={platform === 'mobile' ? colorPreview : undefined}
+      display={variantSummaryDisplay}
+      history={variant === 'history'}
+      options={optionThumbnails}
+      platform={platform}
+      widthCount={widthCount}
+    />
   );
 
   if (platform === 'web' && colorPreview) {
     // 숨긴 캐러셀도 높이 계산에 참여해 OS별 스크롤바 높이가 호버 레이아웃을 바꾸지 않게 합니다.
-    return (
+    const swapColorCountOnly = variantSummaryDisplay === 'colors';
+    const preview = (
       <Grid gap="0" gridTemplateColumns="minmax(0, 1fr)" alignItems="start" minW="0" w="full">
         <VStack
           gridArea="1 / 1"
@@ -536,7 +539,8 @@ function ProductDetailsOptions({
           visibility={colorPreview.open ? 'hidden' : 'visible'}
           aria-hidden={colorPreview.open}
         >
-          {summary}
+          {!swapColorCountOnly && activity}
+          {colorSummary}
         </VStack>
         <Box
           gridArea="1 / 1"
@@ -555,6 +559,14 @@ function ProductDetailsOptions({
         </Box>
       </Grid>
     );
+    return swapColorCountOnly && activity ? (
+      <VStack gap="3" alignItems="flex-start" minW="0" w="full">
+        {activity}
+        {preview}
+      </VStack>
+    ) : (
+      preview
+    );
   }
 
   return (
@@ -565,7 +577,8 @@ function ProductDetailsOptions({
       minW="0"
       w="full"
     >
-      {summary}
+      {activity}
+      {colorSummary}
     </VStack>
   );
 }
@@ -716,6 +729,9 @@ type ProductCardHeaderProps = {
   product: ProductCardProduct;
   href?: string;
   soldOut?: boolean;
+  hoverThumbnail: boolean;
+  thumbnailSizes?: string;
+  onThumbnailPointerEnter?: PointerEventHandler<HTMLDivElement>;
   variant: ProductThumbnailVariant;
 };
 
@@ -725,16 +741,24 @@ function ProductCardHeader({
   platform,
   selectedImage,
   soldOut = false,
+  hoverThumbnail,
+  thumbnailSizes,
+  onThumbnailPointerEnter,
   variant,
 }: ProductCardHeaderProps) {
   const thumbnail = (
     <>
       <ProductThumbnail
         alt={product.name}
-        hover
+        hover={hoverThumbnail}
         hoverImage={platform === 'web' ? (selectedImage ?? product.hoverImage) : product.hoverImage}
         lazy
-        src={platform === 'mobile' ? (selectedImage ?? product.primaryImage) : product.primaryImage}
+        sizes={thumbnailSizes}
+        src={
+          platform === 'mobile' || !hoverThumbnail
+            ? (selectedImage ?? product.primaryImage)
+            : product.primaryImage
+        }
         variant={variant}
       />
       {soldOut && (
@@ -754,7 +778,7 @@ function ProductCardHeader({
     </>
   );
   return (
-    <Card.Header className={ProductCardHeaderRoot}>
+    <Card.Header className={ProductCardHeaderRoot} onPointerEnter={onThumbnailPointerEnter}>
       {href ? (
         <Link href={href} className={css({ pos: 'relative' })}>
           {thumbnail}
@@ -883,6 +907,9 @@ export type ProductCardProps = {
   href?: string | null;
   variant?: ProductCardVariant;
   thumbnailVariant?: ProductThumbnailVariant;
+  /** 기본 hover-image는 기존 이미지·옵션 미리보기를 유지합니다. color-chips는 색상 개수만 칩으로 바꿉니다. */
+  thumbnailInteraction?: 'hover-image' | 'color-chips';
+  thumbnailSizes?: string;
 };
 
 /**
@@ -906,6 +933,8 @@ export function ProductCard({
   product,
   variant = 'listing',
   thumbnailVariant,
+  thumbnailInteraction = 'hover-image',
+  thumbnailSizes,
   bodyPresentation = 'default',
   textWeights = {},
 }: ProductCardProps) {
@@ -916,7 +945,10 @@ export function ProductCard({
   const isLiked = liked ?? internalLiked;
   const hasOption = (option: ProductCardOption) => options.includes(option);
   const showColorCount = hasOption('color-count');
-  const colorOptions = productOptionThumbnails(product);
+  const displayColorChips = thumbnailInteraction === 'color-chips';
+  const colorOptions = displayColorChips
+    ? (product.colorThumbnails ?? [])
+    : productOptionThumbnails(product);
   const selectedColor = colorOptions.find((option) => option.id === selectedColorId);
   const canSelectColor =
     variant === 'listing' &&
@@ -925,9 +957,15 @@ export function ProductCard({
     (platform === 'web' ? colorOptions.length > 0 : !!product.colorThumbnails?.length);
   const showColorPreview = platform === 'web' && canSelectColor && previewOpen;
   const previewColor =
-    canSelectColor && (platform === 'mobile' || showColorPreview) ? selectedColor : undefined;
+    canSelectColor && (platform === 'mobile' || showColorPreview || displayColorChips)
+      ? selectedColor
+      : undefined;
   const detailHref =
     href === null ? undefined : previewColor?.href || (href ?? `/products/${product.id}`);
+
+  const openColorPreview: PointerEventHandler<HTMLDivElement> = (event) => {
+    if (event.pointerType === 'mouse') setPreviewOpen(true);
+  };
 
   return (
     <Card
@@ -939,11 +977,12 @@ export function ProductCard({
         cartMedium: textWeights.cart === 'medium',
       })}
       data-color-preview-open={showColorPreview ? '' : undefined}
-      onPointerEnter={(event) => {
-        if (event.pointerType === 'mouse') setPreviewOpen(true);
-      }}
+      onPointerEnter={displayColorChips ? undefined : openColorPreview}
       onPointerLeave={(event) => {
-        if (!event.currentTarget.contains(document.activeElement)) setPreviewOpen(false);
+        const hasFocus = displayColorChips
+          ? event.currentTarget.querySelector(':focus-visible')
+          : event.currentTarget.contains(document.activeElement);
+        if (!hasFocus) setPreviewOpen(false);
       }}
       onFocusCapture={(event) => {
         if (event.target.matches(':focus-visible')) setPreviewOpen(true);
@@ -957,6 +996,8 @@ export function ProductCard({
       }}
       onKeyDown={(event) => {
         if (event.key === 'Escape') {
+          if (displayColorChips && showColorPreview)
+            event.currentTarget.querySelector<HTMLElement>('a[href]')?.focus();
           setPreviewOpen(false);
           event.stopPropagation();
         }
@@ -964,7 +1005,10 @@ export function ProductCard({
     >
       <ProductCardHeader
         href={detailHref}
+        hoverThumbnail={!displayColorChips}
+        onThumbnailPointerEnter={displayColorChips ? openColorPreview : undefined}
         platform={platform}
+        thumbnailSizes={thumbnailSizes}
         selectedImage={previewColor?.image}
         product={product}
         soldOut={soldOut}
@@ -1021,7 +1065,12 @@ export function ProductCard({
         }
         discountLabel={discountLabel ?? product.discountLabel}
         activities={activityLabels ?? (product.use ? [activityLabel(product.use)] : [])}
-        colorCount={colorCount ?? product.colors?.length ?? colorOptions.length}
+        colorCount={
+          colorCount ??
+          (displayColorChips && colorOptions.length
+            ? colorOptions.length
+            : (product.colors?.length ?? colorOptions.length))
+        }
         gender={product.gender}
         name={product.name}
         nameHref={variant === 'listing' ? detailHref : undefined}
@@ -1031,7 +1080,7 @@ export function ProductCard({
         originalPrice={product.originalPrice}
         promotion={hasOption('promotion') ? product.promotion : undefined}
         showVariantSummary={showColorCount || hasOption('colors')}
-        variantSummaryDisplay={showColorCount ? 'colors' : undefined}
+        variantSummaryDisplay={showColorCount || displayColorChips ? 'colors' : undefined}
         variant={bodyPresentation === 'plp' ? 'listing' : variant}
         widthCount={productWidthCount(product)}
       />

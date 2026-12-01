@@ -12,13 +12,12 @@ import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
   type ReactNode,
-  useEffect,
   useId,
   useMemo,
-  useRef,
   useState,
 } from 'react';
 import { type Platform, usePlatform } from '@/context/platform';
+import { useListingLoadMore } from '@/lib/useListingLoadMore';
 import { useScrollPin } from '@/lib/useScrollPin';
 
 import { Box, Circle, Flex, Grid, HStack, Stack, VStack } from 'styled-system/jsx';
@@ -35,7 +34,7 @@ import { Typography } from '@/components/common/atoms/Typography';
 
 import { type BreadcrumbItem } from '@/components/common/molecules/Breadcrumb';
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
-import { MainContentCard } from '@/components/common/molecules/MainContentCard';
+// import { MainContentCard } from '@/components/common/molecules/MainContentCard';
 import { ProductCard } from '@/components/common/molecules/ProductCard/ProductCard';
 import { SearchField } from '@/components/common/molecules/SearchField';
 import { SizeSelector } from '@/components/common/molecules/SizeSelector/SizeSelector';
@@ -71,7 +70,8 @@ import {
 import { type Product, products } from '@/mocks/products';
 import type { ProductCardOption } from '@/types/component-contracts/components-common-molecules-ProductCard-ProductCard';
 
-import { plpPromotionCardRecipe, plpStyles } from './plp.recipe';
+import { plpStyles } from './plp.recipe';
+// import { plpPromotionCardRecipe } from './plp.recipe';
 
 type FieldsetProps = Omit<ComponentPropsWithoutRef<'fieldset'>, 'children'> & {
   legend?: ReactNode;
@@ -720,6 +720,7 @@ function Collapsible({
   );
 }
 
+/* 1차 개발에서 상품 목록 홍보 카드 노출 제외.
 const promotion = {
   title: '데일리 러닝화 가이드',
   description: '목적에 맞는 호카 러닝화 기능을 비교해보세요.',
@@ -730,7 +731,6 @@ type PromotionCardVariant = 'inline' | 'fullWidth';
 type PromotionCardProps = {
   variant?: PromotionCardVariant;
 };
-/** 상품 목록의 프로모션 콘텐츠를 표시합니다 (Catalog promotion card with inline and full-width presentations). */
 function PromotionCard({ variant = 'inline' }: PromotionCardProps) {
   return (
     <MainContentCard
@@ -742,6 +742,8 @@ function PromotionCard({ variant = 'inline' }: PromotionCardProps) {
     />
   );
 }
+*/
+
 /** 상품 결과 목록과 빈 상태를 표시합니다 (Displays the catalog results composition). */
 function CatalogResults({ children }: { children: ReactNode }) {
   return (
@@ -772,19 +774,7 @@ function ProductListingResults({
   shown,
   onReset,
 }: ProductListingResultsProps) {
-  const loadMoreRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const target = loadMoreRef.current;
-    if (!target || !hasMore || pending || error) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) onLoadMore();
-      },
-      { rootMargin: '240px 0px' },
-    );
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [hasMore, onLoadMore, pending, error]);
+  const loadMoreRef = useListingLoadMore(hasMore && !pending && !error, onLoadMore);
   return (
     <CatalogResults>
       {shown.length ? (
@@ -796,22 +786,24 @@ function ProductListingResults({
             css={platform === 'web' ? plpStyles.results.wideColumns : undefined}
             _mobile={{ gridTemplateColumns: 'repeat(2, 1fr)', columnGap: '2', rowGap: '10' }}
           >
-            {shown.flatMap((product, index) => [
-              ...(index === 5 ? [<PromotionCard key="promotion" />] : []),
+            {/* 1차 개발에서 여섯 번째 상품 앞 홍보 카드 삽입 제외.
+                ...(index === 5 ? [<PromotionCard key="promotion" />] : []) */}
+            {shown.map((product) => (
               <ProductCard
                 key={product.id}
                 bodyPresentation={isSearchPage ? 'default' : 'plp'}
                 options={catalogProductCardOptions}
                 product={product}
                 soldOut={product.listingSoldOut}
-              />,
-            ])}
+              />
+            ))}
           </Grid>
+          {/* 1차 개발에서 모바일 목록 하단 홍보 카드 제외.
           {platform === 'mobile' && (
             <Box mt="10" w="100%">
               <PromotionCard variant="fullWidth" />
             </Box>
-          )}
+          )} */}
           {hasMore && <Box ref={loadMoreRef} aria-hidden="true" h="1px" />}
         </>
       ) : pending || error ? null : (
@@ -1550,6 +1542,5 @@ export {
   Tag,
   CatalogFilterPanel,
   Collapsible,
-  PromotionCard,
   CatalogResults,
 };
