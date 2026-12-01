@@ -42,19 +42,18 @@ import {
   CarouselPagination,
   CarouselViewport,
 } from '@/components/common/molecules/Carousel/Carousel';
-import { CarouselSection } from '@/components/common/molecules/CarouselSection';
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
 import { HelpTooltip } from '@/components/common/molecules/HelpTips';
-import {
-  ProductCard,
-  type ProductCardProduct,
-  ProductIdentity,
-} from '@/components/common/molecules/ProductCard/ProductCard';
+import { ProductIdentity } from '@/components/common/molecules/ProductCard/ProductCard';
 import { ProductDetailImage } from '@/components/common/molecules/ProductDetailImage';
 import { ProductColorSelector as ColorSelector } from '@/components/common/molecules/ProductOptionSelectors/ProductColorSelector';
 import { ProductSizeSelector as SizeSelector } from '@/components/common/molecules/ProductOptionSelectors/ProductSizeSelector';
 import { ProductWidthSelector } from '@/components/common/molecules/ProductOptionSelectors/ProductWidthSelector';
 
+import {
+  ProductRecommendations,
+  type RecommendedProduct,
+} from '@/components/common/organisms/ProductRecommendations';
 import { SystemStatusPage } from '@/components/common/organisms/SystemStatusPage';
 
 import { ContentLayout } from '@/components/common/layouts/ContentLayout';
@@ -2862,67 +2861,22 @@ function ProductDetailPanel({
     </Box>
   );
 }
-type ProductDetailRecommendationProduct = ProductCardProduct & { href?: string | null };
-
-type ProductDetailRecommendProps = {
-  products: readonly ProductDetailRecommendationProduct[];
-  title?: string;
-  compactCards?: boolean;
-};
-
-function ProductDetailRecommend({
-  products,
-  title = '추천 상품',
-  compactCards = false,
-}: ProductDetailRecommendProps) {
-  const platform = usePlatform();
-  const isWeb = platform === 'web';
-  return (
-    <CarouselSection
-      className={[
-        pdpStyles.recommendations.section,
-        compactCards && pdpStyles.recommendations.alsoViewed,
-      ]
-        .filter(Boolean)
-        .join(' ')}
-      desktopCenteredItemCount={5}
-      desktopItemGutter={8}
-      itemCount={products.length}
-      mobileItemGutter={5}
-      platform={platform}
-      mobileRail="bleed"
-      railClassName={compactCards ? pdpStyles.recommendations.alsoViewedRail : undefined}
-      slideClassName={isWeb ? undefined : pdpStyles.recommendations.mobileSlide}
-      spacing="compact"
-      title={title}
-      titleVariant="h4B"
-      mobileTitleVariant={compactCards ? 'h8B' : 'h8'}
-    >
-      {products.map((product) => (
-        <ProductCard
-          key={product.id}
-          href={product.href}
-          product={product}
-          variant={compactCards ? 'listing' : 'showcase'}
-        />
-      ))}
-    </CarouselSection>
-  );
-}
 /** Owns the recommendation regions' leading space, common interval, and platform visibility. */
 function ProductDetailRecommendations({
+  platform,
   products,
   alsoViewed,
 }: {
+  platform: Platform;
   products: Product[];
-  alsoViewed?: readonly ProductDetailRecommendationProduct[];
+  alsoViewed?: readonly RecommendedProduct[];
 }) {
   return (
     <Stack mt="24" gap="24" _mobile={{ mt: '10', gap: '10' }}>
-      <ProductDetailRecommend products={products} />
+      <ProductRecommendations platform={platform} products={products} title="추천 상품" />
       {alsoViewed?.length ? (
-        <ProductDetailRecommend
-          compactCards
+        <ProductRecommendations
+          platform={platform}
           products={alsoViewed}
           title="다른 고객이 함께 본 상품"
         />
@@ -2935,7 +2889,7 @@ type ProductDetailFooterProps = {
   onRequestRestock?: MouseEventHandler<HTMLButtonElement>;
   restock?: boolean;
   recommendations: Product[];
-  alsoViewed?: readonly ProductDetailRecommendationProduct[];
+  alsoViewed?: readonly RecommendedProduct[];
 };
 
 /** Composes recommendations and the mobile fixed purchase controls without extra DOM. */
@@ -2950,6 +2904,7 @@ function ProductDetailFooter({
   return (
     <>
       <ProductDetailRecommendations
+        platform={platform}
         products={recommendations}
         alsoViewed={platform === 'mobile' ? alsoViewed : undefined}
       />

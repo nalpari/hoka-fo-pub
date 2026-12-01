@@ -7,10 +7,10 @@ type OrderRecommendation = {
   imageSrc: string;
   href: string;
 };
-type OrderRecommendationLayout = 'compact' | 'portrait';
+type OrderRecommendationLayout = 'compact' | 'carousel';
 type Props = {
   item: OrderRecommendation;
-  layout?: OrderRecommendationLayout;
+  layout?: 'compact' | 'portrait';
 };
 /** 추천 상품의 이미지와 상품명·가격을 연결합니다. (Links an order recommendation with its image and price.) */
 declare function OrderRecommendationItem({ item, layout }: Props): import('react').JSX.Element;

@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { type CSSProperties, useRef, useState } from 'react';
 import { usePlatform } from '@/context/platform';
 
-import { css } from 'styled-system/css';
 import { Box, Grid, HStack, Stack } from 'styled-system/jsx';
 
 import { Button } from '@/components/common/atoms/Button';
@@ -27,6 +26,8 @@ import { ContentSection } from '@/components/common/layouts/ContentSection';
 import { ModalDialog } from '@/components/common/layouts/ModalDialog';
 
 import { launchDetail, launchNotificationPreview } from '@/app/launch-calendar/launchCalendar.data';
+
+import { launchCalendarDetailStyles } from './LaunchCalendar.recipe';
 
 // [ 개발팀 바인딩 ] product와 notificationStatus는 준비된 표시 데이터이며 실제 신청·인증·공유 요청을 실행하지 않습니다. 상품 통합 소유자가 상품/발매 ID, 알림 신청 payload와 pending/실패/재시도, 성공 후 상태 갱신을 연결합니다. campaignPlaceholder는 시안의 미제공 기획전 이미지 슬롯으로 실제 콘텐츠가 아닙니다.
 /** 발매 예정 상품과 발매 사양 및 플랫폼별 알림 CTA를 표시합니다. (Displays an upcoming product, release specifications, and platform-specific notification actions.) */
@@ -65,7 +66,7 @@ export function LaunchCalendarDetail({
               ? '100vw'
               : '(min-width: 1676px) 500px, (min-width: 1200px) calc((100vw - 176px) * 0.338667 - 8px), 339px'
           }
-          className={css({ objectFit: 'contain' })}
+          className={launchCalendarDetailStyles.galleryImage}
         />
       </Box>
     </Box>
@@ -89,11 +90,7 @@ export function LaunchCalendarDetail({
           '--button-disabled-color': 'var(--color-black-40)',
         } as CSSProperties
       }
-      className={css({
-        '--button-disabled-bg': 'var(--color-black-20)',
-        '--button-disabled-color': 'var(--color-black-40)',
-        '& > span > span': { flexDirection: 'row-reverse' },
-      })}
+      className={launchCalendarDetailStyles.notificationAction}
     >
       <Typography web="b4B" mo="b5B" language="ko">
         {notified ? '입고 알림 신청 완료' : '입고 알림 신청'}
@@ -145,7 +142,7 @@ export function LaunchCalendarDetail({
               name="launch-notification-timing"
               value={timing}
               onValueChange={setTiming}
-              className={css({ gap: '16px' })}
+              className={launchCalendarDetailStyles.notificationTiming}
               options={[
                 { value: 'release', label: '출시 정시' },
                 { value: '15-minutes', label: '출시 15분 전' },
@@ -184,11 +181,11 @@ export function LaunchCalendarDetail({
                   />
                 </FormField>
               ) : (
-                <Typography variant="b2" className={css({ fontFamily: 'en', fontSize: 'body.20' })}>
+                <Typography variant="b2" className={launchCalendarDetailStyles.maskedPhone}>
                   {launchNotificationPreview.maskedPhone}
                 </Typography>
               )}
-              <Typography as="p" variant="b6" className={css({ color: '#777777' })}>
+              <Typography as="p" variant="b6" className={launchCalendarDetailStyles.phoneHint}>
                 {editingPhone
                   ? '* 입력한 번호로 알림톡이 발송되며, 회원정보에 저장됩니다.'
                   : '* 회원정보에 등록된 휴대폰 번호로 알림톡이 발송됩니다.'}
@@ -197,28 +194,15 @@ export function LaunchCalendarDetail({
           </Stack>
         </Stack>
       </ModalDialog>
-      <Box
-        as="main"
-        pt="56px"
-        pb="96px"
-        className={css({
-          _mobile: {
-            '& ~ footer::after': {
-              content: '""',
-              display: 'block',
-              height: 'calc(92px + env(safe-area-inset-bottom))',
-            },
-          },
-        })}
-        _mobile={{ pt: 0, pb: '72px' }}
-      >
+      <Box as="main" pt="56px" _mobile={{ pt: 0 }}>
         <Grid
           w="min(calc(100% - 144px), 1532px)"
           mx="auto"
           gridTemplateColumns="minmax(0, 1016fr) minmax(340px, 484fr)"
           gap="32px"
           alignItems="start"
-          _mobile={{ w: '100%', display: 'flex', flexDirection: 'column', gap: '40px' }}
+          pb="96px"
+          _mobile={{ w: '100%', display: 'flex', flexDirection: 'column', gap: '40px', pb: '72px' }}
         >
           <Box
             pos="relative"
@@ -239,15 +223,7 @@ export function LaunchCalendarDetail({
                 </CarouselViewport>
                 <CarouselPagination
                   label="발매 예정 상품 이미지 선택"
-                  className={css({
-                    position: 'absolute',
-                    zIndex: 2,
-                    bottom: '16px',
-                    insetInline: 0,
-                    display: 'flex',
-                    justifyContent: 'center',
-                    gap: '4px',
-                  })}
+                  className={launchCalendarDetailStyles.galleryPagination}
                 />
               </Carousel>
             ) : (
@@ -261,7 +237,18 @@ export function LaunchCalendarDetail({
               title={product.name}
               titleAs="h1"
               titleProps={{ web: 'h6B', mo: 'h5B', language: 'en' }}
-              description={product.priceLabel}
+              description={
+                product.priceLabel.endsWith('원') ? (
+                  <>
+                    {product.priceLabel.slice(0, -1)}
+                    <Typography web="b3B" mo="b4B" language="ko">
+                      원
+                    </Typography>
+                  </>
+                ) : (
+                  product.priceLabel
+                )
+              }
               descriptionProps={{ web: 'b3M', mo: 'b4M', language: 'en' }}
               gap="20px"
               _mobile={{ px: '16px', w: '100%', gap: '16px' }}
@@ -277,13 +264,7 @@ export function LaunchCalendarDetail({
               }}
             >
               <Icon name="clock-ten" size={mobile ? '16px' : '18px'} color="red.80" />
-              <Typography
-                as="p"
-                variant="b3M"
-                language="ko"
-                tone="accent"
-                className={css({ _mobile: { fontSize: 'body.16' } })}
-              >
+              <Typography as="p" web="b3M" mo="b4S" language="ko" tone="accent">
                 {product.releaseLabel}
               </Typography>
             </HStack>
@@ -296,7 +277,7 @@ export function LaunchCalendarDetail({
               pt="32px"
               pb="40px"
               bg="var(--color-black-10)"
-              headerProps={{ titleProps: { web: 'h10B', mo: 'h8' } }}
+              headerProps={{ titleProps: { web: 'h10B', mo: 'h8B' } }}
               _mobile={{ px: '16px', pb: '32px', w: '100%' }}
             >
               <Stack gap="40px">
@@ -304,62 +285,57 @@ export function LaunchCalendarDetail({
                   <ContentHeader
                     title={product.descriptionTitle}
                     titleAs="h3"
-                    titleProps={{ variant: 'b4B' }}
+                    titleProps={{ web: 'b4B', mo: 'b5B' }}
                   />
-                  <Typography as="p" variant="b4" language="ko">
+                  <Typography as="p" web="b4" mo="b5" language="ko">
                     {product.description}
                   </Typography>
                 </Stack>
                 <DescriptionList
                   items={product.releaseInformation}
                   labelWidth="72px"
-                  termProps={{ variant: 'b5S', language: 'ko' }}
-                  descriptionProps={{ variant: 'b5', language: 'ko' }}
+                  termProps={{ web: 'b5S', mo: 'b6S', language: 'ko' }}
+                  descriptionProps={{ web: 'b5', mo: 'b6', language: 'ko' }}
                   slotStyles={{
-                    root: css.raw({
-                      columnGap: '12px',
-                      rowGap: '30px',
-                      _mobile: { rowGap: '32px' },
-                    }),
+                    root: launchCalendarDetailStyles.releaseInformation,
                   }}
                 />
               </Stack>
             </ContentSection>
           </Stack>
         </Grid>
-      </Box>
-      <Box
-        aria-label="기획전 이미지 준비 영역"
-        display="grid"
-        placeItems="center"
-        aspectRatio="1920 / 980"
-        bg="var(--color-black-10)"
-        _mobile={{ aspectRatio: '1' }}
-      >
-        <Typography web="h8" mo="h7">
-          {product.campaignPlaceholder}
-        </Typography>
-      </Box>
-      {mobile && (
-        <HStack
-          aria-label="발매 알림 신청"
-          pos="fixed"
-          bottom="0"
-          insetInline="0"
-          zIndex="50"
-          gap="16px"
-          pt="16px"
-          px="16px"
-          pb="max(32px, env(safe-area-inset-bottom))"
-          bg="white"
-          borderTop="1px solid var(--color-black-20)"
+        <Box
+          aria-label="기획전 이미지 준비 영역"
+          display="grid"
+          placeItems="center"
+          aspectRatio="1920 / 980"
+          bg="var(--color-black-10)"
+          _mobile={{ aspectRatio: '1' }}
         >
-          <Button type="button" variant="icon" size="32px" aria-label="공유하기">
-            <Icon name="arrow-up-from-bracket-regular" size="22px" />
-          </Button>
-          {action}
-        </HStack>
-      )}
+          <Typography web="h8" mo="h7">
+            {product.campaignPlaceholder}
+          </Typography>
+        </Box>
+        {mobile && (
+          <HStack
+            aria-label="발매 알림 신청"
+            pos="sticky"
+            bottom="0"
+            zIndex="50"
+            gap="16px"
+            pt="16px"
+            px="16px"
+            pb="max(32px, env(safe-area-inset-bottom))"
+            bg="white"
+            borderTop="1px solid var(--color-black-20)"
+          >
+            <Button type="button" variant="icon" size="32px" aria-label="공유하기">
+              <Icon name="arrow-up-from-bracket-regular" size="22px" />
+            </Button>
+            {action}
+          </HStack>
+        )}
+      </Box>
     </>
   );
 }

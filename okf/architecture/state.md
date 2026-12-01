@@ -10,6 +10,7 @@ generated:
   at: '2026-11-02T09:59:35Z'
 source_revision: 84b1d96781349d795089b9e2f737aad11a02172d
 working_tree_sources:
+  - src/context/ShopShell.recipe.tsx
   - src/components/catalog/ProductListingPage.tsx
   - src/app/screen-index/screenProgress.ts
   - src/app/support/member-benefits/_components/MemberBenefitsContent.tsx
@@ -248,6 +249,12 @@ sources:
     resource: https://github.com/nalpari/hoka-fo-pub/blob/b3f7243062b500eb4909961667ad142cc368ff91/src/app/cart/page.tsx
     title: 'src/app/cart/page.tsx'
 ---
+
+## GNB 신발과 액티비티 활성 표시 (2026-12-01)
+
+PC 메가메뉴의 현재 링크는 경로와 정렬한 쿼리 키를 비교하며 `aria-current="page"`로 표시한다. 신발 활동 링크는 `menu=footwear`를 포함하고 액티비티 링크는 기존 주소를 쓴다. 활성 상태는 굵기 700만 적용해 기본 16px·24px 행간을 유지한다. Chromium PC 1440px에서 Women의 두 로드 러닝 링크를 왕복해 한 링크씩 활성화되는지, 상품 상세 링크 목록과 글자 크기·행간이 유지되는지 확인했다. 쿼리 순서를 바꾼 직접 진입도 확인했다.
+
+출처는 사용자 첨부 화면과 작업 트리의 `ShopShell.tsx`, `ShopShell.recipe.tsx`, `megaMenu.ts`다. 기록은 Codex, 2026-12-01T05:58:15+00:00.
 
 ## Featured 목록의 GNB 활성 표시 (2026-12-01)
 
@@ -915,3 +922,5 @@ PC와 모바일 검색 패널에서 최근 검색어를 한꺼번에 지우는 �
 ## IA 검수 목록의 공통 셸 2026-11-27
 
 ShopShell의 AppLayout은 /screen-index와 /screen-review에서 공통 쇼핑 헤더·푸터를 생략하고 독립 IA 목록을 표시한다. 두 경로 모두 기존 플랫폼 컨텍스트로 반응형 스타일을 적용한다. 출처는 src/context/ShopShell.tsx 작업 트리다.
+
+헤더 알림 개수 라벨은 ShopShell 레시피에서 body.10 크기와 줄높이 1을 적용한다.

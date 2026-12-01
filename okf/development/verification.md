@@ -4,12 +4,13 @@ title: '변경 검증'
 description: '변경 범위에 맞는 정적 검사, 빌드와 수동 검증을 안내한다.'
 tags: [verification, testing, build]
 status: draft
-updated: '2026-12-01T03:57:30Z'
+updated: '2026-12-01T06:32:55Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - tests/wh-file-summary.test.mjs
   - src/components/membership/MembershipRewards.recipe.tsx
   - src/components/membership/MembershipRewards.tsx
   - src/components/membership/rewards-data.ts
@@ -161,6 +162,12 @@ sources:
 ---
 
 # 변경 검증
+
+## 파일 요약 테스트의 Node API 참조 (2026-12-01)
+
+`tests/wh-file-summary.test.mjs`는 `URL`을 `node:url`에서 가져오고 `Request`와 `Response`를 Node의 `globalThis`에서 읽어 테스트용 VM에 전달한다. 이 참조를 명시해 ESLint의 `no-undef` 오류 8건을 해소했다.
+
+`node --test tests/wh-file-summary.test.mjs`의 3건과 전체 `npm run lint`가 통과했다. 출처는 해당 테스트의 작업 트리와 2026-12-01 실행 결과다.
 
 ## 상품리뷰 팝업 제거 검증 (2026-12-01)
 
@@ -929,3 +936,5 @@ Codex가 Chromium PC 1440px·모바일 390px에서 마이페이지 기본과 회
 ## 마이페이지 일반 혜택 디자인 검증 (2026-12-01)
 
 Chromium PC 1440px과 모바일 390px에서 마이페이지 회원등급 기본·유지 프리뷰와 고객센터 로그인 전 화면을 확인했다. 마이페이지에서 PC 내용 너비 844px, 2열 간격 40px, 1×60px 세로선, 모바일 내용 너비 343px, 행 여백 20px 및 1px 가로선을 측정했다. 회원·배송 아이콘은 양쪽에서 20×20px과 `#009DFF`이고, 실제 글리프는 PC Pretendard Medium 20px, 모바일 Pretendard Bold 20px로 렌더링됐다. 쿠폰 열 수와 고객센터 일반 혜택 배치도 확인했다. 변경 파일 ESLint·Prettier 및 TypeScript 검사를 통과했다.
+
+마이페이지와 고객센터의 문의 첨부파일 미리보기가 각각의 경로에서 같은 IA 그룹에 포함되는지 확인했다. 병합 상태에서 미리보기 경로 테스트 20개가 모두 통과했다.

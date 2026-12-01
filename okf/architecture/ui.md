@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-01T03:57:30Z'
+updated: '2026-12-01T16:25:54+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -16,6 +16,8 @@ working_tree_sources:
   - public/images/icon/user-hair-solid.svg
   - public/images/icon/truck-solid.svg
   - src/components/common/molecules/CautionSection.tsx
+  - src/components/common/molecules/ProductCard/ProductCard.recipe.tsx
+  - src/app/_components/home.recipe.tsx
   - src/app/checkout/_components/CheckoutAgreement.tsx
   - src/components/catalog/catalogHeading.recipe.tsx
   - src/lib/useListingLoadMore.ts
@@ -1056,7 +1058,7 @@ sources:
 
 ## 상품리뷰 목록의 작성·수정 버튼 (2026-12-01)
 
-상품리뷰 목록의 작성·수정 버튼은 기존 레이블, 공통 Button 외형과 행 배치를 사용한다. 팝업 열기와 입력 상태를 제거했으며 운영 버튼 연결 책임은 리뷰 통합 소유자에게 있다. 작성 가능·작성한 리뷰의 탭·정렬·건수·빈 상태·관심상품 표현을 유지한다. 출처는 `ReviewsContent.tsx`와 `reviewFixtures.ts` 작업 트리다.
+상품리뷰 목록의 작성·수정 버튼은 기존 레이블, 공통 Button 외형과 행 배치를 사용한다. 팝업 열기와 입력 상태를 제거했으며 운영 버튼 연결 책임은 리뷰 통합 소유자에게 있다. 작성 가능·작성한 리뷰의 탭·정렬·건수·빈 상태를 유지한다. 두 목록은 PC와 모바일에서 96px 상품 썸네일 위 관심상품 토글을 표시하지 않는다. 출처는 사용자 브라우저 코멘트와 `ReviewsContent.tsx`, `reviewFixtures.ts` 작업 트리다.
 
 ## 상품 목록 홍보 카드 미노출 (2026-12-01)
 
@@ -1076,7 +1078,13 @@ Collection은 `catalogHeading`의 The Future HOKA Black을 사용하며 PC 32px�
 
 Breadcrumb의 기본값은 `standard`다. Featured 네 화면에서 사용하는 `featured`는 PC·모바일 모두 The Future HOKA Medium 14px·500·21px을 적용한다. 항목 간격과 구분자 프레임에서 다음 라벨까지의 간격은 각각 4px이다. 출처는 `FeaturedProductResults.tsx`, `Breadcrumb.tsx`, `catalogHeading.recipe.tsx` 작업 트리다.
 
+`featured`의 중간 라벨은 링크가 없어도 PC·모바일에서 검정으로 표시한다. 현재 페이지 라벨은 tertiary 색상 `#777`을 사용한다. 출처는 사용자 브라우저 코멘트와 `Breadcrumb.tsx` 작업 트리다. PC 1440px·모바일 390px의 남성 Best와 여성 New에서 두 색상의 계산값을 확인했다.
+
 ## Featured 상품 카드 컬러칩 (2026-12-01)
+
+후속 Best·New 시안에 맞춰 모바일 상품 그리드의 좌우 여백을 0px로 조정했다. 카드의 `bodyPresentation="featured"`는 모바일에서 성별·상품명·배지 및 할인율·판매가 숫자에 13px Medium, 정상가에 13px Regular와 `#777`, 판매가의 원 단위에 13px Bold, 활동 라벨에 12px Regular를 적용한다. 카드 본문 좌우 10px을 사용하며 가격과 활동 라벨 위에 각각 2px을 둔다. 썸네일은 혼합 목록 이미지 비율 `371 / 464`를 사용한다. 출처는 [HOKA Design의 Best·New 수정 보드](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)와 `FeaturedProductResults.tsx`, `ProductCard.tsx`, `ProductCard.recipe.tsx` 작업 트리다.
+
+PC 1440px·모바일 375px 및 390px에서 남녀 Best·New 네 경로의 좌우 여백, Breadcrumb 색상, 카드 타이포그래피의 계산값과 수평 넘침 여부를 확인했다. 모바일 남성 Best에서는 이미지와 본문 10px 간격, 본문 좌우 10px, 성별과 상품명 사이 2px, 상품 정보와 가격 사이 4px을 확인했다.
 
 Best·New는 `ProductCard.thumbnailInteraction="color-chips"`와 `listing` 프레임을 사용한다. 대표 이미지 영역에 포인터가 들어오거나 키보드 포커스가 카드에 들어오면 PC의 `n Colors` 영역을 컬러칩으로 바꾼다. 활동명과 상품명·가격은 계속 표시한다. 모바일은 색상 썸네일이 제공되면 컬러칩을 처음부터 표시한다. 컬러칩을 선택하면 대표 이미지가 바뀌고 상세 주소는 제공된 색상 경로 또는 대표 상품 경로를 사용한다. `thumbnailInteraction` 생략·undefined 및 `hover-image`는 기존 호버 이미지와 옵션 요약 전환을 사용한다.
 
@@ -1111,6 +1119,12 @@ Chromium PC 1440px·모바일 390px에서 신청내역 기본 화면과 작성�
 ## SegmentedControl 단위 버튼 (2026-11-27)
 
 `SegmentedControl`의 `variant` 기본값은 `default`다. 고객센터와 상품 상세 사이즈 가이드는 짧은 단위 라벨을 위해 `compactPill`을 명시한다. 이 표현은 Base UI Toggle 버튼에서 12px/600 라벨을 가로·세로 중앙에 배치하고 선택 버튼을 흰색으로 표시한다. 값을 관리하는 곳은 각 화면이다. [사용처와 실측](size-guide.md#고객센터와-상품-상세-단위-버튼-통일-2026-11-27).
+
+## 공통 Alert 본문 크기 (2026-12-01)
+
+공통 `ModalDialog`의 `alert` 본문 `message`는 PC 20px·모바일 18px으로 표시한다. `variant` 생략과 명시적 `undefined`에도 동일한 값이 적용된다. `messageSize`는 `confirm` 본문 크기를 선택할 때 사용한다. 제목과 보조 설명은 각 슬롯의 기존 스타일을 사용한다.
+
+PC 2039px과 모바일 496px에서 러닝세션 결과 Alert 3종, 계정 잠금, 문의 주문번호 선택, 런칭 캘린더 휴대폰 번호 안내를 확인했다. 러닝세션 신청 확인의 `selection` 본문도 기존 16px으로 확인했다. 모달 타입 계약 테스트와 TypeScript가 통과했다. 출처는 사용자 브라우저 코멘트와 `ModalDialog.tsx` 및 각 사용처의 작업 트리다.
 
 ## 공통 모달 오버레이 (2026-11-27)
 
@@ -6031,15 +6045,15 @@ TypeScript 심볼 추적으로23개 호출을 확인했다(cell8/list5/root5/hea
 
 상단선은 분리된 mobileTop을 제거하고 `top` 하나로 PC·모바일 세트를 선택한다. 목록 기본값은 strong이며 boundary의 기본 unchanged는 선을 추가하지 않는다. 모든 옵션은 생략/명시적 undefined에서 각각의 기존 기본값을 보존한다.
 
-| top case | PC | 모바일 |
-| --- | --- | --- |
-| none | 선 없음 | 선 없음 |
-| strong | 2px #000000 | 2px #000000 |
-| emphasis | 2px border.strong(#111) | 2px border.strong(#111) |
-| thinStrong | 1px #000000 | 1px #000000 |
-| thinSubtle | 1px #E9EAEB | 1px #E9EAEB |
-| strongToThin | 2px #000000 | 1px #000000 |
-| desktopStrong | 2px #000000 | 선 없음 |
+| top case      | PC                      | 모바일                  |
+| ------------- | ----------------------- | ----------------------- |
+| none          | 선 없음                 | 선 없음                 |
+| strong        | 2px #000000             | 2px #000000             |
+| emphasis      | 2px border.strong(#111) | 2px border.strong(#111) |
+| thinStrong    | 1px #000000             | 1px #000000             |
+| thinSubtle    | 1px #E9EAEB             | 1px #E9EAEB             |
+| strongToThin  | 2px #000000             | 1px #000000             |
+| desktopStrong | 2px #000000             | 선 없음                 |
 
 실제 원래 조합에 따라 결제 상품·재입고 목록과 공지 상세는 strongToThin, 리뷰/공지 목록은 desktopStrong으로 호출부를 변경했다. emphasis를 예시만 보고 모바일1px 검정으로 바꾸지 않고 현재2px #111을 유지했다. initializer에서 topBorders 자체를 참조하지 않도록 공통 primitive를 먼저 선언한다.
 
@@ -6055,13 +6069,13 @@ TypeScript 심볼 추적으로23개 호출을 확인했다(cell8/list5/root5/hea
 
 root와 list를 같은 요소에 배열/join으로 적용하던 구조를 root 하나로 합쳤다. root가 top 시작선과 직접 자식 li/data-list-item의 columnGap·divider를 함께 소유한다. 별도 list 슬롯과 호출은 제거했다. header/cell과 공지 링크 박스용 linkedList는 다른 DOM 책임이어서 유지한다. 명시적 top unchanged는 시작선을 추가하거나 기존 선을 지우지 않는 옵션이며, 다른 부모가 상단선을 이미 소유하는 목록에 사용한다. 기본 strong과 생략/undefined 동작은 유지한다.
 
-| 부모 소유자 | 단일 root 옵션 | 보존 값 |
-| --- | --- | --- |
-| cart 상품ul | top thinSubtle, columnGap productControls | 상단1px #E9EAEB, PC16/MO8px, 항목회색선 |
-| 결제 상품 | top strongToThin | PC2px/MO1px 검정, 항목가로0·회색선 |
-| 재입고 | top strongToThin, columnGap metadataColumns | PC2px/MO1px 검정, 가로0/8px·회색선 |
+| 부모 소유자 | 단일 root 옵션                                                      | 보존 값                                                   |
+| ----------- | ------------------------------------------------------------------- | --------------------------------------------------------- |
+| cart 상품ul | top thinSubtle, columnGap productControls                           | 상단1px #E9EAEB, PC16/MO8px, 항목회색선                   |
+| 결제 상품   | top strongToThin                                                    | PC2px/MO1px 검정, 항목가로0·회색선                        |
+| 재입고      | top strongToThin, columnGap metadataColumns                         | PC2px/MO1px 검정, 가로0/8px·회색선                        |
 | 배송지 목록 | embedded이면 top strong, 아니면 unchanged; columnGap addressActions | 모달상단2px 검정/기존 일반목록 선 소유권, 가로24px·회색선 |
-| 리뷰 본문ul | top unchanged | 바깥 머리글의 상단선 유지, 본문가로0·회색선 |
+| 리뷰 본문ul | top unchanged                                                       | 바깥 머리글의 상단선 유지, 본문가로0·회색선               |
 
 검증: 변경 전 root와 list의 raw 스타일을 병합한 결과와 변경 후 root가8400개 기존 옵션 조합에서 동일했다. header/linkedList/cell도 모든 조합에서 동일했고 기존 list 전용 호출은 top unchanged에 대응함을 검사했다. defaults/undefined도 확인했다. PC1440/MO375 cart·결제·재입고·배송지 모달·리뷰의 상단선/하위가로간격/divider를 계산 스타일로 확인했다. 배송지PC는 modal 표시 완료를 기다려2px 검정·24px·회색1px을 별도 확인했다. 대상 lint/format·Panda·TypeScript·대상 diff 검사 통과. DOM·Typography·색상·간격·서비스 계약은 변경하지 않았다. 이번 등가 통합에서 전체 빌드는 반복하지 않았다.
 
@@ -6076,7 +6090,6 @@ TypeScript 심볼·alias·raw 접근을 다시 추적해 슬롯 호출20개(root
 
 실제 검증: cart·결제·재입고·작성리뷰·배송지 일반/모달·공지·배송조회8경로의 PC1440/MO375 총16개 자료를 수집했다. 버튼 전환 중의 색상 차이는 별도 확인했으며 전체16개 raw 자료가 완전히 동일하다고 주장하지 않는다. 최종 배송지 일반 부모gap0/모달gap24px·항목columnGap/rowGap24px·하단1px #E9EAEB를 양 플랫폼에서 확인했다. 배송조회 th 네 개의 하단1px #000000도 양 플랫폼에서 확인했다. 본문 Typography·열 구성·실제 디자인값·상태/서비스 계약은 유지한다. 대상 ESLint/Prettier·TypeScript·Panda·대상 diff 검사 통과. 변경은 중복/no-op 선언 제거라 전체 빌드는 반복하지 않았다.
 
-
 ## 배송지 여백·더보기400·주문 머리글H9 (2026-11-18)
 
 사용자의 최신 화면 피드백을 반영했다. 배송지 목록의 부모 pt24/gap24 대신 각 article에 py24를 적용한다. 내부 columnGap24/rowGap24와 항목의 1px #E9EAEB 구분선은 유지한다. 결제 목록 모달에서만 기존 contentClassName으로 빈 ::before를 숨기고 등록·수정 폼 구분 영역은 유지한다. 제목의 동일 조건 분기와 중복 모바일 border 선언을 제거했다. 제목 PC pb40/MO pb32 및 2px 검정선은 유지한다.
@@ -6089,13 +6102,11 @@ Button.loadMore 문구와 숫자는 PC·모바일 모든 appearance에서400으�
 
 최종 production build도 통과했으며 정적 페이지163개를 생성했다.
 
-
 ## 주문 취소·반품 상품 선택 목록 스타일 소유권 (2026-11-19)
 
 OrderClaimRequest의 상품 선택 목록은 DataList root가 소유한다. top thinStrong/columnGap unchanged/itemLayout productSelection을 기존 Stack css에 연결하고 직접 HStack에 data-list-item을 표시한다. 목록 gap0과 상·하단1px 검정선, 항목 gap16/py16/상단 정렬과 항목 사이1px #E9EAEB를 유지하며 마지막 항목의 중복선은0이다. itemLayout 기본 unchanged는 배치를 추가하지 않는다. ModalDialog recipe의 미사용 products 슬롯과 claim 상품 배치 선언은 제거했다. 쿠폰 전용 product 슬롯 및 본문 Typography·데이터·선택·수량 콜백은 유지한다.
 
 검증: 취소 신청과 반품 신청 고정 URL(/mypage/orders/preview-cancel-request, /mypage/orders/preview-return-request)에서 PC1225/MO375 목록선·gap·항목 padding·구분선·정렬의 계산값을 확인했다. DataList itemLayout 생략/undefined/unchanged의 기존 raw 기본 스타일과 쿠폰의 유지 슬롯 스타일은 전후 동일하다(Panda py/paddingBlock 동의어 정규화). 대상 ESLint/Prettier, TypeScript, Panda 생성 및 소스 그래프 재생성을 통과했다. 새 경로나 서비스 계약은 추가하지 않았다.
-
 
 ## 배송조회 상품추적 시안 반영 (2026-11-19)
 
@@ -6105,13 +6116,11 @@ DataList itemLayout trackingTable이 기존 table DOM의 시작선2px 검정·�
 
 검증: PC1920 및 MO375 브라우저 계산값에서 머리글 크기·굵기·여백·열너비·검정선, 본문 회색선과 날짜400을 확인했고 모바일 캡처를 확인했다. 대상 ESLint·Prettier·TypeScript·Panda 생성·소스그래프 재생성 통과. hoka-markup-handoff 기준으로 기존 table/caption/th scope 의미·상태 소유권·본문 데이터와 반응형 경계를 점검했다. 이번 변경 후 전체 production build는 실행하지 않았다. 디자인 출처: [HOKA 화면 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
 
-
 ## 취소·반품내역 DataList 재연결 (2026-11-19)
 
 ClaimHistoryList PC 부모 root가 상단2px 검정과 직접 data-list-item의 하단1px var(--color-border-subtle)을 소유한다. semanticSubtle case로 기존 토큰 참조를 보존한다. 머리글은 DataList header/cell headingBold/heading으로 연결하고 기존20px/700·py20·검정 하단1px 및 열너비를 유지한다. 모바일 ul root는 top none/rowBorder strong/columnGap unchanged로 항목 검정 하단1px을 소유한다. 항목의 중복 border와 로컬 머리글 스타일은 제거했다. 본문 Typography·PC pt32/pb32 및 모바일 목록gap24·상세 콜백은 유지한다.
 
 PC1440 일반 목록의 회색 항목선·머리글20px/700과 MO375 검정 항목선을 확인했다. /mypage/returns/preview-empty의 PC 머리글 py20·상단2px/하단1px 검정선 및 빈 상태 유지도 확인했다. TypeScript·대상 ESLint/Prettier·Panda·소스그래프 생성을 수행했다. 기존 EmptyState 높이·선 소유권과 주문 조회 화면 계약은 유지한다.
-
 
 ## 머리글 셀 스타일의 부모 소유권 (2026-11-19)
 
@@ -6123,20 +6132,17 @@ PC1440 일반 목록의 회색 항목선·머리글20px/700과 MO375 검정 항�
 
 최신 추가 확정: 리뷰 머리글 자체의 상단에는 DataListBoundary top strong을 기존 header raw 스타일과 합쳐2px 검정선을 적용한다. 정렬 영역/바깥 root의 상단선0은 유지한다. PC1253에서 머리글 상단2px·하단1px 검정과 바깥 root0px을 확인했다. 모바일 머리글 숨김은 유지한다.
 
-
 ## 상품 문의 목록 DataList 연결 (2026-11-19)
 
 ProductDetailContent의 InquiryBoard Accordion 부모 root에 itemLayout inquiryAccordion을 연결했다. 직접 항목 div의1px var(--color-border-default) 구분선과 표시한 data-list-columns의 PC columnGap0/MO12px을 관리한다. 기존 rowGap0/MO12px은 InquirySubject 소유자에서 유지한다. 헤더 하단1px 검정선은 DataListBoundary bottom strong으로 연결하고 중복 itemClassName은 제거했다. 본문 Typography·열너비·minHeight·패딩·공개/비공개·질의 펼침·더보기 계약은 변경하지 않는다. 신규 래퍼/route는 만들지 않았다.
 
 검증: PC1440에서 항목 구분선1px #D8D8D8 및 열간격0을 계산값으로 확인했다. 모바일12px은 원래 반응형 값을 그대로 이전했으며 이번 브라우저 조사에서는 보이는 모바일 문의 배치의 계산값 검증을 완료하지 못했다. TypeScript·대상 ESLint/Prettier·Panda·소스그래프 생성 통과. 전체 build는 이번 변경 후 실행하지 않았다.
 
-
 ## 商品 상세 모바일 제목·건수 확정값 (2026-11-19)
 
 사용자 지정으로 상품 상세 리뷰·상품문의 제목의 모바일 값을 Pretendard normal20px/900/120%/자간-0.02em/#000으로 맞췄다. 건수는 기존 The Future HOKA를 사용하며20px/500/120%/자간0px/#000이다. 같은 파일의 sectionHeadingStyles에서 공통 관리하고 기존 ContentHeader/ContentSection titleProps와 건수 Typography에 적용한다. 상품문의 default 게시판·PC 값·본문·상태 계약은 유지한다.
 
 MO571에서 리뷰/상품문의의 제목20px/900 및 건수20px/500을 확인했으며 최종 로딩 후 검정과24px 행간을 확인했다. 자간0은 Panda 숫자토큰 해석을 피하도록0px로 명시했다. 대상 ESLint/Prettier·TypeScript·Panda·소스그래프 생성 통과. 전체 build는 이번 변경 후 실행하지 않았다.
-
 
 ## ContentHeader 선택형 제목 보조 요소 (2026-11-19)
 
@@ -6149,7 +6155,6 @@ TypeScript와 대상 ESLint/Prettier·Panda·소스그래프 생성 통과. MO57
 다른 사용처 조사: ContentHeader/ContentSection의 제목 JSX를 소스 AST로 확인했다. 상품 상세 리뷰·문의는 전환했고, 같은 InquiryBoard의 default 제목 합성 분기는 현재 실제 호출이 product뿐이라 별도 사용 화면으로 세지 않는다. 검색 결과 제목은 숫자가 문장 중간에 있어 괄호 count로 바꾸면 문구가 달라진다. 쿠폰·마이페이지 리뷰·상품목록의 총건수는 별도 정렬/요약 영역이므로 제목 count로 임의 이동하지 않는다.
 
 ContentHeader 선택 props 변경 후 최종 production build가 통과했으며 정적 페이지163개를 생성했다.
-
 
 ## 선택 옵션 목록 DataList 소유권 (2026-11-19)
 
@@ -6168,7 +6173,6 @@ options-selected와 options-scroll 고정 경로에서 PC1440/MO571의 모든 �
 
 사용자가 기본 minus disabled를 trash disabled로 변경했다. 수량1의 버튼은 항상 공통 trash이고 trash 기본 false는 disabled, true는 활성(상위 fieldset disabled는 우선)이며 클릭은 활성일 때만 onTrash로 연결한다. PC18/MO16px 및 증감150% 마스크 고정 정책은 유지한다. PC1440/MO375 취소 신청의 수량1 trash :disabled와 장바구니 활성/품절 휴지통·수량2 minus를 확인했다. TypeScript·대상 ESLint/Prettier 통과. 과거 기본 minus 확인 기록은 당시 검사 이력이며 현 계약은 이 항목이 우선한다.
 
-
 ## 문의 빈 영역·사이즈 오류·FAQ 간격 반영 (2026-11-19)
 
 상품 상세 PC/MO 시안을 확인했다. productInquiry 빈 영역은 PC328px/MO150px 높이의 flex 중앙 정렬이며, 문의와 고시·배송·관리 안내를 기존 product-inquiries Stack에 묶어gap24px로 관리한다. 모바일 문의 제목·문의하기 아래16px 간격의 선과 필터 행 py16px을 적용했다. 제목/필터 체크박스는 하나의 트리를 유지하며 PC 배치를 보존한다. EmptyState의 다른 테이블/공지/heading 확정 규칙은 변경하지 않는다.
@@ -6181,7 +6185,6 @@ FAQ Accordion root가 DataList top strong과 faqAccordion 유형으로 기존 �
 
 최종 추가 확인: 모바일 사이즈 오류 문구13px/500/16.9px/#E10F00 계산값을 확인했다. 전체 production build는 정적 페이지163개 생성까지 통과했으며 이후 오류 문구의 Panda 조건 중첩 우선순위만 수정·재생성해 실행 확인했다.
 
-
 ## 공지 머리글 열 정렬 (2026-11-19)
 
 제공된 공지 목록 PC 시안의 제목 fill 열/등록일 hug 열 중앙 정렬을 DataList noticeColumns에 반영했다. 제목은flex1/minWidth0/중앙, 등록일은flexShrink0/중앙이며 기존 padding16/32px·글자16px/600·하단선·본문 정렬은 유지한다. 사용자 요청은 정렬 범위이므로 시안의 다른 타이포 차이를 일괄 반영하지 않았다. 모바일 머리글 숨김은 유지한다. PC1920 목록844px에서 제목열739.47px·날짜열104.53px과 두 셀 중앙 정렬을 계산값으로 확인했다. MO375의 기존 머리글 숨김도 확인했다. 타입·Panda·대상 lint/format·소스그래프를 수행했다. 출처: [공지 목록 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
@@ -6191,7 +6194,6 @@ FAQ Accordion root가 DataList top strong과 faqAccordion 유형으로 기존 �
 PC 헤더는 검색 → account 아이콘 및 상태별 텍스트 → 장바구니 순서다. account와 텍스트는 4px, 이 묶음과 장바구니는 PC16px 간격을 사용한다. 로그인 시 `마이페이지`, 비로그인 시 `로그인 | 회원가입`이며 기존 회원 이름 표시는 제거했다. 모바일의 account·장바구니 간격6px과 텍스트 미표시는 유지한다. PC1572px 스크린샷·좌표 및 MO390px DOM을 확인했고 대상 ESLint·전체 TypeScript 검사를 통과했다. 비로그인 화면의 브라우저 검증은 미실행이다.
 
 출처: `src/context/ShopShell.tsx` 작업 트리와 localhost 실행 화면; Codex 작성·검토, 2026-11-19.
-
 
 ## 고객센터 배송·관리 안내 갱신 (2026-11-19)
 
@@ -6205,7 +6207,6 @@ SupportTabs의 care/shipping-returns에만54/44px와 PC20/MO16px 탭 문구를 �
 
 검증(2026-11-19, Codex): 브라우저 PC에서 확인창 닫기 후 마이페이지 표시 유지, 확인 후 로그인·회원가입 링크(`/login`·`/signup`) 전환과 현재 경로 유지, 새로고침 후 초기 표시 복구를 확인했다. MO390px 확인 후 account 마이페이지 아이콘 제거도 확인했다. 대상 ESLint·Prettier 및 전체 TypeScript 검사 통과.
 
-
 ## 배송·반품 탭과 연락처 표시 보정 (2026-11-19)
 
 사용자 화면 코멘트를 우선해 shipping-returns의 선택 탭만700, 미선택400으로 표시한다. 지정 PC 탭의 구조화 데이터는 공통16px/400을 반환했으며 선택 굵기는 사용자 지정 보정값이다. STEP1~6 라벨·운영시간09:00~18:00·TEL.전화번호 전체는500이며 설명 본문400은 유지한다. 반품처 전화080-6666-7777는 usePlatform의 mobile일 때만 밑줄과tel:08066667777 링크를 제공하고 PC에서는 일반 텍스트로 표시한다. 데이터·쿼리·탭 상태 소유자는 유지한다.
@@ -6214,18 +6215,15 @@ PC1461/MO375에서 선택700·미선택400, 탭 전환 후 굵기 이동과 STEP
 
 추가 실행 확인: PC1297→MO375→PC1297 리사이즈에서 전화번호 표시 유지·모바일만 밑줄/tel 링크·PC 링크 제거와 운영시간500을 확인했다.
 
-
 ## 고객지원 공통 선택 탭·관리 소제목 굵기 (2026-11-19)
 
 사용자 공통 적용 요청에 따라 shipping-returns 한정 선택 굵기를 제거하고 SupportTabs 목록의 active 탭과 표시 span에700을 적용했다. care·shipping-returns·terms·guide·default·scrollable 모두 같은 선택 규칙을 사용한다. 미선택 굵기와 타이포·높이·밑줄·쿼리·키보드 계약은 유지한다. scrollable의 기존800은700으로 통일한다. 관리 안내 CareInstructions는 care 옵션의 번호 소제목만500으로 표시하며 신발10개·의류용품3개가 공유한다. 상품 상세가 사용하는 default 스타일은 유지한다. 출처: 사용자 화면 코멘트와 작업 트리 src/components/common/molecules/SupportTabs.tsx, src/components/care-guide/CareInstructions.tsx.
-
 
 ## 관리 목록의 CSS 가운데점 (2026-11-19)
 
 사용자 요청에 따라 CareContent 요약 li와 CareInstructions care 본문 li의 ::before가 가운데점(·)을 표시한다. 문자열 앞 하이픈·HTML 엔티티와 care 전용 별도 기호 span은 제거했다. 기존 Flex/Stack/HStack·ul/li 의미와 PC3열/MO세로·본문 들여쓰기는 유지하며 flex gap으로 줄바꿈의 시작선을 맞춘다. marker는 PC16/24px·MO14/21px, text-subtle색·flexShrink0이다. 번호 소제목500과 본문400은 유지하고 상품 상세 default의 기존 기호는 변경하지 않았다. 이전 엔티티 적용 기록보다 이 구현이 우선한다. 출처: 사용자 화면 코멘트 및 [관리 안내 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design), 작업 트리 CareContent.tsx·CareInstructions.tsx.
 
 검증: PC1398/MO375에서 care·shipping-returns·terms·guide의 선택700/미선택400과 care 탭 전환을 확인했다. 신발10개·의류용품3개 소제목500 및 요약/본문 ::before 가운데점·24/21px 행간·가로 넘침 없음을 확인했고 모바일 신발 스크린샷을 검토했다. 대상 ESLint/Prettier·TypeScript·Panda를 수행했다. default는 publishing-guide 사용처가 있으며 이번 실행 검증에는 포함하지 않았다. scrollable은 실제 라우트 소비자가 없어 코드 분기로 검토했다. hoka-markup-handoff 기준의 소유권·Panda primitive·목록 의미·기본 옵션과 상품 상세 계약 보존을 확인했다. 전체 build는 재실행하지 않았다.
-
 
 ## 관리 안내 앵커의 헤더 여백 (2026-11-19)
 
@@ -6245,7 +6243,6 @@ PC1461/MO375에서 선택700·미선택400, 탭 전환 후 굵기 이동과 STEP
 
 검증(2026-11-19, Codex): PC1920·MO375에서 두 로그인 경로의 공통 본문이 텍스트·크기·상대 위치·글자/행간/간격 계산값까지 동일함을 확인했다. 로그인 전후 query 4개 조합의 개인 요약 유무·RUNNER 확정 문구·가로 overflow 없음, IA213의 기본 및 로그인 전/후 링크를 확인했다. PC·MO에서 로컬 로그아웃 확인 후 클라이언트 탐색한 기본 고객센터의 개인 요약 숨김과 혜택 유지를 확인했다. 기존 마이페이지 로딩·오류 안내도 확인했다. Pretendard Black 실제 글리프 폰트를 확인했고 영문은 로드된 HOKA 자산을 사용한다(브라우저 내부 폰트명은 점으로 보고됨). 대상 ESLint·Prettier·전체 TypeScript·Panda·소스 그래프·프로덕션 빌드(164개 정적 페이지 생성)를 통과했다. 전체 lint는 실행하지 않았다. 실제 인증/등급 조회 API는 미연결이다.
 
-
 ## 재검수 차이 전체 보정과 고객센터 LNB 높이 통일 (2026-11-19)
 
 사용자 승인으로 바로 위 재대조의 미수정9개 항목을 수정했다. 이전 미수정 목록은 발견 당시 이력이며 현행 계약은 이 항목이 우선한다.
@@ -6260,7 +6257,6 @@ PC1461/MO375에서 선택700·미선택400, 탭 전환 후 굵기 이동과 STEP
 후속 사용자 코멘트의LNB 높이 차이는공통SideNavigation support옵션의본문행간상속(1.3/1.5)과선택border2px·Grid stretch가 원인이었다. support aside에서만행간변수를1.5로 고정하고alignSelf=start로자연높이를 유지한다. 선택선은inset shadow로표시하여행높이에 영향을주지 않는다. 다른 appearance와모바일숨김·활성링크·URL은 유지한다.
 
 출처: 사용자 재검수 수정 지시·LNB 화면 코멘트, [고객센터 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design), 작업 트리 AfterSalesContent.tsx·CareContent.tsx·SupportTabs.tsx·SidebarNavigationLayout.tsx. 서비스API·외부표시데이터계약은변경하지 않았다.
-
 
 최종 실행 검증: PC viewport1935/client1920과MO390/client375에서5개탭 총10개 상태를직접열어계산값과스크린샷을대조했다. 추가MO375/client360에서도전화링크·순서·카드간격·버튼400/18.2px·검정요약색과가로넘침없음을확인했다. LNB는PC1253px의/support·size-guide·after-sales·care·faq·notices·member-benefits7개경로에서각행46px·행간30px·nav676px·aside750px와동일y좌표를확인했다. MO631에서는support aside가display:none이고PC복귀시같은높이를유지한다. 실제LNB링크이동·관리탭방향키/Enter·앵커top68px도확인했다.
 
@@ -6326,7 +6322,6 @@ LoginContent 제목의 들여쓰기와 약관 페이지 tabs 객체 줄바꿈만
 
 Typography에 PC700/MO600 조합을 추가하고 가이드에 표시한다. Breadcrumb는500, 구매금액·문의 주의사항은500, 인증 정보는PC700/MO600, 시스템 안내 제목은900을 사용한다. 상품 옵션 모달의 productName 슬롯에서 고정500을 제거해 기존 호출부 굵기를 적용한다. 날짜 선택과 FAQ의400은 해당 라벨 소유자에서 적용한다. 출처: `src/components/common/atoms/Typography.tsx`, `src/components/common/layouts/ModalDialog.recipe.tsx`, `src/components/common/molecules/Breadcrumb.tsx`, `src/components/common/molecules/DateRangeSearch.tsx`, `src/components/common/organisms/SystemStatusPage.tsx`, `src/components/membership/MembershipRewards.tsx`, `src/components/phone-verification/PhoneVerificationContent.tsx`, `src/components/support/InquiryCautions.tsx`.
 
-
 ## 모바일 검색결과 검색창 복원 (2026-11-20)
 
 첨부된 검색결과·빈 결과 시안을 기준으로 ProductListingPage의 SearchListingLayout에 모바일 전용 SearchField를 배치했다. 검색창 높이56px·좌우16px·상단32px, 입력 영역 하단16px와 결과 영역 상단16px, 결과 제목과 목록 간격16px을 사용한다. 상품은 기존2열·가로8px 간격과 표시 fixture를 유지한다. PC 검색 레이아웃과 상품 목록은 변경하지 않았다. 홍보 배너는 기존 공통 표시 정책을 유지하므로 첨부 이미지와 상단 높이가 다르다.
@@ -6337,13 +6332,11 @@ Typography에 PC700/MO600 조합을 추가하고 가이드에 표시한다. Brea
 
 검사 결과: 변경 TSX ESLint·Prettier, 전체 TypeScript, Panda 생성 및 Next.js 프로덕션 빌드를 통과했다. 최종 마크업 인계 점검에서 기존 컴포넌트 소유권·검색 초안 경계·공통 플랫폼 규칙을 유지했으며 서비스 요청은 추가하지 않았다.
 
-
 ## 검색결과 PC 필터 고정 복구 (2026-11-20)
 
 ProductListingContent의 sticky top·maxH가 ContentLayout에서만 제공하는 --content-layout-header-height를 참조해 검색결과에서는 auto·none으로 무효화되었다. 두 계산에 0px fallback을 추가했다. 상품목록은 기존 측정 헤더 높이를 계속 사용한다. 작업 트리 출처: src/components/catalog/ProductListingPage.tsx.
 
 검증: 1176×1251 검색결과에서 수정 전 top auto/maxHeight none, 수정 후 top88px/maxHeight1163px을 확인했다. 페이지300px 스크롤 후 필터 top88px 유지와 필터 내부 scrollTop200을 확인했다. 결과가 짧으면 기존 sticky 부모 영역의 끝에서 해제된다. 상품목록은 기존 측정값 top241.594px/maxHeight1009.41px을 유지했고375px 모바일은 필터 버튼1개와 가로 넘침 없음을 확인했다. Panda 생성·변경 파일 ESLint·전체 TypeScript 검사를 통과했다.
-
 
 ## 상품 상세 사이즈 가이드 세로 표와 측정 안내 (2026-11-20)
 
@@ -6365,7 +6358,6 @@ ProductListingContent의 sticky top·maxH가 ContentLayout에서만 제공하는
 
 출처: 위 설계서, `src/app/products/[id]/_components/ProductDetailContent.tsx`와 `src/app/products/[id]/productDetailPreviews.ts`의 작업 트리. 기존 신뢰·출처 메타데이터는 유지합니다. 기록: codex/gpt-6, 2026-11-20.
 
-
 ## 상품 상세 발볼 품절 표시 (2026-11-26)
 
 상세 `ProductWidthSelector`는 `soldOutOptions`에 포함된 발볼을 같은 너비의 칸에 남겨두고 비활성화한다. 발볼 품절 스타일은 배경 #E9EAEB, 라벨 #B3B3B3, The Future HOKA Medium 14px와 PC 44px·모바일 40px 높이를 적용한다. 보조 기술에는 발볼 이름과 품절 상태를 함께 전달한다. 출처는 `ProductWidthSelector.tsx` 작업 트리와 [Width Selector Button 시안](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0)이다.
@@ -6380,7 +6372,6 @@ PC 1440px 및 모바일 390px에서 2·3개 상태의 균등 너비, 품절 계�
 
 출처: 사용자 첨부 발볼 선택 이미지와 [디자인 파일](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/). 작업 트리 출처: src/components/common/molecules/ProductOptionSelectors/ProductWidthSelector.tsx.
 
-
 ## 장바구니 단일 발볼 선택기 (2026-11-20)
 
 장바구니 옵션 변경 팝업은 발볼이1개여도 선택기를 유지한다. modalProductOptionRecipe의 고정3열을 자동 열 균등 분할로 변경해1개는 안쪽 너비 전체,2/3개는 같은 너비를 차지한다. 상품상세 detail의1개 비노출 규칙은 유지한다.
@@ -6388,7 +6379,6 @@ PC 1440px 및 모바일 390px에서 2·3개 상태의 균등 너비, 품절 계�
 검증: 실제 cart/preview-options에서 전달 fixture만 임시로 단일 Regular로 바꾸어 PC1440px·모바일375px 모두 표시를 확인했다. 그룹/옵션 너비는576/572px·248/244px이며 차이4px은 양쪽2px 패딩이다. fixture를 원본으로 복원한 후3개 동일 너비 표시를 확인했다. Panda 생성·대상 ESLint·전체 TypeScript 검사를 통과했다. 서비스 연결과 선택 상태 소유권은 변경하지 않았다.
 
 출처: 사용자 장바구니 옵션 팝업 지시와 src/components/common/layouts/ModalDialog.recipe.tsx 작업 트리.
-
 
 ## 장바구니 옵션 팝업 타이포 보정 (2026-11-20)
 
@@ -6458,14 +6448,14 @@ Codex는 PC 1440px의 마우스 올리기와 모바일 375px의 탭으로 다섯
 
 [상품 상세 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)의 PC·모바일 Tech Specs를 대조해 기존 body3/body5 일괄 사용을 해당 영역의 표현으로 보정했다. `ProductDetailContent.tsx`의 기존 목록·제목 소유권과 DescriptionList/ContentSection/Tooltip을 유지하며 공통 Typography 기본값은 바꾸지 않는다.
 
-| 텍스트 | PC | 모바일 | 굵기·폰트 |
-| --- | --- | --- | --- |
-| Tech Specs | 28px / 30.72px | 22px / 30.72px | HOKA Black900 |
-| 무게 | 16px / 18.2px | 18px / 18.2px | Pretendard ExtraBold800 |
-| Heel-to-Toe Drop | 15px / 18.2px | 18px / 22px | HOKA Bold700 |
-| 무게·드롭 수치 | 20px / 18.2px | 18px / 18.2px | HOKA Regular400 |
-| 쿠셔닝·안정성·반발력 | 20px / 30px | 20px / 30px | Pretendard ExtraBold800 |
-| 하단 척도 라벨 | 16px / 24px | 13px / 19.5px | Pretendard Regular400 |
+| 텍스트               | PC             | 모바일         | 굵기·폰트               |
+| -------------------- | -------------- | -------------- | ----------------------- |
+| Tech Specs           | 28px / 30.72px | 22px / 30.72px | HOKA Black900           |
+| 무게                 | 16px / 18.2px  | 18px / 18.2px  | Pretendard ExtraBold800 |
+| Heel-to-Toe Drop     | 15px / 18.2px  | 18px / 22px    | HOKA Bold700            |
+| 무게·드롭 수치       | 20px / 18.2px  | 18px / 18.2px  | HOKA Regular400         |
+| 쿠셔닝·안정성·반발력 | 20px / 30px    | 20px / 30px    | Pretendard ExtraBold800 |
+| 하단 척도 라벨       | 16px / 24px    | 13px / 19.5px  | Pretendard Regular400   |
 
 표의 값은 크기/행간이며, 별도 굵기 변수 모드는 추출되지 않았다. 확인한 fontStyle ExtraBold/800·Bold/700·Regular/400·Black/900은 서로 일치한다. 기술 척도가 있는 기존 표현에만 private 목록의 optional `technical` 표시 옵션을 사용하며 기본false는 기존 일반 속성 목록을 보존한다. 서비스 데이터·수치·척도 레벨과 바인딩·요청 동작은 변경하지 않는다.
 
@@ -6507,11 +6497,11 @@ Codex는 로컬 Next.js 서버에서 [관련 경로](routing.md#카카오톡-알
 
 사용자가 제공한 [HOKA 디자인 시스템](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0) 변수·로컬 Text Style 추출본을 구현 기준으로 사용한다. `src/styles/typography.ts`는 패밀리 2개·굵기 6개·계열별 크기 27개와 한글 89개·영문 71개 조합을 정의한다. 같은 px도 Display·Heading·Body의 크기 토큰을 분리한다. `Typography`의 기본 variant는 생략할 수 있고, 스타일을 적용할 때 `d1`, `h1B`, `b4M`처럼 사용한다. `web`은 Wide, `mo`는 Compact를 선택한다. H9·H10은 Wide 전용이므로 모바일과 함께 표시하는 화면에서는 Compact 값을 명시한다.
 
-| 계열 | Wide(px) | Compact(px) | 굵기 |
-| --- | --- | --- | --- |
-| Display D1–D4 | 84, 72, 58, 50 | 50, 44, 42, 40 | Black 900 |
-| Heading H1–H10 | 44, 42, 40, 36, 34, 32, 30, 28, 24, 22 | 36, 34, 32, 30, 28, 24, 22, 20 | 기본 Bold 700 / B Black 900 |
-| Body B1–B9 | 24, 20, 18, 16, 15, 14, 13, 12, 10 | 공통 | 기본 400 / M 500 / S 600 / B 700 / E 800 |
+| 계열           | Wide(px)                               | Compact(px)                    | 굵기                                     |
+| -------------- | -------------------------------------- | ------------------------------ | ---------------------------------------- |
+| Display D1–D4  | 84, 72, 58, 50                         | 50, 44, 42, 40                 | Black 900                                |
+| Heading H1–H10 | 44, 42, 40, 36, 34, 32, 30, 28, 24, 22 | 36, 34, 32, 30, 28, 24, 22, 20 | 기본 Bold 700 / B Black 900              |
+| Body B1–B9     | 24, 20, 18, 16, 15, 14, 13, 12, 10     | 공통                           | 기본 400 / M 500 / S 600 / B 700 / E 800 |
 
 Pretendard의 행간은 Display·Heading 1.2, Body 1.5이며 자간은 -0.02em이다. The Future HOKA는 Display·Heading 1, Body 1.5, 자간 0을 적용한다. 영문 폰트 face는 400·500·700·900이고 영문 Body 600·800은 같은 크기의 700으로 이관한다. 고객사 스타일, CTA·캡션·일반 링크는 공통 계열에 편입하고 링크의 밑줄은 표시 옵션으로 유지한다. 상태에 따라 굵기가 바뀌는 공용 UI는 기존 선택 계약을 유지하면서 실제 등록 조합을 선택한다.
 
@@ -6547,7 +6537,7 @@ PC와 모바일 모두 ‘현재 운영 중인 세션이 없습니다.’로 표
 
 회원등급 안내 목록은 모바일에서 맨 위와 각 등급 하단에 1px 구분선을 두고 행 안쪽에 상하 24px, 좌우 16px 여백을 둔다. PC는 제목 아래 2px 선과 각 행 하단의 1px 선을 사용한다. 출처는 `src/components/membership/MembershipRewards.tsx`와 [회원등급 안내 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)이다.
 
-회원등급 개인 요약은 모바일과 PC에서 같은 크기의 등급 배지를 등급명 왼쪽에 표시한다. RUNNER 배지는 63px × 72px이고 등급명은 36px, 이름과 안내 문구는 PC 16px·모바일 14px이며 이름의 굵기는 700이다. 아래 등급 안내 목록은 모바일용 작은 배지를 사용한다. 출처는 `src/components/membership/MembershipRewards.tsx`와 [회원등급 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)이다.
+회원등급 개인 요약은 모바일과 PC에서 같은 크기의 등급 배지를 등급명 왼쪽에 표시한다. RUNNER 배지는 63px × 72px이고 등급명은 36px, 이름과 안내 문구는 PC 16px·모바일 14px이며 이름의 당시 굵기는 700이었다. 현재는 [마이페이지 회원등급 PC·모바일 디자인](#마이페이지-회원등급-pc모바일-디자인-2026-11-27)의 Medium(500)을 적용한다. 아래 등급 안내 목록은 모바일용 작은 배지를 사용한다. 출처는 `src/components/membership/MembershipRewards.tsx`와 [회원등급 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)이다.
 
 ## 회원등급 혜택 문구와 공통 안내사항 (2026-12-01)
 
@@ -6561,9 +6551,15 @@ PC와 모바일 모두 ‘현재 운영 중인 세션이 없습니다.’로 표
 
 ### 마이페이지 일반 혜택 디자인
 
-마이페이지 회원등급의 일반 혜택은 PC에서 40px 간격의 2열 행으로 배치한다. 행의 위아래 여백은 32px, 중앙 세로선은 1×60px `#E8EDF3`, 아이콘과 문구 사이 간격은 12px이다. 모바일에서는 제목 아래 24px부터 한 열로 표시한다. 각 행의 위아래 여백은 20px, 아이콘과 문구의 간격은 8px이며 1px 가로선으로 구분한다. PC 문구는 Pretendard Medium 20px과 30px 행간, 모바일은 Bold 20px과 28px 행간을 사용한다. 회원·배송 아이콘은 공통 `Icon`의 20px `blue.100`으로 표시한다.
+마이페이지 회원등급의 일반 혜택은 PC에서 40px 간격의 2열 행으로 배치한다. 행의 위아래 여백은 32px, 아이콘과 문구 사이 간격은 12px이다. 일반 혜택과 쿠폰의 1×60px 세로 구분선은 각 행의 중앙에 정렬하고 `#E9EAEB`를 사용한다. 모바일에서는 제목 아래 24px부터 한 열로 표시한다. 각 행의 위아래 여백은 20px, 아이콘과 문구의 간격은 8px이며 1px 가로선으로 구분한다. PC 문구는 Pretendard Medium 20px과 30px 행간, 모바일은 Bold 20px과 28px 행간을 사용한다. 회원·배송 아이콘은 공통 `Icon`의 20px `blue.100`으로 표시한다.
 
-`memberPerks`는 기존 문자열과 아이콘을 지정한 `{ title, icon }`을 받는다. 아이콘은 마이페이지 배치에서 사용하며 고객센터는 같은 문구를 기존 세로 목록으로 표시한다. 출처는 [HOKA 디자인의 PC·모바일 공통 혜택](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)과 `MembershipRewards.tsx`, `MembershipRewards.recipe.tsx`, `rewards-data.ts`, `Icon.assets.ts` 작업 트리다. [실행 검증](../development/verification.md#마이페이지-일반-혜택-디자인-검증-2026-12-01).
+마이페이지 PC와 모바일은 쿠폰 목록 끝에서 안내사항 제목까지 20px을 둔다. PC에는 쿠폰 목록의 마지막 구분선이 있고, 모바일은 안내사항 상단선 1px을 20px 간격에 포함한다. 고객센터 회원등급과 1:1 문의는 공통 안내사항의 기본 배치를 사용한다.
+
+2026-12-01 KST에 프로덕션 빌드의 마이페이지 기본·유지 프리뷰를 PC 1401px과 모바일 390px에서 확인했다. PC의 세 세로선은 공통 혜택 영역 왼쪽 기준 x=421px에 정렬됐고, 쿠폰 목록과 안내사항 사이의 외부 간격은 0px이었다. 모바일과 고객센터 회원등급·1:1 문의에서는 기본 상단선 1px을 확인했다. 출처는 사용자 브라우저 코멘트와 작업 트리의 `MembershipRewards.tsx`, `MembershipRewards.recipe.tsx`, `CautionSection.tsx`다.
+
+후속 간격 요청에 따라 PC 1335px과 모바일 390px에서 쿠폰 목록 끝부터 안내사항 제목 배치까지 20px을 확인했다. 제목의 공통 Typography 시각 보정 1px은 배치 간격 계산에서 제외했다. 고객센터 로그인 전 화면의 기존 상단선과 목록 간격도 확인했다.
+
+`memberPerks`는 기존 문자열과 아이콘을 지정한 `{ title, icon }`을 받는다. 두 화면에서 아이콘과 문구를 PC 2열, 모바일 1열로 함께 표시한다. 출처는 [HOKA 디자인의 PC·모바일 공통 혜택](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)과 `MembershipRewards.tsx`, `MembershipRewards.recipe.tsx`, `rewards-data.ts`, `Icon.assets.ts` 작업 트리다. [실행 검증](../development/verification.md#마이페이지-일반-혜택-디자인-검증-2026-12-01).
 
 상품리뷰의 작성 가능 목록과 작성한 목록은 `OrderProductSummary`의 review 설정을 공유하며 PC와 모바일 모두 96px × 96px 썸네일을 사용한다.
 
@@ -6601,9 +6597,9 @@ PC 1440×900과 모바일 360×768에서 버튼 높이 40px, 빈 화면 비활�
 
 DataList.recipe.tsx의 thinTertiary는 목록과 상세 영역에서 공유하는 1px solid 구분선이며 색상은 color/text/tertiary다.
 
-
-
 ## 마이페이지 회원등급 PC·모바일 디자인 2026-11-27
+
+2026-12-01 사용자 브라우저 코멘트에 따라 공통 개인 요약의 회원 이름에 PC 16px·모바일 14px Medium(500)을 적용한다. 뒤 안내 문구는 Regular(400)다. Chromium PC 1440px·모바일 390px에서 마이페이지와 고객센터의 계산 스타일을 모두 확인했다. 출처는 `MembershipRewards.tsx` 작업 트리다.
 
 사용자 브라우저 코멘트에 따라 마이페이지 산정 안내는 첫 문장 뒤에서 줄을 나누고, `※`로 시작하는 실제 구매금액 안내 문장은 쉼표 뒤 강제 줄바꿈 없이 이어서 표시한다. 좁은 화면에서는 영역 너비에 맞춰 자연스럽게 줄바꿈한다. `MembershipRewards.tsx`의 마이페이지 공통 안내에 적용한다.
 
@@ -6621,7 +6617,7 @@ Chromium PC 1630px·모바일 375px에서 상향 예정·유지·하락 위험·
 
 마이페이지 툴팁은 문구에 지정된 줄바꿈을 표시하며 진행률의 접근성 이름에서는 줄바꿈을 공백으로 읽는다. 기본 RUNNER의 짧은 등급 상향 문구는 툴팁에, 구매 확정 안내는 진행 바 아래에 표시한다. 하락 예정과 ELITE 유지도 툴팁을 사용한다. [최신 케이스별 표시 데이터](routing.md#마이페이지-회원등급-산정-케이스-2026-11-27).
 
-`MembershipRewards`의 `layout="account"`는 마이페이지에서 사용한다. PC 등급 안내와 공통 혜택 제목은 28px/700, 등급명은 22px/900이다. PC의 등급 조건은 ELITE·ADVANCED·RUNNER 모두 20px/700이다. 등급 혜택 목록은 16px/500과 세로 간격 8px을 적용한다. 배지와 설명 열 사이 간격은 56px, 공통 혜택 두 열 사이는 40px이다.
+`MembershipRewards`는 마이페이지와 고객센터에 같은 개인 요약과 혜택 배치를 적용한다. PC 등급 안내와 공통 혜택 제목은 28px/700, 등급명은 22px/900이다. PC의 등급 조건은 ELITE·ADVANCED·RUNNER 모두 20px/700이다. 등급 혜택 목록은 16px/500과 세로 간격 8px을 적용한다. 배지와 설명 열 사이 간격은 56px, 공통 혜택 두 열 사이는 40px이다.
 
 모바일 요약의 등급명은 36px/900이고 배지는 등급 안내 행 오른쪽에 배치한다. 등급명은 22px/900, 등급 조건은 16px/700, 혜택 설명은 14px/400이다. 등급 설명 목록의 세로 간격은 4px이다. 공통 혜택 제목과 쿠폰명은 20px/700이고 구분선 목록의 행 안쪽 여백은 20px이다. `rewards-data.ts`의 선택적 `accountMobile`은 쿠폰명과 유효 기간의 줄 구성을 제공한다. 생략하면 기본 제목과 설명을 사용한다.
 
@@ -6725,9 +6721,19 @@ Codex가 PC 1548px에서 주문완료 캐러셀의 시작·끝 버튼 비활성�
 
 Codex가 Chromium PC 1548px·모바일 390px, DPR 1에서 실제 경계가 2픽셀에서 1픽셀로 줄어든 것을 확인했다. 모바일 DPR 2에서는 4픽셀에서 2픽셀로 줄었고, PC DPR 1.25에서는 본문 테두리만 남긴 비교 캡처와 경계 픽셀이 일치했다.
 
+## 런클럽 목록과 빈 화면 UI (2026-12-01)
+
+Road·Trail 배지의 목록·상세 공통 표시와 상세 정보 표의 12px 행 간격은 [분류 배지와 상세 정보 UI](running-session-design.md#분류-배지와-상세-정보-ui-2026-12-01)를 따른다. `OrderActionBar`의 모바일 상단 구분선은 기본형과 `mobileOnly`에 모두 `black.20`을 사용한다.
+
+`/running/running-session`과 `/running/running-session/preview-empty`의 유형 필터는 공통 Button을 사용한다. PC는 120×40px, 모바일은 높이 32px의 둥근 버튼이다. 모바일 설명은 좌우 16px 여백 사이를 채우고 필터 오른쪽에 세션 신청 내역 링크를 둔다. PC 빈 화면에서는 신청 내역 링크를 제거했다.
+
+목록 카드의 Road·Trail 배지는 PC·모바일 모두 Bold(700)다. PC 이미지는 모서리 반경 0px과 날짜·장소·거리 32px을 사용하며, 제목에서 세션 정보까지 8px, 정보에서 자세히 보기까지 24px을 사용한다. 모바일은 카드 하단의 추가 패딩 48px을 제거해 정보에서 다음 이미지까지 32px을 사용한다. 모바일 간격은 수치가 없는 시안 주석을 기존 본문 패딩과 그리드 간격으로 해석했다.
+
+PC 1920px과 모바일 375px 브라우저에서 목록·빈 상태, 필터 전환, 링크 배치와 카드 계산값을 확인했다. 320px에서도 필터와 링크가 한 줄에 들어갔다. 해당 폭에서 공통 푸터의 사업자정보확인 링크로 인해 문서 스크롤 너비가 323px이었다. 작업 트리 출처는 `RunningSessionPage.tsx`와 `RunningSession.recipe.tsx`다. [HOKA 디자인의 HOKA Run Club 12월 1일 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
+
 ## 회원등급과 런클럽 레시피 소유권 (2026-11-30)
 
-마이페이지 회원등급과 고객센터 회원혜택이 공유하는 `MembershipRewards`의 등급 배지·제목과 혜택·진행 안내·툴팁 스타일은 [MembershipRewards.recipe.tsx](../../src/components/membership/MembershipRewards.recipe.tsx)에 둔다. 두 레이아웃과 등급에 따른 스타일 선택은 기존 컴포넌트가 담당한다.
+마이페이지 회원등급과 고객센터 회원혜택이 공유하는 `MembershipRewards`의 등급 배지·제목과 혜택·진행 안내·툴팁 스타일은 [MembershipRewards.recipe.tsx](../../src/components/membership/MembershipRewards.recipe.tsx)에 둔다. 등급별 스타일과 PC·모바일 배치는 두 화면에서 공유한다.
 
 [RunningSession.recipe.tsx](../../src/components/running-session/RunningSession.recipe.tsx)는 목록의 `runClubStyles`와 세션 상세의 `runClubDetailStyles`, 요약 목록 슬롯, 신청 팝업 스타일을 제공한다. 상세 화면은 요약 목록의 `hero`·`guide` 슬롯에 원래의 raw 스타일 합성 순서를 사용한다. [적용 경로](routing.md#보유-쿠폰과-러닝-세션-상세-레시피-2026-11-30).
 
@@ -6755,6 +6761,34 @@ Codex가 Chromium PC 1548px·모바일 390px, DPR 1에서 실제 경계가 2픽�
 
 FAQ와 1:1 문의의 답변 배경은 Panda 의미 토큰 `surface.answer`를 사용한다. 토큰은 `black.10`을 참조해 기존 `#F7F7F9`를 표시한다. FAQ 답변의 패딩과 본문 배치, 1:1 문의의 PC·모바일 패딩과 답변일 위치는 각 답변 컴포넌트가 관리한다. [확인 경로](routing.md#고객센터-답변-패널-배경-공통화-2026-12-01).
 
+## 메인 콘텐츠 카드 홈 레시피 통합 (2026-12-01)
+
+`MainContentCard`의 기존 카드 유형별 Panda 스타일은 `home.recipe.tsx`의 `mainContentCardStyles`에서 관리한다. 홈 카테고리·Explore·신발 찾기의 섹션별 클래스는 같은 파일의 `homeStyles`에서 적용한다. 기존 variant 선언과 raw 헤더 스타일의 합성 순서를 유지했다. 출처는 `home.recipe.tsx`와 `MainContentCard.tsx`의 작업 트리다.
+
+Codex가 생성 CSS를 개별 선택자로 펼쳐 선언 5,030개가 일치함을 확인했다. Chromium PC 1440×900과 모바일 390×844에서 홈 Explore와 퍼블리싱 가이드 캐러셀을 이동 전후 비교했다. 모바일은 두 쌍의 모든 픽셀이 일치했고 PC는 각각 공통 헤더의 2픽셀과 6픽셀에 차이가 있었다. [사용 경로](routing.md#메인-콘텐츠-카드-사용-경로-2026-12-01).
+
+## ProductCard 스타일 레시피 통합 2026-12-01
+
+[ProductCard.recipe.tsx](../../src/components/common/molecules/ProductCard/ProductCard.recipe.tsx)가 `listing`·`showcase`·`history`의 루트, 본문 타이포·간격, 관심상품 위치와 품절·장바구니 외형을 관리한다. 같은 모듈에 상품상세에서 사용하는 `ProductIdentity`·`ProductPrice` 스타일을 둔다. `ProductCard`는 표시 데이터와 옵션, 색상 미리보기 및 관심상품 동작을 조합한다.
+
+`variant`의 기본값은 `listing`, `bodyPresentation`의 기본값은 `default`다. 생략과 `undefined`는 같은 기본값을 사용한다. `plp`는 일반 상품 목록과 주문 흐름 추천 본문에 적용하고 `bestSeller`는 홈 베스트셀러 카드의 간격과 타이포에 적용한다. 홈 베스트셀러 모바일 판매가는 기존 13px와 행간 19.5px를 사용한다. 썸네일 비율은 `ProductThumbnail`이 관리한다. 상품상세와 러닝세션 추천의 `showcase`는 [러닝세션 기준 공통 추천](#러닝세션-기준-추천상품-공통-레시피-2026-12-01)을 따른다.
+
+Codex가 커밋 `c103222b`의 소스와 레시피 적용 작업 트리를 Chromium PC 1440×900과 MO 390×844에서 대조했다. 카드·판매가 영역 전후 29쌍의 크기와 타이포 실측이 일치했고, 28쌍의 픽셀이 일치했다. 퍼블리싱 가이드 PC 한 쌍은 상품 이미지 영역에서 픽셀 차이가 있었다. Featured MEN Best에서 PC·MO의 색상 선택에 따른 대표 이미지 변경과 관심상품 토글, PC 호버 미리보기의 Escape 닫기를 확인했다. 출처는 이번 작업의 `ProductCard.tsx`, `ProductCard.recipe.tsx`, `HomeContent.tsx`, `home.recipe.tsx`와 전후 브라우저 캡처다.
+
+## 주문 흐름 추천상품의 공통 레시피 2026-12-01
+
+[OrderRecommendations.recipe.tsx](../../src/components/common/organisms/OrderRecommendations.recipe.tsx)가 장바구니, 빈 장바구니, 주문완료의 추천 영역을 관리한다. 세 화면은 `layout="carousel"`과 `bodyPresentation="plp"`를 사용한다. `layout`의 생략과 `undefined`는 소형 목록을 유지한다. 추천 표시 데이터와 연결 책임은 기존 호출 화면에 있다.
+
+PC는 장바구니 기준으로 콘텐츠 폭, 다섯 장 기준 카드 산정과 16px 카드 간격을 사용한다. MO는 빈 장바구니 기준으로 레일 좌우 여백 16px, 카드 폭 150px, 카드 간격 10px, 썸네일 150×200px를 사용한다. 제목은 PC 32px, MO 20px이며 굵기는 모두 Bold 700이다. 이 규격은 2026-11-30에 기록한 화면별 캐러셀 분기를 대체한다.
+
+Codex가 PC 1440×900 및 MO 390×844에서 세 화면의 제목과 카드 폭·간격·첫 카드 위치가 플랫폼별로 동일함을 실측했다. PC 카드 폭은 약 243.4px였다. PC 이전·다음 버튼, MO 스와이프, 가로 넘침 부재를 확인했다. 출처는 사용자 브라우저 코멘트, 공통 레시피와 세 화면 연결의 작업 트리, 전후 스크린샷이다.
+
+## 러닝세션 기준 추천상품 공통 레시피 2026-12-01
+
+[ProductRecommendations.recipe.tsx](../../src/components/common/organisms/ProductRecommendations.recipe.tsx)는 러닝세션 로드 러닝 Essential, 상품상세 추천, 의류 상품상세의 다른 고객이 함께 본 상품에 적용한다. 제목은 러닝세션의 PC 36px Black 900과 MO 20px Bold 700을 사용한다. PC 1440px에서 첫 카드 폭 약 243.4px와 카드 간격 16px, MO 390px에서 150×200px 썸네일과 카드 간격 10px를 확인했다. 공통 본문은 `ProductCard`의 `showcase`를 사용하며 상품명은 PC 16px·MO 14px다. 이전 의류 상세의 소형 카드 표현은 이 영역에서 공통 `showcase`로 전환했다. 장바구니·빈 장바구니·주문완료의 PC 32px 그룹은 `OrderRecommendations.recipe.tsx`가 담당한다.
+
+Codex가 PC 1440×900과 MO 390×844에서 세 영역의 전후 스크린샷을 촬영했다. 노출되는 영역끼리 제목·카드 크기·간격·첫 카드 위치와 상품명/가격 타이포가 플랫폼별로 일치했다. PC 이전·다음 버튼, MO 스와이프, 페이지 가로 넘침 부재를 확인했다. 장바구니는 PC 32px·MO 20px Bold 700임을 재확인했다. 출처는 사용자 브라우저 코멘트, `ProductRecommendations.tsx`와 레시피 및 두 호출 화면의 작업 트리다.
+
 ## 고객지원 본문과 탐색 프레임 (2026-12-01)
 
 `CustomerCenterLayout`은 FAQ와 문의의 공통 제목·설명·본문·하단 액션을 구성한다. 마이페이지 진입점은 `section="mypage"`와 활성 메뉴·마지막 경로 이름을 전달해 `MyPageFrame`에서 표시한다. 기본 고객센터 호출부는 기존 SUPPORT 탐색 레이아웃을 사용한다. 문의의 목록·첨부·주문 선택은 기존 화면과 표시 데이터를 두 경로가 공유한다. [적용 경로 및 검증](routing.md#마이페이지-qa-경로-2026-12-01).
@@ -6767,16 +6801,28 @@ FAQ와 1:1 문의의 답변 배경은 Panda 의미 토큰 `surface.answer`를 �
 
 공통 Button의 카카오·네이버 로그인은 호버 시 브랜드 배경에 검정을 6% 혼합한다. 키보드 포커스 시 기본 배경과 글자색에 4px 회색 외곽선을 표시한다.
 
+## 추천상품 두 그룹의 목록 타이포와 간격 2026-12-01
+
+두 추천상품 캐러셀은 `recommendationListRecipe`와 `ProductCard.bodyPresentation="recommendation"`으로 상품 목록을 공유한다. 장바구니·빈 장바구니·주문완료 제목은 PC 32px Bold 700, 상품상세·러닝세션 추천 제목은 PC 36px Black 900이며 두 그룹의 MO 제목은 20px Bold 700이다. 의류 상품상세의 함께 본 상품은 MO에 표시한다.
+
+Figma 추천상품 프레임의 카드 사이 간격은 PC 16px·MO 10px다. 성별·상품명·판매가 숫자는 PC 16px·MO 13px Medium 500, 원 단위는 같은 크기에 Bold 700이다. 텍스트 행간은 150%로 PC 24px·MO 19.5px다. 성별과 상품명 사이 간격은 PC 0px·MO 2px, 상품명과 가격 사이 간격은 PC 8px·MO 6px다. Figma의 영문 Body Medium 스타일과 원 단위 Pretendard Bold를 기존 폰트 매핑에 연결한다. 썸네일은 기존 `showcase` 비율을 사용한다.
+
+Codex가 PC 1920×1080과 MO 375×844에서 11개 추천 영역의 제목·카드 간격·타이포를 실측하고 시안 캡처와 대조했다. PC 시안의 썸네일은 342×456px, 브라우저 장바구니는 약 339×425px다. 출처는 [HOKA Design](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)의 PC·MO 추천상품 프레임과 `ProductCard.recipe.tsx`, `ProductRecommendations.recipe.tsx`, `OrderRecommendations.recipe.tsx` 작업 트리다.
+
+## 문의 내용 접기와 답변 상시 표시 (2026-12-01)
+
+고객센터와 마이페이지의 1:1 문의는 같은 `InquiryListItem`을 사용한다. 답변 완료 항목의 제목 버튼은 문의 본문·첨부·주문 상품을 접고 펼친다. 답변과 답변일은 접히는 영역 밖에서 표시한다. 접수 완료 항목은 기존 정적 문의를 표시한다. 출처는 `InquiryListContent.tsx` 작업 트리다. [동작 확인 경로](routing.md#문의-내용-접기와-답변-상시-표시-2026-12-01).
+
 OrderProductSummary의 선택적 wishlist는 상품 이미지 오른쪽 위에 관심상품 토글을 표시한다. 전체 행을 버튼으로 쓰는 onClick과는 함께 사용할 수 없다.
 
 ## 마이페이지 회원등급 안내
 
-`MembershipRewards`의 마이페이지 회원등급 안내에서 이번 달 등급 문구의 회원 이름은 PC·모바일 모두 Medium(500)으로 표시한다.
+`MembershipRewards`의 마이페이지와 고객센터 공통 회원등급 요약은 이번 달 등급 문구의 회원 이름을 PC·모바일 모두 Medium(500)으로 표시한다.
 
 ## 호카 런 클럽 목록 카드
 
 PC 목록의 필터 버튼은 120px이고, 세션 사진은 직각 프레임을 채운다. 이미지 위 날짜·장소·거리는 32px, 제목과 일정 사이는 8px, 자세히 보기 위는 24px이다. 공통 Badge 기본 굵기는 Bold(700)이며 명시적인 weight를 우선한다. 출처는 RunningSessionPage, RunningSession.recipe와 Badge다.
 
-세션 유무와 관계없이 같은 필터와 신청 내역 링크를 사용한다. PC는 라운드 탭 아래 오른쪽, 모바일은 러닝 유형 필터 위에 링크를 표시한다.
+세션 유무와 관계없이 같은 필터와 신청 내역 링크를 사용한다. PC는 라운드 탭 아래 오른쪽, 모바일은 러닝 유형 필터 오른쪽에 링크를 표시한다.
 
 런 클럽 세션 상세의 포스터 상단 문구는 데스크톱 44px, 모바일 26px이며, 주소는 장소명 다음 줄에 tertiary(#777)로 표시하며 모바일 상단의 장소 주소와 예약금 안내 문구는 15px이다. 신청 시작 안내의 추가 하단 여백 24px을 제거했다. 신청 시작 안내 앞에는 clock-ten 아이콘(데스크톱 18px·모바일 16px)을 표시한다. 안내 문구는 데스크톱 16px·모바일 15px이며 한글은 600, 날짜와 시간의 숫자는 500이다.

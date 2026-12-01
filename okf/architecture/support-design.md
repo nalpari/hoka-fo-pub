@@ -101,6 +101,12 @@ sources:
 
 # 고객센터 첨부 시안 반영
 
+## 고객센터 운영시간 제목 (2026-12-01)
+
+사용자 브라우저 코멘트에 따라 `/support`의 온라인 스토어 문의와 제품 및 매장 문의는 PC·모바일에서 같은 `운영시간` 제목을 표시한다. 작업 트리 출처는 `src/app/support/_components/SupportContacts.tsx`다.
+
+2026-12-01 Codex 검증에서 `/support`의 로컬 HTML 응답(200)에 `운영시간` 제목이 두 번 표시되는 것을 확인했다. 변경 컴포넌트의 ESLint 검사도 통과했다.
+
 ## 고객센터 PC 제목 굵기 (2026-11-27)
 
 PC 고객센터 메인 제목은 36px, `SUPPORT` 사이드바 제목은 28px, `제품 및 매장 문의`와 `온라인 스토어 문의`는 22px로 각각 Bold 700을 적용한다. 고객센터 하위 페이지의 주 제목, 문의 작성 양식의 소제목과 매장 목록 이름도 같은 굵기를 사용한다. 출처는 사용자 브라우저 코멘트와 `src/app/support/`, `src/components/support/CustomerCenterLayout.tsx`, `src/components/common/layouts/SidebarNavigationLayout.tsx` 작업 트리다.
@@ -387,7 +393,7 @@ PC1398/MO375에서10개 요약 기호가 모두·이고 모든 앵커 대상이 
 
 두 경로는 `MembershipRewards` 하나의 본문을 사용한다. `MembershipRewards`가 개인 요약·등급 배지·진행률·등급 3종·공통 혜택 4종을 소유하며 내부 보조 컴포넌트를 같은 모듈에 둔다. 마이페이지와 고객센터의 제목·좌측 탐색·breadcrumb은 각 기존 프레임이 유지한다. 고객센터 `_components/MemberBenefitsContent`는 셸의 현재 로그인 표시를 showSummary에 전달하는 라우트 연결 소유자다.
 
-시안 수치: PC 본문844px, 제목36px/900·등급 제목28px/900, 등급 행 padding40px/56px와 badge72px(ELITE)·72×70px(ADVANCED)·63×72px(RUNNER), 조건20px/행간150%, 혜택16px/행간150%. MO 본문343px(375px 화면의 좌우16px), 등급 제목22px, 조건16px·혜택14px/행간150%, badge48px·48×46px·42×48px, 세로 목록의 위·행 하단 가로선 1px #E9EAEB, 공통 혜택은 아래 2026-11-26 개정 시안을 따른다. 본문은 두 경로에서 같은 시안 규격을 사용한다.
+시안 수치: PC 본문844px, 제목36px/900·등급 제목28px/900, 등급 행 padding40px/56px와 badge72px(ELITE)·72×70px(ADVANCED)·63×72px(RUNNER), 조건20px/행간150%, 혜택16px/행간150%. MO 본문343px(375px 화면의 좌우16px), 등급 제목22px, 조건16px·혜택14px/행간150%, badge48px·48×46px·42×48px, 세로 목록의 위·행 하단 가로선 1px #E9EAEB, 공통 혜택은 아래 2026-11-26 개정 시안을 따른다. 현재 두 경로는 [마이페이지 회원등급 PC·모바일 시안 규격](ui.md#마이페이지-회원등급-pc모바일-디자인-2026-11-27)을 함께 적용한다. 위 수치는 11월 19일 시안 기준이다.
 
 공개 표시 계약: summary는 개인 요약의 현재 props이고 benefits는 등급 조건·공통 혜택의 현재 props다. 생략하면 공유 고정 예시를 사용한다. showSummary는 기본 true이며 고객센터만 로그인 표시 상태를 명시적으로 전달한다. 기존 마이페이지 loading/error 직접 URL과 display 입력은 유지한다. 실제 인증·정책/개인 등급 API·쿠폰 지급·금액 계산은 구현하지 않았다.
 

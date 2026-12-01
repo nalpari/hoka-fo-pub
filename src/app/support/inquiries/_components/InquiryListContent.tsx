@@ -95,6 +95,8 @@ function InquiryQuestion({ item, open }: { item: InquiryListItemProps['item']; o
 function InquiryAnswer({ content, date }: { content?: ReactNode; date?: string }) {
   return (
     <Grid
+      role="region"
+      aria-label="문의 답변"
       gap="12px"
       mt="24px"
       px={{ base: '24px', _mobile: '16px' }}
@@ -336,7 +338,7 @@ export type InquiryListItemProps = {
   initialAttachmentIndex?: number;
   defaultOpen?: boolean;
 };
-/** [ 개발팀 바인딩 ] 목록 소유자가 문의 ID, 작성일, 답변 작성일, 주문 및 상품 표시 모델을 제공합니다. 주문 상세 링크는 연결된 href를 사용합니다. 이 컴포넌트는 접기와 첨부 열람만 처리합니다. */
+/** [ 개발팀 바인딩 ] 목록 소유자가 문의 ID, 작성일, 답변 작성일, 주문 및 상품 표시 모델을 제공합니다. 주문 상세 링크는 연결된 href를 사용합니다. 제목 버튼은 문의 본문·첨부·주문 상품만 접고 펼치며, 답변 완료 항목은 전달받은 답변과 답변일을 계속 표시합니다. 첨부 열람은 로컬 UI입니다. */
 /** 문의 한 건의 질문과 답변 및 첨부파일을 표시합니다. (Displays one inquiry with its answer and attachments.) */
 export function InquiryListItem({
   item,
@@ -344,9 +346,9 @@ export function InquiryListItem({
   initialAttachmentIndex,
   defaultOpen = item.answered,
 }: InquiryListItemProps) {
-  const [answerOpen, setAnswerOpen] = useState(defaultOpen);
-  const answerId = useId();
-  const question = <InquiryQuestion item={item} open={answerOpen} />;
+  const [questionOpen, setQuestionOpen] = useState(defaultOpen);
+  const questionId = useId();
+  const question = <InquiryQuestion item={item} open={questionOpen} />;
   return (
     <Stack
       as="article"
@@ -359,10 +361,10 @@ export function InquiryListItem({
       {item.answered ? (
         <button
           type="button"
-          aria-label={`${item.title} 문의 답변 ${answerOpen ? '접기' : '펼치기'}`}
-          aria-expanded={answerOpen}
-          aria-controls={answerId}
-          onClick={() => setAnswerOpen((open) => !open)}
+          aria-label={`${item.title} 문의 내용 ${questionOpen ? '접기' : '펼치기'}`}
+          aria-expanded={questionOpen}
+          aria-controls={questionId}
+          onClick={() => setQuestionOpen((open) => !open)}
           className={css({
             display: 'block',
             w: '100%',
@@ -383,10 +385,10 @@ export function InquiryListItem({
         question
       )}
       <Box
-        id={item.answered ? answerId : undefined}
+        id={item.answered ? questionId : undefined}
         role={item.answered ? 'region' : undefined}
-        aria-label={item.answered ? '문의 답변' : undefined}
-        hidden={item.answered && !answerOpen}
+        aria-label={item.answered ? '문의 내용' : undefined}
+        hidden={item.answered && !questionOpen}
       >
         <Typography
           as="p"
@@ -418,8 +420,8 @@ export function InquiryListItem({
             )}
           </Stack>
         )}
-        {item.answered && <InquiryAnswer content={item.answer} date={item.answerDate} />}
       </Box>
+      {item.answered && <InquiryAnswer content={item.answer} date={item.answerDate} />}
     </Stack>
   );
 }

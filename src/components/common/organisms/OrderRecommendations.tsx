@@ -2,14 +2,8 @@
 
 import { usePlatform } from '@/context/platform';
 
-import { css } from 'styled-system/css';
 import { Box, HStack } from 'styled-system/jsx';
 
-import {
-  Carousel,
-  CarouselControls,
-  CarouselViewport,
-} from '@/components/common/molecules/Carousel/Carousel';
 import { CarouselSection } from '@/components/common/molecules/CarouselSection';
 import { ProductCard } from '@/components/common/molecules/ProductCard/ProductCard';
 
@@ -17,38 +11,20 @@ import { ContentSection } from '@/components/common/layouts/ContentSection';
 
 import type { OrderRecommendation } from '@/types/component-contracts/components-common-organisms-OrderRecommendations-OrderRecommendations';
 
-type OrderRecommendationLayout = 'compact' | 'checkout' | 'cart' | 'emptyCart';
+import {
+  orderRecommendationCarousel,
+  orderRecommendationSection,
+} from './OrderRecommendations.recipe';
+import { recommendationListRecipe } from './ProductRecommendations.recipe';
 
-const cartSection = css({
-  '--layout-web-content-inline-space': '144px',
-  '--layout-web-content-max-width': '1776px',
-  '--layout-mobile-content-inline-space': '32px',
-});
+type OrderRecommendationLayout = 'compact' | 'carousel';
 
-const emptyCartSection = css({
-  '--layout-web-content-inline-space': '144px',
-  '--layout-web-content-max-width': '1776px',
-  '--layout-mobile-content-inline-space': '0px',
-});
-
-const cartSlide = css({ w: '161px!', '& > *': { w: '100%' } });
-
-const emptyCartSlide = css({ w: '160px!', '& > *': { w: '100%' } });
-
-const checkoutSlide = css({
-  w: 'calc((100% + 16px) / 5)!',
-  pr: '16px',
-  _last: { w: 'calc((100% - 64px) / 5)!', pr: '0' },
-  _mobile: {
-    '&&': { w: '160px!', pr: '10px' },
-    '&&:last-child': { w: '150px!', pr: '0' },
-  },
-});
+const carouselStyles = recommendationListRecipe();
 
 export type OrderRecommendationsProps = {
   items: readonly OrderRecommendation[];
   title?: string;
-  /** 생략하면 기존 소형 가로 목록을 표시합니다. (Defaults to the compact horizontal list.) */
+  /** 생략 또는 undefined이면 소형 가로 목록, carousel이면 주문 흐름 공통 추천을 표시합니다. */
   layout?: OrderRecommendationLayout;
 };
 
@@ -66,7 +42,7 @@ export function OrderRecommendations({
   const cards = items.map((item) => (
     <ProductCard
       key={item.id}
-      bodyPresentation={layout === 'compact' ? 'default' : 'plp'}
+      bodyPresentation={layout === 'compact' ? 'default' : 'recommendation'}
       href={item.href}
       product={{
         id: item.id,
@@ -78,38 +54,6 @@ export function OrderRecommendations({
       variant={layout === 'compact' ? 'history' : 'showcase'}
     />
   ));
-
-  if (layout === 'checkout') {
-    return (
-      <Carousel itemCount={items.length}>
-        <ContentSection
-          as="section"
-          gap={{ base: '8', _mobile: '4' }}
-          minW="0"
-          title={title}
-          headerProps={{
-            titleAs: 'h2',
-            orientation: 'horizontal',
-            titleProps: { web: 'h4B', mo: 'h8' },
-            action: (
-              <Box _mobile={{ display: 'none' }}>
-                <CarouselControls />
-              </Box>
-            ),
-          }}
-        >
-          <CarouselViewport
-            mode={platform}
-            mobileItemGutter={0}
-            showScrollbar={false}
-            slideClassName={checkoutSlide}
-          >
-            {cards}
-          </CarouselViewport>
-        </ContentSection>
-      </Carousel>
-    );
-  }
 
   if (layout === 'compact') {
     return (
@@ -135,20 +79,15 @@ export function OrderRecommendations({
     );
   }
 
-  const emptyCart = layout === 'emptyCart';
   return (
     <CarouselSection
-      title={title}
-      titleVariant="h4"
-      mobileTitleVariant="h8"
-      platform={platform}
+      {...orderRecommendationCarousel}
+      className={orderRecommendationSection}
       itemCount={items.length}
-      desktopCenteredItemCount={5}
-      desktopItemGutter={8}
-      mobileItemGutter={5}
-      slideClassName={emptyCart ? emptyCartSlide : cartSlide}
-      className={emptyCart ? emptyCartSection : cartSection}
-      spacing="tight"
+      platform={platform}
+      railClassName={carouselStyles.rail}
+      slideClassName={carouselStyles.slide}
+      title={title}
     >
       {cards}
     </CarouselSection>

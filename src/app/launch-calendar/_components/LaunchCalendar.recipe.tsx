@@ -15,6 +15,8 @@ const media = css.raw({
 
 const cardInformation = css.raw({ gap: '16px', px: '8px', alignItems: 'start' });
 
+const cardCopy = css.raw({ gap: '16px', flex: '1', minW: '0' });
+
 export const launchCalendarStyles = {
   layout: (empty: boolean, feed: boolean) =>
     css({
@@ -33,7 +35,6 @@ export const launchCalendarStyles = {
     _mobile: { gap: '32px', alignItems: 'center', px: '16px', pb: '32px' },
   }),
   emptyHeading: css({ textAlign: 'center' }),
-  feedTitle: css({ '&&': { lineHeight: '30.72px' } }),
   tabs: css.raw({ gap: '16px', _mobile: { gap: '8px', justifyContent: 'center' } }),
   tab: css({
     w: '120px',
@@ -90,9 +91,11 @@ export const launchCalendarStyles = {
   compactCardInformation: css.raw(cardInformation, {
     _mobile: { flexDirection: 'column', gap: '24px', p: 0, minW: 0, flex: 1 },
   }),
-  cardCopy: css.raw({ gap: '16px', flex: '1', minW: '0' }),
+  cardCopy,
+  feedCardCopy: css.raw(cardCopy, { _mobile: { gap: '8px' } }),
   release: css({ _mobile: { fontSize: 'body.14', lineHeight: 'body' } }),
   feedRelease: css({ '&&': { fontSize: 'body.14', lineHeight: '21px' } }),
+  releaseLatin: css({ fontFamily: 'en', letterSpacing: '0' }),
   productHeading: css.raw({ gap: '16px', _mobile: { gap: '8px' } }),
   productName: css({ _mobile: { fontSize: 'body.20', lineHeight: 'body' } }),
   feedProductName: css({ '&&': { lineHeight: '26px', _mobile: { fontSize: 'body.20' } } }),
@@ -110,4 +113,30 @@ export const launchCalendarStyles = {
             '--button-disabled-color': 'var(--color-black-40)',
           }),
     }) as CSSProperties,
+};
+
+export const launchCalendarDetailStyles = {
+  galleryImage: css({ objectFit: 'contain' }),
+  notificationAction: css({
+    '--button-disabled-bg': 'var(--color-black-20)',
+    '--button-disabled-color': 'var(--color-black-40)',
+    '& > span > span': { flexDirection: 'row-reverse' },
+  }),
+  notificationTiming: css({ gap: '16px' }),
+  maskedPhone: css({ fontFamily: 'en', fontSize: 'body.20' }),
+  phoneHint: css({ color: '#777777' }),
+  galleryPagination: css({
+    position: 'absolute',
+    zIndex: 2,
+    bottom: '16px',
+    insetInline: 0,
+    display: 'flex',
+    justifyContent: 'center',
+    gap: '4px',
+  }),
+  releaseInformation: css.raw({
+    columnGap: '12px',
+    rowGap: '30px',
+    _mobile: { rowGap: '32px' },
+  }),
 };

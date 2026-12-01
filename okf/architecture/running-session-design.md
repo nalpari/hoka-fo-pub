@@ -4,12 +4,22 @@ title: '러닝세션 목록·상세 Figma 적용'
 description: '러닝세션 목록과 상세의 PC/MO 규격, 표시 데이터와 신청 상태 검증을 기록한다.'
 tags: [running-session, figma, responsive, binding]
 status: draft
-updated: '2026-11-25'
+updated: '2026-12-01T07:14:02Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T04:21:59.926Z'
 source_revision: 475a695edd648a64f9ab0f26c9f573bb279dba0d
 working_tree_sources:
+  - src/components/common/layouts/OrderActionBar.tsx
+  - src/components/running-session/RunningSession.recipe.tsx
+  - public/images/running-session/session-card-01.png
+  - public/images/running-session/session-card-02.png
+  - public/images/running-session/session-card-03.png
+  - public/images/running-session/session-card-04.png
+  - public/images/running-session/session-card-05.png
+  - public/images/running-session/session-card-06.png
+  - public/images/running-session/session-card-07.png
+  - public/images/running-session/session-card-08.png
   - src/components/common/atoms/EmptyState.tsx
   - src/components/running-session/RunningSessionPage.tsx
   - src/components/running-session/runningSession.data.ts
@@ -36,11 +46,30 @@ sources:
 
 # 러닝세션 목록·상세 Figma 적용
 
+## 분류 배지와 상세 정보 UI (2026-12-01)
+
+- 목록과 상세의 Road·Trail 배지는 `runningSessionCategoryBadgeProps`를 공유한다. PC 14px·모바일 10px에 모두 Bold(700)를 사용한다.
+- 상세의 일정·장소·거리 요약은 PC 20px·모바일 16px Regular(400)다. 주소와 예약금 보조 안내문은 PC 16px·모바일 15px Regular(400)다.
+- 상세 상단 정보 표에서 일시·장소 등 행 사이 세로 간격은 PC·모바일 12px이고, 항목명과 값 사이 가로 간격은 16px이다. 모바일 세션 신청 고정 바의 상단 구분선은 `black.20`(`#E9EAEB`)이다.
+- `RunningSessionRecommendations`의 ‘로드 러닝 Essential’ 제목 위 여백은 PC 96px·모바일 72px이다. 보조 이미지가 있는 경우에도 추천 섹션에서 여백을 한 번 적용한다.
+
+PC 2039px과 모바일 496px에서 목록의 배지 8개와 북악산·여의도·인왕산의 상세를 확인했다. 상세에서는 요약과 보조 문구의 크기·굵기, 모바일 신청 바의 고정 위치와 1px 구분선을 측정했다. 출처는 사용자 브라우저 코멘트와 해당 컴포넌트의 작업 트리다.
+
+행 간격 정정 후 같은 PC·모바일 폭의 북악산 상세에서 ‘일시’ 행 하단과 ‘장소’ 행 상단 사이 12px, 같은 행의 열 간격 16px을 측정했다.
+
+같은 브라우저에서 보조 이미지가 없는 북악산 상세와 보조 이미지가 있는 여의도 상세의 추천 제목 위 여백을 측정했다. 두 화면 모두 PC 96px·모바일 72px이었다.
+
+## 목록 썸네일 원본 교체 (2026-12-01)
+
+기존 카드 PNG 8개에는 둥근 모서리의 투명 픽셀이 있었다. 데스크톱 Figma에서 저장한 PC 러닝세션 목록의 이미지 원본을 기존 사진의 구도에 맞춰 371×494px PNG로 내보내고, `public/images/running-session/session-card-01.png`부터 `session-card-08.png`까지 교체했다. 목록은 기존 이미지 경로와 0px 반경을 사용한다. 일부 상세 화면도 동일한 카드 파일을 참조한다. [Main / PLP / PDP 러닝세션 목록](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP).
+
+브라우저 PC 2039px과 모바일 375px에서 최적화된 이미지 8개씩을 디코딩해 네 모서리의 알파 255와 링크의 계산 반경 0px을 확인했다. 러닝세션 이미지 경로 테스트 2건도 통과했다.
+
 ## 신청 팝업 4종 Figma 적용 (2026-11-25)
 
 신청 확인은 이름·휴대폰번호·세션명·일시·장소와 취소·확인 버튼을 표시한다. 상세의 CTA로 열면 현재 세션 제목과 일시를 표시하고, IA의 확인 팝업 URL에서는 시안의 북악산 트레일 세션과 10월 30일 일시를 표시한다. 완료, 미성년자 제한과 모집 마감 안내는 확인 및 닫기 아이콘을 표시한다. 제한 문구는 시안과 상세 본문의 만 18세 기준을 사용한다. 신청 확인 모바일에는 닫기 아이콘을 표시하지 않는다.
 
-네 상태 모두 기존 ModalDialog를 재사용한다. PC 팝업 최대 폭 640px·반경 10px, 모바일 양쪽 16px 여백·반경 8px, PC 버튼 너비 180px과 모바일 가용 폭을 적용했다. 버튼 높이는 42px이며 라벨은 15px이다. 확인 정보의 상하 테두리는 #E9EAEB이며 행 간격은 PC 16px·모바일 8px이다. 안내 본문은 PC 20px·모바일 16px이다.
+네 상태 모두 기존 ModalDialog를 재사용한다. PC 팝업 최대 폭 640px·반경 10px, 모바일 양쪽 16px 여백·반경 8px, PC 버튼 너비 180px과 모바일 가용 폭을 적용했다. 버튼 높이는 42px이며 라벨은 15px이다. 확인 정보의 상하 테두리는 #E9EAEB이며 행 간격은 PC 16px·모바일 8px이다. 결과 안내 본문은 [공통 Alert 기준](ui.md#공통-alert-본문-크기-2026-12-01)에 따라 PC 20px·모바일 18px이다.
 
 Figma 노드의 제목과 버튼 라벨은 숫자 추출값이 Regular/400이며, 연결된 굵기 모드는 각각 `Body Weights: Bold`와 `CTA Weights: Bold`다. 같은 디자인 파일에서 확인한 모드 매핑과 저장소의 모드 우선 정책에 따라 공통 모달의 Pretendard Bold/700을 적용한다. 신청정보 소제목은 Bold/700, 항목 라벨과 상세 주소는 Regular/400, 정보값·확인 질문·안내 본문은 Medium/500이다.
 
@@ -59,6 +88,7 @@ PC 1440px·모바일 375px에서 네 상태 직접 진입, 문구, 규격, 닫�
 상세의 신청 예정 상태에서 ‘신청 시작’ 알림을 Figma 속성의 `Markdown/Red-100`(`#E10F00`)에 맞춰 기존 `--color-red-80`으로 표시한다. 목록의 세션 카드 이미지는 Figma 변경 코멘트에 맞춰 PC의 8px 반경을 0으로 바꾸고 모바일도 같은 0을 사용한다.[^figma-running-session-opening-color][^figma-running-session-card-corners]
 
 [^figma-running-session-opening-color]: 지정 노드의 변경 코멘트와 ‘신청 시작’ 텍스트 색상 속성.
+
 [^figma-running-session-card-corners]: 지정 목록 노드의 이미지 모서리 변경 코멘트.
 
 2026-11-02 사용자가 지정한 /running/running-session과 /running/running-session/yeouido-night에 적용했다. 원본 섹션에서 PC 목록·빈 목록·상세·신청예정, 모바일 목록·빈 목록·상세와 고정 CTA을 확인했다. 필요한 카드·신청 정보·안내·CTA 자식 노드도 읽었다. 동일 섹션의 모집 마감·모바일 미리보기는 기존 상태 표시와 공유 컴포넌트 경계를 유지했다. 헤더·일반 사이트 푸터의 추가 디자인 변경은 하지 않았다.[^figma-running-session]

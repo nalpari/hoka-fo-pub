@@ -1,4 +1,4 @@
-import { css } from 'styled-system/css';
+import { css, cva } from 'styled-system/css';
 import { contentFrame } from 'styled-system/patterns';
 
 export const homeStyles = {
@@ -37,18 +37,9 @@ export const homeStyles = {
   bestSellerSection: css({
     '& > div': { gap: '20px' },
     '& h2': { lineHeight: '33.5px' },
-    '& article.card': { gap: '12px' },
-    '& article div:has(> [data-product-gender])': { gap: '0' },
-    '& article div:has(> [data-product-price])': { gap: '10px' },
-    '& [data-product-gender], & [data-product-name]': { lineHeight: '1.3' },
-    '& [data-product-price] span': { lineHeight: '1.3', fontWeight: 'medium' },
     _mobile: {
       '& > div': { gap: '16px' },
       '& h2': { lineHeight: '31px', transform: 'translateY(-3px)' },
-      '& article.card': { gap: '8px' },
-      '& article div:has(> [data-product-gender])': { gap: '2px' },
-      '& article div:has(> [data-product-price])': { gap: '4px' },
-      '& [data-product-price] span': { fontSize: 'body.14' },
     },
   }),
 
@@ -249,5 +240,147 @@ export const homeStyles = {
   heroMobileGradient: css({
     background:
       'linear-gradient(180deg, color-mix(in srgb, var(--color-black-100) 0%, transparent) 41.11%, color-mix(in srgb, var(--color-black-100) 30%, transparent) 76.91%)',
+  }),
+};
+
+export const mainContentCardStyles = {
+  root: cva({
+    base: { minW: '0', position: 'relative', overflow: 'hidden' },
+    variants: {
+      variant: {
+        titleLinks: { gap: '21px', _mobile: { gap: '18px' } },
+        descriptionLink: { gap: '21px', _mobile: { gap: '5' } },
+        imagePill: { gap: '0', bg: 'var(--color-surface-subtle)' },
+        overlay: {
+          alignItems: 'flex-start',
+          justifyContent: 'flex-end',
+          gap: '8',
+          bg: 'var(--color-surface-subtle)',
+          aspectRatio: '371 / 494',
+          p: '28px 28px 40px',
+          _mobile: { gap: '5', aspectRatio: '253 / 337', p: '16px 16px 30px' },
+        },
+      },
+    },
+  }),
+  categoryImage: cva({
+    base: {
+      w: '100%',
+      position: 'relative',
+      aspectRatio: 'var(--main-content-card-image-ratio-desktop, 371 / 494)',
+      _mobile: { aspectRatio: 'var(--main-content-card-image-ratio-mobile, 371 / 494)' },
+    },
+    variants: {
+      variant: {
+        titleLinks: {},
+        descriptionLink: {
+          _mobile: { aspectRatio: 'var(--main-content-card-image-ratio-mobile, 1 / 1)' },
+        },
+        imagePill: { aspectRatio: '1 / 1' },
+        overlay: {
+          aspectRatio: 'auto',
+          position: 'absolute',
+          top: '0',
+          right: '0',
+          bottom: '0',
+          left: '0',
+          _mobile: { aspectRatio: 'auto' },
+        },
+      },
+    },
+  }),
+  cardImage: cva({
+    base: { zIndex: '0', objectFit: 'cover' },
+    variants: {
+      variant: {
+        titleLinks: {},
+        descriptionLink: {},
+        imagePill: { objectFit: 'contain' },
+        overlay: {},
+      },
+    },
+  }),
+  overlayGradient: css({
+    position: 'absolute',
+    inset: '0',
+    zIndex: '0',
+    pointerEvents: 'none',
+    background:
+      'linear-gradient(180deg, color-mix(in srgb, var(--color-black-100) 0%, transparent) 60.3%, color-mix(in srgb, var(--color-black-100) 30%, transparent) 94.22%)',
+  }),
+  header: cva({
+    variants: {
+      variant: {
+        titleLinks: { gap: '26px', _mobile: { gap: '5' } },
+        descriptionLink: { gap: '26px', _mobile: { gap: '5', px: '4' } },
+        imagePill: {
+          position: 'relative',
+          zIndex: '1',
+          gap: '5',
+          mt: '-16',
+          px: '8',
+          pt: '8',
+          _mobile: { gap: '4', mt: '-6', px: '4', pt: '6' },
+        },
+        overlay: { position: 'relative', zIndex: '1', gap: '6', _mobile: { gap: '5' } },
+      },
+    },
+  }),
+  title: cva({
+    base: { m: '0' },
+    variants: {
+      variant: {
+        titleLinks: {},
+        descriptionLink: {},
+        imagePill: {},
+        overlay: {},
+      },
+    },
+  }),
+  descriptionStyle: cva({
+    base: {
+      m: '0',
+      minH: '2.6em',
+      overflow: 'hidden',
+      lineClamp: '2',
+    },
+    variants: {
+      variant: {
+        descriptionLink: {},
+        imagePill: {},
+        overlay: {
+          minH: '0',
+          fontSize: 'body.20',
+          _mobile: { fontSize: 'body.14' },
+        },
+      },
+    },
+  }),
+  footer: cva({
+    variants: {
+      variant: {
+        titleLinks: { p: '5px 0 0', _mobile: { p: '2px 0 0' } },
+        descriptionLink: { p: '5px 0 0', _mobile: { p: '2px 0 0' } },
+        imagePill: {},
+        overlay: { position: 'relative', zIndex: '1' },
+      },
+    },
+  }),
+  actions: cva({
+    base: { display: 'flex', flexWrap: 'wrap', gap: '4' },
+    variants: {
+      variant: {
+        titleLinks: {},
+        descriptionLink: { _mobile: { px: '4' } },
+        imagePill: {
+          gap: '3',
+          px: '8',
+          pb: '38px',
+          pt: '5',
+          _mobile: { px: '4', pb: '30px', pt: '4' },
+        },
+        overlay: { position: 'relative', zIndex: '1' },
+      },
+    },
   }),
 };

@@ -4,12 +4,14 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-01T01:54:48Z'
+updated: '2026-12-01T16:25:54+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/launch-calendar/_components/LaunchCalendar.recipe.tsx
+  - src/app/_components/home.recipe.tsx
   - src/app/mypage/faq/page.tsx
   - src/app/mypage/inquiries/page.tsx
   - src/app/mypage/inquiries/new/page.tsx
@@ -211,6 +213,7 @@ working_tree_sources:
   - src/app/mypage/addresses/_components/AddressStatePreview.tsx
   - src/app/mypage/event-entries/_components/RunningSessionEntriesContent.tsx
   - src/app/mypage/rewards/_components/RewardsContent.tsx
+  - src/app/mypage/rewards/rewardsPreviews.ts
   - src/context/MyPageDataContext.ts
   - src/stories/features/mypage/MyPage.Rewards.Web.stories.tsx
   - src/app/mypage/_components/MyPageContent.tsx
@@ -447,17 +450,31 @@ sources:
 
 상품리뷰 IA 191은 기본 목록, 작성 가능·작성한 리뷰와 각 빈 상태 주소를 유지한다. 작성·수정·입력 오류 팝업의 직접 주소와 IA 연결을 제거했다. 등록·수정 행 IA 192·193은 현재 구조도에서 제외하고 원본 FO 기록은 보존한다. 출처는 리뷰 라우트, `screenConnections.ts`, `screenRegistry.ts` 작업 트리다.
 
+`/mypage/reviews`의 작성 가능·작성한 리뷰 목록은 상품 카드에서 관심상품 토글을 제거했다. 사이드 메뉴의 `/mypage/wishlist` 연결을 유지한다. 2026-12-01 KST에 PC 1335px·모바일 390px에서 두 탭을 열고 관심상품 버튼 0개, 썸네일 96×96px, 각 행의 작성·수정 버튼을 확인했다. 출처는 사용자 브라우저 코멘트와 `src/app/mypage/reviews/_components/ReviewsContent.tsx` 작업 트리다.
+
 ## 상품 IA 상태 이름과 Case 폴더 (2026-12-01)
 
 상품 목록 대표 행 아래에서 MEN·WOMEN Best·New 네 전용 주소, 일반 상품 목록, 검색 결과 있음을 각각 이름으로 구분한다. 화면 검색은 이 이름과 상태 URL을 사용한다. 상품 목록의 조건 없음, 품절, 검색 결과 없음은 각각 기존 직접 링크를 유지한다.
 
 IA는 동일 기능을 비교하는 상태를 Case 폴더로 표시한다. 폴더 제목은 기능명만 표시하고 구분 열에는 `Case`를 넣는다. 폴더는 두 상태 이상일 때 나타나며 열고 닫을 수 있다. 하위 상태의 링크·작업 파일·모달 유형은 기존 연결을 사용한다. 상품 상세의 발볼 선택기, 사이즈 재고와 입고 알림뿐 아니라 장바구니 옵션 변경, 주문·쿠폰, 회원 관련 상태, 1:1 문의, 런칭 캘린더와 러닝세션에도 적용한다. 출처는 `screenPreviewCaseGroups.ts`, `screenConnections.ts`, `IaStructurePage.tsx` 작업 트리다.
 
+## IA 활동별 신발 진입점 (2026-12-01)
+
+IA의 MEN·WOMEN 신발 활동과 SHOES 성별 활동 목록은 GNB와 같은 `menu=footwear`를 포함한다. 액티비티 목록의 기존 주소는 유지한다. 출처는 `src/app/screen-index/productListingIaRoute.ts` 작업 트리다. [현재 메뉴 표시](state.md#gnb-신발과-액티비티-활성-표시-2026-12-01).
+
 ## Featured Best·New 전용 목록 (2026-12-01)
 
 MEN·WOMEN Featured Best·New 목록은 `/products/featured/{men|women}/{best|new}`의 네 직접 경로에서 열린다. GNB와 IA 3·5·60·62는 전용 경로를 사용한다. `src/proxy.ts`는 정확히 한 성별과 한 분류가 일치하는 기존 `/products?gender=…&sort=popular|new` 요청을 쿼리 없는 신규 경로로 307 전환한다. 지원하지 않는 전용 경로는 404이며 성별 없는 Best와 기존 Sale·Coming Soon에는 일반 목록을 사용한다.
 
+네 전용 경로의 모바일 상품 그리드는 화면 양끝까지 표시한다. Breadcrumb와 제목 영역은 좌우 16px 여백을 사용한다. [상품 카드 표시 규격](ui.md#featured-상품-카드-컬러칩-2026-12-01).
+
 라우트 아래 `FeaturedProductResults`는 공통 Breadcrumb·Heading과 상품 카드 그리드를 표시한다. 상단의 플랫폼별 서체와 간격은 [Featured Breadcrumb·제목](ui.md#collection과-featured-페이지-제목-2026-12-01)을 따른다. PC 5열·16px, 모바일 2열·8px 열 간격과 공통 행 간격 40px을 사용한다. 고정 예시는 20개·12개씩 추가 표시한다. 운영 통합 소유자는 정렬된 상품·건수·다음 페이지 가능 여부와 요청 상태를 제공하고 추가 조회·재시도·최신 응답 반영을 연결한다. 출처는 [Featured 화면설계서](https://www.figma.com/design/4cJ1LkWUgme3lklyQ9U8qr/-%EC%9D%B4%EB%9E%9C%EB%93%9C--%ED%99%94%EB%A9%B4%EC%84%A4%EA%B3%84%EC%84%9C-%EC%A0%84%EC%B2%B4%EA%B3%B5%EC%9C%A0)와 작업 트리다.
+
+## 런칭 캘린더 상세 레시피 분리 (2026-12-01)
+
+`/launch-calendar/clifton-11-gtx` 및 같은 상세를 사용하는 알림 신청·신청 완료·번호 안내 미리보기는 `LaunchCalendarDetail`의 이미지, 페이지네이션, 알림 CTA 및 상품·발매 정보 스타일을 기존 `LaunchCalendar.recipe.tsx`의 `launchCalendarDetailStyles`에서 가져온다. 출처는 두 파일의 작업 트리다.
+
+Chromium PC 1440×900·모바일 390×844의 기본 상세 전후 캡처는 양쪽 모두 픽셀이 일치했다. 두 플랫폼에서 알림 열기, 출시 정시 선택 전후 신청 버튼 활성화와 Escape 닫기를 확인했다.
 
 ## 런칭 캘린더 Feed와 기획전 스타일 보정 (2026-11-30)
 
@@ -476,6 +493,16 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+`/login/account-locked`, `/support/inquiries/new/preview-order-required`와 러닝세션 결과 Alert 미리보기는 [공통 Alert 본문 크기](ui.md#공통-alert-본문-크기-2026-12-01)를 사용한다.
+
+`/running/running-session/[sessionId]`의 공통 상세는 일정·장소·거리 요약과 주소·예약금 안내의 반응형 타이포그래피, 정보 표의 행 간격, 추천 섹션 상단 여백과 모바일 신청 바의 구분선을 적용한다. [분류 배지와 상세 정보 UI](running-session-design.md#분류-배지와-상세-정보-ui-2026-12-01).
+
+`/launch-calendar/clifton-11-gtx`와 상세 상태 미리보기의 모바일 알림 바는 상세 본문을 경계로 하단에 붙는다. 모바일 상품 설명과 발매 정보는 각각 15px과 14px을 사용하고, 가격의 `원`은 PC·모바일 Bold로 표시한다. [모바일 알림 바의 푸터 경계](launch-calendar.md#모바일-알림-바의-푸터-경계-2026-12-01) · [모바일 상품 정보 본문과 발매 정보](launch-calendar.md#모바일-상품-정보-본문과-발매-정보-2026-12-01) · [상세 가격](launch-calendar.md#런칭-캘린더-목록과-상세-ui-2026-12-01).
+
+## 런칭 캘린더 탭과 상품 상세 UI (2026-12-01)
+
+`/launch-calendar`와 `/launch-calendar/upcoming`은 독립 URL과 현재 탭 표시를 유지하며 같은 제목 스타일을 사용한다. `/launch-calendar/clifton-11-gtx`의 모바일 상세는 원 단위, 발매 안내, 상품 정보 및 설명 소제목의 타이포그래피를 조정했다. 구현과 PC·모바일 확인값은 [런칭 캘린더 목록과 상세 UI](launch-calendar.md#런칭-캘린더-목록과-상세-ui-2026-12-01)에 기록했다.
 
 ## 주문서 원가와 필수 동의 표시 (2026-12-01)
 
@@ -571,7 +598,7 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 `src/app/screen-index/sourceGraph.generated.json`의 주문 상세 연결 목록을 현재 import 관계로 갱신해 사용하지 않는 `BottomSheet.tsx`를 제외했다. `OrderDetails.tsx`의 참조와 `npm run screen-files` 재실행 결과를 확인했으며 화면 URL과 라우트 동작에는 영향이 없다.
 
-홈 `/`의 PC 섹션 순서는 Hero → Shop by category → Find my HOKA → Explore → Best sellers다. [Find my HOKA 제목](home-product-design.md#find-my-hoka-제목-2026-12-01)은 PC 44px의 공통 영문 Heading을 사용한다. 모바일 순서는 Hero → Shop by category → Best sellers → Explore → Find my HOKA다. `HomeContent.tsx`가 플랫폼과 순서를 결정하며, 동일한 키로 각 섹션의 상태를 보존한다. Hero 행동 링크와 Best sellers 카테고리 라벨의 줄높이는 PC·모바일 모두 1이다. [메인 시안과 검증](home-product-design.md#메인-섹션-실측-2026-11-27).
+홈 `/`의 PC 섹션 순서는 Hero → Shop by category → Find my HOKA → Explore → Best sellers다. [Find my HOKA 제목](home-product-design.md#find-my-hoka-제목-2026-12-01)은 PC 44px·모바일 30px의 공통 영문 Heading을 사용한다. 모바일 순서는 Hero → Shop by category → Best sellers → Explore → Find my HOKA다. `HomeContent.tsx`가 플랫폼과 순서를 결정하며, 동일한 키로 각 섹션의 상태를 보존한다. Hero 행동 링크와 Best sellers 카테고리 라벨의 줄높이는 PC·모바일 모두 1이다. [메인 시안과 검증](home-product-design.md#메인-섹션-실측-2026-11-27).
 
 홈 전용 Panda 스타일과 반응형 변수의 소유자는 `src/app/_components/home.recipe.tsx`다.
 
@@ -3139,9 +3166,9 @@ Codex는 2026-11-27 KST에 PC 1427px와 모바일 375px에서 HOKA Run Hat 사�
 
 회원등급 산정 시나리오와 IA 연결은 [회원등급 산정 케이스](#마이페이지-회원등급-산정-케이스-2026-11-27)를 따른다.
 
-`/mypage/rewards`의 `RewardsContent.tsx`는 공용 `MembershipRewards`에 `layout="account"`를 전달한다. 기존 기본·조회 중·조회 실패 경로에 같은 표시 옵션을 적용한다. 고객센터 `/support/member-benefits`는 생략 시 적용되는 `standard`를 사용하며 기존 로그인 표시 조건을 따른다. 구매 금액과 쿠폰 지급 조건은 기존 표시 데이터를 읽는다. [시안 수치와 화면 확인](ui.md#마이페이지-회원등급-pc모바일-디자인-2026-11-27).
+`/mypage/rewards`와 `/support/member-benefits`는 공용 `MembershipRewards`의 요약과 혜택 배치를 사용한다. 기본 개인 요약은 `rewards-data.ts`의 `rewardPreview` 한 곳에서 가져온다. 고객센터 기본 경로는 셸의 로그인 표시 상태에 따라 개인 요약을 노출하고, `preview=logged-in`과 `preview=logged-out`은 요약 노출을 고정한다. 공통 혜택은 로그인 여부와 관계없이 표시한다. 마이페이지의 상태별 미리보기는 기존 데이터를 계속 전달한다. [시안 수치와 화면 확인](ui.md#마이페이지-회원등급-pc모바일-디자인-2026-11-27).
 
-작업 트리의 `src/app/mypage/rewards/_components/RewardsContent.tsx`를 출처로 기록한다. Chromium에서 마이페이지 조회 중·실패 문구와 고객센터 로그인 전후 미리보기의 개인 요약 표시를 확인했다.
+출처는 사용자 브라우저 코멘트와 작업 트리의 `RewardsContent.tsx`, `MemberBenefitsContent.tsx`, `rewardsPreviews.ts`, `MembershipRewards.tsx`, `rewards-data.ts`다. 2026-12-01 KST에 Chromium PC 1335px·모바일 390px에서 마이페이지와 고객센터 기본·로그인 미리보기의 본문 문구, 진행률, 제목과 혜택 계산 스타일을 대조했다. 양쪽 기본 진행률은 33%였고, 고객센터 비로그인 미리보기에서는 개인 요약이 숨겨지고 공통 혜택이 유지됐다. 마이페이지 유지 미리보기는 32%를 표시했다.
 
 ## 장바구니 삭제 버튼과 옵션 문구 2026-11-27
 
@@ -3215,6 +3242,8 @@ Codex는 PC 1424px와 모바일 375px에서 두 목록의 링크 243개, 트리 
 
 `/support`의 연락처 카드는 기존 플랫폼 상태를 읽어 PC에 전화번호 텍스트를, 모바일에 통화 링크를 표시한다. [표시와 검증](support-design.md#고객센터-메인-전화-링크-2026-11-27).
 
+두 연락처 카드는 PC·모바일에 공통으로 [운영시간 제목](support-design.md#고객센터-운영시간-제목-2026-12-01)을 표시한다.
+
 ## 재입고 알림 상품의 행별 삭제 버튼 2026-11-27
 
 /mypage/restock-alerts 목록의 상품 행 오른쪽 위에 장바구니와 같은 20px X 버튼을 배치한다. 개별 선택 체크박스와 목록 위 삭제 버튼은 제거했고 빈 목록에는 행 버튼이 없다. 출처는 사용자 브라우저 코멘트와 MyPageProductHistory.tsx 작업 트리다. Codex는 PC 1414px·모바일 375px 및 320px에서 위치, 크기, 상태 문구와의 간격, 체크박스와 상단 버튼의 부재를 확인했다. 체크박스가 있던 쪽의 상품정보 셀 시작 여백을 제거했다. PC 1414px·1200px와 모바일 375px에서 두 썸네일이 목록 시작선에 맞고 X 버튼이 오른쪽 끝에 놓이는 것을 확인했다. 빈 목록과 변경 파일의 ESLint·Prettier, TypeScript도 확인했다.
@@ -3241,15 +3270,15 @@ IA 195의 기본 화면은 RUNNER다. 개발용 `/screen-index`와 검수용 `/s
 
 사용자 화면검수 코멘트에 따라 회원등급 조회 중·조회 실패의 전용 미리보기와 IA 연결을 제거했다. 로컬에서 두 주소의 404 응답, 기본·하락 예정 경로의 200 응답 및 Chromium에서 개발용·검수용 IA의 산정 케이스 네 개를 확인했다. 실제 조회 상태와 재시도는 마이페이지 통합 소유자가 연결한다.
 
-| 상태 | 주소 | 노출 조건 | 노출 기간 | 고정 화면 안내 예시 |
-| --- | --- | --- | --- | --- |
-| 상향 예정 | `/mypage/rewards/preview/upgrade-scheduled` | 상위 등급 기준 금액을 초과하는 주문이 구매 확정됨 | 상위 등급 기준 금액 충족 시점부터 다음 달 3일 등급 산정 완료까지 | 12월 3일 ADVANCED로 변경될 예정이에요. |
-| 유지 | `/mypage/rewards/preview/maintained` | 현재 등급 기준 이상이고 상위 등급 기준 미만 | 매월 3일 등급 산정 완료 후부터 다음 달 2일까지 | 12월 3일에도 ADVANCED 등급이 유지될 예정이에요. |
-| 하락 위험 | `/mypage/rewards/preview/downgrade-risk` | 구매금액이 현재 등급 유지 기준 미만 | 매월 3일 등급 산정 완료 후부터 해당 월 말일까지 | 말일까지 720,000원 더 구매 확정하면 현재 등급이 유지돼요. |
-| 하락 예정 | `/mypage/rewards/preview/downgrade-scheduled` | 하락 위험 상태에서 해당 월 말일까지 현재 등급 유지 기준을 충족하지 못함 | 다음 달 1일부터 3일 등급 산정 완료까지 | 12월 3일 RUNNER으로 변경될 예정이에요. |
-| 기본 RUNNER | `/mypage/rewards` | 현재 RUNNER이며 ADVANCED 기준 300,000원 미만 | 상시 | 200,000원 더 구매 확정하면 ADVANCED가 돼요. |
-| ELITE 달성 | `/mypage/rewards/preview/elite-achieved` | 매월 3일 등급 산정 결과 ELITE로 변경됨 | ELITE로 변경된 시점부터 다음 달 3일 등급 산정 완료까지 | ELITE 달성! |
-| ELITE 유지 | `/mypage/rewards/preview/elite-maintained` | ELITE 달성 안내 기간 종료 후 ELITE를 유지함 | ELITE 달성 후 다음 달 3일 등급 산정 완료부터 | 현재 ELITE 등급 혜택을 이용 중이에요! |
+| 상태        | 주소                                          | 노출 조건                                                               | 노출 기간                                                        | 고정 화면 안내 예시                                       |
+| ----------- | --------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------- |
+| 상향 예정   | `/mypage/rewards/preview/upgrade-scheduled`   | 상위 등급 기준 금액을 초과하는 주문이 구매 확정됨                       | 상위 등급 기준 금액 충족 시점부터 다음 달 3일 등급 산정 완료까지 | 12월 3일 ADVANCED로 변경될 예정이에요.                    |
+| 유지        | `/mypage/rewards/preview/maintained`          | 현재 등급 기준 이상이고 상위 등급 기준 미만                             | 매월 3일 등급 산정 완료 후부터 다음 달 2일까지                   | 12월 3일에도 ADVANCED 등급이 유지될 예정이에요.           |
+| 하락 위험   | `/mypage/rewards/preview/downgrade-risk`      | 구매금액이 현재 등급 유지 기준 미만                                     | 매월 3일 등급 산정 완료 후부터 해당 월 말일까지                  | 말일까지 720,000원 더 구매 확정하면 현재 등급이 유지돼요. |
+| 하락 예정   | `/mypage/rewards/preview/downgrade-scheduled` | 하락 위험 상태에서 해당 월 말일까지 현재 등급 유지 기준을 충족하지 못함 | 다음 달 1일부터 3일 등급 산정 완료까지                           | 12월 3일 RUNNER로 변경될 예정이에요.                      |
+| 기본 RUNNER | `/mypage/rewards`                             | 현재 RUNNER이며 ADVANCED 기준 300,000원 미만                            | 상시                                                             | 200,000원 더 구매 확정하면 ADVANCED가 돼요.               |
+| ELITE 달성  | `/mypage/rewards/preview/elite-achieved`      | 매월 3일 등급 산정 결과 ELITE로 변경됨                                  | ELITE로 변경된 시점부터 다음 달 3일 등급 산정 완료까지           | ELITE 달성!                                               |
+| ELITE 유지  | `/mypage/rewards/preview/elite-maintained`    | ELITE 달성 안내 기간 종료 후 ELITE를 유지함                             | ELITE 달성 후 다음 달 3일 등급 산정 완료부터                     | 현재 ELITE 등급 혜택을 이용 중이에요!                     |
 
 이 주소들은 `rewardsPreviews.ts`와 `preview/[state]/page.tsx`에서 고정 표시 데이터를 읽는다. 상태 판정·날짜 계산·실제 요청은 통합 소유자의 책임이다. PC에는 기존 마이페이지 요약 배치를 사용하고, 모바일 예시에서 읽은 문구와 상태를 두 플랫폼에 적용했다. 출처는 사용자 브라우저 코멘트와 [HOKA 설계서의 회원등급 산정 케이스](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)다.
 
@@ -3447,18 +3476,34 @@ FAQ 답변과 1:1 문의 답변에 [공통 배경 토큰](ui.md#고객센터-답
 
 Codex가 Chromium PC 1440px·모바일 390px에서 `/support/faq/preview-expanded`, `/support/inquiries/preview-answered`, `/support/inquiries/preview-answered-attachments`의 답변 영역을 촬영했다. 변경 전후 스크린샷 6쌍의 차이는 0픽셀이었으며 배경색·패딩·답변일 표시와 Enter로 접기·펼치기를 확인했다. Panda 생성, TypeScript, 변경 파일 ESLint를 통과했다.
 
+## 메인 콘텐츠 카드 사용 경로 (2026-12-01)
+
+홈 `/`의 카테고리·Explore·신발 찾기와 `/publishing-guide?tab=carousel`의 카테고리 예제가 `MainContentCard`를 사용한다. `ProductListingPage`의 홍보 카드는 1차 개발 범위에서 주석 처리되어 있다. 홈과 가이드 모두 `home.recipe.tsx`에 둔 [카드 스타일](ui.md#메인-콘텐츠-카드-홈-레시피-통합-2026-12-01)을 참조한다.
+
+## 홈 베스트셀러와 공통 카드 레시피 연결 2026-12-01
+
+홈 `/`의 `HomeContent`는 베스트셀러 카드에 `bodyPresentation="bestSeller"`를 전달한다. 홈의 제목·탭·캐러셀 폭은 `home.recipe.tsx`, 카드 내부 간격과 타이포는 [공통 레시피](ui.md#productcard-스타일-레시피-통합-2026-12-01)가 담당한다. 출처는 `HomeContent.tsx`, `home.recipe.tsx`와 PC·MO 전후 캡처다.
+
+## 장바구니·주문완료 추천상품 공통 연결 2026-12-01
+
+`/cart`, `/cart/preview-empty`, `/checkout/preview-complete`의 추천 영역은 [주문 흐름 공통 레시피](ui.md#주문-흐름-추천상품의-공통-레시피-2026-12-01)를 사용한다. 빈 장바구니와 주문완료는 추천 레일에 전체 콘텐츠 폭을 제공하고, 안내 영역의 기존 좌우 여백은 안내 영역에서 적용한다. 출처는 `CartContent.tsx`, `CartEmptyContent.tsx`, `CheckoutComplete.tsx`, `CheckoutLayout.tsx`, `cart/preview-empty/page.tsx` 작업 트리와 해당 세 경로의 PC·MO 브라우저 비교다.
+
+## 러닝세션과 상품상세의 추천상품 연결 2026-12-01
+
+`/running/running-session/yeouido-night`, `/products/shoe-1`, `/products/pdp-preview/apparel`의 추천 영역은 [러닝세션 기준 공통 레시피](ui.md#러닝세션-기준-추천상품-공통-레시피-2026-12-01)를 사용한다. 의류 상품상세의 ‘다른 고객이 함께 본 상품’은 MO에서만 표시되며 준비된 표시 전용 상품의 `href: null`을 그대로 전달한다. Codex가 PC 미노출, MO 링크 부재, 공통 캐러셀의 탐색을 확인했다. 출처는 각 진입 화면과 `ProductRecommendations.tsx` 작업 트리다.
+
 ## 마이페이지와 SUPPORT 브레드크럼 계층 (2026-12-01)
 
 사용자가 제공한 경로 표를 기준으로 기존 화면과 고정 상태 화면의 브레드크럼에 다음 계층을 적용한다.
 
-| 화면 | 표시 경로 |
-| --- | --- |
-| 마이페이지의 FAQ·1:1문의 | Home > 마이페이지 > Q&A > FAQs 또는 1:1문의 |
-| 주문/배송조회·취소/반품내역·상품리뷰 | Home > 마이페이지 > 구매내역 > 화면명 |
-| 관심상품·최근 본 상품·재입고 알림 상품 | Home > 마이페이지 > 상품내역 > 화면명 |
-| 회원등급·쿠폰·러닝세션 신청내역 | Home > 마이페이지 > My HOKA > 화면명 |
-| 회원정보 관리·배송지 관리 | Home > 마이페이지 > 계정 관리 > 화면명 |
-| 고객센터에서 진입하는 표 대상 화면 | Home > SUPPORT > 화면명 |
+| 화면                                   | 표시 경로                                   |
+| -------------------------------------- | ------------------------------------------- |
+| 마이페이지의 FAQ·1:1문의               | Home > 마이페이지 > Q&A > FAQs 또는 1:1문의 |
+| 주문/배송조회·취소/반품내역·상품리뷰   | Home > 마이페이지 > 구매내역 > 화면명       |
+| 관심상품·최근 본 상품·재입고 알림 상품 | Home > 마이페이지 > 상품내역 > 화면명       |
+| 회원등급·쿠폰·러닝세션 신청내역        | Home > 마이페이지 > My HOKA > 화면명        |
+| 회원정보 관리·배송지 관리              | Home > 마이페이지 > 계정 관리 > 화면명      |
+| 고객센터에서 진입하는 표 대상 화면     | Home > SUPPORT > 화면명                     |
 
 `MyPageFrame`은 활성 메뉴 경로가 속한 그룹을 사이드바와 같은 탐색 데이터에서 찾고 각 화면이 전달한 마지막 항목 앞에 배치한다. 구매내역은 `/mypage/orders`, 상품내역은 `/mypage/wishlist`, My HOKA는 `/mypage/rewards`로 연결한다. 고객센터의 경로는 `getSupportBreadcrumbItems`가 만들고 각 화면이 마지막 항목을 전달한다. 공지사항 상세는 목록과 같은 항목명을 사용하며 약관의 두 탭도 같은 경로를 사용한다.
 
@@ -3484,13 +3529,21 @@ Codex가 로컬 PC의 사이드바에서 FAQ·1:1 문의·문의 작성까지 �
 
 Codex가 PC에서 주문·반품·취소 상세 진입과 브레드크럼을 눌러 목록에 복귀하는 흐름, 취소/반품내역에서 연 상세의 복귀, 고정 미리보기 3개에서 주문 목록으로 이동하는 흐름을 확인했다. 모바일 375px에서 주문·반품 상세 미리보기의 표시와 목록 링크, 가로 넘침 여부를 확인했다. 전체 TypeScript와 변경 파일 ESLint·Prettier를 통과했다. 출처는 사용자 브라우저 코멘트와 [OrdersContent](../../src/app/mypage/orders/_components/OrdersContent.tsx) 작업 트리다.
 
+## 런칭 카드 출시 문구의 한영 폰트 (2026-12-01)
+
+`/launch-calendar`와 `/launch-calendar/upcoming`은 동일한 카드 구현에서 출시 문구의 영문과 숫자를 분리한다. [타이포와 확인 결과](launch-calendar.md#런칭-카드-출시-문구의-한영-폰트-2026-12-01).
+
+## 문의 내용 접기와 답변 상시 표시 (2026-12-01)
+
+Codex가 Chromium PC 1440px·모바일 390px에서 `/mypage/inquiries/preview-attachments`, `/support/inquiries/preview-attachments`, `/mypage/inquiries/preview-answered`의 화살표 클릭과 Enter 조작을 확인했다. 문의 내용을 접어도 답변과 답변일이 유지되며, 다시 펼치면 본문과 첨부·주문 정보가 돌아온다. `/support/inquiries/preview-pending`은 접기 버튼과 답변을 표시하지 않는다. [공유 구현](ui.md#문의-내용-접기와-답변-상시-표시-2026-12-01).
+
 ## 내가 작성한 리뷰의 본문과 첨부사진 (2026-12-01)
 
 `/mypage/reviews/preview-written`과 상품리뷰의 작성한 리뷰 탭은 상품 정보 아래에 본문 한 줄과 선택적 첨부사진을 표시한다. 본문은 PC 16px, 모바일 14px이며 사진은 전달 순서대로 최대 4장이다. 사진 한 변은 PC 최대 180px, 모바일 최대 72px이고 사진 사이는 6px이다. 각 사진은 정사각형 프레임을 채우며 좁은 화면에서도 1:1 비율을 유지한다. 첨부사진이 없으면 사진 영역을 생략한다. 출처는 `ReviewsContent.tsx`, `reviews.types.ts`, `reviewFixtures.ts`다.
 
 두 리뷰 탭의 상품 옵션은 PC 16px, 모바일 12px Regular로 표시한다. 작성한 리뷰의 옵션과 별점 사이 간격은 PC 18px, 모바일 14px이다.
 
-두 리뷰 탭은 관심상품 상태와 변경 콜백을 상품 요약에 전달한다.
+두 리뷰 탭의 상품 썸네일은 공통 review 기본값인 PC·모바일 96px을 사용한다. 관심상품 버튼은 기존 제거 상태를 유지한다.
 
 ## 회원정보 마케팅 수신 동의 (2026-12-01)
 

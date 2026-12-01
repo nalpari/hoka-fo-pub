@@ -86,7 +86,7 @@ type ModalDialogBaseProps = {
 type ModalDialogContentProps =
   | {
       variant?: 'alert' | 'confirm';
-      /** Body heading scale. Defaults to the standard notice heading. */
+      /** Confirm body heading scale. Alert messages use 20px on PC and 18px on mobile. */
       messageSize?: 'default' | 'large';
       message: ReactNode;
       description?: ReactNode;
@@ -227,7 +227,7 @@ export function ModalDialog({
       structured,
       formLayout,
       noticeLayout,
-      messageSize,
+      messageSize: variant === 'alert' ? 'default' : messageSize,
     },
     { header: headerProps?.css, footer: footerProps?.css },
   );

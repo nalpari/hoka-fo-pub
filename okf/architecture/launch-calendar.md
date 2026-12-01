@@ -4,7 +4,7 @@ title: 런칭 캘린더
 description: 런칭 캘린더 시안과 직접 URL 및 표시 전용 인계 경계를 설명한다.
 tags: [launch-calendar, figma, publishing, ia]
 status: draft
-updated: '2026-11-17T06:00:00Z'
+updated: '2026-12-01T16:22:19+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-11T01:09:17Z'
@@ -21,6 +21,7 @@ working_tree_sources:
   - src/app/launch-calendar/clifton-11-gtx/preview-notified/page.tsx
   - src/app/launch-calendar/_components/LaunchCalendarContent.tsx
   - src/app/launch-calendar/_components/LaunchCalendarDetail.tsx
+  - src/app/launch-calendar/_components/LaunchCalendar.recipe.tsx
   - src/app/launch-calendar/launchCalendar.data.ts
   - src/app/screen-index/screenConnections.ts
   - src/app/screen-index/screenProgress.ts
@@ -28,6 +29,9 @@ working_tree_sources:
   - src/stories/features/launch-calendar/LaunchCalendar.Web.stories.tsx
   - src/stories/features/launch-calendar/LaunchCalendar.Mobile.stories.tsx
 sources:
+  - id: launch-calendar-december-feedback
+    resource: https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design
+    title: Launch Calendar 12월 1일 PC 탭 전환과 모바일 목록·상품 상세 수정
   - id: launch-calendar-revised-design
     resource: https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design
     title: Launch Calendar PC 수정 및 모바일 Feed·Upcoming·상세·알림 신청 팝업
@@ -37,6 +41,28 @@ sources:
 ---
 
 # 런칭 캘린더
+
+## 모바일 상품 정보 본문과 발매 정보 (2026-12-01)
+
+`LaunchCalendarDetail`의 상품 설명 본문은 모바일 15px Regular(400)다. 발매 사이즈·발매 매장·쿠폰 적용의 항목명과 값은 모두 모바일 14px이며 항목명은 SemiBold(600), 값은 Regular(400)다. PC는 본문 16px, 발매 정보 15px을 사용한다.
+
+사용자 브라우저 코멘트를 반영한 뒤 모바일 496px과 PC 2039px에서 본문 및 세 발매 정보 행의 계산 크기와 굵기를 확인했다.
+
+## 모바일 알림 바의 푸터 경계 (2026-12-01)
+
+상품 상세의 `main`에 기획전 영역과 모바일 알림 바를 배치한다. 바는 `position: sticky`와 `bottom: 0`으로 붙고, 공통 푸터가 화면에 들어오면 푸터 바로 위에서 함께 올라간다. 바는 본문 흐름에 높이를 확보하므로 기존 푸터 하단 여백을 제거했다. 세이프 에어리어 패딩과 기존 팝업 트리거를 사용한다.
+
+브라우저 541×1261px과 375×815px에서 본문·기획전 구간의 하단 고정, 푸터 진입 시 겹침 방지, 위로 스크롤할 때 재고정을 확인했다. 모바일 알림 팝업의 Escape 닫기와 포커스 복귀, 신청 완료 CTA의 비활성 상태, PC 1920px 상세의 본문 CTA도 확인했다. 출처는 사용자 브라우저 코멘트와 `LaunchCalendarDetail.tsx`, `LaunchCalendar.recipe.tsx`의 작업 트리다.
+
+## 런칭 캘린더 목록과 상세 UI (2026-12-01)
+
+12월 1일 시안에 따라 PC Feed와 Upcoming 제목에 공통 Wide H1B의 44px 행간을 적용했다. 모바일 Feed 카드의 출시 문구에서 상품명까지는 8px이다.[^launch-calendar-december-feedback]
+
+상세 가격의 `원`은 PC 18px·모바일 16px의 Pretendard Bold(700)이며, 숫자는 같은 크기의 Medium(500)이다. 사용자 브라우저 코멘트에 따라 PC 2039px과 모바일 496px에서 가격 글자의 크기와 굵기를 확인했다. 모바일 발매 안내는 16px SemiBold(600), 상품 정보 제목은 20px Black(900), 상품 설명 소제목은 15px Bold(700)로 표시한다. 표시 데이터와 알림 팝업의 연결 경계는 기존 컴포넌트에서 관리한다.
+
+PC 1920px에서 Feed → Upcoming → Feed 전환 시 제목의 시작 좌표와 44px 행간이 일치했다. 모바일 375px에서 카드의 8px과 상세 글꼴 계산값을 측정하고 알림 팝업을 열어 Escape로 닫은 뒤 CTA로 포커스가 돌아오는 것을 확인했다. 작업 트리 출처는 `LaunchCalendarContent.tsx`, `LaunchCalendarDetail.tsx`, `LaunchCalendar.recipe.tsx`다.
+
+[^launch-calendar-december-feedback]: [HOKA 디자인의 Launch Calendar 12월 1일 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
 
 ## 알림 신청 팝업 시안 적용 (2026-11-16)
 
@@ -135,3 +161,7 @@ PC는 본문 최소711px·상단96px·하단160px·탭과 안내 사이160px, �
 직접 URL은 `/launch-calendar/preview-empty`와 `/launch-calendar/upcoming/preview-empty`이며 IA160·161의 빈 목록 STATE로 등록했다. 기본 경로와 탭의 정상 목록 탐색은 유지한다. PC1920/MO375에서 두 문구·글꼴 수치·문구 간16px·본문711px/안내340px·가로 넘침 없음을 실측하고 Feed 캡처를 검토했다. 제목의 실제 커스텀 Pretendard-Black 글리프를 확인했다. 기본 목록 PC12/8개·MO각6개와 IA 두 링크 표시를 확인했다. 대상 ESLint·Prettier·전체 TypeScript·Panda423개 추출 통과, 링크/그래프 검사16개 중15개 통과다. 실패1개는 기존 문의 첨부파일 선택 상태의 그래프 연결이며 새 런칭 경로와 구분한다. 전체 빌드·명시적 플랫폼·경계 viewport는 이번에 재실행하지 않았다. 출처: 사용자 지정 시안·문구와 관련 작업 트리, Codex 실제 실행(2026-11-17).
 
 빈 화면 전용 메인 제목은 추가 실측한 시안에 맞춰 HOKA PC42px/MO28px·900·행간100%로 적용한다. 정상 목록의 기존 메인 제목은 유지한다. 최종 실측 본문 높이는 PC711px/MO512px이고 모바일 안내 영역340px이 유지된다. IA의 Feed 빈 상태 링크가 새 탭의 정확한 URL과 문구를 여는 것도 확인했다. 최종 hoka-markup-handoff 검토에서 기존 Panda 요소·EmptyState 기본값·현재 items prop·페이지 진입점·IA 소유권과 서비스 미연결 경계를 보존했고 해당 스타일 수정 후 대상 lint·Panda를 재통과했다.
+
+## 런칭 카드 출시 문구의 한영 폰트 (2026-12-01)
+
+Feed와 Upcoming의 목록 카드 출시 문구는 한글에 Pretendard, 영문과 숫자에 The Future HOKA를 사용한다. `11:00`처럼 콜론이 포함된 시각은 같은 영문 폰트 구간에 둔다. 화면별 크기와 행간은 카드 레시피가 소유한다. Codex가 Chromium PC 1440px·모바일 390px에서 문구가 유지되고 구간별 폰트가 다름을 확인했다. 출처는 `LaunchCalendarContent.tsx`와 `LaunchCalendar.recipe.tsx`의 작업 트리다.

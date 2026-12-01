@@ -16,10 +16,9 @@ import { DescriptionList } from '@/components/common/atoms/DescriptionList';
 import { Icon } from '@/components/common/atoms/Icon';
 import { Typography } from '@/components/common/atoms/Typography';
 
-import { CarouselSection } from '@/components/common/molecules/CarouselSection';
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
-import { ProductCard } from '@/components/common/molecules/ProductCard/ProductCard';
 
+import { ProductRecommendations } from '@/components/common/organisms/ProductRecommendations';
 import { SystemStatusPage } from '@/components/common/organisms/SystemStatusPage';
 
 import { ContentSection } from '@/components/common/layouts/ContentSection';
@@ -32,7 +31,7 @@ import {
   runningSessionVenue,
 } from '@/components/running-session/runningSession.data';
 import {
-  categoryBadgeColors,
+  runningSessionCategoryBadgeProps,
   runningSessionImage,
   type RunningSessionSession,
   sessionNotices,
@@ -111,7 +110,6 @@ export type RunningSessionFact = {
   label: string;
   value: ReactNode;
   detail?: ReactNode;
-  mobileDetailVariant?: 'b5' | 'b6';
   mobileOnly?: boolean;
 };
 
@@ -125,7 +123,7 @@ function RunningSessionFacts({
 }) {
   return (
     <DescriptionList
-      items={rows.map(({ label, value, detail, mobileDetailVariant, mobileOnly }) => ({
+      items={rows.map(({ label, value, detail, mobileOnly }) => ({
         term: label,
         description: (
           <>
@@ -133,8 +131,9 @@ function RunningSessionFacts({
             {detail ? (
               <Typography
                 as="span"
-                web={variant === 'guide' ? 'b4' : 'b6'}
-                mo={mobileDetailVariant ?? (variant === 'guide' ? 'b5' : 'b6')}
+                web="b4"
+                mo="b5"
+                language="ko"
                 tone="tertiary"
                 className={styles.detailText}
               >
@@ -204,7 +203,7 @@ export function RunningSessionSessionHero({
       <Stack gap="32px" _mobile={{ px: '4', pt: '4', pb: '72px' }}>
         <Stack gap="12px" _mobile={{ gap: '18px' }}>
           <HStack>
-            <Badge visual="square" {...categoryBadgeColors[session.category]} web="b6B" mo="b9B">
+            <Badge {...runningSessionCategoryBadgeProps[session.category]}>
               {session.category}
             </Badge>
           </HStack>
@@ -219,22 +218,25 @@ export function RunningSessionSessionHero({
                 {session.schedule} | {session.location} {session.distance}
               </>
             }
-            descriptionProps={{ web: 'h10', mo: 'h8', language: 'ko' }}
+            descriptionProps={{ web: 'b2', mo: 'b4', language: 'ko' }}
           />
         </Stack>
+
         {upcoming && session.applicationOpeningLabel ? (
-          <Typography as="p" web="b4S" mo="b5S" language="ko" className={styles.opening}>
-            <Icon name="clock-ten" size={mobile ? '16px' : '18px'} />{' '}
-            {session.applicationOpeningLabel.split(/(\d+(?::\d+)*)/).map((part, index) =>
-              index % 2 === 1 ? (
-                <Typography key={index} web="b4M" mo="b5M" language="en">
-                  {part}
-                </Typography>
-              ) : (
-                part
-              ),
-            )}
-          </Typography>
+          <HStack className={styles.opening}>
+            <Icon name="clock-ten" size={mobile ? '16px' : '18px'} />
+            <Typography as="p" web="b4S" mo="b5S" language="ko">
+              {session.applicationOpeningLabel.split(/(\d+(?::\d+)*)/).map((part, index) =>
+                index % 2 === 1 ? (
+                  <Typography key={index} web="b4M" mo="b5M" language="en">
+                    {part}
+                  </Typography>
+                ) : (
+                  part
+                ),
+              )}
+            </Typography>
+          </HStack>
         ) : null}
         <RunningSessionFacts variant="hero" rows={rows} />
         <RunningSessionSessionNotes />
@@ -366,13 +368,13 @@ export function RunningSessionSessionImage() {
     <Center
       w="min(calc(100% - 110px), 1776px)"
       mx="auto"
-      my="96px"
+      mt="96px"
       aspectRatio="2.6667"
       bg="var(--color-black-40)"
       _mobile={{
         w: '100%',
         mx: '0',
-        my: '0',
+        mt: '0',
         aspectRatio: '1',
       }}
     >
@@ -387,39 +389,14 @@ type RunningSessionRecommendationsProps = {
   products: Product[];
   platform: Platform;
 };
-/** 추천 런클럽 세션을 표시합니다. (Displays recommended run club sessions.) */
+/** 러닝세션에 어울리는 추천 상품을 표시합니다. (Displays recommended products for the running session.) */
 export function RunningSessionRecommendations({
   products,
   platform,
 }: RunningSessionRecommendationsProps) {
   return (
-    <Box
-      as="section"
-      pb="192px"
-      overflow="hidden"
-      _mobile={{ py: '72px' }}
-      css={{
-        '--layout-web-content-max-width': '1776px',
-        '--layout-web-content-inline-space': '144px',
-      }}
-    >
-      <CarouselSection
-        className={styles.recommendations}
-        title="로드 러닝 Essential"
-        titleVariant="h4B"
-        mobileTitleVariant="h8"
-        itemCount={products.length}
-        platform={platform}
-        slideClassName={platform === 'mobile' ? styles.mobileSlide : undefined}
-        desktopCenteredItemCount={5}
-        desktopItemGutter={8}
-        mobileItemGutter={5}
-        railClassName={styles.recommendationRail}
-      >
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} variant="showcase" />
-        ))}
-      </CarouselSection>
+    <Box as="section" pt="96px" pb="192px" overflow="hidden" _mobile={{ py: '72px' }}>
+      <ProductRecommendations platform={platform} products={products} title="로드 러닝 Essential" />
     </Box>
   );
 }
@@ -662,14 +639,12 @@ export function RunningSessionDetailContent({
       label: '장소',
       value: runningSessionVenue,
       detail: runningSessionAddress,
-      mobileDetailVariant: 'b5',
     },
     { label: '정원', value: '20명' },
     {
       label: '예약금',
       value: '5,000원',
       detail: '노쇼 방지를 위해 예약금을 받고 있습니다. 현장 출석 확인 후 자동 취소 됩니다.',
-      mobileDetailVariant: 'b5',
     },
     { label: '신청 기간', value: '1월 23일 (토) - 1월 29일 (금)' },
   ];

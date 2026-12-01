@@ -7,6 +7,16 @@ const layout = css.raw({
   _mobile: { w: '100%', gap: '0', pt: '12', alignItems: 'stretch' },
 });
 
+const headerControls = css.raw({
+  _mobile: {
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: '8px',
+    pb: '24px',
+  },
+});
+
 export const runClubStyles = {
   layout: css.raw(layout, { gap: '4', pb: '96px', _mobile: { pb: '72px' } }),
   emptyLayout: css.raw(layout, { gap: '4', pb: '160px', _mobile: { pb: '0' } }),
@@ -25,53 +35,26 @@ export const runClubStyles = {
       pb: '24px',
       alignItems: 'flex-start',
       textAlign: 'left',
-      maxW: '316px',
+      w: '100%',
     },
   }),
+  desktopLineBreak: css({ _mobile: { display: 'none' } }),
   pageTitle: css({ '&&': { lineHeight: '30.72px' } }),
-  headerControls: css.raw({ gap: '0', _mobile: { w: '100%' } }),
-  desktopHistory: css.raw({ _mobile: { display: 'none' } }),
-  mobileHistory: css.raw({ display: 'none', _mobile: { display: 'block', pb: '24px' } }),
-  history: css.raw({ justifyContent: 'flex-end' }),
-  compactHistory: css.raw({ justifyContent: 'flex-start' }),
+  headerControls,
+  desktopHistory: css.raw({ justifyContent: 'flex-end', _mobile: { display: 'none' } }),
+  mobileHistory: css.raw({ display: 'none', _mobile: { display: 'block', ml: 'auto' } }),
   historyLabel: css({ display: 'block' }),
-  filterRegion: css.raw({ _mobile: { pt: '16px', pb: '24px' } }),
-  filters: css({
-    display: 'flex',
-    alignItems: 'center',
-    gap: '8px',
-    maxW: '100%',
-    _mobile: { w: '100%', gap: '0', bg: 'black.20' },
-  }),
-  desktopFilterWidth: css({ width: '120px' }),
+  filters: css({ display: 'flex', alignItems: 'center', gap: '8px', _mobile: { gap: '6px' } }),
   filterButton: css({
+    w: '120px',
     minW: '0',
     '& > span': { w: '100%' },
     _mobile: {
-      minW: '0',
-      flex: '1',
-      h: '44px',
-      p: '12px 8px',
-      border: '0',
-      borderRadius: '0',
-      cursor: 'pointer',
-      _focusVisible: { outline: '2px solid {colors.blue.100}', outlineOffset: '-2px' },
+      w: 'auto',
+      '--button-height': '32px',
+      '--button-padding-x': '8px',
     },
   }),
-  segmentedButton: (selected: boolean) =>
-    css({
-      flex: '1',
-      h: '48px',
-      p: '12px 8px',
-      border: '0',
-      borderRadius: '0',
-      cursor: 'pointer',
-      bg: selected ? 'black.100' : 'black.20',
-      color: selected ? 'white.0' : 'black.100',
-      fontSize: 'body.14',
-      fontWeight: '500',
-      _mobile: { h: '44px', fontSize: 'body.12' },
-    }),
   results: css.raw({
     gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
     columnGap: '4',
@@ -79,7 +62,6 @@ export const runClubStyles = {
     _mobile: {
       gridTemplateColumns: '1fr',
       rowGap: '16px',
-      '& > :not(:last-child) article': { pb: '48px' },
     },
   }),
   result: css.raw({ gap: '3' }),
@@ -92,8 +74,7 @@ export const runClubStyles = {
     _mobile: { aspectRatio: '1' },
     '&::before': { bg: 'rgba(0, 0, 0, 0.3)' },
   }),
-  // The source PNGs have transparent rounded corners. Crop those edges inside the image link.
-  cardImage: css({ w: '100%', h: '100%', objectFit: 'cover', transform: 'scale(1.025)' }),
+  cardImage: css({ w: '100%', h: '100%', objectFit: 'cover' }),
   imageOverlay: css.raw({ pos: 'absolute', left: '0', top: '0', w: '100%', h: '100%' }),
   overlayContent: css.raw({ gap: '8px', color: 'white.0' }),
   overlayLocation: css.raw({ gap: '8px' }),
@@ -113,7 +94,6 @@ const facts = cva({
       hero: {
         py: '32px',
         display: 'grid',
-        rowGap: '24px',
         borderBlock: '1px solid var(--color-border-default)',
         _mobile: {
           py: '32px',
@@ -128,7 +108,7 @@ export const runClubSessionFactSlots = (variant: 'hero' | 'guide') => ({
   root: css.raw(facts.raw({ variant }), {
     display: variant === 'hero' ? 'grid' : 'block',
     gridTemplateColumns: 'none',
-    gap: variant === 'hero' ? '24px normal' : 'normal',
+    gap: variant === 'hero' ? '12px normal' : 'normal',
   }),
   row: css.raw({
     display: 'grid',
@@ -164,12 +144,6 @@ export const runClubDetailStyles = {
   detailText: css({ display: 'block', mt: '4px' }),
   image: css({ w: '100%', h: 'auto', aspectRatio: '1', objectFit: 'cover', display: 'block' }),
   opening: css({ color: 'accent' }),
-  recommendations: css({ _mobile: { '& > div': { gap: '16px' } } }),
-  recommendationRail: css({ _mobile: { px: '11px!' } }),
-  mobileSlide: css({
-    w: '160px!',
-    '& > *': { w: '100%' },
-  }),
 };
 
 export const runClubApplicationNoticeStyles = {
@@ -212,10 +186,8 @@ export const runClubApplicationNoticeStyles = {
   }),
   alertContent: css({
     '& > h3': {
-      fontSize: 'heading.22',
       fontWeight: '500',
       lineHeight: 'koreanHeading',
-      _mobile: { fontSize: 'heading.20' },
     },
   }),
 };

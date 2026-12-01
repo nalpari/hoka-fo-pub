@@ -144,6 +144,7 @@ function HomeBestSellerSection() {
     >
       {bestSellerProducts.map((product, index) => (
         <ProductCard
+          bodyPresentation="bestSeller"
           href={isTrailPreview ? '/products?activity=trail-running' : undefined}
           key={`${product.id}-${index}`}
           product={product}
@@ -655,7 +656,7 @@ function HomeShoeFinderSection({ platform, variant = 'imagePill' }: HomeShoeFind
       slideClassName={isWeb ? undefined : homeStyles.shoeFinderMobileSlide}
       title="Find my HOKA"
       titleVariant="h1B"
-      mobileTitleVariant="h5B"
+      mobileTitleVariant="h4B"
     >
       {previewItems.map(({ images, description, mobileDescription, ...item }, index) => (
         <MainContentCard

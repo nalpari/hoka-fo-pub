@@ -155,7 +155,6 @@ export function InquiryFormStatePreview({
       )}
       <ModalDialog
         variant={cancelDialog ? 'confirm' : 'alert'}
-        messageSize={cancelDialog ? 'default' : 'large'}
         open={open}
         onOpenChange={setOpen}
         title="1:1 문의등록"

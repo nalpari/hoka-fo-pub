@@ -36,7 +36,6 @@ const writtenReviewColumns = 'minmax(0, 1fr) 200px 80px';
 
 function WrittenReviewItem({ entry: { product, purchasedAt, review } }: ReviewItemProps) {
   const mobile = usePlatform() === 'mobile';
-  const [favorite, setFavorite] = useState(false);
   const date = (
     <HStack gap="2px" justifyContent={mobile ? 'flex-start' : 'center'}>
       <Typography web="b6M" mo="b7M" language="en">
@@ -63,7 +62,6 @@ function WrittenReviewItem({ entry: { product, purchasedAt, review } }: ReviewIt
       >
         <OrderProductSummary
           variant="review"
-          wishlist={{ active: favorite, onActiveChange: setFavorite }}
           name={product.name}
           image={product.imageSrc}
           content={
@@ -130,7 +128,6 @@ function WrittenReviewItem({ entry: { product, purchasedAt, review } }: ReviewIt
 
 function ReadyReviewItem({ entry: { product, purchasedAt } }: ReviewItemProps) {
   const mobile = usePlatform() === 'mobile';
-  const [favorite, setFavorite] = useState(false);
   const date = (
     <HStack
       gap="2px"
@@ -157,7 +154,6 @@ function ReadyReviewItem({ entry: { product, purchasedAt } }: ReviewItemProps) {
       <Box flex="1" minW="0">
         <OrderProductSummary
           variant="review"
-          wishlist={{ active: favorite, onActiveChange: setFavorite }}
           name={product.name}
           image={product.imageSrc}
           content={

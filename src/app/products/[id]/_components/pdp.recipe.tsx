@@ -443,35 +443,6 @@ export const pdpStyles = {
       '& > li:nth-child(5)': { gridColumn: '4 / 6' },
     }),
   },
-
-  recommendations: {
-    section: css({
-      '--layout-web-content-max-width': '1776px',
-      '--layout-web-content-inline-space': '144px',
-      '& h2': { fontSize: 'heading.36' },
-      _mobile: { '& h2': { fontSize: 'var(--pdp-rail-heading-size, 22px)' } },
-    }),
-    mobileSlide: css({
-      w: 'calc(var(--pdp-rail-card-width, 160px) + var(--carousel-item-gutter) + var(--carousel-item-gutter))!',
-      '& > *': { w: '100%' },
-    }),
-    alsoViewed: css({
-      '--pdp-rail-card-width': '151px',
-      '--pdp-rail-heading-size': '20px',
-      '&& > div': { rowGap: '16px' },
-      '&& .card': { gap: '8px' },
-      '&& .card__content': { px: '0' },
-      '&& .card :is([data-product-name], [data-product-gender], [data-product-price] span)': {
-        fontSize: '14px',
-        lineHeight: '18.2px',
-        transform: 'none',
-      },
-      '&& :is([data-product-gender], [data-product-price] span)': { fontWeight: '500' },
-      '&& :is([data-product-name], [data-product-price] span > span)': { fontWeight: '600' },
-      '&& [data-product-price]': { mt: '4px' },
-    }),
-    alsoViewedRail: css({ '&& .swiper-wrapper': { px: '11px' } }),
-  },
 };
 
 export const pdpPurchaseActionsRecipe = cva({

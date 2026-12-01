@@ -13,9 +13,12 @@ export type RunningSessionSession = {
   applicationOpeningLabel?: string;
   showSupplementalImagePlaceholder?: boolean;
 };
-export const categoryBadgeColors = {
-  Road: { bg: 'citrus.100', tone: 'primary' },
-  Trail: { bg: 'mossGreen.100', tone: 'inverse' },
+
+const categoryBadgeStyle = { visual: 'square', web: 'b6', mo: 'b9', weight: 'bold' } as const;
+
+export const runningSessionCategoryBadgeProps = {
+  Road: { ...categoryBadgeStyle, bg: 'citrus.100', tone: 'primary' },
+  Trail: { ...categoryBadgeStyle, bg: 'mossGreen.100', tone: 'inverse' },
 } as const;
 
 export const runningSessionSessions: RunningSessionSession[] = [

@@ -24,7 +24,7 @@ export function CheckoutLayout({
         )
       }
       maxWidth={completed ? 'none' : '1204px'}
-      paddingX={completed ? { base: '72px', _mobile: '16px' } : undefined}
+      paddingX={completed ? { base: '0', _mobile: '0' } : undefined}
       paddingTop={completed ? { base: '160px', _mobile: '64px' } : undefined}
     >
       {children}
