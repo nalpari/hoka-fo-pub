@@ -334,8 +334,10 @@ export function ProductIdentity({
           <Typography variant="b6">구매</Typography>
         </HStack>
       )}
-      <VStack css={styles.identityDetails}>
-        <VStack css={styles.identityLabels}>{identity}</VStack>
+      <VStack css={styles.identityDetails} data-product-identity-details>
+        <VStack css={styles.identityLabels} data-product-identity-labels>
+          {identity}
+        </VStack>
         {optionText && (
           <Typography variant="b6" tone="subtle">
             {optionText}
@@ -707,9 +709,10 @@ export type ProductCardOption =
 export type ProductCardProps = {
   /**
    * 카드 안쪽의 타이포와 간격을 선택합니다.
-   * 생략 또는 undefined는 카드 variant 기본값을 사용합니다. featured는 Best·New 모바일 타일에 적용합니다.
+   * 생략 또는 undefined는 카드 variant 기본값을 사용합니다.
+   * featured는 Best·New 모바일 타일, recommendation은 추천 캐러셀 상품 카드에 적용합니다.
    */
-  bodyPresentation?: 'default' | 'plp' | 'bestSeller' | 'featured';
+  bodyPresentation?: 'default' | 'plp' | 'bestSeller' | 'featured' | 'recommendation';
   /** 생략 또는 undefined이면 기존 굵기를 유지하며 지정한 표시 부위에만 Medium을 적용합니다. */
   textWeights?: { identity?: 'medium'; promotion?: 'medium'; cart?: 'medium' };
   discountLabel?: string;

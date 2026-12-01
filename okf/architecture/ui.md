@@ -6778,3 +6778,11 @@ Codex가 PC 1440×900과 MO 390×844에서 세 영역의 전후 스크린샷을 
 ## 소셜 로그인 버튼 상태
 
 공통 Button의 카카오·네이버 로그인은 호버 시 브랜드 배경에 검정을 6% 혼합한다. 키보드 포커스 시 기본 배경과 글자색에 4px 회색 외곽선을 표시한다.
+
+## 추천상품 두 그룹의 목록 타이포와 간격 2026-12-01
+
+두 추천상품 캐러셀은 `recommendationListRecipe`와 `ProductCard.bodyPresentation="recommendation"`으로 상품 목록을 공유한다. 장바구니·빈 장바구니·주문완료 제목은 PC 32px Bold 700, 상품상세·러닝세션 추천 제목은 PC 36px Black 900이며 두 그룹의 MO 제목은 20px Bold 700이다. 의류 상품상세의 함께 본 상품은 MO에 표시한다.
+
+Figma 추천상품 프레임의 카드 사이 간격은 PC 16px·MO 10px다. 성별·상품명·판매가 숫자는 PC 16px·MO 13px Medium 500, 원 단위는 같은 크기에 Bold 700이다. 텍스트 행간은 150%로 PC 24px·MO 19.5px다. 성별과 상품명 사이 간격은 PC 0px·MO 2px, 상품명과 가격 사이 간격은 PC 8px·MO 6px다. Figma의 영문 Body Medium 스타일과 원 단위 Pretendard Bold를 기존 폰트 매핑에 연결한다. 썸네일은 기존 `showcase` 비율을 사용한다.
+
+Codex가 PC 1920×1080과 MO 375×844에서 11개 추천 영역의 제목·카드 간격·타이포를 실측하고 시안 캡처와 대조했다. PC 시안의 썸네일은 342×456px, 브라우저 장바구니는 약 339×425px다. 출처는 [HOKA Design](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)의 PC·MO 추천상품 프레임과 `ProductCard.recipe.tsx`, `ProductRecommendations.recipe.tsx`, `OrderRecommendations.recipe.tsx` 작업 트리다.
