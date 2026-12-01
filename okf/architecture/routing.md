@@ -10,6 +10,11 @@ generated:
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/mypage/faq/page.tsx
+  - src/app/mypage/inquiries/page.tsx
+  - src/app/mypage/inquiries/new/page.tsx
+  - src/app/mypage/_components/MyPageFrame.tsx
+  - src/app/support/support.navigation.ts
   - src/app/checkout/_components/CheckoutAgreement.tsx
   - src/app/screen-index/screenPreviewCaseGroups.ts
   - src/proxy.ts
@@ -3443,3 +3448,40 @@ Codex가 Chromium PC 1440px·모바일 390px에서 `/support/notices`, `/support
 FAQ 답변과 1:1 문의 답변에 [공통 배경 토큰](ui.md#고객센터-답변-패널-배경-공통화-2026-12-01)을 연결했다.
 
 Codex가 Chromium PC 1440px·모바일 390px에서 `/support/faq/preview-expanded`, `/support/inquiries/preview-answered`, `/support/inquiries/preview-answered-attachments`의 답변 영역을 촬영했다. 변경 전후 스크린샷 6쌍의 차이는 0픽셀이었으며 배경색·패딩·답변일 표시와 Enter로 접기·펼치기를 확인했다. Panda 생성, TypeScript, 변경 파일 ESLint를 통과했다.
+
+## 마이페이지와 SUPPORT 브레드크럼 계층 (2026-12-01)
+
+사용자가 제공한 경로 표를 기준으로 기존 화면과 고정 상태 화면의 브레드크럼에 다음 계층을 적용한다.
+
+| 화면 | 표시 경로 |
+| --- | --- |
+| 마이페이지의 FAQ·1:1문의 | Home > 마이페이지 > Q&A > FAQs 또는 1:1문의 |
+| 주문/배송조회·취소/반품내역·상품리뷰 | Home > 마이페이지 > 구매내역 > 화면명 |
+| 관심상품·최근 본 상품·재입고 알림 상품 | Home > 마이페이지 > 상품내역 > 화면명 |
+| 회원등급·쿠폰·러닝세션 신청내역 | Home > 마이페이지 > My HOKA > 화면명 |
+| 회원정보 관리·배송지 관리 | Home > 마이페이지 > 계정 관리 > 화면명 |
+| 고객센터에서 진입하는 표 대상 화면 | Home > SUPPORT > 화면명 |
+
+`MyPageFrame`은 활성 메뉴 경로가 속한 그룹을 사이드바와 같은 탐색 데이터에서 찾고 각 화면이 전달한 마지막 항목 앞에 배치한다. 구매내역은 `/mypage/orders`, 상품내역은 `/mypage/wishlist`, My HOKA는 `/mypage/rewards`로 연결한다. 고객센터의 경로는 `getSupportBreadcrumbItems`가 만들고 각 화면이 마지막 항목을 전달한다. 공지사항 상세는 목록과 같은 항목명을 사용하며 약관의 두 탭도 같은 경로를 사용한다.
+
+Codex가 로컬 PC 1280px에서 기본·상태 페이지 27개에 직접 진입해 경로 문구·순서와 `aria-current="page"`를 확인했다. 모바일 375px에서 대표 10개 경로의 문구와 페이지 가로 넘침 여부, 마이페이지 진입 문의의 작성 링크에 `from=mypage`가 유지되는 것을 확인했다. 전체 TypeScript와 변경 소스 ESLint를 통과했다. FAQ·공지사항 파일의 기존 Prettier 경고는 HEAD에서도 재현했다.
+
+구매내역과 상품내역의 후속 변경은 PC 1280px에서 목록·상세·빈 상태를 포함한 18개 경로의 그룹명, 링크, 현재 페이지 표시를 확인했다. PC 1280px과 모바일 375px에서 취소/반품내역의 구매내역 링크와 재입고 알림 상품의 상품내역 링크를 각각 클릭해 주문/배송조회와 관심상품으로 이동하는 것을 확인했다. 전체 TypeScript와 후속 변경 파일의 ESLint·Prettier를 통과했다.
+
+출처는 사용자 첨부 경로 표와 후속 지시, 작업 트리의 [마이페이지 프레임](../../src/app/mypage/_components/MyPageFrame.tsx), [마이페이지 탐색 데이터](../../src/app/mypage/mypage.data.ts), [고객센터 탐색 데이터](../../src/app/support/support.navigation.ts) 및 이를 호출하는 화면이다.
+
+## 마이페이지 Q&A 경로 (2026-12-01)
+
+마이페이지 홈과 사이드바가 `/mypage/faq`와 `/mypage/inquiries`에 연결된다. 1:1 문의 목록의 PC·모바일 작성 링크는 `/mypage/inquiries/new`로 이동한다. 문의 작성에서도 목록과 동일한 1:1 문의 메뉴가 활성화된다. 고객센터의 기존 URL은 SUPPORT 프레임을 사용하며 기존 `from=mypage`가 붙은 주소도 이전 표시 계약을 유지한다.
+
+IA 185의 FAQ, 187의 문의 목록, 189의 문의 작성과 고정 상태를 마이페이지 아래로 연결했다. 고객센터의 IA 207·210·211에 해당하는 링크는 기존 고객센터 경로를 사용한다. [고객지원 본문과 탐색 프레임](ui.md#고객지원-본문과-탐색-프레임-2026-12-01).
+
+Codex가 로컬 PC의 사이드바에서 FAQ·1:1 문의·문의 작성까지 이동하고, 쿠폰에서 My HOKA를 클릭해 회원등급으로 이동하는 것을 확인했다. 모바일 375px에서 마이페이지 홈의 두 메뉴와 문의 작성 링크를 확인했으며 가로 넘침이 없었다. 마이페이지 고정 상태 21개와 고객센터의 기본·기존 쿼리 경로에서 브레드크럼을 확인했다.
+
+변경 파일 ESLint·Prettier, 전체 TypeScript, IA 링크·소스 그래프 테스트 16건을 통과했다.
+
+## 주문·취소·반품 상세의 목록 경로 (2026-12-01)
+
+`OrdersContent`는 주문/배송조회에서 연 주문·취소·반품 상세와 해당 고정 미리보기에서 `Home > 마이페이지 > 구매내역 > 주문/배송조회 > 상세 화면명`을 표시한다. 취소/반품내역에서 연 상세는 `취소/반품내역`을 중간 경로로 사용한다. 목록 링크가 현재 경로이면 기존 목록 상태로 돌아간다. 고정 미리보기의 목록 링크는 실제 목록 URL을 연다. [공통 브레드크럼 링크](ui.md#브레드크럼의-현재-경로-링크-2026-12-01).
+
+Codex가 PC에서 주문·반품·취소 상세 진입과 브레드크럼을 눌러 목록에 복귀하는 흐름, 취소/반품내역에서 연 상세의 복귀, 고정 미리보기 3개에서 주문 목록으로 이동하는 흐름을 확인했다. 모바일 375px에서 주문·반품 상세 미리보기의 표시와 목록 링크, 가로 넘침 여부를 확인했다. 전체 TypeScript와 변경 파일 ESLint·Prettier를 통과했다. 출처는 사용자 브라우저 코멘트와 [OrdersContent](../../src/app/mypage/orders/_components/OrdersContent.tsx) 작업 트리다.

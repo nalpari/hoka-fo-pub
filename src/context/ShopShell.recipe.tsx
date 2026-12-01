@@ -445,7 +445,7 @@ export const headerIconLink = css({
   '& img': { display: 'block' },
 });
 
-export const notificationCountLabel = css({ '&&': { fontSize: 'body.10', lineHeight: 'body' } });
+export const notificationCountLabel = css({ '&&': { fontSize: 'body.10', lineHeight: '1!' } });
 
 export const notificationIcon = css({
   position: 'relative',

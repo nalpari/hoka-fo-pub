@@ -25,7 +25,7 @@ import {
   type FaqCategory,
   faqs,
 } from '@/app/support/faq/faq.data';
-import { supportNavigation } from '@/app/support/support.navigation';
+import { getHelpNavigation, type HelpSection } from '@/app/support/support.navigation';
 import { CustomerCenterLayout } from '@/components/support/CustomerCenterLayout';
 
 const styles = {
@@ -226,13 +226,18 @@ function FaqList({ entries, openQuestion, onToggle }: FaqListProps) {
   );
 }
 
-type FaqContentProps =
+type FaqContentProps = { section?: HelpSection } & (
   | { previewEmpty?: false; previewExpanded?: boolean }
-  | { previewEmpty: true; previewExpanded?: never };
+  | { previewEmpty: true; previewExpanded?: never }
+);
 
 /** [ 개발팀 바인딩 ] previewExpanded는 1973:16070의 질문·본문과 초기 펼침을 재현하는 표시 fixture입니다. 기본 FAQ 데이터는 유지하며 검색·분류·펼침만 로컬로 처리합니다. 실제 FAQ 연결 소유자가 항목 ID·질문·본문과 조회 상태를 제공해야 하며 이 미리보기는 요청·성공·실패를 실행하지 않습니다. */
 /** 자주 묻는 질문의 분류와 펼침 상태를 관리합니다. (Manages FAQ categories and expanded answers.) */
-export function RouteContent({ previewEmpty = false, previewExpanded = false }: FaqContentProps) {
+export function RouteContent({
+  previewEmpty = false,
+  previewExpanded = false,
+  section = 'support',
+}: FaqContentProps) {
   const fromMyPage = useSearchParams().get('from') === 'mypage';
   const platform = usePlatform();
   const sourceEntries = previewExpanded ? expandedFaqPreviewEntries : faqs;
@@ -270,22 +275,8 @@ export function RouteContent({ previewEmpty = false, previewExpanded = false }: 
   return (
     <CustomerCenterLayout
       className={css({ _mobile: { pb: '72px' } })}
-      header={
-        <ContentHeader
-          title="FAQs"
-          titleAs="h1"
-          titleProps={{ web: 'h6', mo: 'h7' }}
-        />
-      }
-      activePath="/support/faq"
-      groups={supportNavigation}
-      breadcrumbItems={[
-        { label: 'Home', href: '/' },
-        fromMyPage
-          ? { label: '마이페이지', href: '/mypage' }
-          : { label: '고객센터', href: '/support' },
-        { label: 'FAQs' },
-      ]}
+      header={<ContentHeader title="FAQs" titleAs="h1" titleProps={{ web: 'h6', mo: 'h7' }} />}
+      {...getHelpNavigation(section, 'faq', fromMyPage)}
       footer={
         more ? (
           <VStack className={dataListRecipe().loadMore}>

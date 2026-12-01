@@ -11,7 +11,7 @@ import { Stack } from 'styled-system/jsx';
 
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
 
-import { supportNavigation } from '@/app/support/support.navigation';
+import { getSupportBreadcrumbItems, supportNavigation } from '@/app/support/support.navigation';
 import { CustomerCenterLayout } from '@/components/support/CustomerCenterLayout';
 
 import { SupportContacts } from './_components/SupportContacts';
@@ -43,7 +43,7 @@ export default function Page() {
       }
       activePath="/support"
       groups={supportNavigation}
-      breadcrumbItems={[{ label: 'Home', href: '/' }, { label: '고객센터' }]}
+      breadcrumbItems={getSupportBreadcrumbItems('고객센터')}
     >
       <Stack gap="2">
         <SupportContacts />

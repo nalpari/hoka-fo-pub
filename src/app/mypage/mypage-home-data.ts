@@ -26,14 +26,14 @@ export const menuSections = [
   {
     title: 'Q&A',
     items: [
-      { label: 'FAQs', to: '/support/faq?from=mypage' },
-      { label: '1:1 문의', to: '/support/inquiries?from=mypage' },
+      { label: 'FAQs', to: '/mypage/faq' },
+      { label: '1:1 문의', to: '/mypage/inquiries' },
     ],
   },
   {
     title: '계정관리',
     items: [
-      { label: '회원 정보 관리', to: '/mypage/profile' },
+      { label: '회원정보 관리', to: '/mypage/profile' },
       { label: '배송지 관리', to: '/mypage/addresses' },
     ],
   },
