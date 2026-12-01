@@ -22,6 +22,8 @@
 
 - [주문서 원가·동의 오류와 상품 옵션](ui.md#주문서-원가동의-오류와-상품-옵션-2026-12-01) - PC·모바일 공통 색상과 옵션 굵기.
 
+- [GNB 신발과 액티비티 활성 표시](state.md#gnb-신발과-액티비티-활성-표시-2026-12-01) · [IA 활동별 신발 진입점](routing.md#ia-활동별-신발-진입점-2026-12-01).
+
 - [상품 IA 상태 이름과 Case 폴더](routing.md#상품-ia-상태-이름과-case-폴더-2026-12-01) · [Collection 제목과 Featured Breadcrumb·제목](ui.md#collection과-featured-페이지-제목-2026-12-01) · [Featured GNB 활성 표시](state.md#featured-목록의-gnb-활성-표시-2026-12-01).
 
 - [Featured Best·New 전용 목록](routing.md#featured-bestnew-전용-목록-2026-12-01) · [Featured 상품 카드](ui.md#featured-상품-카드-컬러칩-2026-12-01) - MEN·WOMEN 주소, 모바일 전체 너비 그리드, 카드 타이포그래피와 컬러칩.

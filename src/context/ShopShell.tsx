@@ -1564,11 +1564,17 @@ type MegaMenuListProps = {
   columns: MegaMenu['columns'];
   onClose: () => void;
 };
+
+function getMegaMenuLocationKey(pathname: string, query?: string) {
+  const params = new URLSearchParams(query);
+  params.sort();
+  return params.size ? `${pathname}?${params}` : pathname;
+}
+
 function MegaMenuList({ columns, onClose }: MegaMenuListProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const query = searchParams.toString();
-  const currentPath = `${pathname}${query ? `?${query}` : ''}`;
+  const currentLocation = getMegaMenuLocationKey(pathname, searchParams.toString());
   return (
     <Grid gridTemplateColumns="repeat(5, minmax(110px, 1fr))" gap="4">
       {columns.map((column) => (
@@ -1592,33 +1598,38 @@ function MegaMenuList({ columns, onClose }: MegaMenuListProps) {
           </Typography>
           {column.items.length > 0 && (
             <Grid as="ul" m={0} p={0} listStyle="none" gap="30px">
-              {column.items.map((item) => (
-                <li key={item.label}>
-                  <Link href={item.to} onClick={onClose} className={shellStyles.megaMenuItemLink}>
-                    <Typography
-                      variant="b4"
-                      tone={item.label === 'Sale' ? 'accent' : 'primary'}
-                      className={cx(
-                        column.title === 'Featured' && shellStyles.MegaMenuListStyles.featuredItem,
-                        shellStyles.megaMenuItemLabel,
-                        currentPath === item.to
-                          ? column.activeItemEmphasis === 'heading'
-                            ? shellStyles.MegaMenuListStyles.activeItemHeading
-                            : shellStyles.MegaMenuListStyles.activeItemLabel
-                          : undefined,
-                      )}
-                      data-sale={item.label === 'Sale'}
+              {column.items.map((item) => {
+                const [itemPath, itemQuery] = item.to.split('?');
+                const isCurrent = currentLocation === getMegaMenuLocationKey(itemPath, itemQuery);
+                return (
+                  <li key={item.label}>
+                    <Link
+                      href={item.to}
+                      onClick={onClose}
+                      className={shellStyles.megaMenuItemLink}
+                      aria-current={isCurrent ? 'page' : undefined}
                     >
-                      {item.label}
-                    </Typography>
-                    {item.badge ? (
-                      <Typography as="small" variant="b8">
-                        {item.badge}
+                      <Typography
+                        variant="b4"
+                        tone={item.label === 'Sale' ? 'accent' : 'primary'}
+                        className={cx(
+                          column.title === 'Featured' &&
+                            shellStyles.MegaMenuListStyles.featuredItem,
+                          shellStyles.megaMenuItemLabel,
+                        )}
+                        data-sale={item.label === 'Sale'}
+                      >
+                        {item.label}
                       </Typography>
-                    ) : null}
-                  </Link>
-                </li>
-              ))}
+                      {item.badge ? (
+                        <Typography as="small" variant="b8">
+                          {item.badge}
+                        </Typography>
+                      ) : null}
+                    </Link>
+                  </li>
+                );
+              })}
             </Grid>
           )}
         </Flex>

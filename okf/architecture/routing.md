@@ -458,6 +458,10 @@ sources:
 
 IA는 동일 기능을 비교하는 상태를 Case 폴더로 표시한다. 폴더 제목은 기능명만 표시하고 구분 열에는 `Case`를 넣는다. 폴더는 두 상태 이상일 때 나타나며 열고 닫을 수 있다. 하위 상태의 링크·작업 파일·모달 유형은 기존 연결을 사용한다. 상품 상세의 발볼 선택기, 사이즈 재고와 입고 알림뿐 아니라 장바구니 옵션 변경, 주문·쿠폰, 회원 관련 상태, 1:1 문의, 런칭 캘린더와 러닝세션에도 적용한다. 출처는 `screenPreviewCaseGroups.ts`, `screenConnections.ts`, `IaStructurePage.tsx` 작업 트리다.
 
+## IA 활동별 신발 진입점 (2026-12-01)
+
+IA의 MEN·WOMEN 신발 활동과 SHOES 성별 활동 목록은 GNB와 같은 `menu=footwear`를 포함한다. 액티비티 목록의 기존 주소는 유지한다. 출처는 `src/app/screen-index/productListingIaRoute.ts` 작업 트리다. [현재 메뉴 표시](state.md#gnb-신발과-액티비티-활성-표시-2026-12-01).
+
 ## Featured Best·New 전용 목록 (2026-12-01)
 
 MEN·WOMEN Featured Best·New 목록은 `/products/featured/{men|women}/{best|new}`의 네 직접 경로에서 열린다. GNB와 IA 3·5·60·62는 전용 경로를 사용한다. `src/proxy.ts`는 정확히 한 성별과 한 분류가 일치하는 기존 `/products?gender=…&sort=popular|new` 요청을 쿼리 없는 신규 경로로 307 전환한다. 지원하지 않는 전용 경로는 404이며 성별 없는 Best와 기존 Sale·Coming Soon에는 일반 목록을 사용한다.
