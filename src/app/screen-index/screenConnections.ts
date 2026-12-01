@@ -7,6 +7,7 @@ import {
   getProductListingIaKey,
   getProductListingRoute,
 } from '@/app/screen-index/productListingIaRoute';
+import { getScreenPreviewCaseGroup } from '@/app/screen-index/screenPreviewCaseGroups';
 import { inquiryFormPreviews, inquiryListPreviews } from '@/app/support/inquiries/inquiryPreviews';
 import type { ScreenDefinition } from '@/data/screenRegistry';
 
@@ -353,7 +354,7 @@ const connections: Record<number, ScreenConnection> = {
     previewRoutes: rewardsPreviews.map(({ label, state }) => ({
       label,
       href: `/mypage/rewards/preview/${state}`,
-      group: '회원등급 산정 케이스',
+      group: '회원등급 산정',
     })),
     route: '/mypage/rewards',
     sourceFiles: [
@@ -741,7 +742,7 @@ const connections: Record<number, ScreenConnection> = {
 };
 const productConnections: Record<'listing' | 'detail', ScreenConnection> = {
   listing: {
-    defaultStateLabel: '조건 결과 있음',
+    defaultStateLabel: '일반 상품 목록',
     previewRoutes: [
       { label: '조건 결과 없음', href: '/products/preview-no-results' },
       { label: '품절 표시 예시', href: '/products/preview-sold-out' },
@@ -820,8 +821,10 @@ function getRegisteredConnection(screen: ScreenDefinition): ScreenConnection {
   if (screen.screenCode === 'eland_hca_01') {
     const route = getProductListingRoute(getProductListingIaKey(screen.iaNumber));
     if (route?.startsWith('/products/featured/')) {
+      const [gender, , listing] = screen.depths;
       return {
         route,
+        defaultStateLabel: `${gender} · ${listing.toLowerCase() === 'best' ? 'Best' : 'New'}`,
         sourceFiles: ['src/app/products/featured/[gender]/[listing]/page.tsx'],
       };
     }
@@ -932,11 +935,15 @@ export function getScreenConnection(screen: ScreenDefinition): ScreenConnection 
 
 export function getScreenStatePreviews(
   connection: ScreenConnection | undefined,
+  defaultLabel = '기본',
 ): NonNullable<ScreenConnection['previewRoutes']> {
-  const previews = connection?.previewRoutes ?? [];
+  const previews = (connection?.previewRoutes ?? []).map((preview) => {
+    const group = preview.group ?? getScreenPreviewCaseGroup(preview.href);
+    return group ? { ...preview, group } : preview;
+  });
   return connection?.route
     ? [
-        { label: '기본', href: connection.route },
+        { label: defaultLabel, href: connection.route },
         ...previews.filter(({ href }) => href !== connection.route),
       ]
     : previews;

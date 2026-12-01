@@ -11,6 +11,7 @@ generated:
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
   - src/app/checkout/_components/CheckoutAgreement.tsx
+  - src/app/screen-index/screenPreviewCaseGroups.ts
   - src/proxy.ts
   - src/lib/featuredProductRoutes.ts
   - src/app/products/featured/[gender]/[listing]/page.tsx
@@ -436,6 +437,12 @@ sources:
     resource: https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design?node-id=2780-94996
     title: '장바구니 추가 완료'
 ---
+
+## 상품 IA 상태 이름과 Case 폴더 (2026-12-01)
+
+상품 목록 대표 행 아래에서 MEN·WOMEN Best·New 네 전용 주소, 일반 상품 목록, 검색 결과 있음을 각각 이름으로 구분한다. 화면 검색은 이 이름과 상태 URL을 사용한다. 상품 목록의 조건 없음, 품절, 검색 결과 없음은 각각 기존 직접 링크를 유지한다.
+
+IA는 동일 기능을 비교하는 상태를 Case 폴더로 표시한다. 폴더 제목은 기능명만 표시하고 구분 열에는 `Case`를 넣는다. 폴더는 두 상태 이상일 때 나타나며 열고 닫을 수 있다. 하위 상태의 링크·작업 파일·모달 유형은 기존 연결을 사용한다. 상품 상세의 발볼 선택기, 사이즈 재고와 입고 알림뿐 아니라 장바구니 옵션 변경, 주문·쿠폰, 회원 관련 상태, 1:1 문의, 런칭 캘린더와 러닝세션에도 적용한다. 출처는 `screenPreviewCaseGroups.ts`, `screenConnections.ts`, `IaStructurePage.tsx` 작업 트리다.
 
 ## Featured Best·New 전용 목록 (2026-12-01)
 

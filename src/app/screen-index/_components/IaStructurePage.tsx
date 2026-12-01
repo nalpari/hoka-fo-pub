@@ -77,35 +77,6 @@ type PreviewTree = {
   onToggle: (path: string) => void;
 };
 
-const reviewPreviewGroups: [label: string, path: RegExp][] = [
-  ['상품 목록', /^\/products(?:\/preview-(?:no-results|sold-out))?$/],
-  ['검색', /^\/search(?:\/preview-no-results)?$/],
-  ['상품 유형', /^\/products\/pdp-preview\/(?:apparel|accessories)$/],
-  ['발볼', /^\/products\/pdp-preview\/width-/],
-  ['상품문의', /^\/products\/(?:pdp-preview\/inquiries-expanded|preview-empty-inquiries)$/],
-  ['사이즈 재고', /^\/products\/pdp-preview\/(?:partial-stock|sold-out)$/],
-  ['옵션 선택', /^\/products\/pdp-preview\/options-(?:selected|scroll)$/],
-  [
-    '입고 알림',
-    /^\/products\/(?:pdp-preview\/restock-(?:complete|confirm|phone-required)|preview-restock)$/,
-  ],
-  ['옵션 변경', /^\/cart\/preview-options(?:-apparel(?:-changed)?)?$/],
-  ['접수완료', /^\/support\/inquiries\/preview-pending(?:-attachments)?$/],
-  ['답변완료', /^\/support\/inquiries\/preview-(?:answered|attachments)$/],
-  ['첨부파일', /^\/support\/inquiries\/new\/preview-attachment-/],
-  [
-    '주문 상품 조회',
-    /^\/support\/inquiries\/new\/(?:order-products(?:\/|$)|preview-order-(?:lookup|selected)$)/,
-  ],
-  ['작성 가능한 리뷰', /^\/mypage\/reviews\/preview-(?:ready|empty)$/],
-  ['내가 작성한 리뷰', /^\/mypage\/reviews\/preview-written(?:-empty)?$/],
-];
-
-function getReviewPreviewGroup(href: string) {
-  const path = href.split(/[?#]/)[0];
-  return reviewPreviewGroups.find(([, route]) => route.test(path))?.[0];
-}
-
 function isEmptyPreview(label: string) {
   return label === '빈 목록' || label.endsWith('없음');
 }
@@ -485,17 +456,17 @@ export function IaStructurePage({ reviewOnly = false }: { reviewOnly?: boolean }
         if (!searchTerm) return true;
 
         const connection = getScreenConnection(screen);
+        const defaultLabel =
+          screen.screenCode === 'eland_hca_01' ? connection.defaultStateLabel : undefined;
         const reviewTerms = [
           ...screen.depths,
           screen.category,
           getScreenModalSearchText(connection),
-          ...getScreenStatePreviews(connection).flatMap(({ label, href, group }) => [
+          ...getScreenStatePreviews(connection, defaultLabel).flatMap(({ label, href, group }) => [
             label,
             href,
-            group ?? '',
-            ...(reviewOnly
-              ? [getReviewPreviewGroup(href) ?? '', isEmptyPreview(label) ? 'EMPTY' : '']
-              : []),
+            ...(group ? [group, 'Case'] : []),
+            ...(reviewOnly && isEmptyPreview(label) ? ['EMPTY'] : []),
           ]),
         ];
         const developerTerms = reviewOnly
@@ -1209,11 +1180,9 @@ function StatePreviewRows({
     );
   };
 
-  const getGroup = ({ group, href }: (typeof previews)[number]) =>
-    group ?? (reviewOnly ? getReviewPreviewGroup(href) : undefined);
   const groups = new Map<string, typeof previews>();
   previews.forEach((preview) => {
-    const group = getGroup(preview);
+    const { group } = preview;
     if (!group) return;
     const members = groups.get(group) ?? [];
     members.push(preview);
@@ -1222,7 +1191,7 @@ function StatePreviewRows({
   return (
     <>
       {previews.map((preview) => {
-        const group = getGroup(preview);
+        const { group } = preview;
         const examples = group ? groups.get(group) : undefined;
         if (!group || !examples || examples.length < 2) return renderPreview(preview, depth);
         if (examples[0] !== preview) return null;
@@ -1232,7 +1201,7 @@ function StatePreviewRows({
         return (
           <Fragment key={path}>
             <tr className={styles.previewGroupRow}>
-              <td colSpan={reviewOnly ? 3 : 6}>
+              <td colSpan={reviewOnly ? 3 : undefined} className={styles.treeCell}>
                 <div
                   className={styles.treeItem}
                   style={{ paddingInlineStart: 'calc(' + depth + ' * var(--ia-indent, 20px))' }}
@@ -1253,6 +1222,12 @@ function StatePreviewRows({
                   <strong>{group}</strong>
                 </div>
               </td>
+              {!reviewOnly && (
+                <>
+                  <td>Case</td>
+                  <td colSpan={4} />
+                </>
+              )}
             </tr>
             {expanded && examples.map((example) => renderPreview(example, depth + 1))}
           </Fragment>
@@ -1677,6 +1652,7 @@ function ProductRows({
 } & PreviewTree) {
   const expanded = !collapsedPaths.has(path);
   const representative = members[0];
+  const isListing = representative.screenCode === 'eland_hca_01';
   // 카테고리별 query를 모두 기본 상태로 늘리지 않고 현재 대표 화면과 검색 진입점을 유지합니다.
   const stateConnections = new Map<string, ScreenConnection>();
   members.forEach((screen) => {
@@ -1687,11 +1663,12 @@ function ProductRows({
   const statePreviews = Array.from(
     new Map(
       Array.from(stateConnections.values())
-        .flatMap((connection) => getScreenStatePreviews(connection))
+        .flatMap((connection) =>
+          getScreenStatePreviews(connection, isListing ? connection.defaultStateLabel : undefined),
+        )
         .map((preview) => [preview.href, preview]),
     ).values(),
   );
-  const isListing = representative.screenCode === 'eland_hca_01';
   const label = isListing ? (reviewOnly ? '상품 목록 · 검색' : '상품 목록') : '상품 상세';
   const rowSpan = reviewOnly ? undefined : 2;
   const sharedFiles = reviewOnly

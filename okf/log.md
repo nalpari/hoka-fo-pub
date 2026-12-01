@@ -10,8 +10,9 @@
 
 - PC·모바일 원가와 필수 동의 오류 색상을 맞추고 상품 옵션에 Regular를 적용했다. [표시 규격과 검증](architecture/ui.md#주문서-원가동의-오류와-상품-옵션-2026-12-01).
 
-## 2026-12-01 Featured 화면 보정
+## 2026-12-01 IA Case 폴더와 Featured 화면 보정
 
+- 상품 목록 진입점에 식별 이름을 붙이고 기능별 상태를 Case 폴더로 묶었다. [IA 표시와 검색](architecture/routing.md#상품-ia-상태-이름과-case-폴더-2026-12-01).
 - Featured 전용 목록에 현재 성별 GNB 표시와 Best·New Breadcrumb·제목을 적용했다. 초기에는 Collection 제목 스타일을 적용했다. [GNB](architecture/state.md#featured-목록의-gnb-활성-표시-2026-12-01) · [페이지 제목](architecture/ui.md#collection과-featured-페이지-제목-2026-12-01).
 
 ## 2026-12-01 Featured Best·New 전용 목록
