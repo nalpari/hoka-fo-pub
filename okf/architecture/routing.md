@@ -4,12 +4,13 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-01T09:44:00+09:00'
+updated: '2026-12-01T10:46:18+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/checkout/_components/CheckoutAgreement.tsx
   - src/app/mypage/coupons/_components/CouponManagement.recipe.tsx
   - src/app/support/store/page.tsx
   - src/app/checkout/_components/CheckoutComplete.tsx
@@ -449,6 +450,10 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 주문서 원가와 필수 동의 표시 (2026-12-01)
+
+`/checkout`의 상품 원가와 옵션 및 `/checkout/preview-error`의 필수 동의 안내에 PC·모바일 공통 표시 기준을 적용한다. [표시 규격과 브라우저 확인](ui.md#주문서-원가동의-오류와-상품-옵션-2026-12-01).
 
 ## 주문 결제와 쿠폰 팝업 경계선 (2026-11-30)
 
