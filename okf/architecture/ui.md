@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-01T09:13:36+09:00'
+updated: '2026-12-01T09:18:21+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -6690,3 +6690,7 @@ Codex가 Chromium PC 1548px·모바일 390px, DPR 1에서 실제 경계가 2픽�
 ## 주문 상세 금액 행 공통화 (2026-12-01)
 
 `AmountRow.presentation`의 기본값은 `standard`이며 생략과 명시적 `undefined`가 같은 기본 스타일을 사용한다. `orderDetail`은 회색 `b6` 라벨, `b6M` 금액, 16px 기본 틈을 적용한다. 라벨과 금액을 행 양쪽에 놓는 HStack을 공유하고 기존 `labelWeight` 및 행 배치 오버라이드를 유지한다. 장바구니와 주문결제는 기본 표시를 사용한다. [적용 경로 및 검증](routing.md#주문-상세-금액-행-공통화-2026-12-01).
+
+## 목록 더보기 배치 공통화 (2026-12-01)
+
+`dataListRecipe().loadMore`를 목록 더보기 영역의 기존 VStack에 적용한다. PC와 모바일에서 위 여백 24px 및 가로 가운데 정렬을 공통 지정한다. 버튼 크기, 글자 굵기 400, 카운터, 노출 조건과 클릭 동작은 기존 버튼과 화면 소유자가 관리한다. [적용 경로 및 검증](routing.md#목록-더보기-배치-공통화-2026-12-01).

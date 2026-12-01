@@ -91,9 +91,10 @@ const headingText = {
  * addressActions는 PC/MO24px이며 각 case가 반응형 값을 함께 소유합니다. rowGap은 변경하지 않습니다.
  * itemLayout 기본값 unchanged는 항목 배치를 추가하지 않습니다. productSelection은 항목 gap16/py16과 마지막 중복선 제거, 목록 gap0/검정 하단선을 소유합니다.
  * root 슬롯은 시작선과 직접 자식 li 또는 data-list-item의 가로 간격·하단선을 함께 제어합니다. linkedList는 직접 li > a의 선을 관리하며 중첩 목록에는 전파하지 않습니다.
+ * loadMore 슬롯은 더보기 버튼을 감싸는 영역에 위 여백 24px과 가운데 정렬을 적용합니다.
  */
 export const dataListRecipe = sva({
-  slots: ['root', 'header', 'linkedList', 'cell'],
+  slots: ['root', 'header', 'linkedList', 'cell', 'loadMore'],
   base: {
     root: { '& > [data-list-header] > [data-list-cell]': { textAlign: 'center' } },
     header: {
@@ -102,6 +103,7 @@ export const dataListRecipe = sva({
       '& > [data-list-cell]': { textAlign: 'center' },
     },
     cell: { textAlign: 'center' },
+    loadMore: { mt: '24px', alignItems: 'center' },
   },
   variants: {
     density: { standard: {}, compact: { header: { py: '16px' } } },
