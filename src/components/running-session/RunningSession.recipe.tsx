@@ -163,7 +163,7 @@ export const runClubDetailStyles = {
   posterTitle: css({ overflowWrap: 'anywhere' }),
   detailText: css({ display: 'block', mt: '4px' }),
   image: css({ w: '100%', h: 'auto', aspectRatio: '1', objectFit: 'cover', display: 'block' }),
-  opening: css({ color: 'accent', mb: '24px' }),
+  opening: css({ color: 'accent' }),
   recommendations: css({ _mobile: { '& > div': { gap: '16px' } } }),
   recommendationRail: css({ _mobile: { px: '11px!' } }),
   mobileSlide: css({
