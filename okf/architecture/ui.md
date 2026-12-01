@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-01T15:27:09+09:00'
+updated: '2026-12-01T16:07:17+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -6716,6 +6716,8 @@ Codex가 PC 1548px에서 주문완료 캐러셀의 시작·끝 버튼 비활성�
 Codex가 Chromium PC 1548px·모바일 390px, DPR 1에서 실제 경계가 2픽셀에서 1픽셀로 줄어든 것을 확인했다. 모바일 DPR 2에서는 4픽셀에서 2픽셀로 줄었고, PC DPR 1.25에서는 본문 테두리만 남긴 비교 캡처와 경계 픽셀이 일치했다.
 
 ## 런클럽 목록과 빈 화면 UI (2026-12-01)
+
+Road·Trail 배지의 목록·상세 공통 표시와 상세 정보 표의 간격은 [분류 배지와 상세 정보 UI](running-session-design.md#분류-배지와-상세-정보-ui-2026-12-01)를 따른다. `OrderActionBar`의 모바일 상단 구분선은 기본형과 `mobileOnly`에 모두 `black.20`을 사용한다.
 
 `/running/running-session`과 `/running/running-session/preview-empty`의 유형 필터는 공통 Button을 사용한다. PC는 120×40px, 모바일은 높이 32px의 둥근 버튼이다. 모바일 설명은 좌우 16px 여백 사이를 채우고 필터 오른쪽에 세션 신청 내역 링크를 둔다. PC 빈 화면에서는 신청 내역 링크를 제거했다.
 

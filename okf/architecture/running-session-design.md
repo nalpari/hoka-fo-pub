@@ -4,12 +4,14 @@ title: '러닝세션 목록·상세 Figma 적용'
 description: '러닝세션 목록과 상세의 PC/MO 규격, 표시 데이터와 신청 상태 검증을 기록한다.'
 tags: [running-session, figma, responsive, binding]
 status: draft
-updated: '2026-12-01T06:56:08Z'
+updated: '2026-12-01T07:07:17Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T04:21:59.926Z'
 source_revision: 475a695edd648a64f9ab0f26c9f573bb279dba0d
 working_tree_sources:
+  - src/components/common/layouts/OrderActionBar.tsx
+  - src/components/running-session/RunningSession.recipe.tsx
   - public/images/running-session/session-card-01.png
   - public/images/running-session/session-card-02.png
   - public/images/running-session/session-card-03.png
@@ -43,6 +45,14 @@ sources:
 ---
 
 # 러닝세션 목록·상세 Figma 적용
+
+## 분류 배지와 상세 정보 UI (2026-12-01)
+
+- 목록과 상세의 Road·Trail 배지는 `runningSessionCategoryBadgeProps`를 공유한다. PC 14px·모바일 10px에 모두 Bold(700)를 사용한다.
+- 상세의 일정·장소·거리 요약은 PC 20px·모바일 16px Regular(400)다. 주소와 예약금 보조 안내문은 PC 16px·모바일 15px Regular(400)다.
+- 상세 상단 정보 표의 항목명과 값 사이 가로 간격은 PC·모바일 12px이다. 모바일 세션 신청 고정 바의 상단 구분선은 `black.20`(`#E9EAEB`)이다.
+
+출처는 사용자 브라우저 코멘트와 해당 컴포넌트의 작업 트리다.
 
 ## 목록 썸네일 원본 교체 (2026-12-01)
 

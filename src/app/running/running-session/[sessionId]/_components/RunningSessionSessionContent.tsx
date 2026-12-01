@@ -30,7 +30,7 @@ import {
   runningSessionVenue,
 } from '@/components/running-session/runningSession.data';
 import {
-  categoryBadgeColors,
+  runningSessionCategoryBadgeProps,
   runningSessionImage,
   type RunningSessionSession,
   sessionNotices,
@@ -128,7 +128,14 @@ function RunningSessionFacts({
           <>
             {value}
             {detail ? (
-              <Typography as="span" variant="b6" tone="tertiary" className={styles.detailText}>
+              <Typography
+                as="span"
+                web="b4"
+                mo="b5"
+                language="ko"
+                tone="tertiary"
+                className={styles.detailText}
+              >
                 {detail}
               </Typography>
             ) : null}
@@ -195,7 +202,7 @@ export function RunningSessionSessionHero({
       <Stack gap="32px" _mobile={{ px: '4', pt: '4', pb: '72px' }}>
         <Stack gap="12px" _mobile={{ gap: '18px' }}>
           <HStack>
-            <Badge visual="square" {...categoryBadgeColors[session.category]} web="b6B" mo="b9B">
+            <Badge {...runningSessionCategoryBadgeProps[session.category]}>
               {session.category}
             </Badge>
           </HStack>
@@ -210,7 +217,7 @@ export function RunningSessionSessionHero({
                 {session.schedule} | {session.location} {session.distance}
               </>
             }
-            descriptionProps={{ web: 'h10', mo: 'h8', language: 'ko' }}
+            descriptionProps={{ web: 'b2', mo: 'b4', language: 'ko' }}
           />
         </Stack>
         {upcoming && session.applicationOpeningLabel ? (

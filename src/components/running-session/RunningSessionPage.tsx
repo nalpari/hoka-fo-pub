@@ -21,7 +21,7 @@ import { ContentSection } from '@/components/common/layouts/ContentSection';
 
 import { type RunningSessionEntry } from '@/components/running-session/runningSession.data';
 import {
-  categoryBadgeColors,
+  runningSessionCategoryBadgeProps,
   runningSessionImage,
   type RunningSessionSession,
   runningSessionSessions,
@@ -192,13 +192,7 @@ function RunningSessionSessionCardContent({ session }: { session: RunningSession
       header={
         <Stack css={runClubStyles.cardHeader}>
           <Flex css={runClubStyles.badgeLine}>
-            <Badge
-              visual="square"
-              {...categoryBadgeColors[session.category]}
-              web="b6"
-              mo="b9"
-              weight="bold"
-            >
+            <Badge {...runningSessionCategoryBadgeProps[session.category]}>
               {session.category}
             </Badge>
           </Flex>

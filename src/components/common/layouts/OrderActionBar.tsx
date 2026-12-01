@@ -30,12 +30,7 @@ export function OrderActionBar({
       right="0"
       zIndex={mobileOnly ? '20' : '2'}
       bg={{ base: 'transparent', _mobile: 'white' }}
-      borderTop={{
-        base: '0',
-        _mobile: mobileOnly
-          ? '1px solid var(--color-border-default)'
-          : '1px solid var(--colors-black-20)',
-      }}
+      borderTop={{ base: '0', _mobile: '1px solid var(--colors-black-20)' }}
       px={{ base: '0', _mobile: '4' }}
       pt={{ base: '0', _mobile: '4' }}
       pb={{ base: '0', _mobile: mobileOnly ? 'max(32px, env(safe-area-inset-bottom))' : '8' }}
