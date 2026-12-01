@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-01T05:01:13Z'
+updated: '2026-12-01T14:23:50+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -455,6 +455,8 @@ IA는 동일 기능을 비교하는 상태를 Case 폴더로 표시한다. 폴�
 ## Featured Best·New 전용 목록 (2026-12-01)
 
 MEN·WOMEN Featured Best·New 목록은 `/products/featured/{men|women}/{best|new}`의 네 직접 경로에서 열린다. GNB와 IA 3·5·60·62는 전용 경로를 사용한다. `src/proxy.ts`는 정확히 한 성별과 한 분류가 일치하는 기존 `/products?gender=…&sort=popular|new` 요청을 쿼리 없는 신규 경로로 307 전환한다. 지원하지 않는 전용 경로는 404이며 성별 없는 Best와 기존 Sale·Coming Soon에는 일반 목록을 사용한다.
+
+네 전용 경로의 모바일 상품 그리드는 화면 양끝까지 표시한다. Breadcrumb와 제목 영역은 좌우 16px 여백을 사용한다. [상품 카드 표시 규격](ui.md#featured-상품-카드-컬러칩-2026-12-01).
 
 라우트 아래 `FeaturedProductResults`는 공통 Breadcrumb·Heading과 상품 카드 그리드를 표시한다. 상단의 플랫폼별 서체와 간격은 [Featured Breadcrumb·제목](ui.md#collection과-featured-페이지-제목-2026-12-01)을 따른다. PC 5열·16px, 모바일 2열·8px 열 간격과 공통 행 간격 40px을 사용한다. 고정 예시는 20개·12개씩 추가 표시한다. 운영 통합 소유자는 정렬된 상품·건수·다음 페이지 가능 여부와 요청 상태를 제공하고 추가 조회·재시도·최신 응답 반영을 연결한다. 출처는 [Featured 화면설계서](https://www.figma.com/design/4cJ1LkWUgme3lklyQ9U8qr/-%EC%9D%B4%EB%9E%9C%EB%93%9C--%ED%99%94%EB%A9%B4%EC%84%A4%EA%B3%84%EC%84%9C-%EC%A0%84%EC%B2%B4%EA%B3%B5%EC%9C%A0)와 작업 트리다.
 

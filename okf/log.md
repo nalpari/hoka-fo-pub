@@ -1,3 +1,11 @@
+## 2026-12-01 Featured Best·New 모바일 상품 목록 보정
+
+- 모바일 상품 그리드의 좌우 여백을 제거하고 카드 글자와 간격을 수정 보드에 맞췄다. [표시 규격](architecture/ui.md#featured-상품-카드-컬러칩-2026-12-01).
+
+## 2026-12-01 Featured Breadcrumb 중간 라벨 색상 보정
+
+- PC·모바일의 `Featured` 라벨을 검정으로 표시한다. [Featured Breadcrumb·제목](architecture/ui.md#collection과-featured-페이지-제목-2026-12-01).
+
 ## 2026-12-01 회원등급 하락 예정 문구 수정
 
 - 하락 예정 미리보기의 문구를 “12월 3일 RUNNER로 변경될 예정이에요.”로 수정했다. Chromium PC 1440px·모바일 390px에서 바뀐 문구, ELITE 유지 금액, 두 경로의 로그인 본문 일치와 고객센터 비로그인 미리보기의 개인 요약 숨김을 확인했다. [회원등급 산정 케이스](architecture/routing.md#마이페이지-회원등급-산정-케이스-2026-11-27).

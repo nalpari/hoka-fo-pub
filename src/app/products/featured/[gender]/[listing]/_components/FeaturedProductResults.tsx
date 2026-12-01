@@ -34,7 +34,11 @@ const styles = {
     gridTemplateColumns: 'repeat(5, minmax(0, 1fr))',
     columnGap: '16px',
     rowGap: '40px',
-    _mobile: { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', columnGap: '8px' },
+    _mobile: {
+      gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+      columnGap: '8px',
+      mx: '-16px',
+    },
   }),
 };
 
@@ -108,7 +112,7 @@ export function FeaturedProductResults({
   const loadMoreRef = useListingLoadMore(hasMore && !pending && !error, loadMore);
   const thumbnailSizes =
     platform === 'mobile'
-      ? '(max-width: 1024px) calc((100vw - 40px) / 2), 50vw'
+      ? '(max-width: 1024px) calc((100vw - 8px) / 2), 50vw'
       : '(max-width: 1200px) 200px, (max-width: 1676px) calc((100vw - 208px) / 5), 294px';
 
   return (
@@ -135,6 +139,7 @@ export function FeaturedProductResults({
             {items.map(({ key, product, href, soldOut, liked }) => (
               <ProductCard
                 key={key}
+                bodyPresentation="featured"
                 href={href}
                 liked={liked}
                 onLikedChange={

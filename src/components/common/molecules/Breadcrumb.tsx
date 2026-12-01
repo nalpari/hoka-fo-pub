@@ -74,7 +74,7 @@ export function Breadcrumb({ items, variant = 'standard' }: BreadcrumbProps) {
               <Typography
                 web="b6M"
                 mo={mobileLabel}
-                tone="tertiary"
+                tone={variant === 'featured' && index < items.length - 1 ? 'primary' : 'tertiary'}
                 aria-current={index === items.length - 1 ? 'page' : undefined}
                 className={styles.label}
               >

@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-01T05:01:13Z'
+updated: '2026-12-01T14:23:50+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1077,7 +1077,13 @@ Collection은 `catalogHeading`의 The Future HOKA Black을 사용하며 PC 32px�
 
 Breadcrumb의 기본값은 `standard`다. Featured 네 화면에서 사용하는 `featured`는 PC·모바일 모두 The Future HOKA Medium 14px·500·21px을 적용한다. 항목 간격과 구분자 프레임에서 다음 라벨까지의 간격은 각각 4px이다. 출처는 `FeaturedProductResults.tsx`, `Breadcrumb.tsx`, `catalogHeading.recipe.tsx` 작업 트리다.
 
+`featured`의 중간 라벨은 링크가 없어도 PC·모바일에서 검정으로 표시한다. 현재 페이지 라벨은 tertiary 색상 `#777`을 사용한다. 출처는 사용자 브라우저 코멘트와 `Breadcrumb.tsx` 작업 트리다. PC 1440px·모바일 390px의 남성 Best와 여성 New에서 두 색상의 계산값을 확인했다.
+
 ## Featured 상품 카드 컬러칩 (2026-12-01)
+
+후속 Best·New 시안에 맞춰 모바일 상품 그리드의 좌우 여백을 0px로 조정했다. 카드의 `bodyPresentation="featured"`는 모바일에서 성별·상품명·배지 및 할인율·판매가 숫자에 13px Medium, 정상가에 13px Regular와 `#777`, 판매가의 원 단위에 13px Bold, 활동 라벨에 12px Regular를 적용한다. 카드 본문 좌우 10px을 사용하며 가격과 활동 라벨 위에 각각 2px을 둔다. 썸네일은 혼합 목록 이미지 비율 `371 / 464`를 사용한다. 출처는 [HOKA Design의 Best·New 수정 보드](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)와 `FeaturedProductResults.tsx`, `ProductCard.tsx`, `ProductCard.recipe.tsx` 작업 트리다.
+
+PC 1440px·모바일 375px 및 390px에서 남녀 Best·New 네 경로의 좌우 여백, Breadcrumb 색상, 카드 타이포그래피의 계산값과 수평 넘침 여부를 확인했다. 모바일 남성 Best에서는 이미지와 본문 10px 간격, 본문 좌우 10px, 성별과 상품명 사이 2px, 상품 정보와 가격 사이 4px을 확인했다.
 
 Best·New는 `ProductCard.thumbnailInteraction="color-chips"`와 `listing` 프레임을 사용한다. 대표 이미지 영역에 포인터가 들어오거나 키보드 포커스가 카드에 들어오면 PC의 `n Colors` 영역을 컬러칩으로 바꾼다. 활동명과 상품명·가격은 계속 표시한다. 모바일은 색상 썸네일이 제공되면 컬러칩을 처음부터 표시한다. 컬러칩을 선택하면 대표 이미지가 바뀌고 상세 주소는 제공된 색상 경로 또는 대표 상품 경로를 사용한다. `thumbnailInteraction` 생략·undefined 및 `hover-image`는 기존 호버 이미지와 옵션 요약 전환을 사용한다.
 

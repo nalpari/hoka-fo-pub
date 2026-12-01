@@ -14,7 +14,7 @@
 
 - [상품 IA 상태 이름과 Case 폴더](routing.md#상품-ia-상태-이름과-case-폴더-2026-12-01) · [Collection 제목과 Featured Breadcrumb·제목](ui.md#collection과-featured-페이지-제목-2026-12-01) · [Featured GNB 활성 표시](state.md#featured-목록의-gnb-활성-표시-2026-12-01).
 
-- [Featured Best·New 전용 목록](routing.md#featured-bestnew-전용-목록-2026-12-01) · [Featured 상품 카드 컬러칩](ui.md#featured-상품-카드-컬러칩-2026-12-01) - MEN·WOMEN 주소, 상품 배치, 컬러칩 전환.
+- [Featured Best·New 전용 목록](routing.md#featured-bestnew-전용-목록-2026-12-01) · [Featured 상품 카드](ui.md#featured-상품-카드-컬러칩-2026-12-01) - MEN·WOMEN 주소, 모바일 전체 너비 그리드, 카드 타이포그래피와 컬러칩.
 
 - [고객센터 답변 패널 배경](ui.md#고객센터-답변-패널-배경-공통화-2026-12-01) - FAQ와 1:1 문의의 공통 회색 토큰.
 - [목록 더보기 배치 공통화](ui.md#목록-더보기-배치-공통화-2026-12-01) - DataList의 24px 여백과 가운데 정렬.

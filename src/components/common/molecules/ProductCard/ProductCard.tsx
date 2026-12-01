@@ -165,6 +165,7 @@ function ProductPrice({
           </Typography>
         ) : null}
         <Typography
+          data-product-selling-price
           data-product-regular-price={variant === 'listing' && !hasDiscount ? '' : undefined}
           language="en"
           variant={detailPrice ? 'b3M' : historyPrice ? 'b4M' : 'b4'}
@@ -364,6 +365,7 @@ type ProductActivityProps = {
 function ProductActivity({ activities, variant }: ProductActivityProps) {
   return (
     <Typography
+      data-product-activity
       variant={variant === 'showcase' ? 'b8' : 'b6'}
       mo="b8"
       className={productCardBodyRecipe({ variant }).activity}
@@ -705,9 +707,9 @@ export type ProductCardOption =
 export type ProductCardProps = {
   /**
    * 카드 안쪽의 타이포와 간격을 선택합니다.
-   * 생략 또는 undefined는 카드 variant 기본값을 사용합니다. 홈 베스트셀러는 bestSeller를 사용합니다.
+   * 생략 또는 undefined는 카드 variant 기본값을 사용합니다. featured는 Best·New 모바일 타일에 적용합니다.
    */
-  bodyPresentation?: 'default' | 'plp' | 'bestSeller';
+  bodyPresentation?: 'default' | 'plp' | 'bestSeller' | 'featured';
   /** 생략 또는 undefined이면 기존 굵기를 유지하며 지정한 표시 부위에만 Medium을 적용합니다. */
   textWeights?: { identity?: 'medium'; promotion?: 'medium'; cart?: 'medium' };
   discountLabel?: string;
