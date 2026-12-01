@@ -24,6 +24,20 @@ const writtenReviews = Array.from({ length: 2 }, (_, index) => ({
   product: readyProduct,
   purchasedAt: '2026.08.18',
   review: {
+    attachments:
+      index === 0
+        ? ['black', 'brown', 'red']
+            .map((color, photoIndex) => ({
+              id: color,
+              src: `/images/home/best-sellers/pc-speedgoat-${color}.webp`,
+              alt: `스피드고트 리뷰 첨부사진 ${photoIndex + 1}`,
+            }))
+            .concat({
+              id: 'detail',
+              src: '/images/mypage/speedgoat-7-gtx.png',
+              alt: '스피드고트 리뷰 첨부사진 4',
+            })
+        : [],
     rating: 4.5,
     count: 472,
     body: '쿠션감이 좋아서 집 앞 외출할 때도 자주 신고다녀요.',

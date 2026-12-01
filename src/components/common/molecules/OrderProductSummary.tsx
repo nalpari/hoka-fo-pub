@@ -13,8 +13,13 @@ import { token } from 'styled-system/tokens';
 import { Button } from '@/components/common/atoms/Button';
 import { RatingStars } from '@/components/common/atoms/RatingStars';
 import { Typography, type TypographyWeight } from '@/components/common/atoms/Typography';
+import { Wishlist, type WishlistProps } from '@/components/common/atoms/Wishlist';
 
 type SummaryVariant = 'cart' | 'checkout' | 'coupon' | 'history' | 'inquiry' | 'review';
+
+const styles = {
+  wishlist: css({ position: 'absolute', top: '0', right: '0' }),
+};
 
 type SummaryImageSize = 64 | 76 | 80 | 88 | 96 | 144;
 
@@ -232,15 +237,20 @@ export type OrderProductSummaryProps = SummaryImageProps & {
   (
     | {
         onClick: () => void;
+        wishlist?: never;
         cartAction?: never;
         children?: never;
         optionAction?: never;
         content?: never;
       }
-    | { onClick?: undefined }
+    | {
+        onClick?: undefined;
+        /** 이미지 오른쪽 위의 관심상품 버튼. 생략하면 이미지만 표시합니다. */
+        wishlist?: Pick<WishlistProps, 'active' | 'onActiveChange'>;
+      }
   );
 
-/** [ 개발팀 바인딩 ] 호출자가 준비한 상품명·이미지·옵션·표시 금액과 선택적 별점·리뷰를 렌더링합니다. content는 화면 전용 메타데이터를 위한 대체 텍스트 슬롯이며 기본 정보 props와 함께 사용할 수 없습니다. 상태 문구와 cartAction은 표시 옵션이며 장바구니 버튼은 미연결입니다. onClick은 호출자 소유의 상세 열기 콜백이며 내부 액션·커스텀 슬롯과 함께 사용하지 않습니다. 식별자·선택·수량·PC/MO 표시값·요청과 실패/성공 후 갱신은 각 화면 소유자에 남습니다. */
+/** [ 개발팀 바인딩 ] 호출자가 준비한 상품명·이미지·옵션·표시 금액과 선택적 별점·리뷰를 렌더링합니다. content는 화면 전용 메타데이터를 위한 대체 텍스트 슬롯이며 기본 정보 props와 함께 사용할 수 없습니다. 상태 문구와 cartAction은 표시 옵션이며 장바구니 버튼은 미연결입니다. wishlist의 상태와 변경 처리는 호출자가 소유합니다. onClick은 호출자 소유의 상세 열기 콜백이며 내부 액션·커스텀 슬롯과 함께 사용하지 않습니다. 식별자·선택·수량·PC/MO 표시값·요청과 실패/성공 후 갱신은 각 화면 소유자에 남습니다. */
 /** 주문 상품 정보를 표시하고 선택과 금액 계산은 호출자가 담당합니다. (Displays prepared order product information.) */
 export function OrderProductSummary({
   image,
@@ -264,11 +274,23 @@ export function OrderProductSummary({
   statusText,
   cartAction,
   onClick,
+  wishlist,
 }: OrderProductSummaryProps) {
   const platform = usePlatform();
   const { web: webSize, mobile: mobileSize } = imageSize ?? defaultImageSizes[variant];
   const currentSize = platform === 'mobile' ? mobileSize : webSize;
   const size = summaryImageSizes[currentSize];
+  const thumbnail = (
+    <Image
+      src={image}
+      alt={name}
+      width={webSize}
+      height={webSize}
+      sizes={`${currentSize}px`}
+      style={{ width: size, height: size }}
+      className={css({ flexShrink: '0', display: 'block', objectFit: 'contain', bg: 'black.10' })}
+    />
+  );
   const Root = onClick ? 'button' : 'div';
   return (
     <Root
@@ -296,15 +318,20 @@ export function OrderProductSummary({
           }),
       )}
     >
-      <Image
-        src={image}
-        alt={name}
-        width={webSize}
-        height={webSize}
-        sizes={`${currentSize}px`}
-        style={{ width: size, height: size }}
-        className={css({ flexShrink: '0', display: 'block', objectFit: 'contain', bg: 'black.10' })}
-      />
+      {wishlist ? (
+        <Box position="relative" flexShrink="0">
+          {thumbnail}
+          <Wishlist
+            {...wishlist}
+            ariaLabel={`${name} 관심상품`}
+            size="32px"
+            iconSize="16px"
+            className={styles.wishlist}
+          />
+        </Box>
+      ) : (
+        thumbnail
+      )}
       {content !== undefined ? (
         content
       ) : (
