@@ -89,7 +89,15 @@ function LaunchCalendarCard({
               language="ko"
               className={feed ? styles.feedRelease : styles.release}
             >
-              {item.releaseLabel}
+              {item.releaseLabel.split(/([\p{Script=Latin}\d]+(?::\d+)*)/u).map((part, index) =>
+                index % 2 === 0 ? (
+                  part
+                ) : (
+                  <span key={index} className={styles.releaseLatin}>
+                    {part}
+                  </span>
+                ),
+              )}
             </Typography>
           )}
           <ContentHeader

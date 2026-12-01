@@ -93,6 +93,7 @@ export const launchCalendarStyles = {
   cardCopy: css.raw({ gap: '16px', flex: '1', minW: '0' }),
   release: css({ _mobile: { fontSize: 'body.14', lineHeight: 'body' } }),
   feedRelease: css({ '&&': { fontSize: 'body.14', lineHeight: '21px' } }),
+  releaseLatin: css({ fontFamily: 'en', letterSpacing: '0' }),
   productHeading: css.raw({ gap: '16px', _mobile: { gap: '8px' } }),
   productName: css({ _mobile: { fontSize: 'body.20', lineHeight: 'body' } }),
   feedProductName: css({ '&&': { lineHeight: '26px', _mobile: { fontSize: 'body.20' } } }),
