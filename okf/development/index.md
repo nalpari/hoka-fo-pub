@@ -1,5 +1,7 @@
 # 개발
 
+- [파일 요약 테스트의 Node API 참조](verification.md#파일-요약-테스트의-node-api-참조-2026-12-01) - 테스트의 `no-undef` 오류 수정과 전체 ESLint 검증.
+
 - [EmptyState 공통 제목 크기 계약](verification.md#emptystate-공통-제목-크기-계약-2026-11-27) - PC·모바일 제목 스케일, 본문형 및 명시적 타이포 override 검사.
 
 - [상품 상세 사이즈 실측표 검증](verification.md#상품-상세-사이즈-실측표-검증-2026-11-26) - 표시 조건, 시안 데이터와 모바일 열 배치 확인.

@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { URL } from 'node:url';
 import vm from 'node:vm';
 
 import ts from 'typescript';
+
+const { Request, Response } = globalThis;
 
 const source = readFileSync(
   new URL('../src/app/wh/file-summary/route.ts', import.meta.url),

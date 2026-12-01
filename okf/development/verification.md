@@ -4,12 +4,13 @@ title: '변경 검증'
 description: '변경 범위에 맞는 정적 검사, 빌드와 수동 검증을 안내한다.'
 tags: [verification, testing, build]
 status: draft
-updated: '2026-12-01T03:57:30Z'
+updated: '2026-12-01T06:32:55Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - tests/wh-file-summary.test.mjs
   - src/components/membership/MembershipRewards.recipe.tsx
   - src/components/membership/MembershipRewards.tsx
   - src/components/membership/rewards-data.ts
@@ -161,6 +162,12 @@ sources:
 ---
 
 # 변경 검증
+
+## 파일 요약 테스트의 Node API 참조 (2026-12-01)
+
+`tests/wh-file-summary.test.mjs`는 `URL`을 `node:url`에서 가져오고 `Request`와 `Response`를 Node의 `globalThis`에서 읽어 테스트용 VM에 전달한다. 이 참조를 명시해 ESLint의 `no-undef` 오류 8건을 해소했다.
+
+`node --test tests/wh-file-summary.test.mjs`의 3건과 전체 `npm run lint`가 통과했다. 출처는 해당 테스트의 작업 트리와 2026-12-01 실행 결과다.
 
 ## 상품리뷰 팝업 제거 검증 (2026-12-01)
 
