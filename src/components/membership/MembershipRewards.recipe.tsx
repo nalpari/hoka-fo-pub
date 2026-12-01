@@ -58,6 +58,35 @@ export const membershipStyles = {
   supportBody: css({ '&&': { lineHeight: 'body' } }),
   accountPurchaseAmount: css({ _mobile: { '&&': { lineHeight: 'hoka' } } }),
   accountBenefitHeading: css({ pb: '16px' }, dataListBoundaryRecipe.raw({ bottom: 'strong' })),
+  accountPerks: css({
+    _web: {
+      py: '32px',
+      borderBottom: '1px solid var(--color-border-subtle)',
+    },
+    _mobile: {
+      pt: '24px',
+      '& > :not(:last-child), &[data-has-coupons] > :last-child': {
+        borderBottom: '1px solid var(--color-border-subtle)',
+      },
+    },
+  }),
+  accountPerk: css({
+    _web: {
+      position: 'relative',
+      minH: '60px',
+      '&:nth-child(odd):not(:last-child)::after': {
+        content: '""',
+        position: 'absolute',
+        insetInlineEnd: '0',
+        top: '50%',
+        transform: 'translateY(-50%)',
+        w: '1px',
+        h: '60px',
+        bg: 'offWhite.100',
+      },
+    },
+    _mobile: { py: '20px' },
+  }),
   accountBenefit: css({
     _web: {
       py: '32px',
@@ -84,13 +113,13 @@ export const membershipStyles = {
     },
     _mobile: {
       py: '20px',
-      '&:first-child': { pt: '0' },
+      '&:first-child:not([data-follows-member-perks] > *)': { pt: '0' },
       '&:last-child': { pb: '0' },
       '&:not(:last-child)': { borderBottom: '1px solid var(--color-border-subtle)' },
     },
   }),
   accountBenefitDescription: css({ _mobile: { pl: '28px' } }),
-  accountCouponTitle: css({ _mobile: { '&&': { lineHeight: '1.4' }, whiteSpace: 'pre-line' } }),
+  accountBenefitTitle: css({ _mobile: { '&&': { lineHeight: '1.4' }, whiteSpace: 'pre-line' } }),
   accountValidity: css({ color: '#707070' }),
   progressNotice: css({
     _web: { gridColumn: '1 / -1', mt: '4px' },

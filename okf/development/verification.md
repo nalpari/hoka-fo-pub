@@ -4,12 +4,17 @@ title: '변경 검증'
 description: '변경 범위에 맞는 정적 검사, 빌드와 수동 검증을 안내한다.'
 tags: [verification, testing, build]
 status: draft
-updated: '2026-12-01T01:54:48Z'
+updated: '2026-12-01T03:57:30Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/components/membership/MembershipRewards.recipe.tsx
+  - src/components/membership/MembershipRewards.tsx
+  - src/components/membership/rewards-data.ts
+  - src/components/common/molecules/CautionSection.tsx
+  - src/components/support/InquiryCautions.tsx
   - src/app/checkout/_components/CheckoutDiscountSummary.tsx
 
   - .agents/skills/hoka-markup-handoff/references/component-quality.md
@@ -912,3 +917,15 @@ preview-links의 공통 파일 기대를 현재 상품 상세의 관리 자료�
 ## 1:1 문의 IA 경로와 상태 검사 (2026-11-30)
 
 `inquiry-binding.test.mjs`는 문의 미리보기의 상태 식별자·라벨·반응형 URL을 검증한다. 검증의 근거는 소스의 상태와 경로다. 문의 상태 검사와 IA 그래프 검사는 통과했다. 전체 바인딩 검사는 변경 범위 밖 `src/app/wh`의 기존 `fetch` 호출 5건을 보고했다. [IA 브라우저 확인 범위](../architecture/inquiry-design-2026-11-02.md#11-문의-ia-상태-재검수-2026-11-30).
+
+## 회원등급 혜택과 공통 안내사항 검증 (2026-12-01)
+
+Codex가 Chromium PC 1440px·모바일 390px에서 마이페이지 기본과 회원등급 프리뷰 6종, 고객센터 로그인 전·후를 확인했다. 두 너비에서 갱신 문구, 일반 혜택 2종, 쿠폰 PC 2열·모바일 1열, 안내사항 다섯 문장과 위치를 확인했다. 모바일 안내 본문은 하이픈 다음 시작선에 맞춰 줄바꿈됐으며 안내 영역에 가로 넘침이 없었다.
+
+1:1 문의와 회원등급 안내의 구분선, 제목 굵기, 본문 크기와 색상, 위쪽 여백과 목록 간격의 계산값이 두 너비에서 일치했다. 상품 문의 프리뷰는 기본으로 펼쳐지고 Enter로 닫힌 뒤 Space로 다시 열렸다. 별도 렌더링 검사에서 사용자 지정 혜택의 선택 목록을 생략하거나 비웠을 때 같은 마크업을 출력했고, 값을 전달하면 그 값만 지정한 순서로 표시했다.
+
+변경 파일 ESLint, TypeScript, Next.js 프로덕션 빌드 및 프리뷰·App Router 검사 22건이 통과했다. 전체 ESLint는 변경 범위 밖 `tests/wh-file-summary.test.mjs`의 `URL`, `Request`, `Response` 관련 `no-undef` 8건을 보고했다. 출처는 작업 트리와 2026-12-01 KST 실행 결과다.
+
+## 마이페이지 일반 혜택 디자인 검증 (2026-12-01)
+
+Chromium PC 1440px과 모바일 390px에서 마이페이지 회원등급 기본·유지 프리뷰와 고객센터 로그인 전 화면을 확인했다. 마이페이지에서 PC 내용 너비 844px, 2열 간격 40px, 1×60px 세로선, 모바일 내용 너비 343px, 행 여백 20px 및 1px 가로선을 측정했다. 회원·배송 아이콘은 양쪽에서 20×20px과 `#009DFF`이고, 실제 글리프는 PC Pretendard Medium 20px, 모바일 Pretendard Bold 20px로 렌더링됐다. 쿠폰 열 수와 고객센터 일반 혜택 배치도 확인했다. 변경 파일 ESLint·Prettier 및 TypeScript 검사를 통과했다.

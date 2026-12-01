@@ -476,6 +476,14 @@ export const iconAssets = {
     src: '/images/icon/ticket-simple-solid.svg',
     mode: 'mask',
   },
+  'user-hair-solid': {
+    src: '/images/icon/user-hair-solid.svg',
+    mode: 'mask',
+  },
+  'truck-solid': {
+    src: '/images/icon/truck-solid.svg',
+    mode: 'mask',
+  },
   'heart-regular': {
     src: '/images/icon/heart-regular.svg',
     mode: 'mask',
