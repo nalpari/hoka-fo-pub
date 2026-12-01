@@ -80,14 +80,9 @@ function RunningSessionFilters({ filter, onFilterChange }: RunningSessionFilters
 type RunningSessionHeaderProps = {
   filter: RunningSessionFilter;
   onFilterChange: (filter: RunningSessionFilter) => void;
-  empty?: boolean;
 };
 
-function RunningSessionHeader({
-  filter,
-  onFilterChange,
-  empty = false,
-}: RunningSessionHeaderProps) {
+function RunningSessionHeader({ filter, onFilterChange }: RunningSessionHeaderProps) {
   return (
     <ContentSection
       as="header"
@@ -100,7 +95,7 @@ function RunningSessionHeader({
           web: 'h1B',
           mo: 'h5B',
           language: 'en',
-          className: empty ? undefined : runClubStyles.pageTitle,
+          className: runClubStyles.pageTitle,
         },
         description: (
           <>
@@ -115,7 +110,7 @@ function RunningSessionHeader({
         descriptionProps: { variant: 'b4', language: 'ko' },
       }}
     >
-      <Flex css={empty ? runClubStyles.emptyHeaderControls : runClubStyles.headerControls}>
+      <Flex css={runClubStyles.headerControls}>
         <RunningSessionFilters filter={filter} onFilterChange={onFilterChange} />
         <Box css={runClubStyles.mobileHistory}>
           <RunningSessionHistoryLink compact />
@@ -134,11 +129,9 @@ function RunningSessionLayout({ header, children, empty = false }: RunningSessio
     <VStack as="main" css={empty ? runClubStyles.emptyLayout : runClubStyles.layout}>
       {header}
       <Stack css={runClubStyles.body}>
-        {!empty ? (
-          <Flex css={runClubStyles.desktopHistory}>
-            <RunningSessionHistoryLink />
-          </Flex>
-        ) : null}
+        <Flex css={runClubStyles.desktopHistory}>
+          <RunningSessionHistoryLink />
+        </Flex>
         {children}
       </Stack>
     </VStack>
@@ -169,14 +162,14 @@ function RunningSessionSessionCardImage({ session }: { session: RunningSessionSe
       />
       <Square css={runClubStyles.imageOverlay}>
         <VStack css={runClubStyles.overlayContent}>
-          <Typography web="h6B" mo="b1B" language="en">
+          <Typography web="h6B" mo="h3B" language="en">
             {session.overlayDate}
           </Typography>
           <HStack css={runClubStyles.overlayLocation}>
-            <Typography web="h6B" mo="h1B">
+            <Typography web="h6B" mo="h3B">
               {session.location}
             </Typography>
-            <Typography web="h6B" mo="b1B" language="en">
+            <Typography web="h6B" mo="h3B" language="en">
               {session.distance}
             </Typography>
           </HStack>
@@ -197,7 +190,7 @@ function RunningSessionSessionCardContent({ session }: { session: RunningSession
             </Badge>
           </Flex>
           <ContentHeader
-            css={runClubStyles.cardText}
+            gap="8px"
             titleAs="h2"
             title={<>{session.title}</>}
             titleProps={{
@@ -282,13 +275,7 @@ export function RunningSessionPage({ sessions = runningSessionSessions }: Runnin
   return (
     <RunningSessionLayout
       empty={visibleSessions.length === 0}
-      header={
-        <RunningSessionHeader
-          filter={filter}
-          onFilterChange={setFilter}
-          empty={visibleSessions.length === 0}
-        />
-      }
+      header={<RunningSessionHeader filter={filter} onFilterChange={setFilter} />}
     >
       {<RunningSessionResults sessions={visibleSessions} entries={entries} />}
     </RunningSessionLayout>

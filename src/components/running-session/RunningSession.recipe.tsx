@@ -19,7 +19,7 @@ const headerControls = css.raw({
 
 export const runClubStyles = {
   layout: css.raw(layout, { gap: '4', pb: '96px', _mobile: { pb: '72px' } }),
-  emptyLayout: css.raw(layout, { gap: '0', pb: '160px', _mobile: { pb: '0' } }),
+  emptyLayout: css.raw(layout, { gap: '4', pb: '160px', _mobile: { pb: '0' } }),
   body: css.raw({ w: '100%', gap: '32px', _mobile: { gap: '0' } }),
   header: css.raw({
     gap: '10',
@@ -41,7 +41,6 @@ export const runClubStyles = {
   desktopLineBreak: css({ _mobile: { display: 'none' } }),
   pageTitle: css({ '&&': { lineHeight: '30.72px' } }),
   headerControls,
-  emptyHeaderControls: css.raw(headerControls, { _mobile: { pb: '16px' } }),
   desktopHistory: css.raw({ justifyContent: 'flex-end', _mobile: { display: 'none' } }),
   mobileHistory: css.raw({ display: 'none', _mobile: { display: 'block', ml: 'auto' } }),
   historyLabel: css({ display: 'block' }),
@@ -82,7 +81,6 @@ export const runClubStyles = {
   cardContent: css.raw({ gap: '24px', _mobile: { p: '16px' } }),
   cardHeader: css.raw({ gap: '14px', _mobile: { gap: '16px' } }),
   badgeLine: css.raw({ justifyContent: 'flex-start' }),
-  cardText: css.raw({ gap: '8px' }),
   cardTitleFont: { fontFamily: 'var(--font-family-korean)' },
   cardAction: css({ w: '140px', '& > span': { w: '100%' }, _mobile: { display: 'none' } }),
 };
@@ -141,10 +139,11 @@ export const runClubDetailStyles = {
   noteHeading: css({ m: '0' }),
   noteItem: css({ _before: { content: '"- "' } }),
   mobileOnlyFact: css({ display: 'none!', _mobile: { display: 'grid!' } }),
+  posterEyebrow: css({ fontSize: 'heading.44', _mobile: { fontSize: '26px' } }),
   posterTitle: css({ overflowWrap: 'anywhere' }),
   detailText: css({ display: 'block', mt: '4px' }),
   image: css({ w: '100%', h: 'auto', aspectRatio: '1', objectFit: 'cover', display: 'block' }),
-  opening: css({ color: 'accent', mb: '24px' }),
+  opening: css({ color: 'accent' }),
 };
 
 export const runClubApplicationNoticeStyles = {

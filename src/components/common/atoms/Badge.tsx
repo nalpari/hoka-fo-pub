@@ -82,7 +82,7 @@ export function Badge({
   variant,
   visual,
   tone = 'primary',
-  weight = 'regular',
+  weight = 'bold',
   bg,
   web,
   mo,
