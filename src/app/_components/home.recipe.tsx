@@ -37,18 +37,9 @@ export const homeStyles = {
   bestSellerSection: css({
     '& > div': { gap: '20px' },
     '& h2': { lineHeight: '33.5px' },
-    '& article.card': { gap: '12px' },
-    '& article div:has(> [data-product-gender])': { gap: '0' },
-    '& article div:has(> [data-product-price])': { gap: '10px' },
-    '& [data-product-gender], & [data-product-name]': { lineHeight: '1.3' },
-    '& [data-product-price] span': { lineHeight: '1.3', fontWeight: 'medium' },
     _mobile: {
       '& > div': { gap: '16px' },
       '& h2': { lineHeight: '31px', transform: 'translateY(-3px)' },
-      '& article.card': { gap: '8px' },
-      '& article div:has(> [data-product-gender])': { gap: '2px' },
-      '& article div:has(> [data-product-price])': { gap: '4px' },
-      '& [data-product-price] span': { fontSize: 'body.14' },
     },
   }),
 

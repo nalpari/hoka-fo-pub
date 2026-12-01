@@ -4,12 +4,13 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-01T01:54:48Z'
+updated: '2026-12-01T05:01:13Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/_components/home.recipe.tsx
   - src/app/checkout/_components/CheckoutAgreement.tsx
   - src/app/screen-index/screenPreviewCaseGroups.ts
   - src/proxy.ts
@@ -3443,6 +3444,10 @@ Codex가 Chromium PC 1440px·모바일 390px에서 `/support/notices`, `/support
 FAQ 답변과 1:1 문의 답변에 [공통 배경 토큰](ui.md#고객센터-답변-패널-배경-공통화-2026-12-01)을 연결했다.
 
 Codex가 Chromium PC 1440px·모바일 390px에서 `/support/faq/preview-expanded`, `/support/inquiries/preview-answered`, `/support/inquiries/preview-answered-attachments`의 답변 영역을 촬영했다. 변경 전후 스크린샷 6쌍의 차이는 0픽셀이었으며 배경색·패딩·답변일 표시와 Enter로 접기·펼치기를 확인했다. Panda 생성, TypeScript, 변경 파일 ESLint를 통과했다.
+
+## 홈 베스트셀러와 공통 카드 레시피 연결 2026-12-01
+
+홈 `/`의 `HomeContent`는 베스트셀러 카드에 `bodyPresentation="bestSeller"`를 전달한다. 홈의 제목·탭·캐러셀 폭은 `home.recipe.tsx`, 카드 내부 간격과 타이포는 [공통 레시피](ui.md#productcard-스타일-레시피-통합-2026-12-01)가 담당한다. 출처는 `HomeContent.tsx`, `home.recipe.tsx`와 PC·MO 전후 캡처다.
 
 ## 장바구니·주문완료 추천상품 공통 연결 2026-12-01
 

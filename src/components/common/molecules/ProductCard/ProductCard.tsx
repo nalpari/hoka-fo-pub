@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { type PointerEventHandler, useState } from 'react';
 import { type Platform, usePlatform } from '@/context/platform';
 
-import { css, cva } from 'styled-system/css';
+import { cx } from 'styled-system/css';
 import { Box, Grid, HStack, VStack } from 'styled-system/jsx';
 import { token } from 'styled-system/tokens';
 
@@ -29,6 +29,16 @@ import {
 
 import { type Product } from '@/mocks/products';
 
+import {
+  productCardActionRecipe,
+  productCardBodyRecipe,
+  productCardContentRecipe,
+  productCardGenderRecipe,
+  productCardRecipe,
+  productCardStyles,
+  productDetailIdentityStyles,
+} from './ProductCard.recipe';
+
 type ProductGenderOption = string;
 
 export type ProductCardProduct = Pick<Product, 'id' | 'name' | 'price' | 'primaryImage'> &
@@ -49,31 +59,6 @@ export type ProductCardProduct = Pick<Product, 'id' | 'name' | 'price' | 'primar
     >
   > & { gender?: string };
 
-const genderLabel = cva({
-  base: {
-    color: 'text.primary',
-    '&&': { fontSize: 'body.16' },
-  },
-  variants: {
-    variant: {
-      listing: {
-        _mobile: {
-          fontWeight: 'normal',
-          '&&': { fontSize: 'body.14' },
-          lineHeight: 'body',
-        },
-      },
-      history: {},
-      showcase: {
-        _mobile: {
-          '&&': { fontSize: 'body.14' },
-        },
-      },
-    },
-  },
-  defaultVariants: { variant: 'listing' },
-});
-
 type ProductGenderProps = {
   gender: ProductGenderOption;
   variant?: ProductCardVariant;
@@ -83,7 +68,7 @@ function ProductGender({ gender, variant = 'listing' }: ProductGenderProps) {
   return (
     <Typography
       data-product-gender
-      className={genderLabel({ variant })}
+      className={productCardGenderRecipe({ variant })}
       variant={variant === 'history' ? 'b4M' : 'b4'}
       mo={variant === 'history' ? 'b7M' : undefined}
     >
@@ -91,13 +76,6 @@ function ProductGender({ gender, variant = 'listing' }: ProductGenderProps) {
     </Typography>
   );
 }
-
-const productName = css({
-  minW: '0',
-  maxW: 'full',
-  truncate: true,
-  '&[data-product-card-variant="listing"]': { _mobile: { fontWeight: 'normal' } },
-});
 
 type ProductNameProps = {
   name: string;
@@ -109,7 +87,7 @@ function ProductName({ name, href, variant = 'listing' }: ProductNameProps) {
   return (
     <Typography
       as="p"
-      className={productName}
+      className={productCardStyles.name}
       data-product-card-variant={variant}
       data-product-name
       variant={variant === 'history' ? 'b4M' : 'b4'}
@@ -121,23 +99,6 @@ function ProductName({ name, href, variant = 'listing' }: ProductNameProps) {
 }
 
 const won = (value: number) => value.toLocaleString('ko-KR');
-
-const detailIdentityStyles = {
-  badges: css({
-    '&&': { gap: '2', _mobile: { gap: '1.5' } },
-    '& > span:not([aria-hidden])': { lineHeight: '18.2px' },
-    '& > span[aria-hidden]': { h: '13px', _mobile: { h: '11px' } },
-  }),
-  title: css({ '&&': { m: '0', lineHeight: '30.72px' } }),
-  koreanTitle: css({ _mobile: { '&&': { lineHeight: '30.72px' } } }),
-  discount: css({
-    fontSize: 'body.18',
-    lineHeight: 'body',
-    _mobile: { fontSize: 'body.16' },
-  }),
-  price: css({ display: 'inline-flex', alignItems: 'center', '&&': { lineHeight: '20.8px' } }),
-  unit: css({ '&&': { lineHeight: '1.3', transform: 'none' } }),
-};
 
 type ProductPriceProps = {
   /** Optional desktop typography override for the price block. */
@@ -164,7 +125,7 @@ function ProductPrice({
   const hasDiscount = originalPrice !== undefined && Boolean(discountLabel);
   const historyPrice = variant === 'history';
   const detailPrice = variant === 'detail';
-  const detailPriceText = detailPrice ? detailIdentityStyles.discount : undefined;
+  const detailPriceText = detailPrice ? productDetailIdentityStyles.discount : undefined;
 
   return (
     <VStack
@@ -182,9 +143,7 @@ function ProductPrice({
           tone="tertiary"
           language="en"
           aria-label={`정상가 ${won(originalPrice ?? 0)}원`}
-          className={[css({ textDecoration: 'line-through' }), detailPriceText]
-            .filter(Boolean)
-            .join(' ')}
+          className={cx(productCardStyles.originalPrice, detailPriceText)}
         >
           {won(originalPrice ?? 0)}
           <Typography variant="b4" web={web} mo={historyPrice ? 'b7' : 'b6'}>
@@ -211,7 +170,7 @@ function ProductPrice({
           variant={detailPrice ? 'b3M' : historyPrice ? 'b4M' : 'b4'}
           web={web}
           mo={detailPrice ? 'b4M' : historyPrice ? 'b7M' : 'b6'}
-          className={detailPrice ? detailIdentityStyles.price : undefined}
+          className={detailPrice ? productDetailIdentityStyles.price : undefined}
         >
           {won(price)}
           <Typography
@@ -219,7 +178,7 @@ function ProductPrice({
             web={web}
             weight={web ? 'bold' : undefined}
             mo={detailPrice ? 'b4B' : historyPrice ? 'b7B' : undefined}
-            className={detailPrice ? detailIdentityStyles.unit : undefined}
+            className={detailPrice ? productDetailIdentityStyles.unit : undefined}
           >
             원
           </Typography>
@@ -271,7 +230,7 @@ export function ProductIdentity({
                 web="b6"
                 mo="b8"
                 tone="accent"
-                className={detailIdentityStyles.badges}
+                className={productDetailIdentityStyles.badges}
               >
                 {promotion}
               </Badge>
@@ -289,7 +248,7 @@ export function ProductIdentity({
                       <Divider
                         orientation="vertical"
                         length="3"
-                        className={css({ bg: 'black.60' })}
+                        className={productCardStyles.detailDivider}
                       />
                     )}
                     <Typography variant="b6" tone="inherit">
@@ -313,7 +272,7 @@ export function ProductIdentity({
                     key={index}
                     web="h8B"
                     mo="h5B"
-                    className={detailIdentityStyles.koreanTitle}
+                    className={productDetailIdentityStyles.koreanTitle}
                   >
                     {part}
                   </Typography>
@@ -322,7 +281,7 @@ export function ProductIdentity({
                 ),
               )}
             titleProps={{
-              className: detailIdentityStyles.title,
+              className: productDetailIdentityStyles.title,
               web: 'h6B',
               mo: 'h5B',
               language: 'en',
@@ -338,6 +297,7 @@ export function ProductIdentity({
       </VStack>
     );
   }
+  const styles = productCardBodyRecipe.raw({ variant });
   const identity = (
     <>
       {gender && <ProductGender gender={gender} variant={variant} />}
@@ -353,13 +313,7 @@ export function ProductIdentity({
     />
   );
   return (
-    <VStack
-      gap={variant === 'listing' ? '3' : variant === 'history' ? '1.5' : '1'}
-      _mobile={variant === 'listing' ? { gap: '1.5' } : undefined}
-      alignItems="flex-start"
-      minW="0"
-      w="full"
-    >
+    <VStack css={styles.identity}>
       {promotion && (
         <Badge
           variant="plain"
@@ -379,22 +333,8 @@ export function ProductIdentity({
           <Typography variant="b6">구매</Typography>
         </HStack>
       )}
-      <VStack
-        gap={variant === 'listing' ? '3' : variant === 'showcase' ? '4' : '1'}
-        _mobile={variant !== 'history' ? { gap: '1' } : undefined}
-        alignItems="flex-start"
-        minW="0"
-        w="full"
-      >
-        <VStack
-          gap={variant === 'listing' ? '3' : variant === 'showcase' ? '2.5' : '0.5'}
-          _mobile={variant !== 'history' ? { gap: '0.5' } : undefined}
-          alignItems="flex-start"
-          minW="0"
-          w="full"
-        >
-          {identity}
-        </VStack>
+      <VStack css={styles.identityDetails}>
+        <VStack css={styles.identityLabels}>{identity}</VStack>
         {optionText && (
           <Typography variant="b6" tone="subtle">
             {optionText}
@@ -426,14 +366,7 @@ function ProductActivity({ activities, variant }: ProductActivityProps) {
     <Typography
       variant={variant === 'showcase' ? 'b8' : 'b6'}
       mo="b8"
-      className={
-        variant === 'listing'
-          ? css({
-              '&&': { lineHeight: 'normal' },
-              _mobile: { py: '0.5', '&&': { lineHeight: 'body' } },
-            })
-          : undefined
-      }
+      className={productCardBodyRecipe({ variant }).activity}
     >
       {activities.join(', ')}
     </Typography>
@@ -570,39 +503,12 @@ function ProductDetailsOptions({
   }
 
   return (
-    <VStack
-      gap={variant === 'history' ? '2' : '0'}
-      _mobile={variant === 'listing' ? { gap: '1.5' } : undefined}
-      alignItems="flex-start"
-      minW="0"
-      w="full"
-    >
+    <VStack css={productCardBodyRecipe.raw({ variant }).options}>
       {activity}
       {colorSummary}
     </VStack>
   );
 }
-
-const ProductDetailsRoot = cva({
-  base: {
-    color: 'text.primary',
-  },
-  variants: {
-    variant: {
-      listing: {
-        '& [data-product-promotion]': { gap: '2' },
-        '& [data-product-promotion] > span': { fontWeight: 'medium' },
-        '& [data-product-promotion] > [aria-hidden]': { w: '1.5px', h: '13px' },
-        _mobile: {
-          '& [data-product-promotion] > span': { fontWeight: 'normal' },
-          px: '2.5',
-        },
-      },
-      showcase: {},
-      history: { w: 'full', minW: '0', _mobile: { px: '2.5' } },
-    },
-  },
-});
 
 type ProductDetailsProps = {
   colorPreview?: {
@@ -646,14 +552,8 @@ function ProductDetails({
   widthCount,
 }: ProductDetailsProps) {
   return (
-    <Card.Content className={ProductDetailsRoot({ variant })}>
-      <VStack
-        gap={variant === 'history' ? '2.5' : '4'}
-        _mobile={variant === 'listing' ? { gap: '1.5' } : undefined}
-        alignItems="flex-start"
-        minW="0"
-        w="full"
-      >
+    <Card.Content className={productCardContentRecipe({ variant })}>
+      <VStack css={productCardBodyRecipe.raw({ variant }).details}>
         <ProductIdentity
           discountLabel={discountLabel}
           promotion={promotion}
@@ -696,8 +596,6 @@ function ProductSpec({ cushioning, stability, width }: ProductSpecProps) {
   );
 }
 
-const ProductCardFooterRoot = css({ display: 'flex', flexDirection: 'column', gap: '2' });
-
 type ProductCardFooterProps = {
   product: ProductCardProduct;
   showSpecifications: boolean;
@@ -707,7 +605,7 @@ function ProductCardFooter({ product, showSpecifications }: ProductCardFooterPro
   if (!showSpecifications || !product.cushioning || !product.stability || !product.width)
     return null;
   return (
-    <Card.Footer className={ProductCardFooterRoot}>
+    <Card.Footer className={productCardStyles.footer}>
       {showSpecifications && (
         <ProductSpec
           cushioning={product.cushioning}
@@ -718,10 +616,6 @@ function ProductCardFooter({ product, showSpecifications }: ProductCardFooterPro
     </Card.Footer>
   );
 }
-
-const ProductCardHeaderRoot = css({
-  '& > a': { display: 'block' },
-});
 
 type ProductCardHeaderProps = {
   platform: Platform;
@@ -762,14 +656,7 @@ function ProductCardHeader({
         variant={variant}
       />
       {soldOut && (
-        <Grid
-          as="span"
-          pos="absolute"
-          inset="0"
-          placeItems="center"
-          bg="black.100/50"
-          pointerEvents="none"
-        >
+        <Grid as="span" css={productCardStyles.soldOut}>
           <Typography as="span" web="h4B" mo="h8" tone="inverse">
             Sold Out
           </Typography>
@@ -778,9 +665,9 @@ function ProductCardHeader({
     </>
   );
   return (
-    <Card.Header className={ProductCardHeaderRoot} onPointerEnter={onThumbnailPointerEnter}>
+    <Card.Header className={productCardStyles.header} onPointerEnter={onThumbnailPointerEnter}>
       {href ? (
-        <Link href={href} className={css({ pos: 'relative' })}>
+        <Link href={href} className={productCardStyles.thumbnailLink}>
           {thumbnail}
         </Link>
       ) : (
@@ -789,79 +676,6 @@ function ProductCardHeader({
     </Card.Header>
   );
 }
-
-const mobileTilePrice = css.raw({
-  '& [data-product-price] span, & [data-product-price] del': {
-    fontSize: 'body.13',
-    lineHeight: 'body',
-  },
-  '& [data-product-price] span > span': { fontWeight: 'normal' },
-});
-
-const root = cva({
-  base: {
-    minW: '0',
-    position: 'relative',
-    gap: '4',
-    _hover: {
-      '& [data-product-thumbnail-hover-image]': { opacity: '1' },
-    },
-    _focusWithin: {
-      '& [data-product-thumbnail-hover-image]': { opacity: '1' },
-    },
-    _mobile: { gap: '2.5' },
-  },
-  variants: {
-    bodyPresentation: {
-      default: {},
-      plp: {
-        '&& :is([data-product-gender], [data-product-name], [data-product-regular-price])': {
-          fontSize: 'body.16',
-          fontWeight: 'medium',
-          lineHeight: '20.8px',
-          _mobile: { fontSize: 'body.13', lineHeight: '18.2px' },
-        },
-      },
-    },
-    identityMedium: {
-      true: { '&& [data-product-name], && [data-product-gender]': { fontWeight: 'medium' } },
-    },
-    promotionMedium: { true: { '&& [data-product-promotion] > span': { fontWeight: 'medium' } } },
-    cartMedium: { true: { '&& [data-product-cart-label]': { fontWeight: 'medium' } } },
-    variant: {
-      listing: {
-        _mobile: mobileTilePrice,
-      },
-      history: { gap: '2.5', _mobile: { gap: '2.5' } },
-      showcase: {
-        w: 'full',
-        flex: '0 0 auto',
-        _mobile: {
-          ...mobileTilePrice,
-          w: '150px',
-        },
-      },
-    },
-  },
-  defaultVariants: {
-    variant: 'listing',
-    bodyPresentation: 'default',
-    identityMedium: false,
-    promotionMedium: false,
-    cartMedium: false,
-  },
-});
-
-const action = css({
-  position: 'absolute',
-  right: '4',
-  top: '4',
-  zIndex: '4',
-  _mobile: {
-    right: '2.5',
-    top: '2.5',
-  },
-});
 
 const productWidthCount = (product: ProductCardProduct) => {
   const widths = product.colorOptions?.flatMap((colorOption) =>
@@ -889,8 +703,11 @@ export type ProductCardOption =
   'promotion' | 'like' | 'colors' | 'color-count' | 'specifications' | 'cart';
 
 export type ProductCardProps = {
-  /** 상품 카드 본문 표현입니다. 생략 또는 undefined는 카드 variant 기본값을 사용합니다. */
-  bodyPresentation?: 'default' | 'plp';
+  /**
+   * 카드 안쪽의 타이포와 간격을 선택합니다.
+   * 생략 또는 undefined는 카드 variant 기본값을 사용합니다. 홈 베스트셀러는 bestSeller를 사용합니다.
+   */
+  bodyPresentation?: 'default' | 'plp' | 'bestSeller';
   /** 생략 또는 undefined이면 기존 굵기를 유지하며 지정한 표시 부위에만 Medium을 적용합니다. */
   textWeights?: { identity?: 'medium'; promotion?: 'medium'; cart?: 'medium' };
   discountLabel?: string;
@@ -905,6 +722,7 @@ export type ProductCardProps = {
   product: ProductCardProduct;
   /** null이면 표시 전용 카드이며, 생략 또는 undefined이면 기본 상품 상세 링크를 사용합니다. */
   href?: string | null;
+  /** 상품 카드 변형입니다. 생략 또는 undefined이면 listing을 사용합니다. */
   variant?: ProductCardVariant;
   thumbnailVariant?: ProductThumbnailVariant;
   /** 기본 hover-image는 기존 이미지·옵션 미리보기를 유지합니다. color-chips는 색상 개수만 칩으로 바꿉니다. */
@@ -943,6 +761,7 @@ export function ProductCard({
   const [selectedColorId, setSelectedColorId] = useState<string>();
   const platform = usePlatform();
   const isLiked = liked ?? internalLiked;
+  const actionStyles = productCardActionRecipe({ variant });
   const hasOption = (option: ProductCardOption) => options.includes(option);
   const showColorCount = hasOption('color-count');
   const displayColorChips = thumbnailInteraction === 'color-chips';
@@ -969,7 +788,7 @@ export function ProductCard({
 
   return (
     <Card
-      className={root({
+      className={productCardRecipe({
         variant,
         bodyPresentation,
         identityMedium: textWeights.identity === 'medium',
@@ -1016,15 +835,9 @@ export function ProductCard({
       />
 
       {hasOption('like') && (
-        <Card.Action
-          className={
-            variant === 'history'
-              ? css({ pos: 'absolute', right: '2.5', top: '2.5', zIndex: '4' })
-              : action
-          }
-        >
+        <Card.Action className={actionStyles.action}>
           <Wishlist
-            className={variant === 'history' || variant === 'listing' ? css({ p: '0' }) : undefined}
+            className={actionStyles.wishlist}
             size={
               variant === 'history'
                 ? token.var('sizes.4.5')
@@ -1087,7 +900,7 @@ export function ProductCard({
 
       <ProductCardFooter product={product} showSpecifications={hasOption('specifications')} />
       {hasOption('cart') && (
-        <Box pt="2px" _mobile={{ pt: '0', mt: '-4px', px: '10px' }}>
+        <Box css={productCardStyles.cart}>
           <Button
             variant="plain"
             size="md"

@@ -21,6 +21,10 @@
 
 - 작성·수정·입력 오류 팝업과 IA 연결을 제거했다. 기존 작성 가능·작성한 리뷰와 빈 목록 경로를 유지한다. [화면과 IA](architecture/routing.md#상품리뷰-팝업과-ia-연결-제거-2026-12-01).
 
+## 2026-12-01 ProductCard 스타일 레시피 통합
+
+- 카드 변형별 타이포·간격·액션을 공통 레시피로 옮기고 홈 베스트셀러 표현을 연결했다. PC·MO 전후 화면을 대조했다. [공통 레시피](architecture/ui.md#productcard-스타일-레시피-통합-2026-12-01) · [홈 연결](architecture/routing.md#홈-베스트셀러와-공통-카드-레시피-연결-2026-12-01).
+
 ## 2026-12-01 Featured Breadcrumb과 Heading 시안 적용
 
 - Best·New 네 화면의 Breadcrumb과 플랫폼별 제목 스타일을 Best 시안에 맞췄다. [시안 수치와 적용 소유자](architecture/ui.md#collection과-featured-페이지-제목-2026-12-01) · [브라우저 검증](development/verification.md#featured-bestnew-상단-시안-검증-2026-12-01).

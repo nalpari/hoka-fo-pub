@@ -144,6 +144,7 @@ function HomeBestSellerSection() {
     >
       {bestSellerProducts.map((product, index) => (
         <ProductCard
+          bodyPresentation="bestSeller"
           href={isTrailPreview ? '/products?activity=trail-running' : undefined}
           key={`${product.id}-${index}`}
           product={product}

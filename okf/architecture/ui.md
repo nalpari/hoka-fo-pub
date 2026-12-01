@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-01T04:17:30Z'
+updated: '2026-12-01T05:01:13Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -14,6 +14,8 @@ working_tree_sources:
   - public/images/icon/user-hair-solid.svg
   - public/images/icon/truck-solid.svg
   - src/components/common/molecules/CautionSection.tsx
+  - src/components/common/molecules/ProductCard/ProductCard.recipe.tsx
+  - src/app/_components/home.recipe.tsx
   - src/components/common/molecules/Breadcrumb.tsx
   - src/app/checkout/_components/CheckoutAgreement.tsx
   - src/components/catalog/catalogHeading.recipe.tsx
@@ -6759,6 +6761,14 @@ Codex가 Chromium PC 1548px·모바일 390px, DPR 1에서 실제 경계가 2픽�
 ## 고객센터 답변 패널 배경 공통화 (2026-12-01)
 
 FAQ와 1:1 문의의 답변 배경은 Panda 의미 토큰 `surface.answer`를 사용한다. 토큰은 `black.10`을 참조해 기존 `#F7F7F9`를 표시한다. FAQ 답변의 패딩과 본문 배치, 1:1 문의의 PC·모바일 패딩과 답변일 위치는 각 답변 컴포넌트가 관리한다. [확인 경로](routing.md#고객센터-답변-패널-배경-공통화-2026-12-01).
+
+## ProductCard 스타일 레시피 통합 2026-12-01
+
+[ProductCard.recipe.tsx](../../src/components/common/molecules/ProductCard/ProductCard.recipe.tsx)가 `listing`·`showcase`·`history`의 루트, 본문 타이포·간격, 관심상품 위치와 품절·장바구니 외형을 관리한다. 같은 모듈에 상품상세에서 사용하는 `ProductIdentity`·`ProductPrice` 스타일을 둔다. `ProductCard`는 표시 데이터와 옵션, 색상 미리보기 및 관심상품 동작을 조합한다.
+
+`variant`의 기본값은 `listing`, `bodyPresentation`의 기본값은 `default`다. 생략과 `undefined`는 같은 기본값을 사용한다. `plp`는 일반 상품 목록과 주문 흐름 추천 본문에 적용하고 `bestSeller`는 홈 베스트셀러 카드의 간격과 타이포에 적용한다. 홈 베스트셀러 모바일 판매가는 기존 13px와 행간 19.5px를 사용한다. 썸네일 비율은 `ProductThumbnail`이 관리한다. 상품상세와 러닝세션 추천의 `showcase`는 [러닝세션 기준 공통 추천](#러닝세션-기준-추천상품-공통-레시피-2026-12-01)을 따른다.
+
+Codex가 커밋 `c103222b`의 소스와 레시피 적용 작업 트리를 Chromium PC 1440×900과 MO 390×844에서 대조했다. 카드·판매가 영역 전후 29쌍의 크기와 타이포 실측이 일치했고, 28쌍의 픽셀이 일치했다. 퍼블리싱 가이드 PC 한 쌍은 상품 이미지 영역에서 픽셀 차이가 있었다. Featured MEN Best에서 PC·MO의 색상 선택에 따른 대표 이미지 변경과 관심상품 토글, PC 호버 미리보기의 Escape 닫기를 확인했다. 출처는 이번 작업의 `ProductCard.tsx`, `ProductCard.recipe.tsx`, `HomeContent.tsx`, `home.recipe.tsx`와 전후 브라우저 캡처다.
 
 ## 주문 흐름 추천상품의 공통 레시피 2026-12-01
 
