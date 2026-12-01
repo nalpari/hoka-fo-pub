@@ -10,6 +10,7 @@ generated:
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/launch-calendar/_components/LaunchCalendar.recipe.tsx
   - src/app/_components/home.recipe.tsx
   - src/app/mypage/faq/page.tsx
   - src/app/mypage/inquiries/page.tsx
@@ -464,6 +465,12 @@ MEN·WOMEN Featured Best·New 목록은 `/products/featured/{men|women}/{best|ne
 네 전용 경로의 모바일 상품 그리드는 화면 양끝까지 표시한다. Breadcrumb와 제목 영역은 좌우 16px 여백을 사용한다. [상품 카드 표시 규격](ui.md#featured-상품-카드-컬러칩-2026-12-01).
 
 라우트 아래 `FeaturedProductResults`는 공통 Breadcrumb·Heading과 상품 카드 그리드를 표시한다. 상단의 플랫폼별 서체와 간격은 [Featured Breadcrumb·제목](ui.md#collection과-featured-페이지-제목-2026-12-01)을 따른다. PC 5열·16px, 모바일 2열·8px 열 간격과 공통 행 간격 40px을 사용한다. 고정 예시는 20개·12개씩 추가 표시한다. 운영 통합 소유자는 정렬된 상품·건수·다음 페이지 가능 여부와 요청 상태를 제공하고 추가 조회·재시도·최신 응답 반영을 연결한다. 출처는 [Featured 화면설계서](https://www.figma.com/design/4cJ1LkWUgme3lklyQ9U8qr/-%EC%9D%B4%EB%9E%9C%EB%93%9C--%ED%99%94%EB%A9%B4%EC%84%A4%EA%B3%84%EC%84%9C-%EC%A0%84%EC%B2%B4%EA%B3%B5%EC%9C%A0)와 작업 트리다.
+
+## 런칭 캘린더 상세 레시피 분리 (2026-12-01)
+
+`/launch-calendar/clifton-11-gtx` 및 같은 상세를 사용하는 알림 신청·신청 완료·번호 안내 미리보기는 `LaunchCalendarDetail`의 이미지, 페이지네이션, 알림 CTA 및 상품·발매 정보 스타일을 기존 `LaunchCalendar.recipe.tsx`의 `launchCalendarDetailStyles`에서 가져온다. 출처는 두 파일의 작업 트리다.
+
+Chromium PC 1440×900·모바일 390×844의 기본 상세 전후 캡처는 양쪽 모두 픽셀이 일치했다. 두 플랫폼에서 알림 열기, 출시 정시 선택 전후 신청 버튼 활성화와 Escape 닫기를 확인했다.
 
 ## 런칭 캘린더 Feed와 기획전 스타일 보정 (2026-11-30)
 
