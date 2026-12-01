@@ -3453,6 +3453,10 @@ FAQ 답변과 1:1 문의 답변에 [공통 배경 토큰](ui.md#고객센터-답
 
 Codex가 Chromium PC 1440px·모바일 390px에서 `/support/faq/preview-expanded`, `/support/inquiries/preview-answered`, `/support/inquiries/preview-answered-attachments`의 답변 영역을 촬영했다. 변경 전후 스크린샷 6쌍의 차이는 0픽셀이었으며 배경색·패딩·답변일 표시와 Enter로 접기·펼치기를 확인했다. Panda 생성, TypeScript, 변경 파일 ESLint를 통과했다.
 
+## 메인 콘텐츠 카드 사용 경로 (2026-12-01)
+
+홈 `/`의 카테고리·Explore·신발 찾기와 `/publishing-guide?tab=carousel`의 카테고리 예제가 `MainContentCard`를 사용한다. `ProductListingPage`의 홍보 카드는 1차 개발 범위에서 주석 처리되어 있다. 홈과 가이드 모두 `home.recipe.tsx`에 둔 [카드 스타일](ui.md#메인-콘텐츠-카드-홈-레시피-통합-2026-12-01)을 참조한다.
+
 ## 홈 베스트셀러와 공통 카드 레시피 연결 2026-12-01
 
 홈 `/`의 `HomeContent`는 베스트셀러 카드에 `bodyPresentation="bestSeller"`를 전달한다. 홈의 제목·탭·캐러셀 폭은 `home.recipe.tsx`, 카드 내부 간격과 타이포는 [공통 레시피](ui.md#productcard-스타일-레시피-통합-2026-12-01)가 담당한다. 출처는 `HomeContent.tsx`, `home.recipe.tsx`와 PC·MO 전후 캡처다.

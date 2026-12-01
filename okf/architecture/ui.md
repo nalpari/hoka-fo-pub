@@ -6745,6 +6745,12 @@ Codex가 Chromium PC 1548px·모바일 390px, DPR 1에서 실제 경계가 2픽�
 
 FAQ와 1:1 문의의 답변 배경은 Panda 의미 토큰 `surface.answer`를 사용한다. 토큰은 `black.10`을 참조해 기존 `#F7F7F9`를 표시한다. FAQ 답변의 패딩과 본문 배치, 1:1 문의의 PC·모바일 패딩과 답변일 위치는 각 답변 컴포넌트가 관리한다. [확인 경로](routing.md#고객센터-답변-패널-배경-공통화-2026-12-01).
 
+## 메인 콘텐츠 카드 홈 레시피 통합 (2026-12-01)
+
+`MainContentCard`의 기존 카드 유형별 Panda 스타일은 `home.recipe.tsx`의 `mainContentCardStyles`에서 관리한다. 홈 카테고리·Explore·신발 찾기의 섹션별 클래스는 같은 파일의 `homeStyles`에서 적용한다. 기존 variant 선언과 raw 헤더 스타일의 합성 순서를 유지했다. 출처는 `home.recipe.tsx`와 `MainContentCard.tsx`의 작업 트리다.
+
+Codex가 생성 CSS를 개별 선택자로 펼쳐 선언 5,030개가 일치함을 확인했다. Chromium PC 1440×900과 모바일 390×844에서 홈 Explore와 퍼블리싱 가이드 캐러셀을 이동 전후 비교했다. 모바일은 두 쌍의 모든 픽셀이 일치했고 PC는 각각 공통 헤더의 2픽셀과 6픽셀에 차이가 있었다. [사용 경로](routing.md#메인-콘텐츠-카드-사용-경로-2026-12-01).
+
 ## ProductCard 스타일 레시피 통합 2026-12-01
 
 [ProductCard.recipe.tsx](../../src/components/common/molecules/ProductCard/ProductCard.recipe.tsx)가 `listing`·`showcase`·`history`의 루트, 본문 타이포·간격, 관심상품 위치와 품절·장바구니 외형을 관리한다. 같은 모듈에 상품상세에서 사용하는 `ProductIdentity`·`ProductPrice` 스타일을 둔다. `ProductCard`는 표시 데이터와 옵션, 색상 미리보기 및 관심상품 동작을 조합한다.

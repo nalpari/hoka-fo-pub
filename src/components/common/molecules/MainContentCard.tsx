@@ -10,12 +10,12 @@ import NextImage from 'next/image';
 
 import { type CSSProperties, type ReactNode, useEffect, useState } from 'react';
 
-import { css, cva } from 'styled-system/css';
-
 import { ButtonLink } from '@/components/common/atoms/Button';
 import { Card } from '@/components/common/atoms/Card';
 
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
+
+import { mainContentCardStyles } from '@/app/_components/home.recipe';
 
 export type MainContentCardAction = {
   label: string;
@@ -42,154 +42,6 @@ export type MainContentCardProps = {
   title: string;
   variant?: MainContentCardVariant;
 };
-
-const root = cva({
-  base: { minW: '0', position: 'relative', overflow: 'hidden' },
-  variants: {
-    variant: {
-      titleLinks: { gap: '21px', _mobile: { gap: '18px' } },
-      descriptionLink: { gap: '21px', _mobile: { gap: '5' } },
-      imagePill: { gap: '0', bg: 'var(--color-surface-subtle)' },
-      overlay: {
-        alignItems: 'flex-start',
-        justifyContent: 'flex-end',
-        gap: '8',
-        bg: 'var(--color-surface-subtle)',
-        aspectRatio: '371 / 494',
-        p: '28px 28px 40px',
-        _mobile: { gap: '5', aspectRatio: '253 / 337', p: '16px 16px 30px' },
-      },
-    },
-  },
-});
-
-const categoryImage = cva({
-  base: {
-    w: '100%',
-    position: 'relative',
-    aspectRatio: 'var(--main-content-card-image-ratio-desktop, 371 / 494)',
-    _mobile: { aspectRatio: 'var(--main-content-card-image-ratio-mobile, 371 / 494)' },
-  },
-  variants: {
-    variant: {
-      titleLinks: {},
-      descriptionLink: {
-        _mobile: { aspectRatio: 'var(--main-content-card-image-ratio-mobile, 1 / 1)' },
-      },
-      imagePill: { aspectRatio: '1 / 1' },
-      overlay: {
-        aspectRatio: 'auto',
-        position: 'absolute',
-        top: '0',
-        right: '0',
-        bottom: '0',
-        left: '0',
-        _mobile: { aspectRatio: 'auto' },
-      },
-    },
-  },
-});
-
-const cardImage = cva({
-  base: { zIndex: '0', objectFit: 'cover' },
-  variants: {
-    variant: {
-      titleLinks: {},
-      descriptionLink: {},
-      imagePill: { objectFit: 'contain' },
-      overlay: {},
-    },
-  },
-});
-
-const overlayGradient = css({
-  position: 'absolute',
-  inset: '0',
-  zIndex: '0',
-  pointerEvents: 'none',
-  background:
-    'linear-gradient(180deg, color-mix(in srgb, var(--color-black-100) 0%, transparent) 60.3%, color-mix(in srgb, var(--color-black-100) 30%, transparent) 94.22%)',
-});
-
-const header = cva({
-  variants: {
-    variant: {
-      titleLinks: { gap: '26px', _mobile: { gap: '5' } },
-      descriptionLink: { gap: '26px', _mobile: { gap: '5', px: '4' } },
-      imagePill: {
-        position: 'relative',
-        zIndex: '1',
-        gap: '5',
-        mt: '-16',
-        px: '8',
-        pt: '8',
-        _mobile: { gap: '4', mt: '-6', px: '4', pt: '6' },
-      },
-      overlay: { position: 'relative', zIndex: '1', gap: '6', _mobile: { gap: '5' } },
-    },
-  },
-});
-
-const title = cva({
-  base: { m: '0' },
-  variants: {
-    variant: {
-      titleLinks: {},
-      descriptionLink: {},
-      imagePill: {},
-      overlay: {},
-    },
-  },
-});
-
-const descriptionStyle = cva({
-  base: {
-    m: '0',
-    minH: '2.6em',
-    overflow: 'hidden',
-    lineClamp: '2',
-  },
-  variants: {
-    variant: {
-      descriptionLink: {},
-      imagePill: {},
-      overlay: {
-        minH: '0',
-        fontSize: 'body.20',
-        _mobile: { fontSize: 'body.14' },
-      },
-    },
-  },
-});
-
-const footer = cva({
-  variants: {
-    variant: {
-      titleLinks: { p: '5px 0 0', _mobile: { p: '2px 0 0' } },
-      descriptionLink: { p: '5px 0 0', _mobile: { p: '2px 0 0' } },
-      imagePill: {},
-      overlay: { position: 'relative', zIndex: '1' },
-    },
-  },
-});
-
-const actions = cva({
-  base: { display: 'flex', flexWrap: 'wrap', gap: '4' },
-  variants: {
-    variant: {
-      titleLinks: {},
-      descriptionLink: { _mobile: { px: '4' } },
-      imagePill: {
-        gap: '3',
-        px: '8',
-        pb: '38px',
-        pt: '5',
-        _mobile: { px: '4', pb: '30px', pt: '4' },
-      },
-      overlay: { position: 'relative', zIndex: '1' },
-    },
-  },
-});
 
 function getAverageLuminance(image: HTMLImageElement) {
   const canvas = document.createElement('canvas');
@@ -309,8 +161,10 @@ export function MainContentCard({
       : {}),
   } as CSSProperties;
   return (
-    <Card className={[root({ variant }), className].filter(Boolean).join(' ')}>
-      <Card.Content className={categoryImage({ variant })} style={imageStyle}>
+    <Card
+      className={[mainContentCardStyles.root({ variant }), className].filter(Boolean).join(' ')}
+    >
+      <Card.Content className={mainContentCardStyles.categoryImage({ variant })} style={imageStyle}>
         <NextImage
           src={image}
           alt=""
@@ -323,33 +177,37 @@ export function MainContentCard({
                 ? '(max-width: 1024px) 253px, 24vw'
                 : '(max-width: 1024px) calc(100vw - 32px), 33vw')
           }
-          className={cardImage({ variant })}
+          className={mainContentCardStyles.cardImage({ variant })}
         />
-        {variant === 'overlay' ? <div aria-hidden="true" className={overlayGradient} /> : null}
+        {variant === 'overlay' ? (
+          <div aria-hidden="true" className={mainContentCardStyles.overlayGradient} />
+        ) : null}
       </Card.Content>
       <ContentHeader
         as="header"
         gap="0"
         className="card__header"
-        css={header.raw({ variant })}
+        css={mainContentCardStyles.header.raw({ variant })}
         titleAs="h3"
         title={cardTitle}
         titleProps={{
-          className: title({ variant }),
+          className: mainContentCardStyles.title({ variant }),
           style: { color: foreground },
           web: variant === 'overlay' ? 'h4B' : 'h10B',
           mo: variant === 'titleLinks' || variant === 'descriptionLink' ? 'h8B' : 'b1E',
         }}
         description={description}
         descriptionProps={{
-          className: descriptionStyle({ variant: variant === 'titleLinks' ? undefined : variant }),
+          className: mainContentCardStyles.descriptionStyle({
+            variant: variant === 'titleLinks' ? undefined : variant,
+          }),
           style: { color: foreground },
           web: 'b4',
           mo: 'b6',
         }}
       />
-      <Card.Footer className={footer({ variant })}>
-        <Card.Action className={actions({ variant })}>
+      <Card.Footer className={mainContentCardStyles.footer({ variant })}>
+        <Card.Action className={mainContentCardStyles.actions({ variant })}>
           {cardActions.map((action) => (
             <MainCardAction key={`${action.label}-${action.to}`} {...action} tone={contentTone} />
           ))}
