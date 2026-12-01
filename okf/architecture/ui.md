@@ -6767,3 +6767,9 @@ FAQ와 1:1 문의의 답변 배경은 Panda 의미 토큰 `surface.answer`를 �
 PC는 장바구니 기준으로 콘텐츠 폭, 다섯 장 기준 카드 산정과 16px 카드 간격을 사용한다. MO는 빈 장바구니 기준으로 레일 좌우 여백 16px, 카드 폭 150px, 카드 간격 10px, 썸네일 150×200px를 사용한다. 제목은 PC 32px, MO 20px이며 굵기는 모두 Bold 700이다. 이 규격은 2026-11-30에 기록한 화면별 캐러셀 분기를 대체한다.
 
 Codex가 PC 1440×900 및 MO 390×844에서 세 화면의 제목과 카드 폭·간격·첫 카드 위치가 플랫폼별로 동일함을 실측했다. PC 카드 폭은 약 243.4px였다. PC 이전·다음 버튼, MO 스와이프, 가로 넘침 부재를 확인했다. 출처는 사용자 브라우저 코멘트, 공통 레시피와 세 화면 연결의 작업 트리, 전후 스크린샷이다.
+
+## 러닝세션 기준 추천상품 공통 레시피 2026-12-01
+
+[ProductRecommendations.recipe.tsx](../../src/components/common/organisms/ProductRecommendations.recipe.tsx)는 러닝세션 로드 러닝 Essential, 상품상세 추천, 의류 상품상세의 다른 고객이 함께 본 상품에 적용한다. 제목은 러닝세션의 PC 36px Black 900과 MO 20px Bold 700을 사용한다. PC 1440px에서 첫 카드 폭 약 243.4px와 카드 간격 16px, MO 390px에서 150×200px 썸네일과 카드 간격 10px를 확인했다. 공통 본문은 `ProductCard`의 `showcase`를 사용하며 상품명은 PC 16px·MO 14px다. 이전 의류 상세의 소형 카드 표현은 이 영역에서 공통 `showcase`로 전환했다. 장바구니·빈 장바구니·주문완료의 PC 32px 그룹은 `OrderRecommendations.recipe.tsx`가 담당한다.
+
+Codex가 PC 1440×900과 MO 390×844에서 세 영역의 전후 스크린샷을 촬영했다. 노출되는 영역끼리 제목·카드 크기·간격·첫 카드 위치와 상품명/가격 타이포가 플랫폼별로 일치했다. PC 이전·다음 버튼, MO 스와이프, 페이지 가로 넘침 부재를 확인했다. 장바구니는 PC 32px·MO 20px Bold 700임을 재확인했다. 출처는 사용자 브라우저 코멘트, `ProductRecommendations.tsx`와 레시피 및 두 호출 화면의 작업 트리다.

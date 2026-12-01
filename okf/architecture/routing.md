@@ -3447,3 +3447,7 @@ Codex가 Chromium PC 1440px·모바일 390px에서 `/support/faq/preview-expande
 ## 장바구니·주문완료 추천상품 공통 연결 2026-12-01
 
 `/cart`, `/cart/preview-empty`, `/checkout/preview-complete`의 추천 영역은 [주문 흐름 공통 레시피](ui.md#주문-흐름-추천상품의-공통-레시피-2026-12-01)를 사용한다. 빈 장바구니와 주문완료는 추천 레일에 전체 콘텐츠 폭을 제공하고, 안내 영역의 기존 좌우 여백은 안내 영역에서 적용한다. 출처는 `CartContent.tsx`, `CartEmptyContent.tsx`, `CheckoutComplete.tsx`, `CheckoutLayout.tsx`, `cart/preview-empty/page.tsx` 작업 트리와 해당 세 경로의 PC·MO 브라우저 비교다.
+
+## 러닝세션과 상품상세의 추천상품 연결 2026-12-01
+
+`/running/running-session/yeouido-night`, `/products/shoe-1`, `/products/pdp-preview/apparel`의 추천 영역은 [러닝세션 기준 공통 레시피](ui.md#러닝세션-기준-추천상품-공통-레시피-2026-12-01)를 사용한다. 의류 상품상세의 ‘다른 고객이 함께 본 상품’은 MO에서만 표시되며 준비된 표시 전용 상품의 `href: null`을 그대로 전달한다. Codex가 PC 미노출, MO 링크 부재, 공통 캐러셀의 탐색을 확인했다. 출처는 각 진입 화면과 `ProductRecommendations.tsx` 작업 트리다.

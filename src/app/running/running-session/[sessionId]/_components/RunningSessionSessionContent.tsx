@@ -15,10 +15,9 @@ import { Button } from '@/components/common/atoms/Button';
 import { DescriptionList } from '@/components/common/atoms/DescriptionList';
 import { Typography } from '@/components/common/atoms/Typography';
 
-import { CarouselSection } from '@/components/common/molecules/CarouselSection';
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
-import { ProductCard } from '@/components/common/molecules/ProductCard/ProductCard';
 
+import { ProductRecommendations } from '@/components/common/organisms/ProductRecommendations';
 import { SystemStatusPage } from '@/components/common/organisms/SystemStatusPage';
 
 import { ContentSection } from '@/components/common/layouts/ContentSection';
@@ -369,39 +368,14 @@ type RunningSessionRecommendationsProps = {
   products: Product[];
   platform: Platform;
 };
-/** 추천 런클럽 세션을 표시합니다. (Displays recommended run club sessions.) */
+/** 러닝세션에 어울리는 추천 상품을 표시합니다. (Displays recommended products for the running session.) */
 export function RunningSessionRecommendations({
   products,
   platform,
 }: RunningSessionRecommendationsProps) {
   return (
-    <Box
-      as="section"
-      pb="192px"
-      overflow="hidden"
-      _mobile={{ py: '72px' }}
-      css={{
-        '--layout-web-content-max-width': '1776px',
-        '--layout-web-content-inline-space': '144px',
-      }}
-    >
-      <CarouselSection
-        className={styles.recommendations}
-        title="로드 러닝 Essential"
-        titleVariant="h4B"
-        mobileTitleVariant="h8"
-        itemCount={products.length}
-        platform={platform}
-        slideClassName={platform === 'mobile' ? styles.mobileSlide : undefined}
-        desktopCenteredItemCount={5}
-        desktopItemGutter={8}
-        mobileItemGutter={5}
-        railClassName={styles.recommendationRail}
-      >
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} variant="showcase" />
-        ))}
-      </CarouselSection>
+    <Box as="section" pb="192px" overflow="hidden" _mobile={{ py: '72px' }}>
+      <ProductRecommendations platform={platform} products={products} title="로드 러닝 Essential" />
     </Box>
   );
 }
