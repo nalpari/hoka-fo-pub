@@ -3,6 +3,7 @@ import { usePlatform } from '@/context/platform';
 import { css } from 'styled-system/css';
 import { HStack, Stack } from 'styled-system/jsx';
 
+import { dataListBoundaryRecipe } from '@/components/common/atoms/DataList.recipe';
 import { Typography } from '@/components/common/atoms/Typography';
 
 import { ContentSection } from '@/components/common/layouts/ContentSection';
@@ -21,9 +22,6 @@ const styles = {
     gap: { base: '5', _mobile: '4' },
     py: { base: '10', _mobile: '8' },
     _first: { pt: { base: '0', _mobile: '8' } },
-    borderBottomWidth: '1px',
-    borderBottomStyle: 'solid',
-    borderBottomColor: '#E9EAEB',
   }),
   storeDetails: css.raw({ gap: { base: '3', _mobile: '2' } }),
   contactDetails: css.raw({ gap: { base: '1.5', _mobile: '1' } }),
@@ -47,6 +45,7 @@ export function StoreResults({ stores }: { stores: readonly StoreResult[] }) {
           as="li"
           key={store.name}
           css={styles.storeItem}
+          className={dataListBoundaryRecipe({ bottom: 'subtle' })}
           title={store.name}
           headerProps={{
             titleAs: 'h3',

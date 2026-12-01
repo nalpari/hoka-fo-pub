@@ -1,140 +1,156 @@
-/**
- * [ 개발팀 바인딩 ]
- * items는 추천 서비스가 정렬한 표시 목록입니다. id/name/gender/price/href/imageSrc를 변환해 전달하며 원격 조회는 부모가 소유합니다. 현재 items를 공통 ProductCard 표시 모델로 연결하며 옵션·활동·재고를 추론하지 않습니다.
- * 빈 응답/로딩/오류는 부모에서 처리하고 시안 추천 배열을 실제 응답에 자동으로 섞지 않습니다.
- */
-
 'use client';
 
-import { useRef } from 'react';
-import type { ReactNode } from 'react';
+import { usePlatform } from '@/context/platform';
 
 import { css } from 'styled-system/css';
 import { Box, HStack } from 'styled-system/jsx';
 
-import { Button } from '@/components/common/atoms/Button';
-import { Icon } from '@/components/common/atoms/Icon';
-
+import {
+  Carousel,
+  CarouselControls,
+  CarouselViewport,
+} from '@/components/common/molecules/Carousel/Carousel';
+import { CarouselSection } from '@/components/common/molecules/CarouselSection';
 import { ProductCard } from '@/components/common/molecules/ProductCard/ProductCard';
 
 import { ContentSection } from '@/components/common/layouts/ContentSection';
 
-type OrderRecommendation = {
-  id: string;
-  gender?: string;
-  name: string;
-  price: number;
-  imageSrc: string;
-  href: string;
-};
+import type { OrderRecommendation } from '@/types/component-contracts/components-common-organisms-OrderRecommendations-OrderRecommendations';
 
-type OrderRecommendationLayout = 'compact' | 'checkout';
+type OrderRecommendationLayout = 'compact' | 'checkout' | 'cart' | 'emptyCart';
 
-type Props = { item: OrderRecommendation; layout?: OrderRecommendationLayout };
+const cartSection = css({
+  '--layout-web-content-inline-space': '144px',
+  '--layout-web-content-max-width': '1776px',
+  '--layout-mobile-content-inline-space': '32px',
+});
 
-/** 추천 표시 데이터를 공통 상품 타일로 연결합니다. (Connects recommendation display data to the shared product tile.) */
-function OrderRecommendationItem({ item, layout = 'compact' }: Props) {
-  return (
-    <Box
-      minW="0"
-      flex={layout === 'checkout' ? '0 0 calc((100% - 64px) / 5)' : '0 0 140px'}
-      _mobile={{ flexBasis: layout === 'compact' ? '140px' : '150px' }}
-    >
-      <ProductCard
-        textWeights={layout === 'checkout' ? { identity: 'medium' } : undefined}
-        href={item.href}
-        product={{
-          id: item.id,
-          name: item.name,
-          gender: item.gender,
-          price: item.price,
-          primaryImage: item.imageSrc,
-        }}
-        variant={layout === 'compact' ? 'history' : 'showcase'}
-      />
-    </Box>
-  );
-}
+const emptyCartSection = css({
+  '--layout-web-content-inline-space': '144px',
+  '--layout-web-content-max-width': '1776px',
+  '--layout-mobile-content-inline-space': '0px',
+});
+
+const cartSlide = css({ w: '161px!', '& > *': { w: '100%' } });
+
+const emptyCartSlide = css({ w: '160px!', '& > *': { w: '100%' } });
+
+const checkoutSlide = css({
+  w: 'calc((100% + 16px) / 5)!',
+  pr: '16px',
+  _last: { w: 'calc((100% - 64px) / 5)!', pr: '0' },
+  _mobile: {
+    '&&': { w: '160px!', pr: '10px' },
+    '&&:last-child': { w: '150px!', pr: '0' },
+  },
+});
 
 export type OrderRecommendationsProps = {
   items: readonly OrderRecommendation[];
-  title?: ReactNode;
+  title?: string;
+  /** 생략하면 기존 소형 가로 목록을 표시합니다. (Defaults to the compact horizontal list.) */
   layout?: OrderRecommendationLayout;
 };
 
-/** 함께 구매할 상품을 가로 스크롤 목록으로 표시합니다. (Displays horizontally scrollable order recommendations.) */
+/**
+ * [ 개발팀 바인딩 ] items는 장바구니·주문완료 호출자가 준비한 추천 표시 목록입니다. id/name/gender/price/href/imageSrc를 전달합니다.
+ * 원격 조회와 로딩·오류·재시도·갱신은 호출 화면 소유자가 처리하며, 이 컴포넌트는 가로 탐색과 표시만 담당합니다.
+ */
+/** 주문 흐름의 추천 상품을 화면별 가로 목록으로 표시합니다. (Displays recommendations for each order screen in a horizontal list.) */
 export function OrderRecommendations({
   items,
   title = '함께 구매하면 좋은 상품',
   layout = 'compact',
 }: OrderRecommendationsProps) {
-  const viewport = useRef<HTMLDivElement>(null);
-
-  return (
-    <ContentSection
-      as="section"
-      gap={layout === 'checkout' ? { base: '8', _mobile: '4' } : '4'}
-      overflow="hidden"
-      title={title}
-      headerProps={{
-        titleAs: 'h2',
-        orientation: 'horizontal',
-        action:
-          layout === 'checkout' ? (
-            <HStack display={{ _mobile: 'none' }} gap="2">
-              <Button
-                variant="icon"
-                size={48}
-                shape="circle"
-                aria-label="이전 추천 상품"
-                className={css({ bg: 'black.10', color: 'black.40' })}
-                onClick={() =>
-                  viewport.current?.scrollBy({
-                    left: -viewport.current.clientWidth,
-                    behavior: 'smooth',
-                  })
-                }
-              >
-                <Icon
-                  name="chevron-right-solid"
-                  size="16px"
-                  className={css({ transform: 'rotate(180deg)' })}
-                />
-              </Button>
-              <Button
-                variant="icon"
-                size={48}
-                shape="circle"
-                aria-label="다음 추천 상품"
-                className={css({ bg: 'black.100', color: 'white.0' })}
-                onClick={() =>
-                  viewport.current?.scrollBy({
-                    left: viewport.current.clientWidth,
-                    behavior: 'smooth',
-                  })
-                }
-              >
-                <Icon name="chevron-right-solid" size="16px" />
-              </Button>
-            </HStack>
-          ) : undefined,
-        titleProps: {
-          web: layout === 'checkout' ? 'h4B' : 'h10B',
-          mo: layout === 'checkout' ? 'h8' : 'h8',
-        },
+  const platform = usePlatform();
+  const cards = items.map((item) => (
+    <ProductCard
+      key={item.id}
+      bodyPresentation={layout === 'compact' ? 'default' : 'plp'}
+      href={item.href}
+      product={{
+        id: item.id,
+        name: item.name,
+        gender: item.gender,
+        price: item.price,
+        primaryImage: item.imageSrc,
       }}
-    >
-      <HStack
-        ref={viewport}
-        gap={layout === 'checkout' ? { base: '4', _mobile: '2.5' } : '1'}
-        overflowX="auto"
-        alignItems="flex-start"
-        scrollbarWidth={layout === 'checkout' ? { _mobile: 'none' } : undefined}
+      variant={layout === 'compact' ? 'history' : 'showcase'}
+    />
+  ));
+
+  if (layout === 'checkout') {
+    return (
+      <Carousel itemCount={items.length}>
+        <ContentSection
+          as="section"
+          gap={{ base: '8', _mobile: '4' }}
+          minW="0"
+          title={title}
+          headerProps={{
+            titleAs: 'h2',
+            orientation: 'horizontal',
+            titleProps: { web: 'h4B', mo: 'h8' },
+            action: (
+              <Box _mobile={{ display: 'none' }}>
+                <CarouselControls />
+              </Box>
+            ),
+          }}
+        >
+          <CarouselViewport
+            mode={platform}
+            mobileItemGutter={0}
+            showScrollbar={false}
+            slideClassName={checkoutSlide}
+          >
+            {cards}
+          </CarouselViewport>
+        </ContentSection>
+      </Carousel>
+    );
+  }
+
+  if (layout === 'compact') {
+    return (
+      <ContentSection
+        as="section"
+        gap="4"
+        overflow="hidden"
+        title={title}
+        headerProps={{
+          titleAs: 'h2',
+          orientation: 'horizontal',
+          titleProps: { web: 'h10B', mo: 'h8' },
+        }}
       >
-        {items.map((item) => (
-          <OrderRecommendationItem key={item.id} item={item} layout={layout} />
-        ))}
-      </HStack>
-    </ContentSection>
+        <HStack gap="1" overflowX="auto" alignItems="flex-start">
+          {cards.map((card) => (
+            <Box key={card.key} minW="0" flex="0 0 140px">
+              {card}
+            </Box>
+          ))}
+        </HStack>
+      </ContentSection>
+    );
+  }
+
+  const emptyCart = layout === 'emptyCart';
+  return (
+    <CarouselSection
+      title={title}
+      titleVariant="h4"
+      mobileTitleVariant="h8"
+      platform={platform}
+      itemCount={items.length}
+      desktopCenteredItemCount={5}
+      desktopItemGutter={8}
+      mobileItemGutter={5}
+      slideClassName={emptyCart ? emptyCartSlide : cartSlide}
+      className={emptyCart ? emptyCartSection : cartSection}
+      spacing="tight"
+    >
+      {cards}
+    </CarouselSection>
   );
 }

@@ -22,17 +22,13 @@ export function CheckoutSummary({ rows }: { rows: readonly CheckoutRow[] }) {
   return (
     <ContentSection
       as="section"
-      gap="24px"
+      gap={{ base: '24px', _mobile: '12px' }}
       title="주문상품 정보 및 할인 적용"
       headerProps={{ titleAs: 'h2', titleProps: { web: 'h8', mo: 'h8' } }}
     >
       <Stack
         gap="0"
-        borderTop={{
-          base: '2px solid var(--color-black-20)',
-          _mobile: '1px solid var(--color-black-20)',
-        }}
-        className={dataListRecipe({ top: 'unchanged', headerTypography: 'heading' }).root}
+        className={dataListRecipe({ top: 'thinSubtle', headerTypography: 'heading' }).root}
       >
         {!mobile ? (
           <Grid
@@ -106,7 +102,7 @@ export function CheckoutSummary({ rows }: { rows: readonly CheckoutRow[] }) {
           </Grid>
         ))}
       </Stack>
-      <Typography variant="b8" tone="subtle">
+      <Typography variant="b8" tone={mobile ? 'subtle' : 'tertiary'}>
         * 상품수량 변경은 상품상세 또는 장바구니에서 하실 수 있습니다.
       </Typography>
     </ContentSection>

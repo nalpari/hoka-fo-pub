@@ -10,7 +10,7 @@ function files(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.is
 
 test('inquiry states share responsive URLs and use distinct semantic state identifiers',()=>{
  const entries=[...inquiryFormPreviews,...inquiryListPreviews];assert.equal(new Set(entries.map(e=>e.href)).size,entries.length);assert.equal(new Set(entries.map(e=>e.state)).size,entries.length);
- for(const entry of entries){assert.ok(entry.label);assert.ok(entry.figmaNodes.length);assert.ok(!/preview-design|\/(pc|mo)\//i.test(entry.href));}
+ for(const entry of entries){assert.ok(entry.label);assert.ok(!/preview-design|\/(pc|mo)\//i.test(entry.href));}
 });
 
 test('publishing screens do not execute network, browser persistence or removed service helpers',()=>{

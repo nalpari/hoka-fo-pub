@@ -4,6 +4,8 @@ import { useRef, useState } from 'react';
 import { css } from 'styled-system/css';
 import { Stack } from 'styled-system/jsx';
 
+import { Typography } from '@/components/common/atoms/Typography';
+
 import { ModalDialog } from '@/components/common/layouts/ModalDialog';
 
 import { inquiryOrders } from '@/app/support/inquiries/new/inquiryOrders.data';
@@ -150,7 +152,7 @@ export function InquiryFormStatePreview({
       )}
       <ModalDialog
         variant={cancelDialog ? 'confirm' : 'alert'}
-
+        messageSize={cancelDialog ? 'default' : 'large'}
         open={open}
         onOpenChange={setOpen}
         title="1:1 문의등록"
@@ -160,7 +162,15 @@ export function InquiryFormStatePreview({
             ? { kind: 'confirm', fullWidth: false, onConfirm: () => setOpen(false) }
             : { kind: 'single', onConfirm: () => setOpen(false) }
         }
-        message={<>{cancelDialog ? '문의 작성을 취소하시겠습니까?' : '주문번호를 선택해주세요.'}</>}
+        message={
+          cancelDialog ? (
+            <Typography web="h9" mo="b3B" className={css({ lineHeight: 'koreanHeading' })}>
+              문의 작성을 취소하시겠습니까?
+            </Typography>
+          ) : (
+            '주문번호를 선택해주세요.'
+          )
+        }
       />
     </InquiryFormLayout>
   );

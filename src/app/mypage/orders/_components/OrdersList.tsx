@@ -49,7 +49,9 @@ function ClaimHistoryList({
         as="ul"
         gap="24px"
         listStyleType="none"
-        className={dataListRecipe({ top: 'none', columnGap: 'unchanged' }).root}
+        className={
+          dataListRecipe({ top: 'none', rowBorder: 'strong', columnGap: 'unchanged' }).root
+        }
       >
         {items.map((item) => (
           <Stack as="li" key={item.key} gap="0">
@@ -201,7 +203,6 @@ export function OrdersListContent({
         {/* 주문 상품 목록 및 빈 화면 */}
         <Stack
           gap="0"
-          borderTop={{ base: '2px solid var(--color-black-20)', _mobile: '0' }}
           className={
             dataListRecipe({
               top: 'unchanged',

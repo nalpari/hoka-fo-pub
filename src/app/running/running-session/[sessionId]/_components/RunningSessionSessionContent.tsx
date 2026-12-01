@@ -8,7 +8,6 @@ import { type ReactNode } from 'react';
 import { type Platform, usePlatform } from '@/context/platform';
 import { RunningSessionSessionContext } from '@/context/RunningSessionSessionContext';
 
-import { css, cva } from 'styled-system/css';
 import { Box, Center, Grid, HStack, Stack } from 'styled-system/jsx';
 
 import { Badge } from '@/components/common/atoms/Badge';
@@ -38,20 +37,14 @@ import {
   sessionNotices,
   sessionPrecautions,
 } from '@/components/running-session/runningSession.data';
+import {
+  runClubApplicationNoticeStyles as applicationNoticeStyles,
+  runClubSessionFactSlots,
+  runClubDetailStyles as styles,
+} from '@/components/running-session/RunningSession.recipe';
 import { products } from '@/mocks/products';
 import { type Product } from '@/mocks/products';
-const applyButton = css({
-  w: '260px',
-  '--button-height': '48px!',
-  '& > span': { w: '100%' },
-  _mobile: {
-    w: '100%',
-    '--button-height': '48px!',
-    '--button-label-size': '16px!',
-    '--button-disabled-bg': 'var(--color-black-20)!',
-    '--button-disabled-color': 'var(--color-black-40)!',
-  },
-});
+
 type RunningSessionApplyButtonProps = {
   status: RunningSessionSession['status'];
   onApply?: () => void;
@@ -67,7 +60,7 @@ function RunningSessionApplyButton({
   return (
     <Button
       variant="primary"
-      className={applyButton}
+      className={styles.applyButton}
       disabled={registered || pending || status !== 'open'}
       onClick={onApply}
     >
@@ -93,7 +86,7 @@ function RunningSessionSessionNotes({ precautions = false }: { precautions?: boo
       color="var(--color-text-tertiary)"
       aria-label={precautions ? '주의 사항' : '안내 사항'}
     >
-      <Typography as="p" variant="b6B" language="ko" className={css({ m: '0' })}>
+      <Typography as="p" variant="b6B" language="ko" className={styles.noteHeading}>
         {precautions ? '주의 사항' : '안내 사항'} ⓘ
       </Typography>
       <Box as="ul" listStyle="none" p="0" m="0">
@@ -104,7 +97,7 @@ function RunningSessionSessionNotes({ precautions = false }: { precautions?: boo
             mo="b7"
             language="ko"
             key={notice}
-            className={css({ _before: { content: '"- "' } })}
+            className={styles.noteItem}
           >
             {notice}
           </Typography>
@@ -119,25 +112,7 @@ export type RunningSessionFact = {
   detail?: ReactNode;
   mobileOnly?: boolean;
 };
-const facts = cva({
-  base: {
-    m: '0',
-  },
-  variants: {
-    variant: {
-      hero: {
-        py: '32px',
-        display: 'grid',
-        rowGap: '24px',
-        borderBlock: '1px solid var(--color-border-default)',
-        _mobile: {
-          py: '32px',
-        },
-      },
-      guide: {},
-    },
-  },
-});
+
 /** 런클럽 세션 정보를 요약 행으로 표시합니다. (Displays run club session facts as summary rows.) */
 function RunningSessionFacts({
   rows,
@@ -154,15 +129,13 @@ function RunningSessionFacts({
           <>
             {value}
             {detail ? (
-              <Typography as="span" variant="b6" tone="tertiary" className={detailText}>
+              <Typography as="span" variant="b6" tone="tertiary" className={styles.detailText}>
                 {detail}
               </Typography>
             ) : null}
           </>
         ),
-        rowClassName: mobileOnly
-          ? css({ display: 'none!', _mobile: { display: 'grid!' } })
-          : undefined,
+        rowClassName: mobileOnly ? styles.mobileOnlyFact : undefined,
       }))}
       termProps={{
         web: 'b4B',
@@ -175,36 +148,11 @@ function RunningSessionFacts({
         language: 'ko',
         tone: undefined,
       }}
-      slotStyles={{
-        root: css.raw(facts.raw({ variant }), {
-          display: variant === 'hero' ? 'grid' : 'block',
-          gridTemplateColumns: 'none',
-          gap: variant === 'hero' ? '24px normal' : 'normal',
-        }),
-        row: css.raw({
-          display: 'grid',
-          gridTemplateColumns: variant === 'hero' ? '58px minmax(0, 1fr)' : '60px minmax(0, 1fr)',
-          gap: '16px',
-          py: variant === 'hero' ? '0' : '24px',
-          borderTop: variant === 'guide' ? '1px solid var(--color-border-default)' : undefined,
-          _last:
-            variant === 'guide'
-              ? { borderBottom: '1px solid var(--color-border-default)' }
-              : undefined,
-          _mobile: { py: variant === 'hero' ? '0' : '24px' },
-        }),
-        description: css.raw({ m: '0' }),
-      }}
+      slotStyles={runClubSessionFactSlots(variant)}
     />
   );
 }
-const detailText = css({ display: 'block', mt: '4px' });
-const styles = {
-  image: css({ w: '100%', h: 'auto', aspectRatio: '1', objectFit: 'cover', display: 'block' }),
-  opening: css({ color: 'accent', mb: '24px' }),
-  recommendations: css({ _mobile: { '& > div': { gap: '16px' } } }),
-  recommendationRail: css({ _mobile: { px: '11px!' } }),
-};
+
 type RunningSessionSessionHeroProps = {
   session: RunningSessionSession;
   rows: RunningSessionFact[];
@@ -312,7 +260,7 @@ function RunningSessionSessionPoster({ session }: Props) {
           web: 'd1',
           mo: 'd2',
           language: 'en',
-          className: css({ overflowWrap: 'anywhere' }),
+          className: styles.posterTitle,
         },
       }}
     >
@@ -410,19 +358,13 @@ export function RunningSessionSessionImage() {
         aspectRatio: '1',
       }}
     >
-      <Typography
-        web="h5"
-        mo="h7"
-      >
+      <Typography web="h5" mo="h7">
         이미지 영역
       </Typography>
     </Center>
   );
 }
-const mobileSlide = css({
-  w: '160px!',
-  '& > *': { w: '100%' },
-});
+
 type RunningSessionRecommendationsProps = {
   products: Product[];
   platform: Platform;
@@ -450,7 +392,7 @@ export function RunningSessionRecommendations({
         mobileTitleVariant="h8"
         itemCount={products.length}
         platform={platform}
-        slideClassName={platform === 'mobile' ? mobileSlide : undefined}
+        slideClassName={platform === 'mobile' ? styles.mobileSlide : undefined}
         desktopCenteredItemCount={5}
         desktopItemGutter={8}
         mobileItemGutter={5}
@@ -473,54 +415,6 @@ type RunningSessionApplicant = {
 const applicationConfirmPreviewSession = {
   title: '북악산 트레일 세션',
   schedule: '10월 30일 (금) 19:30-21:30',
-};
-
-const applicationNoticeStyles = {
-  popup: css({ '&&': { _mobile: { borderRadius: '8px' } } }),
-  confirmHeader: css({ '& > button': { _mobile: { display: 'none' } } }),
-  footer: css({
-    '&& button': {
-      h: '42px',
-      minH: '42px',
-      '--button-height': '42px',
-      _mobile: { h: '42px', minH: '42px' },
-    },
-    '&& button > span > span': { fontSize: 'body.15' },
-  }),
-  confirmFooter: css({ '&&': { mt: '32px', _mobile: { mt: '24px' } } }),
-  confirmContent: css({ scrollbarWidth: 'none' }),
-  summaryList: css({
-    '&&': { rowGap: '16px', _mobile: { rowGap: '8px' } },
-    '& :is(dt, dd)': { fontFamily: 'ko', fontSize: 'body.14', lineHeight: 'body' },
-  }),
-  prompt: css({
-    fontFamily: 'ko',
-    letterSpacing: 'korean',
-    textAlign: 'center',
-    '&&': { lineHeight: 'body' },
-  }),
-  summaryTitle: css({
-    fontFamily: 'ko',
-    fontSize: 'body.20',
-    letterSpacing: 'korean',
-    _mobile: { fontSize: 'body.16' },
-    '&&': { lineHeight: 'body' },
-  }),
-  address: css({
-    display: 'block',
-    mt: '4px',
-    fontFamily: 'ko',
-    fontSize: 'body.14',
-    lineHeight: 'body',
-  }),
-  alertContent: css({
-    '& > h3': {
-      fontSize: 'heading.22',
-      fontWeight: '500',
-      lineHeight: 'koreanHeading',
-      _mobile: { fontSize: 'heading.20' },
-    },
-  }),
 };
 
 const runningSessionAlertContent = {

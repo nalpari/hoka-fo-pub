@@ -25,7 +25,7 @@ export default function Page() {
       ]}
       groups={supportNavigation}
     >
-      <Box mt={{ base: '10', _mobile: '6' }} mx={{ _mobile: '-4' }}>
+      <Box mt={{ base: '10', _mobile: '0' }} mx={{ _mobile: '-4' }}>
         <StoreResults stores={stores} />
       </Box>
     </CustomerCenterLayout>

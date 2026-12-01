@@ -888,6 +888,20 @@ AppLayout은 모바일 /search에서도 SiteHeader를 표시한다. /search와 /
 
 Typography의 `web`·`mo`는 기존 `usePlatform()`으로 선택하고 Body는 공통 조합을 사용한다. 플랫폼 판별 기준 또는 overlay 상태 소유권은 기존 구현을 따른다. ShopShell의 내비게이션·검색·푸터 제목과 본문은 화면 역할별 신규 스타일로 연결한다. 디자인 가이드의 Wide·Compact 예시는 명시적 플랫폼을 사용한다. [폰트 체계](ui.md#displayheadingbody-타이포그래피-이관-2026-11-25).
 
+### GNB·푸터 Figma 타이포그래피 (2026-11-30)
+
+ShopShell의 PC 메가메뉴 Featured 제목은 24px·900·23.04px, 하위 링크는 16px·400·20.8px을 사용한다. 모바일 고객 지원 메뉴 라벨 행간은 18.2px이다. PC와 모바일 GNB 카테고리 라벨은 기존 영문 데이터를 표시하며, 시안 굵기를 지원하는 Pretendard SemiBold(PC 17px·600)와 ExtraBold(모바일 22px·800)를 사용한다. 공통 Button 내부 텍스트의 기본 행간 정책을 적용해 카테고리 라벨의 계산 행간은 PC 25.5px, 모바일 22px이다.
+
+푸터 그룹 제목은 PC 18px·900·26px, 모바일 16px·900·20.8px이다. 사업자명은 PC 17px·900·25.5px, 모바일 15px·900·22.5px이다. 제목 굵기는 Figma에 기록된 Black 모드를 적용한다. PC 영문 탐색 링크와 모바일 해외 사이트 링크의 행간은 각각 18.2px, 15.6px이다. 개인정보처리방침의 Medium 500과 기존 약관 크기·행간을 유지한다. 메뉴 데이터, 탐색 대상, 플랫폼 선택 및 열기·닫기 상태의 소유권은 동일하다.
+
+출처는 `src/context/ShopShell.tsx` 작업 트리와 [Figma Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)다. Codex가 2026-11-30에 PC 1920px·모바일 375px로 열린 메뉴와 푸터의 계산 스타일, 카테고리 글꼴 face, 가로 오버플로가 없음을 확인했다.
+
+### ShopShell 스타일 소유권 (2026-11-30)
+
+`src/context/ShopShell.recipe.tsx`에서 모바일 메뉴, 푸터, 검색, 홍보 배너, PC 메가메뉴와 헤더 도구의 Panda 스타일을 관리한다. `ShopShell.tsx`는 기존 레이아웃 컴포넌트, 메뉴·검색 상태와 접근성 동작을 담당한다. 실측한 홍보 문구 너비와 알림 아이콘 입력으로 결정되는 CSS 값은 해당 컴포넌트에서 계산한다. 출처는 두 파일의 작업 트리다. Codex, 2026-11-30.
+
+PC 1920px·모바일 375px에서 GNB와 푸터의 분리 전후 계산 스타일 및 크기를 대조했다. 두 화면의 검색 패널을 열고 빈 검색어를 제출했을 때 오류 문구와 입력 테두리색 변경을 확인했다.
+
 ## 검색어 입력 오류 표시
 
 검색어가 비어 있으면 PC 헤더와 모바일 검색 입력의 테두리에 red.80, 오류 안내 글자에 accent를 적용한다.

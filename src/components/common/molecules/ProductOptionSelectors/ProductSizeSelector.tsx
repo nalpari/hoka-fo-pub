@@ -48,6 +48,8 @@ export type ProductSizeSelectorProps = {
   value: string;
   onValueChange: (size: string) => void;
   appearance?: 'detail' | 'cart';
+  /** Falls back to four columns for cart or error states, and five for other states. */
+  mobileColumns?: number;
   allowSoldOutSelection?: boolean;
   action?: ReactNode;
   description?: ReactNode;
@@ -63,6 +65,7 @@ export function ProductSizeSelector({
   value,
   onValueChange,
   appearance = 'detail',
+  mobileColumns,
   allowSoldOutSelection = false,
   action,
   description,
@@ -80,7 +83,7 @@ export function ProductSizeSelector({
       size={appearance === 'cart' ? 'medium' : 'regular'}
       ariaLabel={appearance === 'cart' ? '사이즈' : '사이즈 선택'}
       columns={5}
-      mobileColumns={appearance === 'cart' || error ? 4 : undefined}
+      mobileColumns={mobileColumns ?? (appearance === 'cart' || error ? 4 : undefined)}
       soldOutAppearance={appearance === 'cart' ? undefined : 'gray'}
       options={options}
       value={value}

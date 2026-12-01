@@ -3,10 +3,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import type { CSSProperties } from 'react';
 import { usePlatform } from '@/context/platform';
 
-import { css } from 'styled-system/css';
 import { Box, Flex, Grid, HStack, Stack } from 'styled-system/jsx';
 
 import { Button, ButtonLink } from '@/components/common/atoms/Button';
@@ -25,24 +23,18 @@ import {
   launchCalendarTabs,
 } from '@/app/launch-calendar/launchCalendar.data';
 
-const styles = {
-  emptyHeading: css({ textAlign: 'center' }),
-};
-
-const actionStyle = css({
-  w: '120px',
-  flexShrink: 0,
-  // '& > span': { w: '100%' },
-});
+import { launchCalendarStyles as styles } from './LaunchCalendar.recipe';
 
 function LaunchCalendarCard({
   item,
   eager,
   compact = false,
+  feed = false,
 }: {
   item: LaunchCalendarItem;
   eager: boolean;
   compact?: boolean;
+  feed?: boolean;
 }) {
   const platform = usePlatform();
   const imageScale = item.crop.width / 100;
@@ -52,45 +44,15 @@ function LaunchCalendarCard({
   const label = notified ? '신청 완료' : notify ? '알림 신청' : disabled ? 'Sold Out' : '구매하기';
 
   return (
-    <Stack
-      as="article"
-      gap="26px"
-      minW="0"
-      _mobile={
-        compact
-          ? {
-              flexDirection: 'row',
-              alignItems: 'center',
-              gap: '16px',
-              pr: '16px',
-              pb: '8px',
-              borderBottom: '1px solid var(--color-black-20)',
-            }
-          : { gap: '20px', pb: '54px' }
-      }
-    >
-      <Box
-        as="figure"
-        pos="relative"
-        m="0"
-        aspectRatio="4 / 5"
-        bg="var(--color-black-10)"
-        overflow="hidden"
-        borderRadius="0"
-        _mobile={compact ? { w: 'calc((100% + 16px) * 0.48)', flexShrink: 0 } : { w: '100%' }}
-      >
+    <Stack as="article" css={compact ? styles.compactCard : styles.card}>
+      <Box as="figure" css={compact ? styles.compactMedia : styles.media}>
         <Link
           href={item.href}
           aria-label={`${item.name} 런칭 상세 보기`}
-          className={css({
-            display: 'block',
-            position: 'absolute',
-            inset: 0,
-            _focusVisible: { outline: '2px solid var(--color-focus-ring)', outlineOffset: '-2px' },
-          })}
+          className={styles.mediaLink}
         >
           <Box
-            pos="absolute"
+            css={styles.crop}
             style={{
               left: `${item.crop.left}%`,
               top: `${item.crop.top}%`,
@@ -112,39 +74,20 @@ function LaunchCalendarCard({
             />
           </Box>
           {item.dateLabel && !compact && (
-            <Typography
-              as="span"
-              variant="b1M"
-              language="en"
-              className={css({
-                position: 'absolute',
-                top: '32px',
-                left: '32px',
-                _mobile: { top: '16px', left: '12px' },
-              })}
-            >
+            <Typography as="span" variant="b1M" language="en" className={styles.dateOverlay}>
               {item.dateLabel}
             </Typography>
           )}
         </Link>
       </Box>
-      <Flex
-        gap="16px"
-        px="8px"
-        align="start"
-        _mobile={
-          compact
-            ? { flexDirection: 'column', gap: '24px', p: 0, minW: 0, flex: 1 }
-            : { gap: '16px', px: '16px', w: '100%' }
-        }
-      >
-        <Stack gap="16px" flex="1" minW="0">
+      <Flex css={compact ? styles.compactCardInformation : styles.cardInformation}>
+        <Stack css={styles.cardCopy}>
           {item.releaseLabel && (
             <Typography
               as="p"
               variant="b4"
               language="ko"
-              className={css({ _mobile: { fontSize: 'body.14', lineHeight: 'body' } })}
+              className={feed ? styles.feedRelease : styles.release}
             >
               {item.releaseLabel}
             </Typography>
@@ -156,12 +99,11 @@ function LaunchCalendarCard({
               web: 'h9B',
               mo: 'h6B',
               language: 'en',
-              className: css({ _mobile: { fontSize: 'body.20', lineHeight: 'body' } }),
+              className: feed ? styles.feedProductName : styles.productName,
             }}
             description={item.priceLabel}
             descriptionProps={{ variant: 'b4M', mo: 'b6M' }}
-            gap="16px"
-            _mobile={{ gap: '8px' }}
+            css={styles.productHeading}
           />
         </Stack>
         {item.action === 'buy' ? (
@@ -169,15 +111,8 @@ function LaunchCalendarCard({
             href={item.href}
             variant="primary"
             size={platform === 'mobile' ? 'short' : 'tall'}
-            className={actionStyle}
-            style={
-              {
-                '--button-height': platform === 'mobile' ? (compact ? '36px' : '44px') : '48px',
-                width: platform === 'mobile' ? (compact ? '96px' : '110px') : '120px',
-                '--button-padding-x': '12px',
-                '--button-label-size': platform === 'mobile' ? '14px' : '16px',
-              } as CSSProperties
-            }
+            className={styles.action}
+            style={styles.actionButton(platform === 'mobile', compact, true)}
           >
             <Typography web="b4S" mo="b5S" language="ko">
               {label}
@@ -188,22 +123,13 @@ function LaunchCalendarCard({
             type="button"
             variant="primary"
             size={platform === 'mobile' ? 'short' : 'tall'}
-            className={actionStyle}
+            className={styles.action}
             disabled={disabled}
             iconLeft={notify ? (notified ? 'check-regular' : 'bell-regular') : undefined}
             iconSize={18}
             iconColor={notified ? 'black.40' : 'white'}
             aria-label={`${item.name} ${label}`}
-            style={
-              {
-                '--button-disabled-bg': 'var(--color-black-20)',
-                '--button-height': platform === 'mobile' ? (compact ? '36px' : '44px') : '48px',
-                width: platform === 'mobile' ? (compact ? '96px' : '110px') : '120px',
-                '--button-disabled-color': 'var(--color-black-40)',
-                '--button-padding-x': '20px',
-                '--button-label-size': platform === 'mobile' ? '15px' : '16px',
-              } as CSSProperties
-            }
+            style={styles.actionButton(platform === 'mobile', compact, false)}
           >
             {label}
           </Button>
@@ -236,23 +162,9 @@ export function LaunchCalendarContent({
   }
 
   return (
-    <ContentLayout
-      className={css({
-        w: 'min(calc(100% - 144px), 1776px)',
-        mx: 'auto',
-        pt: '96px',
-        pb: empty ? '160px' : '96px',
-        minH: empty ? '711px' : undefined,
-        _mobile: { w: '100%', minH: '0', pt: '48px', pb: empty || mode === 'feed' ? '0' : '72px' },
-      })}
-    >
-      <Stack gap={empty ? '160px' : '60px'} _mobile={{ gap: '0' }}>
-        <Stack
-          as="header"
-          gap="40px"
-          alignItems="center"
-          _mobile={{ gap: '32px', alignItems: 'center', px: '16px', pb: '32px' }}
-        >
+    <ContentLayout className={styles.layout(empty, mode === 'feed')}>
+      <Stack css={empty ? styles.emptyBody : styles.body}>
+        <Stack as="header" css={styles.header}>
           <ContentHeader
             title="Launch Calendar"
             titleAs="h1"
@@ -260,15 +172,14 @@ export function LaunchCalendarContent({
               web: empty ? 'h2B' : 'h1B',
               mo: 'h5B',
               language: 'en',
-              className: empty ? styles.emptyHeading : undefined,
+              className: empty
+                ? styles.emptyHeading
+                : mode === 'feed'
+                  ? styles.feedTitle
+                  : undefined,
             }}
           />
-          <HStack
-            as="nav"
-            aria-label="런칭 캘린더 목록"
-            gap="16px"
-            _mobile={{ gap: '8px', justifyContent: 'center' }}
-          >
+          <HStack as="nav" aria-label="런칭 캘린더 목록" css={styles.tabs}>
             {launchCalendarTabs.map((tab) => (
               <ButtonLink
                 key={tab.mode}
@@ -276,27 +187,10 @@ export function LaunchCalendarContent({
                 aria-current={mode === tab.mode ? 'page' : undefined}
                 variant={mode === tab.mode ? 'primary' : 'secondary'}
                 size="short"
-                style={
-                  platform === 'mobile'
-                    ? ({
-                        '--button-height': '32px',
-                        '--button-padding-x': '16px',
-                        '--button-label-size': '14px',
-                        '--button-label-weight': '500',
-                      } as CSSProperties)
-                    : undefined
-                }
-                className={css({
-                  w: '120px',
-                  '& > span': { w: '100%' },
-                  _mobile: { w: '99px', minW: '0' },
-                })}
+                style={platform === 'mobile' ? styles.mobileTabButton : undefined}
+                className={styles.tab}
               >
-                <Typography
-                  variant="b4M"
-                  language="en"
-                  className={css({ _mobile: { fontSize: 'body.14' } })}
-                >
+                <Typography variant="b4M" language="en" className={styles.tabLabel}>
                   {tab.label}
                 </Typography>
               </ButtonLink>
@@ -313,21 +207,21 @@ export function LaunchCalendarContent({
             description="새로운 런칭 소식을 준비하고 있습니다. 조금만 기다려 주세요."
           />
         ) : grouped ? (
-          <Stack gap="40px" aria-label="런칭 상품">
+          <Stack css={styles.dateGroups} aria-label="런칭 상품">
             {[...groups].map(([date, entries]) => (
-              <Stack key={date} gap="16px">
+              <Stack key={date} css={styles.dateGroup}>
                 {date && (
                   <ContentHeader
                     title={date}
                     titleAs="h2"
-                    px="16px"
+                    css={styles.dateHeading}
                     titleProps={{
                       variant: 'b4B',
-                      className: css({ fontSize: 'body.18', lineHeight: 'body' }),
+                      className: styles.date,
                     }}
                   />
                 )}
-                <Stack gap="8px">
+                <Stack css={styles.dateCards}>
                   {entries.map((item, index) => (
                     <LaunchCalendarCard key={item.id} item={item} eager={index < 2} compact />
                   ))}
@@ -336,18 +230,14 @@ export function LaunchCalendarContent({
             ))}
           </Stack>
         ) : (
-          <Grid
-            gridTemplateColumns="repeat(4, minmax(0, 1fr))"
-            columnGap="16px"
-            rowGap="96px"
-            aria-label="런칭 상품"
-            _mobile={{
-              gridTemplateColumns: '1fr',
-              rowGap: 0,
-            }}
-          >
+          <Grid css={styles.grid} aria-label="런칭 상품">
             {displayItems.map((item, index) => (
-              <LaunchCalendarCard key={item.id} item={item} eager={index < 4} />
+              <LaunchCalendarCard
+                key={item.id}
+                item={item}
+                eager={index < 4}
+                feed={mode === 'feed'}
+              />
             ))}
           </Grid>
         )}

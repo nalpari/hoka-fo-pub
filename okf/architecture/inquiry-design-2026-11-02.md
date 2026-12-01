@@ -4,6 +4,7 @@ title: '1:1 문의 시안과 반응형 상태 연결'
 description: '문의 목록·등록·팝업·주문 조회의 변경 수치와 상태별 직접 URL을 설명한다.'
 tags: [support, inquiry, figma, responsive, preview]
 status: draft
+updated: '2026-11-30T19:13:52+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T08:15:31Z'
@@ -13,6 +14,10 @@ working_tree_sources:
   - src/app/support/inquiries/[preview]/page.tsx
   - src/app/support/inquiries/new/[preview]/page.tsx
   - src/app/support/inquiries/new/order-products/preview-custom/page.tsx
+  - src/app/support/inquiries/new/order-products/page.tsx
+  - src/components/common/molecules/DateRangeSearch.tsx
+  - src/components/common/layouts/ModalDialog.recipe.tsx
+  - src/components/support/InquiryCautions.tsx
   - src/app/support/inquiries/_components/InquiryListLayout.tsx
   - src/app/support/inquiries/_components/InquiryListContent.tsx
   - src/app/support/inquiries/_components/InquiryListPreview.tsx
@@ -97,3 +102,46 @@ InquiryListPreview와 InquiryFormStatePreview는 준비 fixture와 초기 popup/
 ### 모바일 주문 상품 조회 간격 보완
 
 375px 시안 기준으로 제목 바 56px, 본문 여백 24px 16px 64px, 주요 구간 간격 32px, 결과 건수와 목록 간격 8px을 적용했다. 조회 기간 탭은 37px, 하단 액션은 48px이며 버튼은 본문과 함께 스크롤한다. 기본 조회 미리보기만 첫 상품을 미리 선택한다. 출처는 `InquiryOrderLookup.tsx`와 `order-products/page.tsx` 작업 트리다.
+
+## 1:1 문의 IA 상태 재검수 (2026-11-30)
+
+지정된 1:1 문의 섹션의 제품 프레임 29개는 PC·모바일을 합쳐 다음 15개 반응형 상태로 연결한다. 시안의 완료 표시 도형은 상태 수에 포함하지 않는다. 출처는 [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)의 1:1 문의 섹션과 `inquiryPreviews.ts`, `screenConnections.ts`, 조회 미리보기 작업 트리다.
+
+| 상태 | 확인 경로 |
+| --- | --- |
+| 문의 없음 | `/support/inquiries` |
+| 접수완료 | `/support/inquiries/preview-pending` |
+| 답변완료 | `/support/inquiries/preview-answered` |
+| 답변완료 · 첨부파일 | `/support/inquiries/preview-answered-attachments` |
+| 답변완료 · 첨부파일 및 주문상품 | `/support/inquiries/preview-attachments` |
+| 첨부파일 미리보기 | `/support/inquiries/preview-attachment` |
+| 문의 등록 | `/support/inquiries/new` |
+| 입력 오류 | `/support/inquiries/new/preview-error` |
+| 주문상품 조회 전 | `/support/inquiries/new/preview-order-lookup` |
+| 주문상품 선택 후 | `/support/inquiries/new/preview-order-selected` |
+| 주문 상품 조회 · 1년 | `/support/inquiries/new/order-products` |
+| 주문 상품 조회 · 직접설정 | `/support/inquiries/new/order-products/preview-custom` |
+| 첨부 방법 선택 (모바일) | `/support/inquiries/new/preview-attachment-picker` |
+| 작성 취소 안내 | `/support/inquiries/new/preview-cancel` |
+| 주문 선택 안내 | `/support/inquiries/new/preview-order-required` |
+
+첨부만 있는 답변완료 경로를 기존 목록 동적 진입점에 추가했다. 주문상품이 포함된 기존 경로에는 그 내용이 드러나는 라벨을 적용했다. 두 조회 미리보기에서는 첫 상품을 선택하며, 각각 1년과 직접설정을 초기 기간으로 사용한다. 미리보기의 날짜 입력과 조회는 직접설정에서 표시한다. 기본 문의 화면에서 직접 여는 조회 팝업의 초기 기간은 기존 직접설정을 사용한다. IA 187·210 목록과 189·211 등록 연결은 같은 상태 정의를 재사용한다. 문의 혼합 목록, 접수완료 첨부, 첨부 오류 3개, 조회 내역 없음의 기존 경로도 제공한다.
+
+Codex가 IA 구조도에 표시된 21개 경로를 PC 1548px·모바일 390px에서 각각 열었다. 첨부 두 상태의 주문상품 포함 여부와 조회 두 상태의 기간·날짜 필드·상품 선택을 확인했다.
+
+## 1:1 문의 PC·모바일 스타일 재검수 (2026-11-30)
+
+| 영역 | 적용 규격 |
+| --- | --- |
+| 목록·등록 공통 제목 | PC 36px·모바일 22px Bold |
+| 문의 목록 | Q/A PC 22px·모바일 20px Bold. 질문 제목 18/16px Medium, 질문·답변 본문 16/14px Regular. 질문 헤더와 답변의 열 간격 12px. 목록 구분선 #E9EAEB |
+| 첨부 목록 | 모바일 첨부 라벨 13px Regular, 주문 날짜 14px Medium. 첨부·주문 영역 구분선 #E9EAEB |
+| 등록 폼 | 고객정보 열 간격 PC 88px·모바일 8px. 문의 유형 기본 외곽선 1px #000, 오류 외곽선 2px #C00. 제목·내용 필드 기본 #B3B3B3, 오류 #C00 |
+| 등록 폼 첨부·상품 정보 | 파일 첨부 제목 PC 22px Black·모바일 16px Semibold. 모바일 상품 정보 제목 16px Semibold |
+| 유의사항 | 제목 14px Bold, 본문 PC 14px·모바일 13px Regular. 글자색 #777, 제목과 본문 간격 16px, 시작선 #E9EAEB |
+| 주문 상품 조회 | 팝업 제목 PC 24px Regular·모바일 20px Bold. 상품명 PC 16px·모바일 13px Medium. 체크박스와 상품 간격 16px, 상품과 배지 간격 4px. 목록 시작선 양쪽 #000, 주문 행 경계 PC #E9EAEB·모바일 #000, 펼친 상품 영역 시작선 #E9EAEB |
+| 안내 팝업 | 작성 취소 문구 PC 24px·모바일 18px Bold, 주문 선택 안내 문구 PC 28px·모바일 20px Black |
+
+출처는 [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)의 1:1 문의 섹션과 위 작업 트리다.
+
+Codex가 IA에 등록된 21개 경로를 PC 1920px과 모바일 375px에서 열었다. 적용된 제목·Q/A·본문·안내문 크기와 굵기, 문의 헤더·고객정보 열 간격, 기본·오류 필드와 주문 목록 외곽선을 계산 스타일로 확인했다.

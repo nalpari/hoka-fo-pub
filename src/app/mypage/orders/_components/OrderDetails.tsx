@@ -11,6 +11,7 @@ import {
 } from '@/components/common/atoms/DescriptionList';
 import { Typography } from '@/components/common/atoms/Typography';
 
+import { AmountRow } from '@/components/common/molecules/AmountRow';
 import { OrderProductSummary } from '@/components/common/molecules/OrderProductSummary';
 
 import { ContentSection } from '@/components/common/layouts/ContentSection';
@@ -38,7 +39,7 @@ export function OrderInformationSection({
       headerProps={{
         titleAs: 'h2',
         titleProps: { web: 'h10', mo: 'h8' },
-        css: css.raw({ pb: '12px', borderBottom: '1px solid var(--colors-black-100)' }),
+        css: css.raw({ pb: '12px' }, dataListBoundaryRecipe.raw({ bottom: 'strong' })),
       }}
     >
       <DescriptionList
@@ -84,8 +85,10 @@ function DetailTableHeader({ labels }: { labels: readonly string[] }) {
 const detailSectionTitle = css({
   w: '100%',
   pb: { base: '24px', _mobile: '16px' },
-  borderBottom: '1px solid var(--color-black-20)',
+  ...dataListBoundaryRecipe.raw({ bottom: 'strong' }),
 });
+
+const orderDate = css({ _web: { lineHeight: '1' } });
 
 function DetailSectionTitle({ children }: { children: string }) {
   return (
@@ -117,54 +120,43 @@ function DetailProduct({ line }: { line: OrderLine }) {
   );
 }
 
-function DetailAmountRow({ label, amount }: { label: string; amount: number }) {
-  return (
-    <HStack justifyContent="space-between" gap="16px">
-      <Typography variant="b6" tone="subtle">
-        {label}
-      </Typography>
-      <Typography variant="b6M">{amount.toLocaleString()}원</Typography>
-    </HStack>
-  );
-}
-
 /** [ 개발팀 바인딩 ] display는 호출자가 준비한 상품 그룹·내역·받는사람·결제 표시값입니다. 주문 기능 소유자가 표시 모델과 조회 결과 갱신을 연결하며 이 컴포넌트는 상품 분류·복제·금액 계산·상태 판단을 하지 않습니다. onTracking을 전달하면 PC에서 배송 조회 버튼을 표시하며, 상품준비중에는 호출자가 생략합니다. 콜백은 화면 확인용 상세/배송조회/목록 전환이며 삭제는 고정 확인 URL입니다. */
 /** 준비된 주문 상세 데이터를 PC·모바일 마크업으로 표시합니다. (Renders prepared order detail data for desktop and mobile.) */
 export function OrderDetail({ display, onList, ...actions }: OrderDetailProps) {
   const mobile = usePlatform() === 'mobile';
   return (
     <Stack gap="0">
-      <Stack
-        gap="0"
-        className={mobile ? undefined : dataListBoundaryRecipe({ top: 'thinSubtle' })}
-        borderBottom={{ base: '1px solid var(--colors-black-20)', _mobile: '0' }}
-      >
+      <Stack gap="0">
         <HStack
-          gap="8px"
-          py={{ base: '32px', _mobile: '16px' }}
-          borderBottom={{ base: '0', _mobile: '1px solid var(--colors-black-20)' }}
+          gap={{ base: '12px', _mobile: '2px' }}
+          flexWrap="wrap"
+          pb={{ base: '24px', _mobile: '16px' }}
+          className={dataListBoundaryRecipe({ bottom: 'strong' })}
         >
-          <Typography variant="b6S">
-            {display.date}
-            {mobile ? (
-              <>
-                {' '}
-                <Typography as="span" variant="b6M">
-                  주문
-                </Typography>
-              </>
-            ) : (
-              ''
-            )}
-          </Typography>
-          <Typography variant="b6" tone="tertiary">
-            · 주문번호 {display.orderNumber}
-          </Typography>
+          <HStack gap="4px">
+            <Typography web="b2B" mo="b6M" language="en" className={orderDate}>
+              {display.date}
+            </Typography>
+            {mobile && <Typography variant="b6M">주문</Typography>}
+          </HStack>
+          {mobile && (
+            <Box aria-hidden="true" w="8px" textAlign="center" color="black.60">
+              ·
+            </Box>
+          )}
+          <HStack gap="4px">
+            <Typography web="b4" mo="b6" tone="tertiary">
+              주문번호
+            </Typography>
+            <Typography web="b4" mo="b6" tone="tertiary" language="en">
+              {display.orderNumber}
+            </Typography>
+          </HStack>
         </HStack>
         {display.activeItems.length ? (
           <Stack
             gap={{ base: '16px', _mobile: '12px' }}
-            py={{ base: '16px', _mobile: '24px' }}
+            py="24px"
             borderBottom="1px solid var(--colors-black-20)"
           >
             <Stack gap={{ base: '24px', _mobile: '12px' }}>
@@ -324,10 +316,14 @@ export function OrderDetail({ display, onList, ...actions }: OrderDetailProps) {
             py={{ base: '32px', _mobile: '16px' }}
             pr={{ base: '32px', _mobile: '0' }}
           >
-            <DetailAmountRow label="상품금액" amount={display.productAmount} />
-            <DetailAmountRow label="할인금액" amount={display.discountAmount} />
+            <AmountRow presentation="orderDetail" label="상품금액" amount={display.productAmount} />
+            <AmountRow
+              presentation="orderDetail"
+              label="할인금액"
+              amount={display.discountAmount}
+            />
             {/* 무료배송 정책으로 배송비 행을 숨깁니다.
-            <DetailAmountRow label="배송비" amount={display.shippingAmount} />
+            <AmountRow presentation="orderDetail" label="배송비" amount={display.shippingAmount} />
             */}
           </Stack>
           <Stack
@@ -392,7 +388,7 @@ export function OrderDetail({ display, onList, ...actions }: OrderDetailProps) {
                       optionText={formatProductOptions(line, line.mobileQuantity ?? line.quantity)}
                     />
                   ))}
-                  <DetailAmountRow label="환불금액" amount={entry.refund} />
+                  <AmountRow presentation="orderDetail" label="환불금액" amount={entry.refund} />
                 </Stack>
               ) : (
                 <Stack

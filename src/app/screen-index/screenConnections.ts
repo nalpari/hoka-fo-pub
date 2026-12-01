@@ -309,7 +309,7 @@ const connections: Record<number, ScreenConnection> = {
       { label: '첨부 형식 오류', href: '/support/inquiries/new/preview-attachment-type' },
       { label: '첨부 크기 오류', href: '/support/inquiries/new/preview-attachment-size' },
       { label: '첨부 개수 오류', href: '/support/inquiries/new/preview-attachment-count' },
-      { label: '주문 상품 조회', href: '/support/inquiries/new/order-products' },
+      { label: '주문 상품 조회 · 1년', href: '/support/inquiries/new/order-products' },
       {
         label: '조회 내역 없음',
         href: '/support/inquiries/new/order-products/preview-empty',
@@ -350,13 +350,11 @@ const connections: Record<number, ScreenConnection> = {
     ],
   },
   '195': {
-    previewRoutes: rewardsPreviews
-      .filter(({ state }) => state !== 'downgrade-risk')
-      .map(({ label, state }) => ({
-        label,
-        href: `/mypage/rewards/preview/${state}`,
-        group: '회원등급 산정 케이스',
-      })),
+    previewRoutes: rewardsPreviews.map(({ label, state }) => ({
+      label,
+      href: `/mypage/rewards/preview/${state}`,
+      group: '회원등급 산정 케이스',
+    })),
     route: '/mypage/rewards',
     sourceFiles: [
       'src/app/mypage/rewards/page.tsx',
@@ -488,7 +486,7 @@ const connections: Record<number, ScreenConnection> = {
       { label: '첨부 형식 오류', href: '/support/inquiries/new/preview-attachment-type' },
       { label: '첨부 크기 오류', href: '/support/inquiries/new/preview-attachment-size' },
       { label: '첨부 개수 오류', href: '/support/inquiries/new/preview-attachment-count' },
-      { label: '주문 상품 조회', href: '/support/inquiries/new/order-products' },
+      { label: '주문 상품 조회 · 1년', href: '/support/inquiries/new/order-products' },
       {
         label: '조회 내역 없음',
         href: '/support/inquiries/new/order-products/preview-empty',
@@ -802,7 +800,7 @@ function getRegisteredConnection(screen: ScreenDefinition): ScreenConnection {
         ...(group === 'form'
           ? [
               {
-                label: '조회 기간 직접설정',
+                label: '주문 상품 조회 · 직접설정',
                 href: '/support/inquiries/new/order-products/preview-custom',
               },
             ]

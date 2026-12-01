@@ -2,7 +2,6 @@
 
 import { usePlatform } from '@/context/platform';
 
-import { css, cva } from 'styled-system/css';
 import { Box, Grid, HStack, Stack } from 'styled-system/jsx';
 
 import { Icon } from '@/components/common/atoms/Icon';
@@ -15,62 +14,17 @@ import { ContentSection } from '@/components/common/layouts/ContentSection';
 import type { OverviewView } from '@/types/mypage-display';
 
 import {
+  membershipBadge,
+  membershipTierHeading,
+  sideBadgeInitial,
+  membershipStyles as styles,
+} from './MembershipRewards.recipe';
+import {
   type MembershipBenefitsDisplay,
   membershipBenefitsPreview,
   type MembershipSummaryDisplay,
   rewardPreview,
 } from './rewards-data';
-
-const badge = cva({
-  base: {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    flexShrink: 0,
-    w: '63px',
-    h: '72px',
-    bg: 'offWhite.100',
-    clipPath: 'polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)',
-    _mobile: {
-      '&[data-placement="summary"]': { display: 'none' },
-      '&[data-placement="compact"]': { w: '42px', h: '48px' },
-      '&[data-placement="side"]': {
-        position: 'absolute',
-        top: '28px',
-        right: '0',
-        w: '56.7px',
-        h: '64.8px',
-      },
-    },
-  },
-  variants: {
-    tier: {
-      ELITE: {
-        w: '72px',
-        bg: 'blue.100',
-        borderRadius: 'full',
-        clipPath: 'none',
-        _mobile: {
-          '&[data-placement="compact"]': { w: '48px' },
-          '&[data-placement="side"]': { w: '64.8px' },
-        },
-      },
-      ADVANCED: {
-        w: '72px',
-        h: '70px',
-        bg: 'citrus.100',
-        clipPath: 'polygon(50% 0,100% 38%,81% 100%,19% 100%,0 38%)',
-        _mobile: {
-          '&[data-placement="compact"]': { w: '48px', h: '46px' },
-          '&[data-placement="side"]': { w: '64.8px', h: '62.1px' },
-        },
-      },
-      RUNNER: {},
-    },
-  },
-});
-
-const sideBadgeInitial = css({ _mobile: { '&&': { fontSize: '29.7px' } } });
 
 /** 등급별 도형과 이니셜을 표시합니다. (Displays the membership tier shape and initial.) */
 function TierBadge({
@@ -84,7 +38,11 @@ function TierBadge({
 }) {
   const knownTier = tier === 'ELITE' || tier === 'ADVANCED' || tier === 'RUNNER' ? tier : undefined;
   return (
-    <Box className={badge({ tier: knownTier })} data-placement={placement} aria-hidden="true">
+    <Box
+      className={membershipBadge({ tier: knownTier })}
+      data-placement={placement}
+      aria-hidden="true"
+    >
       <Typography
         web="h4B"
         mo={placement === 'compact' ? 'h7B' : 'h1B'}
@@ -95,93 +53,6 @@ function TierBadge({
     </Box>
   );
 }
-
-const styles = {
-  supportBody: css({ '&&': { lineHeight: 'body' } }),
-  accountPurchaseAmount: css({ _mobile: { '&&': { lineHeight: 'hoka' } } }),
-  accountBenefitHeading: css({ pb: '16px', borderBottom: '1px solid black' }),
-  accountBenefit: css({
-    _web: {
-      py: '32px',
-      borderBottom: '1px solid var(--color-border-subtle)',
-      '&:nth-child(odd):not(:last-child)::after': {
-        content: '""',
-        position: 'absolute',
-        right: '-20px',
-        top: '50%',
-        transform: 'translateY(-50%)',
-        w: '1px',
-        h: '60px',
-        bg: 'black.20',
-      },
-      '&:nth-child(odd):not(:last-child)::before': {
-        content: '""',
-        position: 'absolute',
-        right: '-40px',
-        bottom: '-1px',
-        w: '40px',
-        h: '1px',
-        bg: 'black.20',
-      },
-    },
-    _mobile: {
-      py: '20px',
-      '&:first-child': { pt: '0' },
-      '&:last-child': { pb: '0' },
-      '&:not(:last-child)': { borderBottom: '1px solid var(--color-border-subtle)' },
-    },
-  }),
-  accountBenefitDescription: css({ _mobile: { pl: '28px' } }),
-  accountCouponTitle: css({ _mobile: { '&&': { lineHeight: '1.4' }, whiteSpace: 'pre-line' } }),
-  accountValidity: css({ color: '#707070' }),
-  progressNotice: css({
-    _web: { gridColumn: '1 / -1', mt: '4px' },
-    _mobile: { alignSelf: 'flex-start', maxW: 'full', mt: '8px', textAlign: 'right' },
-  }),
-  accountTooltip: css({
-    textAlign: 'center',
-    overflowWrap: 'anywhere',
-  }),
-  commonBenefitHeading: css({
-    _web: { pb: '16px', borderBottom: '2px solid black' },
-  }),
-  commonBenefit: css({
-    _web: {
-      py: '32px',
-      borderBottom: '1px solid var(--color-border-subtle)',
-      '&:nth-child(even)': { pl: '20px' },
-      '&:nth-child(odd)': {
-        pr: '20px',
-        position: 'relative',
-        '&:not(:last-child)::after': {
-          content: '""',
-          position: 'absolute',
-          right: '20px',
-          top: '50%',
-          transform: 'translateY(-50%)',
-          w: '1px',
-          h: '60px',
-          bg: 'offWhite.100',
-        },
-      },
-    },
-    _mobile: {
-      minH: '128px',
-      p: '24px',
-      border: '1px solid var(--color-border-tertiary)',
-      '&:nth-child(4) h3': { gap: '12px' },
-    },
-  }),
-};
-
-const tierHeading = cva({
-  base: {
-    pb: '16px',
-    borderBottom: '2px solid black',
-    _mobile: { display: 'none' },
-  },
-  variants: { account: { true: { borderBottomWidth: '1px' } } },
-});
 
 function RewardBenefits({
   display,
@@ -202,9 +73,9 @@ function RewardBenefits({
         headerProps={{
           titleAs: 'h2',
           titleProps: {
-            web: account ? 'h8' : 'h8B',
+            web: 'h8',
             mo: 'h8',
-            className: tierHeading({ account }),
+            className: membershipTierHeading({ account }),
           },
         }}
       >
@@ -490,7 +361,7 @@ function RewardProgress({
           borderRadius="full"
           position="relative"
           role="progressbar"
-          aria-label={label || notice || '등급 산정 구매금액'}
+          aria-label={label.replace(/\n/g, ' ') || notice || '등급 산정 구매금액'}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={percent}
@@ -650,7 +521,7 @@ export function MembershipRewards({
                 <Typography
                   web="b4M"
                   mo="b6M"
-                  className={account ? css({ _web: { alignSelf: 'flex-start' } }) : undefined}
+                  className={account ? styles.accountPurchaseLabel : undefined}
                 >
                   구매금액
                 </Typography>

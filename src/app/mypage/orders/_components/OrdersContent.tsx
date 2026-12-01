@@ -63,14 +63,11 @@ export function OrdersContent({
       <Stack gap="0">
         <ContentSection
           title={title}
-          headerProps={{ titleAs: 'h1', titleProps: { web: 'h6', mo: 'h7' } }}
-          gap={
-            view === 'claim' || returns
-              ? { base: '40px', _mobile: '24px' }
-              : view === 'list'
-                ? { base: '40px', _mobile: '32px' }
-                : { base: '40px', _mobile: '16px' }
-          }
+          headerProps={{
+            titleAs: 'h1',
+            titleProps: view === 'detail' ? { web: 'h4B', mo: 'h7B' } : { web: 'h6', mo: 'h7' },
+          }}
+          gap={{ base: '40px', _mobile: view === 'claim' || returns ? '24px' : '32px' }}
           _mobile={{ pt: '24px' }}
         >
           {view === 'claim' && selectedOrder && selectedClaim ? (

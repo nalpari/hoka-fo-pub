@@ -6,6 +6,7 @@ import { css } from 'styled-system/css';
 import { Box, HStack, Stack } from 'styled-system/jsx';
 
 import { Button } from '@/components/common/atoms/Button';
+import { dataListBoundaryRecipe } from '@/components/common/atoms/DataList.recipe';
 import { Dropdown } from '@/components/common/atoms/Dropdown';
 import { Typography } from '@/components/common/atoms/Typography';
 
@@ -22,8 +23,15 @@ const classes = modalProductSelectionContentRecipe({ content: 'coupon' });
 const contentStyles = modalProductSelectionContentRecipe.raw({ content: 'coupon' });
 
 const styles = {
+  content: css({ _mobile: { pb: '24px' } }),
   couponCount: css({ py: '16px' }),
-  footer: css({ '--modal-product-button-width': '238px' }),
+  discountSummaryRow: css({
+    '& > :first-child': { color: 'text.subtle', _mobile: { fontSize: 'body.12' } },
+  }),
+  footer: css.raw({
+    '--modal-product-button-width': '238px',
+    _mobile: { borderTop: '1px solid var(--color-black-20)', mt: '0', pt: '16px' },
+  }),
 };
 
 /** 상품별 쿠폰 초안과 고정 할인 내역을 표시합니다. (Displays per-product coupon drafts and prepared discount totals.) */
@@ -38,7 +46,8 @@ export function CheckoutCouponDialog({ onClose }: { onClose: () => void }) {
       title="보유 쿠폰 조회"
       closeLabel="보유 쿠폰 조회 닫기"
       mobilePresentation="bottomSheet"
-      footerProps={{ className: styles.footer }}
+      contentClassName={styles.content}
+      footerProps={{ css: styles.footer }}
       footer={
         <Button variant="primary" size="tall">
           쿠폰 적용하기
@@ -71,7 +80,11 @@ export function CheckoutCouponDialog({ onClose }: { onClose: () => void }) {
           );
 
           return (
-            <Stack key={group.id} css={contentStyles.product}>
+            <Stack
+              key={group.id}
+              css={contentStyles.product}
+              className={dataListBoundaryRecipe({ top: index === 0 ? 'thinStrong' : 'thinSubtle' })}
+            >
               <Box css={contentStyles.productInfo}>
                 <OrderProductSummary
                   variant="coupon"
@@ -118,8 +131,8 @@ export function CheckoutCouponDialog({ onClose }: { onClose: () => void }) {
           <Stack css={contentStyles.summaryBody}>
             <AmountRow label="주문금액" amount={3350000} />
             <AmountRow label="할인금액" amount={15000} discount />
-            <AmountRow label="상품할인" amount={0} />
-            <AmountRow label="장바구니" amount={0} />
+            <AmountRow label="상품할인" amount={0} className={styles.discountSummaryRow} />
+            <AmountRow label="장바구니" amount={0} className={styles.discountSummaryRow} />
           </Stack>
           <AmountRow
             label="총 결제금액"

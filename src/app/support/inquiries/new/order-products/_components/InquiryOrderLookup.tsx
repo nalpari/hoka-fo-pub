@@ -26,7 +26,11 @@ const classes = modalOrderLookupContentRecipe();
 
 const styles = modalOrderLookupContentRecipe.raw();
 
-export type InquiryLookupPreview = { empty?: boolean; period?: 'custom'; selected?: boolean };
+export type InquiryLookupPreview = {
+  empty?: boolean;
+  period?: DateRangeValue['period'];
+  selected?: boolean;
+};
 
 /** [ 개발팀 바인딩 ] dateRange는 모달의 기간 편집 초안이고 DateRangeSearch는 onValueChange로 전체 값을 갱신합니다. 현재 onSearch는 미연결이며 주문 목록은 fixture입니다. 실제 문의 소유자가 period/start/end 요청, pending/오류·재시도, 성공 후 목록/count 갱신과 오래된 응답 배제를 연결해야 합니다. 날짜 편집만으로 목록·선택 상태를 초기화하거나 모달을 닫지 않습니다. */
 /** 문의 대상 주문과 상품을 선택하는 모달입니다. (Selects an order and products for an inquiry.) */
@@ -51,7 +55,7 @@ export function InquiryOrderLookup({
         : null),
   );
   const [dateRange, setDateRange] = useState<DateRangeValue>({
-    period: 'custom',
+    period: preview?.period ?? 'custom',
     start: '2026-01-01',
     end: '2026-08-30',
   });
@@ -122,7 +126,12 @@ export function InquiryOrderLookup({
         </Stack>
 
         <Stack css={styles.filters}>
-          <DateRangeSearch value={dateRange} onValueChange={setDateRange} layout="stacked" />
+          <DateRangeSearch
+            value={dateRange}
+            onValueChange={setDateRange}
+            layout="stacked"
+            dateFields={preview?.period ? 'custom' : undefined}
+          />
           <Stack css={styles.results}>
             <Flex css={styles.count}>
               <Typography variant="b6">
@@ -188,44 +197,49 @@ export function InquiryOrderLookup({
                         </Typography>
                         {order.products.map((item) => (
                           <Flex key={item.id} css={styles.product}>
-                            <Checkbox
-                              label={
-                                <span className={classes.hidden}>
-                                  {item.code} {item.name} 선택
-                                </span>
-                              }
-                              disabled={!isSelected}
-                              checked={Boolean(
-                                selection?.products.some((product) => product.id === item.id),
-                              )}
-                              onCheckedChange={(checked) => toggleProduct(order, item.id, checked)}
-                            />
-                            <Box css={styles.summary}>
-                              <OrderProductSummary
-                                variant="cart"
-                                image={item.image}
-                                name={item.name}
-                                imageSize={{ web: 64, mobile: 64 }}
-                                content={
-                                  <div className={classes.productText}>
-                                    <Typography
-                                      variant="b6"
-                                      language="en"
-                                      className={classes.productName}
-                                    >
-                                      {item.name}
-                                    </Typography>
-                                    <Typography
-                                      variant="b8"
-                                      language="ko"
-                                      className={classes.productOptions}
-                                    >
-                                      {formatProductOptions(item, item.quantity)}
-                                    </Typography>
-                                  </div>
+                            <Flex css={styles.productMain}>
+                              <Checkbox
+                                label={
+                                  <span className={classes.hidden}>
+                                    {item.code} {item.name} 선택
+                                  </span>
+                                }
+                                disabled={!isSelected}
+                                checked={Boolean(
+                                  selection?.products.some((product) => product.id === item.id),
+                                )}
+                                onCheckedChange={(checked) =>
+                                  toggleProduct(order, item.id, checked)
                                 }
                               />
-                            </Box>
+                              <Box css={styles.summary}>
+                                <OrderProductSummary
+                                  variant="cart"
+                                  image={item.image}
+                                  name={item.name}
+                                  imageSize={{ web: 64, mobile: 64 }}
+                                  content={
+                                    <div className={classes.productText}>
+                                      <Typography
+                                        web="b4M"
+                                        mo="b7M"
+                                        language="en"
+                                        className={classes.productName}
+                                      >
+                                        {item.name}
+                                      </Typography>
+                                      <Typography
+                                        variant="b8"
+                                        language="ko"
+                                        className={classes.productOptions}
+                                      >
+                                        {formatProductOptions(item, item.quantity)}
+                                      </Typography>
+                                    </div>
+                                  }
+                                />
+                              </Box>
+                            </Flex>
                             {item.statusLabel && (
                               <Badge
                                 visual="round"

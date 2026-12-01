@@ -53,6 +53,8 @@ const striped = css.raw({
     overflowWrap: 'anywhere',
   },
   '& thead th': { bg: 'black.20', fontFamily: 'ko', fontSize: 'body.14' },
+  // Chromium can paint both borders at a collapsed row-group boundary.
+  '& thead:has(+ tbody > tr) > tr:last-child > :is(th, td)': { borderBottomWidth: '0' },
   '& tbody tr:nth-child(even)': { bg: 'black.10' },
   _mobile: {
     fontSize: 'body.14',

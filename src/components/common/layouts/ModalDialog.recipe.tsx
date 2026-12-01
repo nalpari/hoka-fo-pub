@@ -147,7 +147,11 @@ export const modalProductSelectionContentRecipe = sva({
       textDecoration: 'none',
       py: '16px',
     },
-    cartToggle: { borderY: '1px solid var(--color-black-20)', py: '20px', _mobile: { py: '16px' } },
+    cartToggle: {
+      ...dataListBoundaryRecipe.raw({ bottom: 'strong' }),
+      py: '20px',
+      _mobile: { py: '16px' },
+    },
     fields: { gap: '8px', py: '8px' },
     fieldControl: { w: '100%', gap: '8px' },
     counter: { textAlign: 'right' },
@@ -256,20 +260,30 @@ export const modalProductSelectionContentRecipe = sva({
             _mobile: { fontSize: 'heading.20', fontWeight: '600' },
           },
         },
-        sectionHeading: { pb: '20px', _mobile: { pb: '16px' } },
+        sectionHeading: {
+          pb: '20px',
+          _mobile: { pb: '16px' },
+          '&&&': { fontSize: 'body.20', _mobile: { fontSize: 'body.16' } },
+        },
         product: {
           gap: '0',
           alignItems: 'stretch',
           pt: '0',
           pb: '16px',
-          borderTop: '1px solid var(--color-black-20)',
           '&:not(:last-child)': { borderBottom: '0' },
         },
         summary: { mt: '24px' },
         summaryBody: { px: '20px' },
         summaryTotal: { px: '20px' },
       },
-      claim: {},
+      claim: {
+        sectionTitle: {
+          '&&': {
+            fontSize: 'body.16',
+            _mobile: { fontSize: 'body.16', fontWeight: '600' },
+          },
+        },
+      },
     },
   },
   defaultVariants: { content: 'claim' },
@@ -375,10 +389,8 @@ export const modalProductOptionRecipe = sva({
     productName: {
       m: '0',
       fontFamily: 'en',
-      fontSize: 'heading.22',
       lineHeight: 'hoka',
       letterSpacing: '0',
-      _mobile: { fontSize: 'heading.20' },
     },
     options: {
       display: 'flex',
@@ -545,9 +557,9 @@ export const modalTrackingContentRecipe = sva({
       m: '0',
       pb: '12px',
       fontFamily: 'ko',
-      fontSize: 'heading.22',
+      fontSize: 'body.16',
       fontWeight: '600',
-      lineHeight: 'koreanHeading',
+      lineHeight: 'body',
       _mobile: { pb: '16px' },
     },
     information: { m: '0', borderTop: '1px solid var(--color-black-20)' },
@@ -596,6 +608,7 @@ export const modalOrderLookupContentRecipe = sva({
     'items',
     'itemCount',
     'product',
+    'productMain',
     'summary',
     'productText',
     'productName',
@@ -647,21 +660,22 @@ export const modalOrderLookupContentRecipe = sva({
         textAlign: 'right',
         fontFamily: 'en',
         fontStyle: 'normal',
-        fontWeight: '700',
+        fontWeight: '500',
         fontSize: 'body.16',
         lineHeight: 'body',
         color: 'black.100',
         transform: 'none',
-        _mobile: { fontFamily: 'ko', fontWeight: '400', fontSize: 'body.14', lineHeight: 'body' },
+        _mobile: { fontSize: 'body.14' },
       },
     },
-    orders: {
-      borderTop: '1px solid var(--color-black-20)',
+    orders: dataListBoundaryRecipe.raw({ top: 'thinStrong' }),
+    order: {
+      borderBottom: '1px solid var(--color-black-20)',
+      _mobile: { borderBottomColor: 'black.100' },
     },
-    order: { borderBottom: '1px solid var(--color-black-20)' },
     orderHeader: {
       alignItems: 'center',
-      gap: '16px',
+      columnGap: '16px',
       p: '16px 8px 16px 0',
       '&[data-expanded=true]': { py: '20px', _mobile: { py: '16px' } },
       '& > [role=radiogroup]': {
@@ -676,7 +690,7 @@ export const modalOrderLookupContentRecipe = sva({
       flex: '1',
       minW: '0',
       textAlign: 'left',
-      '& > span': { justifyContent: 'flex-start', gap: '16px', w: '100%' },
+      '& > span': { justifyContent: 'flex-start', columnGap: '24px', w: '100%' },
     },
     orderMeta: {
       gap: '8px',
@@ -713,6 +727,12 @@ export const modalOrderLookupContentRecipe = sva({
     },
     product: {
       alignItems: 'center',
+      gap: '4px',
+    },
+    productMain: {
+      alignItems: 'center',
+      flex: '1',
+      minW: '0',
       gap: '16px',
       '& > label': { alignSelf: 'flex-start', flexShrink: '0', w: '16px' },
     },
@@ -727,10 +747,7 @@ export const modalOrderLookupContentRecipe = sva({
     },
     productName: {
       '&&': {
-        fontSize: 'heading.22',
-        fontWeight: '700',
-        lineHeight: 'koreanHeading!',
-        _mobile: { fontSize: 'heading.20' },
+        _web: { display: 'flex', alignItems: 'center', color: 'black.100' },
       },
     },
     productOptions: {
@@ -869,10 +886,10 @@ export const modalDialogRecipe = sva({
         },
         title: {
           fontSize: 'heading.24',
-          fontWeight: '700',
+          fontWeight: '400',
           lineHeight: 'koreanHeading',
           fontStyle: 'normal',
-          _mobile: { fontSize: 'heading.20' },
+          _mobile: { fontSize: 'heading.20', fontWeight: '700' },
         },
         content: { ...contentModal.content, p: '24px 32px 0', _mobile: { p: '24px 16px 64px' } },
         footer: {

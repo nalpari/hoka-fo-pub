@@ -380,7 +380,7 @@ export function ReviewsContent({
                   ))}
                 </Stack>
               </Stack>
-              <VStack mt="24px">
+              <VStack className={dataListRecipe().loadMore}>
                 <Button
                   variant="plain"
                   size="lg"

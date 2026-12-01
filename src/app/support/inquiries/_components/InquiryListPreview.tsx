@@ -7,6 +7,7 @@ import { Box, Stack } from 'styled-system/jsx';
 import { Divider } from '@/components/common/atoms/Divider';
 import { EmptyState } from '@/components/common/atoms/EmptyState';
 
+import type { inquiryListPreviews } from '@/app/support/inquiries/inquiryPreviews';
 import { InquiryCautions } from '@/components/support/InquiryCautions';
 import { formatProductOptions } from '@/lib/formatProductOptions';
 
@@ -62,8 +63,7 @@ export function InquiryListPreview({
   state,
 }: {
   items?: readonly InquiryListItemProps['item'][];
-  state?:
-    'empty' | 'pending' | 'answered' | 'attachments' | 'pending-attachments' | 'attachment-preview';
+  state?: 'empty' | (typeof inquiryListPreviews)[number]['state'];
 }) {
   const platform = usePlatform();
   const empty = state === 'empty';

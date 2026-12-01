@@ -25,7 +25,10 @@ const group = cva({
 
 const optionStyle = css.raw({
   cursor: 'pointer',
-  '&[data-disabled]': { cursor: 'not-allowed', opacity: '0.55' },
+  '&[data-disabled]': {
+    cursor: 'not-allowed',
+    '& > :not([role="checkbox"][aria-checked="false"])': { opacity: '0.55' },
+  },
 });
 
 const option = css(optionStyle);
@@ -150,7 +153,10 @@ function SingleCheckbox({
           variant === 'filter' && {
             color: 'black.50',
             '&:not([data-disabled]):has([data-checked])': { color: 'black.100' },
-            '&[data-disabled]': { color: 'black.40', opacity: '1' },
+            '&[data-disabled]': {
+              color: 'black.40',
+              '& > :not([role="checkbox"][aria-checked="false"])': { opacity: '1' },
+            },
           },
         ),
         consent && consentCheckbox,

@@ -5,6 +5,7 @@ import { css } from 'styled-system/css';
 import { Stack, VStack } from 'styled-system/jsx';
 
 import { Button } from '@/components/common/atoms/Button';
+import { dataListRecipe } from '@/components/common/atoms/DataList.recipe';
 
 import { notices } from '@/app/support/notices/notices.data';
 import { supportNavigation } from '@/app/support/support.navigation';
@@ -39,7 +40,7 @@ export function NoticesContent({ previewEmpty = false }: { previewEmpty?: boolea
       groups={supportNavigation}
       footer={
         more ? (
-          <VStack mt="24px">
+          <VStack className={dataListRecipe().loadMore}>
             <Button
               variant="plain"
               size="lg"

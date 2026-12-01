@@ -8,6 +8,12 @@ type Props = Omit<ComponentProps<typeof HStack>, 'children' | 'web' | 'mo'> &
   Pick<TypographyProps, 'web' | 'mo'> & {
     amountWeb?: TypographyProps['web'];
     amountMo?: TypographyProps['mo'];
+    /** Numeric weight override for amounts with a separate typography variant. Defaults to Medium. */
+    amountWeight?: TypographyProps['weight'];
+    /** Currency unit weight when the amount has a separate typography variant. */
+    amountUnitWeight?: TypographyProps['weight'];
+    /** 생략·undefined는 standard입니다. orderDetail은 회색 라벨과 Medium 금액을 한 줄로 표시합니다. */
+    presentation?: 'standard' | 'orderDetail';
     label: string;
     amount: number;
     discount?: boolean;
@@ -22,8 +28,11 @@ type Props = Omit<ComponentProps<typeof HStack>, 'children' | 'web' | 'mo'> &
 export function AmountRow({
   label,
   amount,
+  presentation = 'standard',
   amountWeb,
   amountMo,
+  amountWeight = 'medium',
+  amountUnitWeight,
   discount = false,
   emphasis = false,
   emphasizeLabel = false,
@@ -33,19 +42,22 @@ export function AmountRow({
   mo,
   ...layoutProps
 }: Props) {
+  const orderDetail = presentation === 'orderDetail';
+  const defaultLabelWeight = orderDetail ? undefined : '700-400';
   const labelContent = (
     <Typography
       variant="b6"
       web={web}
       mo={mo}
-      weight={labelWeight ?? (emphasizeLabel ? '700-500' : '700-400')}
+      tone={orderDetail ? 'subtle' : undefined}
+      weight={labelWeight ?? (emphasizeLabel ? '700-500' : defaultLabelWeight)}
     >
       {label}
     </Typography>
   );
 
   return (
-    <HStack justifyContent="space-between" {...layoutProps}>
+    <HStack justifyContent="space-between" gap={orderDetail ? '16px' : undefined} {...layoutProps}>
       {action ? (
         <HStack gap="2">
           {labelContent}
@@ -72,7 +84,7 @@ export function AmountRow({
             mo={amountMo ?? mo}
             language="en"
             tone={discount ? 'accent' : undefined}
-            weight="medium"
+            weight={amountWeight}
           >
             {discount ? '-' : ''}
             {amount.toLocaleString()}
@@ -82,12 +94,18 @@ export function AmountRow({
             web={amountWeb ?? web}
             mo={amountMo ?? mo}
             tone={discount ? 'accent' : undefined}
+            weight={amountUnitWeight}
           >
             원
           </Typography>
         </HStack>
       ) : (
-        <Typography variant="b6" web={web} mo={mo} tone={discount ? 'accent' : undefined}>
+        <Typography
+          variant={orderDetail ? 'b6M' : 'b6'}
+          web={web}
+          mo={mo}
+          tone={discount ? 'accent' : undefined}
+        >
           {discount ? '- ' : ''}
           {amount.toLocaleString()}원
         </Typography>

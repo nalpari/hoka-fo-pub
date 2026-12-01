@@ -4,12 +4,19 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-11-27T17:33:04+09:00'
+updated: '2026-12-01T09:44:00+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/components/running-session/RunningSession.recipe.tsx
+  - src/components/membership/MembershipRewards.recipe.tsx
+  - src/app/cart/_components/CartContent.tsx
+  - src/components/common/molecules/AmountRow.tsx
+  - src/components/common/atoms/Checkbox.tsx
+  - public/images/icon/hoka-checkbox-disabled.svg
+  - src/components/catalog/plp.recipe.tsx
   - src/components/common/atoms/SegmentedControl.tsx
   - src/lib/formatProductOptions.ts
   - src/types/component-contracts/app-signup-information-page.d.ts
@@ -1037,6 +1044,26 @@ sources:
 
 # 컴포넌트와 스타일
 
+## 모바일 상세 드롭다운 외곽선 (2026-11-30)
+
+공용 상세형 Dropdown의 모바일 시트는 목록 접기 버튼과 옵션을 #B3B3B3 1px 외곽선으로 묶는다. 접기 버튼의 브라우저 기본 테두리를 제거하고 버튼 아래 구분선은 #E9EAEB 1px로 표시한다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql) · [주문 결제 경계선](routing.md#주문-결제와-쿠폰-팝업-경계선-2026-11-30).
+
+## 장바구니와 주문 결제의 공통 타이포그래피 (2026-11-30)
+
+`ProductPrice`의 선택적 `web`은 PC 가격 블록에 Typography 스타일을 지정한다. 생략하거나 `undefined`를 전달하면 기존 variant의 글자 스타일을 사용한다. `AmountRow`의 선택적 `amountWeight`는 금액 전용 스타일을 지정한 행에서 숫자 굵기를 제어하며 기본값은 500이다. 금액 전용 스타일의 `amountUnitWeight`는 단위 굵기를 제어한다. 생략 또는 `undefined`이면 금액 전용 Typography variant에 지정된 굵기를 사용한다. 라벨은 `web`·`mo`·`labelWeight`에서 별도로 지정한다. `ProductCard.bodyPresentation`의 기본값 `default`는 카드 variant의 본문을 사용하며 생략·`undefined`와 같다. `plp`는 상품 목록 본문 규격을 적용한다. PLP와 기본·빈 장바구니 추천에서 함께 사용하며 검색 결과에는 기본값을 사용한다. 옵션 변경 모달 상품명 크기는 `CartDialogs`의 Typography에서만 지정한다.
+
+모바일 쿠폰 조회에서 상품할인·장바구니 두 요약 라벨의 스타일은 CheckoutCouponDialog가 소유한다. [화면별 수치와 확인 범위](routing.md#장바구니와-주문-결제-타이포그래피-2026-11-30).
+
+## 비활성 미선택 체크박스 (2026-11-30)
+
+비활성 미선택 체크박스는 16×16px이며 배경 #E9EAEB와 1.5px #B3B3B3 테두리를 표시한다. 공용 Checkbox는 이 아이콘에 추가 불투명도를 적용하지 않는다. PC 1440px·모바일 390px 장바구니에서 아이콘 크기와 불투명도, SVG의 배경과 테두리, 활성 체크 표시를 확인했다. [HOKA 디자인 시스템](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0).
+
+## 모바일 상품 쿠폰 선택 표시 (2026-11-30)
+
+모바일 상세형 Dropdown에서 현재 선택을 표시하는 접기 버튼은 투명 배경이며, 실제 선택 행에는 #F7F7F9 배경을 적용한다. 선택 행 외 항목과 비활성 항목에는 선택 배경을 적용하지 않는다.
+
+접기 버튼은 여러 줄 상품명과 금액을 상단에 정렬한다. 안내와 목록 사이 16px, 패널 하단 8px을 사용한다. 모바일 375px·510px·634px에서 클릭 후 재진입으로 선택 행 배경을 확인했고, 510px에서 방향키로 변경되는 선택 표시를 확인했다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql).
+
 ## 마이페이지 목록 탭 높이 통일 (2026-11-27)
 
 러닝세션 신청내역과 상품리뷰는 `SegmentedControl variant="underlineList"`를 사용한다. 탭 높이는 PC 54px·모바일 44px이며, 비선택 버튼의 회색 1px 선과 선택 버튼의 검정 2px 선이 하단선을 구성한다. 모바일에서는 탭이 본문의 좌우 16px 여백을 상쇄한다. 기본 `variant`는 `default`이고, `underline`의 44px 규격은 유지한다. 출처는 사용자 브라우저 코멘트와 `SegmentedControl.tsx`, `ReviewsContent.tsx`, `RunningSessionEntriesContent.tsx` 작업 트리다.
@@ -1076,6 +1103,22 @@ Chromium PC 1440px·모바일 390px에서 신청내역 기본 화면과 작성�
 공통 ModalDialog의 `address` 변형이 주문서 배송지 팝업의 640px 폭, 제목·본문 여백, 상단 2px 구분선과 180×48px footer 버튼을 소유한다. CheckoutShipping은 제목·표시 데이터·전환만 소유한다. 목록은 embedded AddressList와 주문서 전용 네 행 fixture를 사용하며 마이페이지 목록은 유지한다.
 
 대상 ESLint와 Prettier를 확인했다. 전체 typecheck는 기존 `.next/types/validator.ts`의 삭제된 checkout preview 경로7개 참조로 실패했다. production build는 실행하지 않았다. 출처: 위 Dropdown 작업 트리와 설치된 `@base-ui/react/select/root/SelectRoot` 구현. 기록: codex/gpt-6, 2026-11-13T00:47:01Z. 기존 provenance와 draft 상태를 유지한다.
+
+## HOKA Run Club 목록 스타일 보정 (2026-11-30)
+
+`RunningSessionPage.tsx`의 레이아웃, 필터, 카드와 상태별 스타일은 같은 폴더의 `RunningSession.recipe.tsx`에서 관리한다. 기본 목록 제목은 PC 44px·모바일 28px에 굵기 900과 줄높이 30.72px을 적용한다. 소개 문구와 카드 제목, PC 열 간격 16px, 모바일 1열과 기존 필터 방식은 유지한다. 빈 목록은 기존 제목 스타일을 사용한다.
+
+출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 HOKA Run Club 목록 프레임과 두 파일의 작업 트리다. Codex는 2026-11-30 KST에 콘텐츠 폭 1920px·375px에서 기본 목록의 계산 스타일, 여덟 세션과 빈 상태 직접 진입을 확인했다. [Launch Calendar·기획전 목록](routing.md#런칭-캘린더-feed와-기획전-스타일-보정-2026-11-30).
+
+## PLP 결과 수와 상품 카드 타이포그래피 (2026-11-30)
+
+상품 목록 결과 수는 PC·모바일 모두 14px/400/18.2px이다. PLP 카드의 성별, 상품명과 일반 판매가 숫자는 PC 16px/500/20.8px, 모바일 13px/500/18.2px이다. 시안의 카드 영문과 숫자에 지정된 Medium은 프로젝트의 500을 사용한다.
+
+`ProductListingPage`가 PLP 그리드에 스타일을 적용한다. `ProductCard`는 할인 항목이 없는 목록형 카드의 판매가 숫자 요소에 `data-product-regular-price`를 제공한다. 검색 결과와 할인 금액은 기존 타이포그래피를 사용한다. 썸네일 비율, 상품 표시 데이터와 필터 구조는 기존 계약을 따른다.
+
+Codex가 2026-11-30 KST에 PC 1920px와 모바일 375px 남성 트레일 러닝 목록에서 위 계산값, 상품 2개와 썸네일 실측을 확인했다. 같은 폭의 검색 상품명과 PLP 할인가 카드 취소선 가격의 기존 스타일도 확인했다. 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 PC·모바일 남성 트레일 러닝 기본 프레임과 `src/components/catalog/ProductListingPage.tsx`, `src/components/common/molecules/ProductCard/ProductCard.tsx` 작업 트리다.
+
+PLP와 검색이 공유하는 목록 전용 Panda 클래스와 스타일 객체는 [plp.recipe.tsx](../../src/components/catalog/plp.recipe.tsx)에서 관리한다. 필터, 색상, 가격 범위, 펼침 영역, 결과, 검색, 레이아웃, 프로모션을 같은 파일에서 각 역할별로 찾을 수 있다. `ProductListingPage`가 JSX 배치와 상태에 따른 스타일 선택을 담당한다. Codex가 2026-11-30 KST에 이동 전후의 생성 CSS 선택자별 선언 4,990개 일치를 확인했다. 브라우저에서 375·1920·2240·2560px의 2·3·4·5열, 1920·375px의 타이포그래피와 썸네일 크기, 모바일 필터 열기·닫기와 검색 상품명 스타일을 확인했다.
 
 ## 상품 목록 이미지 비율 복원 (2026-11-10)
 
@@ -2071,6 +2114,18 @@ short 기본 높이는 웹·모바일 모두 40px, 좌우 내부 여백은 16px�
 Button의 link 기본 size는 md이며, 생략해도 tall/CTA1 래핑을 받지 않는다. 일반 버튼의 tall/short는 CTA1/CTA2를 유지한다. headerSearch/filterTrigger는 CTA 자동 래핑과 중복 라벨 크기·굵기 지정을 제거하고 HeaderSearch·MobileProductFilterTrigger에서 Typography body4를 직접 전달한다. ButtonDocs 예제와 복사 코드도 같은 조합을 사용하고 DefaultLink 스토리로 size 생략 사례를 제공한다. 회원가입 주소 검색은 size md를 명시한다.
 
 검증: 전체 타입 검사·변경 파일 ESLint/Prettier, Panda 생성, Edge headless에서 검색 PC/MO 열기·웹 14px/400·178×36px·hover/focus 색 상속, 필터 375/768px의 14px/400·32.2px 높이·모달 열기, 기본 link 웹/모바일 14px/500·CTA 래퍼 부재 및 일반 tall/short 표시를 확인했다. production build는 재실행하지 않았다. 출처는 frontmatter의 작업 트리 경로다.
+
+## 상품상세 구매 버튼과 옵션 표시 (2026-11-30)
+
+공통 Button의 primary·secondary는 라벨 표시를 선택할 수 있다. labelStyle을 생략하거나 undefined 또는 standard를 전달하면 기존 표시 규격을 따른다. purchase는 공통 Button 안에서 Pretendard Bold와 130% 줄높이를 사용한다. tall 라벨은 16px/20.8px, short 라벨은 15px/19.5px이다. 상품 상세의 장바구니·구매 액션이 이 옵션을 사용한다. 출처는 [Button.tsx](../../src/components/common/atoms/Button.tsx)와 [상품상세 시안 대조](routing.md#신발-pc의류-모바일-상품상세-시안-대조-2026-11-30)다.
+
+ProductColorSelector의 상세 모드는 선택 컬러명의 언어·클래스를 선택적으로 받는다. ProductSizeSelector는 선택적 모바일 열 수를 하위 선택기에 전달한다. 생략 또는 undefined이면 장바구니·오류 상태는 4열, 일반 상품상세는 5열이다. 모바일 의류 상세가 Pretendard 컬러명과 4열을 지정한다. [컬러 선택기](../../src/components/common/molecules/ProductOptionSelectors/ProductColorSelector.tsx) · [사이즈 선택기](../../src/components/common/molecules/ProductOptionSelectors/ProductSizeSelector.tsx).
+
+## 모바일 의류 PDP 간격 (2026-11-30)
+
+공통 `ProductColorSelector` 상세 모드는 `showDetailLabelPrefix`를 생략하거나 `undefined`로 전달하면 컬러 접두어를 표시한다. 모바일 의류 PDP는 이 옵션을 끄고 현재 컬러명을 표시한다. 사이즈 가이드 라벨은 12px, 자 아이콘은 16px이고 아이콘·라벨 간격은 8px이다. 상품 정보의 추천 활동 레이블은 16px/600, 값은 16px/400이다. 375px에서 레이블은 x=16px, 값은 x=104px에 있다. [상품상세 시안과 작업 트리 출처](routing.md#상품-정보-pc모바일-타이포와-간격-2026-11-27).
+
+모바일 의류의 상품 고시 정보·배송 및 반품·관리 방법 트리거는 최소 46px이며 구분선을 포함한 접힌 행은 47px이다. 빈 상품 문의 상태에서는 안내 목록 앞의 기존 24px 외부 간격을 제거한다. 스타일은 `pdp.recipe.tsx`에서 관리한다. Codex가 375px 브라우저에서 세 행의 높이와 각 항목의 열기·닫기를 확인했다. [시안과 작업 트리 출처](routing.md#신발-pc의류-모바일-상품상세-시안-대조-2026-11-30).
 
 ## Button 내부 스타일 병합 (2026-10-19)
 
@@ -4940,6 +4995,8 @@ Codex가 473px 모바일 목록과 검색 결과에서 Summit Pace 4의 색상 �
 
 검색·상품 목록에서 색상 칩은 현재 옵션 ID만 선택한다. 사진과 상품명 링크는 모바일 및 PC 미리보기에서 표시 중인 색상의 `href`를 함께 사용한다. 선택된 옵션이 없거나 색상별 주소가 비어 있으면 카드 `href`, 그 값도 생략하면 대표 상품 ID의 상세 경로로 연결한다. PC 미리보기를 닫으면 두 링크도 기존 카드 주소로 돌아간다. 목록 소유자가 색상별 상세 주소를 준비해 `product.colorThumbnails`에 전달한다.
 
+의류 PDP의 함께 본 상품처럼 연결할 상세 페이지가 없는 표시 예시는 `ProductCard`에 `href={null}`을 전달한다. 이미지와 상품명은 일반 콘텐츠로 렌더링된다. `href` 생략과 `undefined`는 기본 상품 링크를 사용한다. Codex가 375px 의류 PDP에서 여섯 카드의 이미지 로드와 링크 미생성을 확인했다.
+
 검증은 타입 검사, 변경 소스 ESLint, PC·모바일 렌더링 12개 사례를 통과했다. 임의의 옵션 ID, 상세 주소 미제공, 현재 옵션 교체·제거, PC 미리보기 닫힘, 추천 카드 링크를 확인했다. 로컬 브라우저에서 검증 페이지의 초기 HTML은 렌더됐으나 클라이언트 초기화가 완료되지 않아 실제 클릭 이동은 확인하지 못했다.
 
 출처는 사용자 요청과 `src/components/common/molecules/ProductCard/ProductCard.tsx`, `src/components/common/molecules/ProductOptionList.tsx`, `src/mocks/products.ts` 작업 트리다. 기록은 Codex, 2026-11-26이다.
@@ -5505,7 +5562,13 @@ layout은 default, history, wishlist, restock, address, embeddedAddress, reviews
 
 Panda Stack/Grid/Box의 기본값과 충돌하지 않도록 recipe.raw의 root/text/icon/action 스타일을 기존 primitive의 css에 병합한다. 이 primitive는 최종 DOM className을 생성한다. title/description은 recipe 슬롯을 css로 생성해 기존 Typography className에 적용한다. 기본/예외 atomic 클래스를 따로 만들어 같은 속성으로 경쟁시키지 않는다. Typography의 별도 소유권 때문에 필요한 제목 예외는 좁은 && 범위를 사용한다. 주문 모바일400은 같은 모바일 조건에서 명시하고, 러닝세션은 padding shorthand 대신 pt/pb/px=0을 지정해 standard 기본 padding이 남지 않게 했다.
 
-FAQ의 이전 미생성 py15는 실제 화면의 상하0px으로 명시했다. 런칭 모바일 굵기는 실제600을 명시하고 PC900·MO22px을 보존했다. 이는 기존 화면 보존을 위한 값이며 원본 시안의 여백/굵기 재확정 작업은 아니다. 상위 영역이 소유하는 간격·부모 최소높이와 외부 action 안의 버튼/너비는 해당 소유자에 유지한다.
+당시 FAQ의 미생성 py15는 실제 화면의 상하 0px으로 명시했다. 이후 11월 30일 FAQ 검수에서 기본 여백을 적용했다. 런칭 모바일 굵기는 실제600을 명시하고 PC900·MO22px을 보존했다. 상위 영역이 소유하는 간격·부모 최소높이와 외부 action 안의 버튼/너비는 해당 소유자에 유지한다. [FAQ 검색 결과 없음 여백](#faq-검색-결과-없음-여백-2026-11-30).
+
+### FAQ 검색 결과 없음 여백 (2026-11-30)
+
+FAQ 검색 결과 없음은 `EmptyState`의 기본 `standard` 스타일을 사용한다. `faq` 레이아웃은 기존 안내문 글자 크기 PC 14px·모바일 12px을 적용하고 상하 여백은 공통 기본값인 위 96px·아래 160px을 따른다. 출처는 사용자 브라우저 코멘트와 `EmptyState.recipe.tsx` 작업 트리다.
+
+Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 기본 FAQ 검색과 빈 상태 미리보기의 여백·글자 크기, 가로 넘침 없음을 확인했다.
 
 19개 기존 상태 URL의 PC1440×900/MO375×900 총38개 경우에서 root/title/직접 자식의 측정 위치·치수·스타일이 변경 직전과 일치했고 가로 넘침이 없었다. 상품 목록 PC·러닝세션/주문/런칭 모바일 스크린샷을 직접 확인했다. 전체 TypeScript, 대상 ESLint·Prettier, Panda 생성과 EmptyState/ModalDialog 타입 검사2개를 통과했다. 전체 lint는 변경하지 않은 tests/wh-file-summary.test.mjs의 URL/Request/Response no-undef8건으로 실패했다. 미연결 embedded 빈 배송지와 InquiryBoard default 분기는 소스/타입만 검토했으며 런타임 검증으로 기록하지 않는다. 출처: 사용자 요청, 두 EmptyState 및 변경 호출부의 현재 작업 트리, Codex 실제 검사.
 
@@ -5749,7 +5812,7 @@ recipe의 생략·명시적 undefined는 defaultVariants의 subtle을 사용한�
 
 ### 공통 목록 머리글 숨김 (2026-11-26)
 
-`dataListRecipe`의 `headerVisibility` 기본값은 `visuallyHidden`이다. `header` 슬롯은 시각적 공간을 차지하지 않으며 기존 DOM과 접근성 노출 규칙을 유지한다. 화면에 머리글을 표시하는 호출부는 `visible`을 명시한다. 주문/배송 조회도 공통 헤더 슬롯을 사용하고 PC 상단 2px 선은 목록 본체가 맡는다.
+`dataListRecipe`의 `headerVisibility` 기본값은 `visuallyHidden`이다. `header` 슬롯은 시각적 공간을 차지하지 않으며 기존 DOM과 접근성 노출 규칙을 유지한다. 화면에 머리글을 표시하는 호출부는 `visible`을 명시한다. 주문/배송 조회는 공통 헤더 슬롯을 사용하며 PC 시작선은 11월 30일 검수에서 제거했다.
 
 재입고 알림 목록은 표·행·열 머리글·셀 역할을 연결한다. 모바일에서 상품정보 아래에 표시하는 신청일은 시각용이며, 보조 기술은 같은 행의 신청일 셀을 읽는다.
 
@@ -6418,6 +6481,10 @@ Pretendard의 행간은 Display·Heading 1.2, Body 1.5이며 자간은 -0.02em�
 
 2026-11-25 Codex는 퍼블리싱 가이드에서 Wide·Compact를 전환해 160개 예시의 크기·굵기·행간·자간을 대조했다. 1440px·390px과 1024/1025px 경계에서 가이드의 고정 플랫폼과 SupportTabs 굵기를 확인했다. 한글 실제 글리프는 Pretendard Black·Bold·SemiBold, 영문 검증 표본은 The Future HOKA Black·Medium WOFF2와 대조했다. Heading의 700·900 나란히 표시와 900 예시 클릭 시 H1B 코드 복사도 확인했다. 장바구니 빈 제목은 PC 22px/900과 MO 20px/700, 공지사항 더보기는 두 플랫폼 모두 400이었다. 주문서 총 결제 금액 라벨의 반응형 조합은 PC 16px/700과 MO 14px/500이었다. Panda 생성, TypeScript, 변경 파일 ESLint, Next 프로덕션 빌드, OKF 테스트가 통과했다. 저장소 전체 ESLint는 기존 `tests/wh-file-summary.test.mjs`의 웹 API 전역 `no-undef` 8건으로 실패했다.
 
+## 보유 쿠폰 조회 제목과 시작선 (2026-11-30)
+
+공용 모달 레시피의 쿠폰 본문은 상품 쿠폰 제목을 PC 20px·모바일 16px로 표시한다. 첫 상품 위 시작선은 PC·모바일 모두 검정 1px이다. Chromium 1309px·1440px·390px에서 제목 크기와 선 색, 다음 상품 위의 #E9EAEB 구분선을 확인했다.
+
 ## 보유 쿠폰 조회 드롭다운 (2026-11-25)
 
 상품별 사용 가능 수량과 전체 수량 아래 상세형 Dropdown을 표시한다. PC는 트리거 너비로 목록을 열며 모바일은 상품 쿠폰 바텀시트에 수량, 현재 선택과 목록을 표시한다. Figma의 트리거와 항목 여백은 세로 16px·가로 12px이며, 선택 라벨은 Pretendard 13px Medium/500, 목록 라벨은 Pretendard 13px Regular/400, 금액 숫자는 The Future HOKA 13px Medium/500이다. 최초 선택은 닫힌 시안의 7% 옵션을 사용한다.
@@ -6496,6 +6563,8 @@ PC 구매금액 카드는 240px 너비와 32px 안쪽 여백을 사용한다. �
 
 Chromium PC 1630px·모바일 375px에서 상향 예정·유지·하락 위험·하락 예정의 문자별 폰트, 크기·굵기와 안내 위치를 확인했다. 하락 예정은 모바일 750px·320px에서도 간격과 안내 영역의 가로 넘침 여부를 확인했다.
 
+마이페이지 툴팁은 문구에 지정된 줄바꿈을 표시하며 진행률의 접근성 이름에서는 줄바꿈을 공백으로 읽는다. 기본 RUNNER의 짧은 등급 상향 문구는 툴팁에, 구매 확정 안내는 진행 바 아래에 표시한다. 하락 예정과 ELITE 유지도 툴팁을 사용한다. [최신 케이스별 표시 데이터](routing.md#마이페이지-회원등급-산정-케이스-2026-11-27).
+
 `MembershipRewards`의 `layout="account"`는 마이페이지에서 사용한다. PC 등급 안내와 공통 혜택 제목은 28px/700, 등급명은 22px/900이다. PC의 등급 조건은 ELITE·ADVANCED·RUNNER 모두 20px/700이다. 등급 혜택 목록은 16px/500과 세로 간격 8px을 적용한다. 배지와 설명 열 사이 간격은 56px, 공통 혜택 두 열 사이는 40px이다.
 
 모바일 요약의 등급명은 36px/900이고 배지는 등급 안내 행 오른쪽에 배치한다. 등급명은 22px/900, 등급 조건은 16px/700, 혜택 설명은 14px/400이다. 등급 설명 목록의 세로 간격은 4px이다. 공통 혜택 제목과 쿠폰명은 20px/700이고 구분선 목록의 행 안쪽 여백은 20px이다. `rewards-data.ts`의 선택적 `accountMobile`은 쿠폰명과 유효 기간의 줄 구성을 제공한다. 생략하면 기본 제목과 설명을 사용한다.
@@ -6565,3 +6634,67 @@ OrderActionBar는 PC에서 투명 배경으로 상위 주문내역 패널 색을
 공통 ProductCard의 history variant는 상품명·성별을 PC 16px Medium, 모바일 13px Medium으로 표시하고 가격도 같은 크기 기준을 적용한다. 관심상품과 최근 본 상품에 동일하게 적용한다.
 
 OrderProductSummary의 inquiry variant는 PC·모바일 모두 이미지 64px, 상품명 13px Medium(500), 옵션 12px Regular(400)를 사용한다.
+
+## 주문 취소와 배송조회 팝업 검수 (2026-11-30)
+
+주문 취소 신청의 상품 선택과 배송조회 팝업의 기본정보·상품추적 제목은 PC·모바일 16px/600을 사용한다. 상품 선택은 모달 레시피의 claim 스타일이며 보유 쿠폰 조회의 제목 스타일은 coupon에서 관리한다. 출처는 [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)의 검수 보드와 모달 레시피 작업 트리다.
+
+Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 주문 취소 신청·배송조회 제목을 확인했다.
+
+## 문의 주문 조회와 드롭다운 오류 표시 (2026-11-30)
+
+1:1 문의 주문 상품 조회의 목록 시작선은 검정 1px이다. 공통 Dropdown의 오류 안내 문구는 Panda 오류 색상 토큰으로 표시한다. 출처는 모달 레시피와 Dropdown 작업 트리다. [고객센터 UI 검수](support-design.md#고객센터-ui-검수-2026-11-30).
+
+`DateRangeSearch.dateFields`의 기본값은 `always`이며 생략·`undefined`에서도 날짜 입력과 조회를 항상 표시한다. `custom`을 지정하면 직접설정이 선택됐을 때 날짜 입력과 조회를 표시한다. 주문 상품 조회의 기간별 고정 미리보기 두 개가 이 옵션을 사용한다. 출처는 `DateRangeSearch.tsx`와 `InquiryOrderLookup.tsx` 작업 트리다. [시안 상태와 경로](inquiry-design-2026-11-02.md#11-문의-ia-상태-재검수-2026-11-30).
+
+PC 주문 상품명은 Typography의 EN B4M으로 16px/500·행간 24px·검정을 적용하고, 가운데 정렬된 flex 행으로 표시한다. 모바일 이름은 기존 20px/700·행간 24px이다. Codex가 PC 1548px·모바일 390px에서 계산 스타일을 확인했고 PC 한글 글리프는 Pretendard Medium으로 표시됐다. 출처는 사용자 브라우저 코멘트와 InquiryOrderLookup 및 모달 레시피 작업 트리다.
+
+후속 재검수에서 모바일 주문 상품명을 EN B7M(13px/500)으로, PC 주문 조회 팝업 제목을 24px/400으로 적용했다. 문의 유형의 기본 검정 외곽선과 오류 외곽선 #C00은 문의 등록 화면이 소유한다. 고객센터 문의 유의사항은 제목 14px/700과 PC 14px·모바일 13px 본문을 사용한다. [1:1 문의 적용 규격](inquiry-design-2026-11-02.md#11-문의-pc모바일-스타일-재검수-2026-11-30).
+
+## 보유 쿠폰 조회 구분선과 할인 라벨 (2026-11-30)
+
+보유 쿠폰 조회에서 장바구니 쿠폰 행은 상단선 없이 하단 검정 1px 선을 표시한다. 금액 요약의 상품할인·장바구니 라벨은 PC·모바일 #4D4D4D이고 모바일 크기는 12px이다. 색상은 CheckoutCouponDialog의 두 행의 라벨에 적용한다. 출처는 [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)의 검수 보드와 주문 결제 브라우저 코멘트다.
+
+Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 쿠폰 행 하단선과 할인 라벨 색상을 확인했다.
+
+## 주문 추천 상품의 공통 표시 (2026-11-30)
+
+`OrderRecommendations`는 장바구니, 빈 장바구니, 주문완료에서 받은 추천 표시 데이터를 `ProductCard`에 연결한다. 세 레이아웃은 `bodyPresentation="plp"`를 사용해 성별·상품명·가격 사이 간격을 PC 12px·12px, 모바일 2px·4px로 표시한다. 장바구니는 `CarouselSection`으로 배치하고, 주문완료는 기존 영역 폭과 제목 간격에 공통 `CarouselViewport` 및 `CarouselControls`를 배치한다. 생략 또는 `undefined`로 선택하는 소형 목록은 기존 표시를 따른다. 추천 조회와 로딩·오류·재시도·갱신은 각 호출 화면의 연결 소유자가 담당한다. 출처는 `OrderRecommendations.tsx` 작업 트리와 사용자 브라우저 코멘트다.
+
+Codex가 PC 1548px에서 주문완료 캐러셀의 시작·끝 버튼 비활성화 및 왕복 탐색을 확인했다. 모바일 390px에서는 버튼이 숨겨진 상태에서 가로 드래그로 레일이 움직이는 것을 확인했다. 주문완료 레일에는 네이티브 스크롤바를 표시하지 않는다.
+
+## 사이즈 차트 헤더 경계선 (2026-11-30)
+
+공통 `DataTable`의 `striped`에서는 행이 있는 `tbody`가 바로 뒤에 올 때 마지막 헤더 행의 아래쪽 테두리를 제거한다. 머리글과 본문 경계는 첫 행의 위쪽 1px 테두리로 그린다. 출처는 사이즈 가이드 브라우저 코멘트와 `DataTable.tsx` 작업 트리다.
+
+Codex가 Chromium PC 1548px·모바일 390px, DPR 1에서 실제 경계가 2픽셀에서 1픽셀로 줄어든 것을 확인했다. 모바일 DPR 2에서는 4픽셀에서 2픽셀로 줄었고, PC DPR 1.25에서는 본문 테두리만 남긴 비교 캡처와 경계 픽셀이 일치했다.
+
+## 회원등급과 런클럽 레시피 소유권 (2026-11-30)
+
+마이페이지 회원등급과 고객센터 회원혜택이 공유하는 `MembershipRewards`의 등급 배지·제목과 혜택·진행 안내·툴팁 스타일은 [MembershipRewards.recipe.tsx](../../src/components/membership/MembershipRewards.recipe.tsx)에 둔다. 두 레이아웃과 등급에 따른 스타일 선택은 기존 컴포넌트가 담당한다.
+
+[RunningSession.recipe.tsx](../../src/components/running-session/RunningSession.recipe.tsx)는 목록의 `runClubStyles`와 세션 상세의 `runClubDetailStyles`, 요약 목록 슬롯, 신청 팝업 스타일을 제공한다. 상세 화면은 요약 목록의 `hero`·`guide` 슬롯에 원래의 raw 스타일 합성 순서를 사용한다. [적용 경로](routing.md#보유-쿠폰과-러닝-세션-상세-레시피-2026-11-30).
+
+같은 작업 트리의 소스 복제본에서 스타일 이동 전후 Panda 생성 결과를 비교해 선택자별 선언 5,055개가 일치함을 확인했다. Chromium 1440px·390px에서 회원등급·고객센터 회원혜택, 보유 쿠폰 목록과 상세 미리보기, 런클럽 목록·세션 상세·신청 확인 미리보기를 확인했다.
+
+## 목록 시작선과 제목 밑줄 공통화 (2026-12-01)
+
+기존 요소의 검정 시작선과 밑줄은 `dataListBoundaryRecipe`에서 관리한다. 상단 `thinStrong`은 1px, `strong`은 2px이다. 하단 `strong`과 `thickStrong`은 각각 1px과 2px이며 `desktopThickStrong`은 PC에만 2px을 표시한다. `DataList`의 시작선과 경계 레시피의 기본값은 기존과 같다. 제목 패딩과 항목 조건은 화면 소유자가 관리한다.
+
+회원등급 제목, 보유 쿠폰 제목과 상품 시작선, 문의 주문 상품 조회 시작선에 공통 규격을 적용했다. `AccountDataList`의 2px 시작선은 기존 레시피로 교체했고 운영 호출처가 없어 소스와 생성 CSS를 확인했다. [경로와 브라우저 검증](routing.md#목록-시작선과-제목-밑줄-공통화-2026-12-01).
+
+## 목록 행 회색 구분선 재사용 (2026-12-01)
+
+매장 찾기·배송지·1:1 문의의 행 하단은 `dataListBoundaryRecipe({ bottom: "subtle" })`로 1px `#E9EAEB` 선을 적용한다. 러닝세션 신청내역은 이미 목록 루트에 적용한 `dataListRecipe`의 기본 `rowBorder: "subtle"`을 사용한다. 1:1 문의는 마지막 행에서 선과 아래 패딩을 생략한다. 화면별 행 패딩과 간격은 기존 소유자가 유지한다. [적용 경로](routing.md#목록-행-회색-구분선-재사용-2026-12-01).
+
+## 주문 상세 금액 행 공통화 (2026-12-01)
+
+`AmountRow.presentation`의 기본값은 `standard`이며 생략과 명시적 `undefined`가 같은 기본 스타일을 사용한다. `orderDetail`은 회색 `b6` 라벨, `b6M` 금액, 16px 기본 틈을 적용한다. 라벨과 금액을 행 양쪽에 놓는 HStack을 공유하고 기존 `labelWeight` 및 행 배치 오버라이드를 유지한다. 장바구니와 주문결제는 기본 표시를 사용한다. [적용 경로 및 검증](routing.md#주문-상세-금액-행-공통화-2026-12-01).
+
+## 목록 더보기 배치 공통화 (2026-12-01)
+
+`dataListRecipe().loadMore`를 목록 더보기 영역의 기존 VStack에 적용한다. PC와 모바일에서 위 여백 24px 및 가로 가운데 정렬을 공통 지정한다. 버튼 크기, 글자 굵기 400, 카운터, 노출 조건과 클릭 동작은 기존 버튼과 화면 소유자가 관리한다. [적용 경로 및 검증](routing.md#목록-더보기-배치-공통화-2026-12-01).
+
+## 고객센터 답변 패널 배경 공통화 (2026-12-01)
+
+FAQ와 1:1 문의의 답변 배경은 Panda 의미 토큰 `surface.answer`를 사용한다. 토큰은 `black.10`을 참조해 기존 `#F7F7F9`를 표시한다. FAQ 답변의 패딩과 본문 배치, 1:1 문의의 PC·모바일 패딩과 답변일 위치는 각 답변 컴포넌트가 관리한다. [확인 경로](routing.md#고객센터-답변-패널-배경-공통화-2026-12-01).

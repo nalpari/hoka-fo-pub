@@ -82,7 +82,6 @@ function CartOptionsDialog({
           as="h3"
           web="b4M"
           mo="b6M"
-
           className={cx(optionStyles.productName, css({ letterSpacing: 'korean' }))}
         >
           {product.name}
@@ -103,6 +102,7 @@ function CartOptionsDialog({
           )}
           <section className={optionStyles.section} aria-label="컬러 선택">
             <h4 className={optionStyles.label}>
+              컬러:{' '}
               <span className={optionStyles.colorName}>{draft.color.replace(/^\(\d+\)/, '')}</span>
             </h4>
             <Radio

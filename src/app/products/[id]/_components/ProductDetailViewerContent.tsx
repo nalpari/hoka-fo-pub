@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 
-import { css } from 'styled-system/css';
 import { Box, Grid } from 'styled-system/jsx';
 
 import {
@@ -12,23 +11,15 @@ import {
 } from '@/components/common/molecules/Carousel/Carousel';
 import { ProductDetailImage } from '@/components/common/molecules/ProductDetailImage';
 
-type ProductDetailViewerGalleryProps = { images: string[]; productName: string };
+import { pdpStyles } from './pdp.recipe';
 
-const ProductDetailViewerGalleryStyles = {
-  carousel: css({ '& .swiper-slide': { w: '100%' } }),
-  pagination: css({
-    display: 'flex',
-    justifyContent: 'center',
-    gap: '5px',
-    mt: '5',
-  }),
-};
+type ProductDetailViewerGalleryProps = { images: string[]; productName: string };
 
 function ProductDetailViewerGallery({ images, productName }: ProductDetailViewerGalleryProps) {
   return (
     <Grid minW="0" w="100%" alignContent="start" gap="0">
       <CarouselViewport
-        className={ProductDetailViewerGalleryStyles.carousel}
+        className={pdpStyles.viewer.carousel}
         freeMode={false}
         showScrollbar={false}
       >
@@ -42,15 +33,10 @@ function ProductDetailViewerGallery({ images, productName }: ProductDetailViewer
           </Box>
         ))}
       </CarouselViewport>
-      <CarouselPagination
-        className={ProductDetailViewerGalleryStyles.pagination}
-        label="상품 이미지 선택"
-      />
+      <CarouselPagination className={pdpStyles.viewer.pagination} label="상품 이미지 선택" />
     </Grid>
   );
 }
-
-const thumbnails = css({ display: 'flex', flexDirection: 'column', gap: '2', alignSelf: 'start' });
 
 type Props = { images: string[]; initialIndex: number; productName: string };
 
@@ -60,7 +46,7 @@ export default function ProductDetailViewerContent({ images, initialIndex, produ
     <Carousel initialIndex={initialIndex} itemCount={images.length} loop>
       <Grid gridTemplateColumns="100px minmax(0, 1fr)" alignItems="start" gap="4" pb="10">
         <CarouselPagination
-          className={thumbnails}
+          className={pdpStyles.viewer.thumbnails}
           label="상품 이미지 미리보기"
           renderItem={(index, isActive, select) => (
             <button
@@ -69,24 +55,7 @@ export default function ProductDetailViewerContent({ images, initialIndex, produ
               key={images[index]}
               onClick={() => select(index)}
               type="button"
-              className={css({
-                pos: 'relative',
-                w: '100px',
-                p: '0',
-                overflow: 'hidden',
-                border: 'none',
-                bg: 'var(--color-black-10)',
-                cursor: 'pointer',
-                '&[aria-pressed="true"]': {
-                  _after: {
-                    content: '""',
-                    pos: 'absolute',
-                    inset: '0',
-                    bg: 'rgb(0 0 0 / 15%)',
-                    pointerEvents: 'none',
-                  },
-                },
-              })}
+              className={pdpStyles.viewer.thumbnailButton}
             >
               <Image
                 width={88}
@@ -94,7 +63,7 @@ export default function ProductDetailViewerContent({ images, initialIndex, produ
                 sizes="88px"
                 alt=""
                 src={images[index]}
-                className={css({ display: 'block', w: '100%', h: 'auto' })}
+                className={pdpStyles.viewer.thumbnailImage}
               />
             </button>
           )}

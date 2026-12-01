@@ -10,6 +10,7 @@ import { css } from 'styled-system/css';
 import { Box, Grid, HStack, Stack } from 'styled-system/jsx';
 
 import { Button, ButtonLink } from '@/components/common/atoms/Button';
+import { dataListBoundaryRecipe } from '@/components/common/atoms/DataList.recipe';
 import { Icon, type IconAssetName } from '@/components/common/atoms/Icon';
 import { Typography } from '@/components/common/atoms/Typography';
 
@@ -117,7 +118,7 @@ const styles = {
     minH: '52px',
     justifyContent: 'flex-end',
     pb: '16px',
-    borderBottom: '1px solid var(--colors-black-100)',
+    ...dataListBoundaryRecipe.raw({ bottom: 'strong' }),
     _mobile: { minH: '43px' },
   }),
   menuTitle: css({ '&&': { lineHeight: 'body', _mobile: { lineHeight: '1.2' } } }),

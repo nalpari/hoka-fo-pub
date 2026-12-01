@@ -159,7 +159,7 @@ type FaqAnswerProps = {
 };
 function FaqAnswer({ answer }: FaqAnswerProps) {
   return (
-    <Box bg="black.10" px="4" py="6" whiteSpace="pre-line">
+    <Box bg="surface.answer" px="4" py="6" whiteSpace="pre-line">
       {typeof answer === 'string' ? (
         <Stack gap="4">
           {answer.split('\n\n').map((paragraph, index) => (
@@ -220,7 +220,7 @@ function FaqList({ entries, openQuestion, onToggle }: FaqListProps) {
           }))}
         />
       ) : (
-        <EmptyState layout="faq" variant="plain" title="검색 결과가 없습니다." />
+        <EmptyState layout="faq" title="검색 결과가 없습니다." />
       )}
     </Box>
   );
@@ -288,7 +288,7 @@ export function RouteContent({ previewEmpty = false, previewExpanded = false }: 
       ]}
       footer={
         more ? (
-          <VStack mt="24px">
+          <VStack className={dataListRecipe().loadMore}>
             <Button
               variant="plain"
               size="lg"

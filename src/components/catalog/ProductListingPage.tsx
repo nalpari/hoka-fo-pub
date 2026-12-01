@@ -21,7 +21,6 @@ import {
 import { type Platform, usePlatform } from '@/context/platform';
 import { useScrollPin } from '@/lib/useScrollPin';
 
-import { css, cva } from 'styled-system/css';
 import { Box, Circle, Flex, Grid, HStack, Stack, VStack } from 'styled-system/jsx';
 
 import { Button } from '@/components/common/atoms/Button';
@@ -71,6 +70,9 @@ import {
 } from '@/components/catalog/productListingFilterValues';
 import { type Product, products } from '@/mocks/products';
 import type { ProductCardOption } from '@/types/component-contracts/components-common-molecules-ProductCard-ProductCard';
+
+import { plpPromotionCardRecipe, plpStyles } from './plp.recipe';
+
 type FieldsetProps = Omit<ComponentPropsWithoutRef<'fieldset'>, 'children'> & {
   legend?: ReactNode;
   children: ReactNode;
@@ -87,11 +89,7 @@ function Fieldset({
   return (
     <fieldset {...props} className={className}>
       {label ? (
-        <Typography
-          as="legend"
-          srOnly={visuallyHiddenLegend}
-          className={css({ p: '0', fontWeight: 'bold' })}
-        >
+        <Typography as="legend" srOnly={visuallyHiddenLegend} className={plpStyles.filter.legend}>
           {label}
         </Typography>
       ) : null}
@@ -99,21 +97,6 @@ function Fieldset({
     </fieldset>
   );
 }
-const icon = css({ w: '4', h: '4', flexShrink: 0 });
-const trigger = css({
-  display: 'flex',
-  alignItems: 'center',
-  flexDirection: 'row',
-  gap: '2',
-  w: '100%',
-  justifyContent: 'space-between',
-  border: '0',
-  bg: 'transparent',
-  cursor: 'pointer',
-  px: '0',
-  py: '6',
-  textAlign: 'left',
-});
 type CatalogFilterTriggerProps = {
   controlsId: string;
   expanded: boolean;
@@ -132,24 +115,22 @@ function CatalogFilterTrigger({
       variant="unstyled"
       aria-controls={controlsId}
       aria-expanded={expanded}
-      className={trigger}
+      className={plpStyles.filter.trigger}
       onClick={onToggle}
       type="button"
     >
-      <Typography variant="b4S" language="ko" style={{ fontFamily: 'var(--font-family-korean)' }}>
+      <Typography variant="b4S" language="ko" style={plpStyles.typography.koreanFont}>
         {title}
       </Typography>
-      <Icon name={expanded ? 'minus-regular' : 'plus-regular'} size={16} alt="" className={icon} />
+      <Icon
+        name={expanded ? 'minus-regular' : 'plus-regular'}
+        size={16}
+        alt=""
+        className={plpStyles.filter.icon}
+      />
     </Button>
   );
 }
-const root = css({
-  pb: '6',
-});
-const content = css({
-  w: '100%',
-  overflow: 'hidden',
-});
 /** 필터 섹션의 제목과 펼침 상태를 구성합니다 (Displays the catalog filter section composition). */
 function CatalogFilterSection({ title, children }: { title: string; children: ReactNode }) {
   const [expanded, setExpanded] = useState(true);
@@ -175,14 +156,14 @@ function CatalogFilterSection({ title, children }: { title: string; children: Re
           {expanded && (
             <motion.div
               animate={{ height: 'auto', opacity: 1 }}
-              className={content}
+              className={plpStyles.filter.content}
               exit={{ height: 0, opacity: 0 }}
               initial={{ height: 0, opacity: 0 }}
               key="content"
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               id={contentId}
             >
-              <Fieldset className={root} legend={title} visuallyHiddenLegend>
+              <Fieldset className={plpStyles.filter.fieldset} legend={title} visuallyHiddenLegend>
                 {children}
               </Fieldset>
             </motion.div>
@@ -233,30 +214,14 @@ type ColorFilterProps = {
   selected: string[];
   onChange: (values: string[]) => void;
 };
-const optionsLayout = css({
-  display: 'flex',
-  flexWrap: 'wrap',
-  gap: '4',
-});
-const outer = css({
-  w: '9',
-  h: '9',
-  bg: 'var(--color-white-000)',
-  '&:has([role="checkbox"][data-checked])': {
-    w: '38px',
-    h: '38px',
-    border: '1px solid var(--color-black-100)',
-    '& [data-swatch]': { w: '8', h: '8' },
-  },
-});
-const control = css({
-  position: 'absolute',
-  opacity: '0',
-});
 /** 상품 색상 필터의 선택지를 표시합니다 (Displays the color filter composition). */
 function ColorFilter({ options, selected, onChange }: ColorFilterProps) {
   return (
-    <BaseCheckboxGroup value={selected} onValueChange={onChange} className={optionsLayout}>
+    <BaseCheckboxGroup
+      value={selected}
+      onValueChange={onChange}
+      className={plpStyles.color.options}
+    >
       {options.map(({ value, label, hex }) => (
         <Circle
           as="label"
@@ -264,9 +229,13 @@ function ColorFilter({ options, selected, onChange }: ColorFilterProps) {
           placeItems="center"
           cursor="pointer"
           key={value}
-          className={outer}
+          className={plpStyles.color.swatch}
         >
-          <BaseCheckbox.Root value={value} aria-label={label} className={control} />
+          <BaseCheckbox.Root
+            value={value}
+            aria-label={label}
+            className={plpStyles.color.checkbox}
+          />
           <Circle
             as="span"
             w="9"
@@ -308,25 +277,6 @@ function FilterPillGroup({
     </CatalogFilterSection>
   );
 }
-const RangeInputRoot = css({
-  w: '100%',
-  '&[aria-invalid="true"]': { outline: '2px solid var(--colors-red-100)', outlineOffset: '2px' },
-});
-const RangeInputControl = css({
-  position: 'relative',
-  display: 'flex',
-  alignItems: 'center',
-  h: '34px',
-});
-const track = css({ position: 'relative', w: '100%', h: '4px', bg: 'var(--color-black-20)' });
-const indicator = css({ h: '100%', bg: 'var(--color-black-100)' });
-const thumb = css({
-  w: '16px',
-  h: '16px',
-  border: '3px solid var(--color-black-100)',
-  borderRadius: 'full',
-  bg: 'var(--color-white-000)',
-});
 type RangeValue = number | readonly number[];
 type RangeInputProps<Value extends RangeValue = RangeValue> = {
   'aria-label'?: string;
@@ -362,7 +312,7 @@ function RangeInput<Value extends RangeValue>({
   return (
     <BaseSlider.Root
       aria-describedby={field?.describedBy}
-      className={[RangeInputRoot, className].filter(Boolean).join(' ')}
+      className={[plpStyles.priceRange.root, className].filter(Boolean).join(' ')}
       disabled={disabled}
       form={form}
       max={max}
@@ -373,13 +323,13 @@ function RangeInput<Value extends RangeValue>({
       thumbCollisionBehavior={thumbCollisionBehavior}
       value={value}
     >
-      <BaseSlider.Control className={RangeInputControl}>
-        <BaseSlider.Track className={track}>
-          <BaseSlider.Indicator className={indicator} />
+      <BaseSlider.Control className={plpStyles.priceRange.control}>
+        <BaseSlider.Track className={plpStyles.priceRange.track}>
+          <BaseSlider.Indicator className={plpStyles.priceRange.indicator} />
           {values.map((_, index) => (
             <BaseSlider.Thumb
               aria-label={thumbAriaLabels?.[index] ?? ariaLabel}
-              className={thumb}
+              className={plpStyles.priceRange.thumb}
               index={index}
               key={index}
             />
@@ -439,19 +389,11 @@ type CatalogFilterPanelBodyProps = {
 };
 function CatalogFilterPanelBody({ children }: CatalogFilterPanelBodyProps) {
   return (
-    <VStack w="100%" gap="0" css={{ '& > *': { w: '100%' } }}>
+    <VStack w="100%" gap="0" css={plpStyles.filter.panel}>
       {children}
     </VStack>
   );
 }
-const tag = css({
-  h: '8',
-  p: '7px 8px 7px 10px',
-  bg: 'var(--color-black-20)',
-  _mobile: {
-    h: '7',
-  },
-});
 type TagProps = {
   children: ReactNode;
   onDelete?: () => void;
@@ -459,9 +401,14 @@ type TagProps = {
 /** 선택 항목의 이름과 제거 동작을 표시합니다 (A compact label that can optionally remove its associated selection). */
 function Tag({ children, onDelete }: TagProps) {
   const platform = usePlatform();
-  if (!onDelete) return <span className={tag}>{children}</span>;
+  if (!onDelete) return <span className={plpStyles.filter.tag}>{children}</span>;
   return (
-    <Flex className={tag} gap="1.5" alignItems="center" justifyContent="space-between">
+    <Flex
+      className={plpStyles.filter.tag}
+      gap="1.5"
+      alignItems="center"
+      justifyContent="space-between"
+    >
       <Typography web="b6" mo="b8" language="ko" tone="primary">
         {children}
       </Typography>
@@ -505,7 +452,7 @@ function CatalogFilterPanelHeader({ onReset, selectedFilters }: CatalogFilterPan
               variant="b6M"
               language="ko"
 
-              style={{ fontFamily: 'var(--font-family-korean)' }}
+              style={plpStyles.typography.koreanFont}
             >
               초기화
             </Typography>
@@ -703,31 +650,14 @@ function ProductListingFilterPanel({
     </CatalogFilterPanel>
   );
 }
-const CollapsibleTrigger = css({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  w: '100%',
-  p: '0',
-  border: '0',
-  bg: 'transparent',
-  color: 'inherit',
-  cursor: 'pointer',
-  '&[data-panel-open] [data-collapsible-indicator]': { transform: 'rotate(180deg)' },
-  _focusVisible: { outline: '2px solid var(--color-focus-ring)', outlineOffset: '2px' },
-  _disabled: { cursor: 'not-allowed', opacity: '0.55' },
-});
-const CollapsibleIndicator = css({
-  display: 'block',
-  flexShrink: 0,
-  transition: 'transform 0.15s ease',
-});
-const defaultIndicator = css({
-  display: 'block',
-  flexShrink: 0,
-});
 function DefaultIndicator() {
-  return <Icon name="chevron-down-regular" size={13} className={defaultIndicator} />;
+  return (
+    <Icon
+      name="chevron-down-regular"
+      size={13}
+      className={plpStyles.collapsible.defaultIndicator}
+    />
+  );
 }
 type CollapsibleProps = {
   children: ReactNode;
@@ -771,12 +701,16 @@ function Collapsible({
         className={
           triggerRender
             ? triggerClassName
-            : [CollapsibleTrigger, triggerClassName].filter(Boolean).join(' ')
+            : [plpStyles.collapsible.trigger, triggerClassName].filter(Boolean).join(' ')
         }
       >
         {triggerContent}
         {indicatorContent !== null ? (
-          <span aria-hidden="true" className={CollapsibleIndicator} data-collapsible-indicator>
+          <span
+            aria-hidden="true"
+            className={plpStyles.collapsible.indicator}
+            data-collapsible-indicator
+          >
             {indicatorContent ?? <DefaultIndicator />}
           </span>
         ) : null}
@@ -796,49 +730,14 @@ type PromotionCardVariant = 'inline' | 'fullWidth';
 type PromotionCardProps = {
   variant?: PromotionCardVariant;
 };
-const PromotionCardRoot = cva({
-  base: { w: '100%' },
-  variants: {
-    variant: {
-      inline: {
-        _mobile: {
-          gap: '3',
-          '& .card__header': { px: '3', gap: '2' },
-          '& h3': { fontSize: 'heading.20', fontWeight: 'bold', lineHeight: 'koreanHeading' },
-          '& .card__action': { px: '3' },
-        },
-      },
-      fullWidth: {
-        _mobile: {
-          gap: '5',
-          '& .card__header': { px: '4' },
-          '& .card__action': { px: '4' },
-          '& h3': { fontSize: 'heading.24', fontWeight: 'black', lineHeight: 'koreanHeading' },
-        },
-      },
-    },
-  },
-  defaultVariants: { variant: 'inline' },
-});
-const imageAspectRatios = {
-  inline: {
-    desktop: '371 / 464',
-    mobile: '371 / 464',
-  },
-  fullWidth: { desktop: '375 / 281', mobile: '375 / 281' },
-} as const;
 /** 상품 목록의 프로모션 콘텐츠를 표시합니다 (Catalog promotion card with inline and full-width presentations). */
 function PromotionCard({ variant = 'inline' }: PromotionCardProps) {
   return (
     <MainContentCard
       {...promotion}
-      className={PromotionCardRoot({ variant })}
-      imageAspectRatio={imageAspectRatios[variant]}
-      imageSizes={
-        variant === 'fullWidth'
-          ? '(max-width: 1024px) 100vw, 1200px'
-          : '(max-width: 1024px) 50vw, 25vw'
-      }
+      className={plpPromotionCardRecipe({ variant })}
+      imageAspectRatio={plpStyles.promotion.aspectRatios[variant]}
+      imageSizes={plpStyles.promotion.imageSizes[variant]}
       variant="descriptionLink"
     />
   );
@@ -852,7 +751,9 @@ function CatalogResults({ children }: { children: ReactNode }) {
   );
 }
 const catalogProductCardOptions: readonly ProductCardOption[] = ['promotion', 'like', 'colors'];
+
 type ProductListingResultsProps = {
+  isSearchPage: boolean;
   pending?: boolean;
   error?: string;
   hasMore: boolean;
@@ -862,6 +763,7 @@ type ProductListingResultsProps = {
   onReset: () => void;
 };
 function ProductListingResults({
+  isSearchPage,
   pending,
   error,
   hasMore,
@@ -891,20 +793,14 @@ function ProductListingResults({
             gridTemplateColumns="repeat(3, minmax(0, 1fr))"
             columnGap="4"
             rowGap="12"
-            css={
-              platform === 'web'
-                ? {
-                    _wideDesktop: { gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' },
-                    _ultraWideDesktop: { gridTemplateColumns: 'repeat(5, minmax(0, 1fr))' },
-                  }
-                : undefined
-            }
+            css={platform === 'web' ? plpStyles.results.wideColumns : undefined}
             _mobile={{ gridTemplateColumns: 'repeat(2, 1fr)', columnGap: '2', rowGap: '10' }}
           >
             {shown.flatMap((product, index) => [
               ...(index === 5 ? [<PromotionCard key="promotion" />] : []),
               <ProductCard
                 key={product.id}
+                bodyPresentation={isSearchPage ? 'default' : 'plp'}
                 options={catalogProductCardOptions}
                 product={product}
                 soldOut={product.listingSoldOut}
@@ -1001,6 +897,7 @@ function ProductListingContent({
           </Box>
         )}
         <ProductListingResults
+          isSearchPage={isSearchPage}
           hasMore={hasMore ?? shown.length < result.length}
           pending={pending}
           error={error}
@@ -1032,7 +929,7 @@ function ProductListingContent({
               mo="h8"
               language="ko"
 
-              style={{ fontFamily: 'var(--font-family-korean)' }}
+              style={plpStyles.typography.koreanFont}
             >
               필터
             </Typography>
@@ -1056,27 +953,17 @@ function ProductListTitle({ resultCount, title }: ProductListTitleProps) {
         web="h8B"
         mo="h7B"
         language="ko"
-        style={{ fontFamily: 'var(--font-family-korean)' }}
+        style={plpStyles.typography.koreanFont}
         tone="primary"
       >
         {title}
       </Typography>
-      <Typography variant="b6" language="en">
+      <Typography variant="b6" language="en" className={plpStyles.results.resultCount}>
         ({resultCount})
       </Typography>
     </HStack>
   );
 }
-
-const searchListingStyles = {
-  emptyQuery: css({
-    minW: '0',
-    overflow: 'hidden',
-    textOverflow: 'ellipsis',
-    whiteSpace: 'nowrap',
-  }),
-  resultTitle: css({ minW: '0', overflowWrap: 'anywhere' }),
-};
 
 type SearchListingLayoutProps = {
   children: ReactNode;
@@ -1114,11 +1001,11 @@ function SearchListingLayout({
         web="h8B"
         mo="b4M"
 
-        className={searchListingStyles.emptyQuery}
+        className={plpStyles.search.emptyQuery}
       >
         “{query}”에 대한
       </Typography>
-      <Typography web="h8B" mo="b4M" className={css({ flexShrink: '0' })}>
+      <Typography web="h8B" mo="b4M" className={plpStyles.search.emptyTitle}>
         <Typography web="h8B" mo="h8">
           {resultCount}
         </Typography>
@@ -1167,7 +1054,7 @@ function SearchListingLayout({
               titleProps={{
                 web: 'h4',
                 mo: 'b4M',
-                className: searchListingStyles.resultTitle,
+                className: plpStyles.search.resultTitle,
               }}
               action={<Box flexShrink="0">{platform === 'mobile' ? filterAction : sortAction}</Box>}
               gap="6"
@@ -1201,18 +1088,13 @@ function ProductFilterTrigger({ onClick, label = '필터' }: ProductFilterTrigge
         variant="b6S"
         language="ko"
 
-        style={{ fontFamily: 'var(--font-family-korean)' }}
+        style={plpStyles.typography.koreanFont}
       >
         {label}
       </Typography>
     </Button>
   );
 }
-const tabs = css({
-  flex: '1',
-  '& > [role="group"]': { h: '18px', mb: '0', gap: '4' },
-  '& [data-filter-tabs-variant="plain"]': { px: '0', flexShrink: '0' },
-});
 const categories = [
   { label: '전체보기', activity: '' },
   { label: '로드러닝', activity: 'road-running' },
@@ -1229,7 +1111,7 @@ type ProductActivityTabsProps = {
 function ProductActivityTabs({ activity, onChange }: ProductActivityTabsProps) {
   return (
     <FilterTabs
-      className={tabs}
+      className={plpStyles.layout.activityTabs}
       ariaLabel="상품 카테고리"
       onValueChange={onChange}
       options={categories.map((category) => ({ label: category.label, value: category.activity }))}
@@ -1282,22 +1164,6 @@ function ProductActivityNavigation({
     </Box>
   );
 }
-const catalogLayout = css({
-  w: 'min(calc(100% - var(--layout-web-content-inline-space)), var(--layout-web-content-max-width))',
-  maxW: 'var(--layout-web-content-max-width)',
-  mx: 'auto',
-  pb: '28',
-  gap: '5',
-  '& > div:first-child': { pb: '10' },
-  _mobile: {
-    w: '100%',
-    gap: '0',
-    px: '0',
-    pt: '6',
-    pb: '18',
-    '& > div:first-child': { px: '4', pb: '2' },
-  },
-});
 type ProductListingLayoutProps = {
   onRetry?: () => void;
   pending?: boolean;
@@ -1405,7 +1271,7 @@ function ProductListingLayout({
   return (
     <ContentLayout
       breadcrumbItems={breadcrumbItems}
-      className={catalogLayout}
+      className={plpStyles.layout.catalog}
       headerAction={
         platform === 'mobile' ? (
           <ProductFilterTrigger onClick={() => onFilterDrawerOpenChange(true)} />
