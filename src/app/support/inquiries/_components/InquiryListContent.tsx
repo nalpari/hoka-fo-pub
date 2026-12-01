@@ -99,7 +99,7 @@ function InquiryAnswer({ content, date }: { content?: ReactNode; date?: string }
       mt="24px"
       px={{ base: '24px', _mobile: '16px' }}
       py={{ base: '16px', _mobile: '24px' }}
-      bg="black.10"
+      bg="surface.answer"
       alignItems="start"
       gridTemplateColumns={{ base: 'auto minmax(0, 1fr) auto', _mobile: 'auto minmax(0, 1fr)' }}
     >

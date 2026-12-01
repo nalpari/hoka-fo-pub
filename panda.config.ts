@@ -50,6 +50,7 @@ export default defineConfig({
           surface: {
             default: { value: '#fff' },
             subtle: { value: '#f3f3f3' },
+            answer: { value: '{colors.black.10}' },
           },
           bg: {
             disabled: { value: '{colors.black.40}' },

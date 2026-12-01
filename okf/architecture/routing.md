@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-01T09:18:21+09:00'
+updated: '2026-12-01T09:44:00+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -3409,3 +3409,9 @@ Codex가 Chromium PC 1440px·모바일 390px에서 `/cart`, `/checkout`, `/check
 공지사항, FAQ, 상품리뷰의 작성 가능·작성 완료 목록, 러닝세션 신청내역의 더보기 영역이 `DataList` 공통 슬롯을 사용한다. [공통 스타일](ui.md#목록-더보기-배치-공통화-2026-12-01).
 
 Codex가 Chromium PC 1440px·모바일 390px에서 `/support/notices`, `/support/faq`, `/mypage/reviews/preview-ready`, `/mypage/reviews/preview-written`, `/mypage/event-entries`의 더보기 영역을 변경 전후 촬영해 10쌍에서 차이 0픽셀을 확인했다. 같은 폭에서 빈 목록과 FAQ 검색 결과 없음의 더보기 비노출, 공지·FAQ의 더보기 클릭 후 남은 항목 노출과 버튼 제거를 확인했다.
+
+## 고객센터 답변 패널 배경 공통화 (2026-12-01)
+
+FAQ 답변과 1:1 문의 답변에 [공통 배경 토큰](ui.md#고객센터-답변-패널-배경-공통화-2026-12-01)을 연결했다.
+
+Codex가 Chromium PC 1440px·모바일 390px에서 `/support/faq/preview-expanded`, `/support/inquiries/preview-answered`, `/support/inquiries/preview-answered-attachments`의 답변 영역을 촬영했다. 변경 전후 스크린샷 6쌍의 차이는 0픽셀이었으며 배경색·패딩·답변일 표시와 Enter로 접기·펼치기를 확인했다. Panda 생성, TypeScript, 변경 파일 ESLint를 통과했다.

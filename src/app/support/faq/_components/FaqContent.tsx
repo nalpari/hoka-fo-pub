@@ -159,7 +159,7 @@ type FaqAnswerProps = {
 };
 function FaqAnswer({ answer }: FaqAnswerProps) {
   return (
-    <Box bg="black.10" px="4" py="6" whiteSpace="pre-line">
+    <Box bg="surface.answer" px="4" py="6" whiteSpace="pre-line">
       {typeof answer === 'string' ? (
         <Stack gap="4">
           {answer.split('\n\n').map((paragraph, index) => (
