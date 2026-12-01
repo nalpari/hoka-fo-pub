@@ -4,7 +4,7 @@ title: 런칭 캘린더
 description: 런칭 캘린더 시안과 직접 URL 및 표시 전용 인계 경계를 설명한다.
 tags: [launch-calendar, figma, publishing, ia]
 status: draft
-updated: '2026-12-01T15:39:29+09:00'
+updated: '2026-12-01T16:15:54+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-11T01:09:17Z'
@@ -41,6 +41,12 @@ sources:
 ---
 
 # 런칭 캘린더
+
+## 모바일 상품 정보 본문과 발매 정보 (2026-12-01)
+
+`LaunchCalendarDetail`의 상품 설명 본문은 모바일 15px Regular(400)다. 발매 사이즈·발매 매장·쿠폰 적용의 항목명과 값은 모두 모바일 14px이며 항목명은 SemiBold(600), 값은 Regular(400)다. PC는 본문 16px, 발매 정보 15px을 사용한다.
+
+사용자 브라우저 코멘트를 반영한 뒤 모바일 496px과 PC 2039px에서 본문 및 세 발매 정보 행의 계산 크기와 굵기를 확인했다.
 
 ## 모바일 알림 바의 푸터 경계 (2026-12-01)
 

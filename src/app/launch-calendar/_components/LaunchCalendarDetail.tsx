@@ -287,15 +287,15 @@ export function LaunchCalendarDetail({
                     titleAs="h3"
                     titleProps={{ web: 'b4B', mo: 'b5B' }}
                   />
-                  <Typography as="p" variant="b4" language="ko">
+                  <Typography as="p" web="b4" mo="b5" language="ko">
                     {product.description}
                   </Typography>
                 </Stack>
                 <DescriptionList
                   items={product.releaseInformation}
                   labelWidth="72px"
-                  termProps={{ variant: 'b5S', language: 'ko' }}
-                  descriptionProps={{ variant: 'b5', language: 'ko' }}
+                  termProps={{ web: 'b5S', mo: 'b6S', language: 'ko' }}
+                  descriptionProps={{ web: 'b5', mo: 'b6', language: 'ko' }}
                   slotStyles={{
                     root: launchCalendarDetailStyles.releaseInformation,
                   }}
