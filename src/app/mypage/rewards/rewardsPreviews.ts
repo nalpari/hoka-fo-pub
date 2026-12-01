@@ -1,21 +1,7 @@
-import type { MembershipSummaryDisplay } from '@/components/membership/rewards-data';
-
-export const accountRewardPreview = {
-  name: '박연진',
-  tier: 'RUNNER',
-  tierInitial: 'R',
-  purchaseAmount: '100,000',
-  tierProgress: {
-    percent: 33,
-    label: '200,000원 구매시 등급 업!',
-    currentAmount: '100,000',
-    targetAmount: '300,000',
-    notice: '200,000원 더 구매 확정하면 ADVANCED가 돼요.',
-  },
-} satisfies MembershipSummaryDisplay;
+import { type MembershipSummaryDisplay, rewardPreview } from '@/components/membership/rewards-data';
 
 const downgradeSummary = {
-  name: accountRewardPreview.name,
+  name: rewardPreview.name,
   tier: 'ELITE',
   tierInitial: 'E',
   purchaseAmount: '280,000',
@@ -29,7 +15,7 @@ const downgradeSummary = {
 } satisfies MembershipSummaryDisplay;
 
 const eliteSummary = {
-  name: accountRewardPreview.name,
+  name: rewardPreview.name,
   tier: 'ELITE',
   tierInitial: 'E',
   purchaseAmount: '1,000,000',
@@ -43,7 +29,7 @@ export const rewardsPreviews = [
     state: 'upgrade-scheduled',
     label: '상향 예정',
     display: {
-      ...accountRewardPreview,
+      ...rewardPreview,
       purchaseAmount: '320,000',
       tierProgress: {
         percent: 100,
@@ -58,7 +44,7 @@ export const rewardsPreviews = [
     state: 'maintained',
     label: '유지',
     display: {
-      name: accountRewardPreview.name,
+      name: rewardPreview.name,
       tier: advancedTier,
       tierInitial: 'A',
       purchaseAmount: '320,000',
@@ -89,7 +75,7 @@ export const rewardsPreviews = [
       ...downgradeSummary,
       tierProgress: {
         ...downgradeSummary.tierProgress,
-        notice: '12월 3일 RUNNER으로 변경될 예정이에요.',
+        notice: '12월 3일 RUNNER로 변경될 예정이에요.',
       },
     },
   },

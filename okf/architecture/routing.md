@@ -207,6 +207,7 @@ working_tree_sources:
   - src/app/mypage/addresses/_components/AddressStatePreview.tsx
   - src/app/mypage/event-entries/_components/RunningSessionEntriesContent.tsx
   - src/app/mypage/rewards/_components/RewardsContent.tsx
+  - src/app/mypage/rewards/rewardsPreviews.ts
   - src/context/MyPageDataContext.ts
   - src/stories/features/mypage/MyPage.Rewards.Web.stories.tsx
   - src/app/mypage/_components/MyPageContent.tsx
@@ -3137,9 +3138,9 @@ Codex는 2026-11-27 KST에 PC 1427px와 모바일 375px에서 HOKA Run Hat 사�
 
 회원등급 산정 시나리오와 IA 연결은 [회원등급 산정 케이스](#마이페이지-회원등급-산정-케이스-2026-11-27)를 따른다.
 
-`/mypage/rewards`의 `RewardsContent.tsx`는 공용 `MembershipRewards`에 `layout="account"`를 전달한다. 기존 기본·조회 중·조회 실패 경로에 같은 표시 옵션을 적용한다. 고객센터 `/support/member-benefits`는 생략 시 적용되는 `standard`를 사용하며 기존 로그인 표시 조건을 따른다. 구매 금액과 쿠폰 지급 조건은 기존 표시 데이터를 읽는다. [시안 수치와 화면 확인](ui.md#마이페이지-회원등급-pc모바일-디자인-2026-11-27).
+`/mypage/rewards`와 `/support/member-benefits`는 공용 `MembershipRewards`의 요약과 혜택 배치를 사용한다. 기본 개인 요약은 `rewards-data.ts`의 `rewardPreview` 한 곳에서 가져온다. 고객센터 기본 경로는 셸의 로그인 표시 상태에 따라 개인 요약을 노출하고, `preview=logged-in`과 `preview=logged-out`은 요약 노출을 고정한다. 공통 혜택은 로그인 여부와 관계없이 표시한다. 마이페이지의 상태별 미리보기는 기존 데이터를 계속 전달한다. [시안 수치와 화면 확인](ui.md#마이페이지-회원등급-pc모바일-디자인-2026-11-27).
 
-작업 트리의 `src/app/mypage/rewards/_components/RewardsContent.tsx`를 출처로 기록한다. Chromium에서 마이페이지 조회 중·실패 문구와 고객센터 로그인 전후 미리보기의 개인 요약 표시를 확인했다.
+출처는 사용자 브라우저 코멘트와 작업 트리의 `RewardsContent.tsx`, `MemberBenefitsContent.tsx`, `rewardsPreviews.ts`, `MembershipRewards.tsx`, `rewards-data.ts`다. 2026-12-01 KST에 Chromium PC 1335px·모바일 390px에서 마이페이지와 고객센터 기본·로그인 미리보기의 본문 문구, 진행률, 제목과 혜택 계산 스타일을 대조했다. 양쪽 기본 진행률은 33%였고, 고객센터 비로그인 미리보기에서는 개인 요약이 숨겨지고 공통 혜택이 유지됐다. 마이페이지 유지 미리보기는 32%를 표시했다.
 
 ## 장바구니 삭제 버튼과 옵션 문구 2026-11-27
 
@@ -3244,7 +3245,7 @@ IA 195의 기본 화면은 RUNNER다. 개발용 `/screen-index`와 검수용 `/s
 | 상향 예정 | `/mypage/rewards/preview/upgrade-scheduled` | 상위 등급 기준 금액을 초과하는 주문이 구매 확정됨 | 상위 등급 기준 금액 충족 시점부터 다음 달 3일 등급 산정 완료까지 | 12월 3일 ADVANCED로 변경될 예정이에요. |
 | 유지 | `/mypage/rewards/preview/maintained` | 현재 등급 기준 이상이고 상위 등급 기준 미만 | 매월 3일 등급 산정 완료 후부터 다음 달 2일까지 | 12월 3일에도 ADVANCED 등급이 유지될 예정이에요. |
 | 하락 위험 | `/mypage/rewards/preview/downgrade-risk` | 구매금액이 현재 등급 유지 기준 미만 | 매월 3일 등급 산정 완료 후부터 해당 월 말일까지 | 말일까지 720,000원 더 구매 확정하면 현재 등급이 유지돼요. |
-| 하락 예정 | `/mypage/rewards/preview/downgrade-scheduled` | 하락 위험 상태에서 해당 월 말일까지 현재 등급 유지 기준을 충족하지 못함 | 다음 달 1일부터 3일 등급 산정 완료까지 | 12월 3일 RUNNER으로 변경될 예정이에요. |
+| 하락 예정 | `/mypage/rewards/preview/downgrade-scheduled` | 하락 위험 상태에서 해당 월 말일까지 현재 등급 유지 기준을 충족하지 못함 | 다음 달 1일부터 3일 등급 산정 완료까지 | 12월 3일 RUNNER로 변경될 예정이에요. |
 | 기본 RUNNER | `/mypage/rewards` | 현재 RUNNER이며 ADVANCED 기준 300,000원 미만 | 상시 | 200,000원 더 구매 확정하면 ADVANCED가 돼요. |
 | ELITE 달성 | `/mypage/rewards/preview/elite-achieved` | 매월 3일 등급 산정 결과 ELITE로 변경됨 | ELITE로 변경된 시점부터 다음 달 3일 등급 산정 완료까지 | ELITE 달성! |
 | ELITE 유지 | `/mypage/rewards/preview/elite-maintained` | ELITE 달성 안내 기간 종료 후 ELITE를 유지함 | ELITE 달성 후 다음 달 3일 등급 산정 완료부터 | 현재 ELITE 등급 혜택을 이용 중이에요! |

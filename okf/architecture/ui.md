@@ -6570,7 +6570,7 @@ PC와 모바일 모두 ‘현재 운영 중인 세션이 없습니다.’로 표
 
 후속 간격 요청에 따라 PC 1335px과 모바일 390px에서 쿠폰 목록 끝부터 안내사항 제목 배치까지 20px을 확인했다. 제목의 공통 Typography 시각 보정 1px은 배치 간격 계산에서 제외했다. 고객센터 로그인 전 화면의 기존 상단선과 목록 간격도 확인했다.
 
-`memberPerks`는 기존 문자열과 아이콘을 지정한 `{ title, icon }`을 받는다. 아이콘은 마이페이지 배치에서 사용하며 고객센터는 같은 문구를 기존 세로 목록으로 표시한다. 출처는 [HOKA 디자인의 PC·모바일 공통 혜택](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)과 `MembershipRewards.tsx`, `MembershipRewards.recipe.tsx`, `rewards-data.ts`, `Icon.assets.ts` 작업 트리다. [실행 검증](../development/verification.md#마이페이지-일반-혜택-디자인-검증-2026-12-01).
+`memberPerks`는 기존 문자열과 아이콘을 지정한 `{ title, icon }`을 받는다. 두 화면에서 아이콘과 문구를 PC 2열, 모바일 1열로 함께 표시한다. 출처는 [HOKA 디자인의 PC·모바일 공통 혜택](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)과 `MembershipRewards.tsx`, `MembershipRewards.recipe.tsx`, `rewards-data.ts`, `Icon.assets.ts` 작업 트리다. [실행 검증](../development/verification.md#마이페이지-일반-혜택-디자인-검증-2026-12-01).
 
 상품리뷰의 작성 가능 목록과 작성한 목록은 `OrderProductSummary`의 review 설정을 공유하며 PC와 모바일 모두 96px × 96px 썸네일을 사용한다.
 
@@ -6628,7 +6628,7 @@ Chromium PC 1630px·모바일 375px에서 상향 예정·유지·하락 위험·
 
 마이페이지 툴팁은 문구에 지정된 줄바꿈을 표시하며 진행률의 접근성 이름에서는 줄바꿈을 공백으로 읽는다. 기본 RUNNER의 짧은 등급 상향 문구는 툴팁에, 구매 확정 안내는 진행 바 아래에 표시한다. 하락 예정과 ELITE 유지도 툴팁을 사용한다. [최신 케이스별 표시 데이터](routing.md#마이페이지-회원등급-산정-케이스-2026-11-27).
 
-`MembershipRewards`의 `layout="account"`는 마이페이지에서 사용한다. PC 등급 안내와 공통 혜택 제목은 28px/700, 등급명은 22px/900이다. PC의 등급 조건은 ELITE·ADVANCED·RUNNER 모두 20px/700이다. 등급 혜택 목록은 16px/500과 세로 간격 8px을 적용한다. 배지와 설명 열 사이 간격은 56px, 공통 혜택 두 열 사이는 40px이다.
+`MembershipRewards`는 마이페이지와 고객센터에 같은 개인 요약과 혜택 배치를 적용한다. PC 등급 안내와 공통 혜택 제목은 28px/700, 등급명은 22px/900이다. PC의 등급 조건은 ELITE·ADVANCED·RUNNER 모두 20px/700이다. 등급 혜택 목록은 16px/500과 세로 간격 8px을 적용한다. 배지와 설명 열 사이 간격은 56px, 공통 혜택 두 열 사이는 40px이다.
 
 모바일 요약의 등급명은 36px/900이고 배지는 등급 안내 행 오른쪽에 배치한다. 등급명은 22px/900, 등급 조건은 16px/700, 혜택 설명은 14px/400이다. 등급 설명 목록의 세로 간격은 4px이다. 공통 혜택 제목과 쿠폰명은 20px/700이고 구분선 목록의 행 안쪽 여백은 20px이다. `rewards-data.ts`의 선택적 `accountMobile`은 쿠폰명과 유효 기간의 줄 구성을 제공한다. 생략하면 기본 제목과 설명을 사용한다.
 
@@ -6734,7 +6734,7 @@ Codex가 Chromium PC 1548px·모바일 390px, DPR 1에서 실제 경계가 2픽�
 
 ## 회원등급과 런클럽 레시피 소유권 (2026-11-30)
 
-마이페이지 회원등급과 고객센터 회원혜택이 공유하는 `MembershipRewards`의 등급 배지·제목과 혜택·진행 안내·툴팁 스타일은 [MembershipRewards.recipe.tsx](../../src/components/membership/MembershipRewards.recipe.tsx)에 둔다. 두 레이아웃과 등급에 따른 스타일 선택은 기존 컴포넌트가 담당한다.
+마이페이지 회원등급과 고객센터 회원혜택이 공유하는 `MembershipRewards`의 등급 배지·제목과 혜택·진행 안내·툴팁 스타일은 [MembershipRewards.recipe.tsx](../../src/components/membership/MembershipRewards.recipe.tsx)에 둔다. 등급별 스타일과 PC·모바일 배치는 두 화면에서 공유한다.
 
 [RunningSession.recipe.tsx](../../src/components/running-session/RunningSession.recipe.tsx)는 목록의 `runClubStyles`와 세션 상세의 `runClubDetailStyles`, 요약 목록 슬롯, 신청 팝업 스타일을 제공한다. 상세 화면은 요약 목록의 `hero`·`guide` 슬롯에 원래의 raw 스타일 합성 순서를 사용한다. [적용 경로](routing.md#보유-쿠폰과-러닝-세션-상세-레시피-2026-11-30).
 
