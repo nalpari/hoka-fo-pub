@@ -28,3 +28,15 @@ export const checkoutCouponGroups = [
       (option.id === 'product-10' && !allowTenPercent),
   })),
 }));
+
+export const checkoutCartCoupons = [
+  { id: 'none', label: '쿠폰 없음', amount: '0', disabled: false },
+  {
+    id: 'cart-10000',
+    label: '[장바구니쿠폰] 온라인·성인·의류/용품 [10,000원]',
+    amount: '- 10,000',
+    disabled: true,
+  },
+  { id: 'employee-30', label: '[임직원쿠폰] 30% 할인', amount: '- 269,100', disabled: true },
+  { id: 'employee-50', label: '[임직원쿠폰] 50% 할인', amount: '- 488,500', disabled: true },
+];
