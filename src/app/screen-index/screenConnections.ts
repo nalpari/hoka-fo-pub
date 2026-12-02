@@ -595,6 +595,26 @@ const connections: Record<number, ScreenConnection> = {
     route: '/signup/complete',
     sourceFiles: ['src/app/signup/complete/page.tsx'],
   },
+  '239': {
+    route: '/signup/terms?provider=kakao',
+    defaultStateLabel: '카카오톡 가입 약관',
+    sourceFiles: ['src/app/signup/terms/page.tsx'],
+  },
+  '240': {
+    route: '/signup/complete?provider=kakao',
+    defaultStateLabel: '카카오톡 가입 완료',
+    sourceFiles: ['src/app/signup/complete/page.tsx'],
+  },
+  '241': {
+    route: '/signup/terms?provider=naver',
+    defaultStateLabel: '네이버 가입 약관',
+    sourceFiles: ['src/app/signup/terms/page.tsx'],
+  },
+  '242': {
+    route: '/signup/complete?provider=naver',
+    defaultStateLabel: '네이버 가입 완료',
+    sourceFiles: ['src/app/signup/complete/page.tsx'],
+  },
   '247': {
     route: '/search',
     defaultStateLabel: '검색 결과 있음',
