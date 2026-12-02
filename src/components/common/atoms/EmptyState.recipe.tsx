@@ -89,14 +89,14 @@ export const emptyStateRecipe = sva({
         root: {
           w: '520px',
           maxW: '100%',
-          alignSelf: 'center',
+          mx: 'auto',
           alignItems: 'center',
           gap: '40px',
           pt: '0',
           pb: '0',
           px: '0',
           textAlign: 'start',
-          _mobile: { w: '343px', px: '0', gap: '32px' },
+          _mobile: { w: '100%', px: '0', gap: '32px' },
         },
         text: { gap: '16px', alignItems: 'center' },
         actionContent: {
