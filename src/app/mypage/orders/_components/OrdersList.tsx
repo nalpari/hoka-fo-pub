@@ -27,7 +27,7 @@ type OrdersListContentProps = OrderCardActions & {
   returns?: boolean;
 };
 
-/** [ 개발팀 바인딩 ] items는 호출자가 준비한 상품·line.quantity·날짜·PC/MO 상태 문구입니다. PC 표는 빈 목록에도 헤더를 유지하고 수량은 전달된 값을 그대로 표시합니다. 상품 분류와 상태 결정은 연결 소유자가 담당하며 onDetail은 전달된 orderId/claimId로 상세를 여는 로컬 UI 콜백입니다. */
+/** [ 개발팀 바인딩 ] items는 호출자가 준비한 상품·line.quantity·날짜·PC/MO 상태 문구입니다. PC 표는 빈 목록에도 헤더를 유지하고 수량은 전달된 숫자 뒤에 개 단위를 붙여 표시합니다. 상품 분류와 상태 결정은 연결 소유자가 담당하며 onDetail은 전달된 orderId/claimId로 상세를 여는 로컬 UI 콜백입니다. */
 /** 취소·반품 내역을 PC 표와 모바일 목록으로 표시합니다. (Displays claim history as a desktop table and mobile list.) */
 function ClaimHistoryList({
   items,
@@ -148,7 +148,7 @@ function ClaimHistoryList({
               {item.orderDate}
             </Typography>
             <Typography variant="b4M" language="en" className={css({ textAlign: 'center' })}>
-              {item.line.quantity}
+              {item.line.quantity}개
             </Typography>
             <Typography variant="b4M" className={css({ textAlign: 'center' })}>
               {item.line.displayAmount === undefined ? (
