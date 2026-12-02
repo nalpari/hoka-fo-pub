@@ -193,7 +193,6 @@ export const productCardStyles = {
 export const productCardGenderRecipe = cva({
   base: {
     color: 'text.primary',
-    '&&': { fontSize: 'body.16' },
   },
   variants: {
     variant: {
@@ -223,10 +222,8 @@ export const productCardContentRecipe = cva({
     variant: {
       listing: {
         '& [data-product-promotion]': { gap: '2' },
-        '& [data-product-promotion] > span': { fontWeight: 'medium' },
         '& [data-product-promotion] > [aria-hidden]': { w: '1.5px', h: '13px' },
         _mobile: {
-          '& [data-product-promotion] > span': { fontWeight: 'normal' },
           px: '2.5',
         },
       },
