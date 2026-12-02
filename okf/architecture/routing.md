@@ -3559,3 +3559,5 @@ Codex가 Chromium PC 1440px·모바일 390px에서 `/mypage/inquiries/preview-at
 주문결제 보유 쿠폰 조회에서 상품별 드롭다운 아래에 장바구니 쿠폰 라디오 4행을 표시한다. PC와 모바일 모두 쿠폰 없음만 선택할 수 있으며 할인 합계는 고정 표시값이다.
 
 주문상품 정보 및 할인 적용 영역은 PC·모바일 모두 주문 행의 `discountLabel`이 있으면 판매가 앞에 강조색으로 표시한다.
+
+소셜 가입은 /signup/terms?provider=naver 또는 kakao에서 약관과 선택 수신 채널을 표시한다. /signup/complete의 같은 provider 값은 완료 문구의 제공자 이름을 결정한다. 실제 인증과 가입 성공 전환은 서비스 연결 소유자가 처리한다.

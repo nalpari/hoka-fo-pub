@@ -32,6 +32,7 @@ const signupTerms = [
 
 const termsLink = css({ flexShrink: '0', '--button-padding-x': '0px' });
 type SignupTermsAgreementListProps = {
+  social?: boolean;
   fixedErrors?: boolean;
   agreements: boolean[];
   notice: string;
@@ -45,7 +46,7 @@ function SignupTermsAgreementList(props: SignupTermsAgreementListProps) {
     <Stack gap="4">
       <Checkbox
         variant="consent"
-        checked={terms.length > 0 && terms.every((_, index) => !!props.agreements[index])}
+        checked={props.agreements.every(Boolean)}
         onCheckedChange={props.onAllChange}
         label={
           <>
@@ -85,6 +86,27 @@ function SignupTermsAgreementList(props: SignupTermsAgreementListProps) {
           </HStack>
         ))}
       </Stack>
+      {props.social && (
+        <Stack gap="4" pt="2" pb="6" borderBottom="1px solid var(--color-black-20)">
+          <Typography as="h2" variant="b4S">
+            마케팅 정보 수신 동의
+          </Typography>
+          {['이메일 알림', '문자메세지(SMS)', '카카오톡 알림톡'].map((channel, index) => (
+            <Checkbox
+              key={channel}
+              variant="consent"
+              checked={props.agreements[terms.length + index]}
+              onCheckedChange={(checked) => props.onChange(terms.length + index, checked)}
+              label={
+                <Typography variant="b6">
+                  (선택) HOKA Korea의 {channel}
+                  {index === 1 ? '를' : '을'} 수신합니다.
+                </Typography>
+              }
+            />
+          ))}
+        </Stack>
+      )}
     </Stack>
   );
 }
@@ -120,6 +142,7 @@ function SignupTermsDetail({
 }
 
 type SignupTermsContentProps = {
+  social?: boolean;
   fixedErrors?: boolean;
   agreements: boolean[];
   detail: number | null;
@@ -143,7 +166,7 @@ export function SignupTermsContent(props: SignupTermsContentProps) {
             취소
           </Button>
           <Button variant="primary" fullWidth onClick={props.onNext}>
-            확인
+            {props.social ? '다음' : '확인'}
           </Button>
         </>
       }
@@ -153,6 +176,7 @@ export function SignupTermsContent(props: SignupTermsContentProps) {
     >
       <Box>
         <SignupTermsAgreementList
+          social={props.social}
           fixedErrors={props.fixedErrors}
           agreements={props.agreements}
           notice={props.notice}

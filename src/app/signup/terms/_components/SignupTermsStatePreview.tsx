@@ -6,16 +6,19 @@ import { SignupTermsContent } from './SignupTermsContent';
 /** [ 개발팀 바인딩 ] initialDetail은 직접 상태 URL의 최초 약관 선택입니다. 본문은 제공받은 정적 원문이며 동의 기록·버전 조회·가입 요청은 연결하지 않습니다. */
 /** 필수 약관 오류와 약관 열람을 제공합니다. (Displays fixed required-consent errors and term details.) */
 export function SignupTermsStatePreview({
+  social = false,
   errors = true,
   initialDetail = null,
 }: {
+  social?: boolean;
   errors?: boolean;
   initialDetail?: number | null;
 }) {
-  const [agreements, setAgreements] = useState([false, false, false, false]);
+  const [agreements, setAgreements] = useState<boolean[]>(() => Array(social ? 7 : 4).fill(false));
   const [detail, setDetail] = useState<number | null>(initialDetail);
   return (
     <SignupTermsContent
+      social={social}
       fixedErrors={errors}
       agreements={agreements}
       detail={detail}
