@@ -689,17 +689,14 @@ export function RouteContent({ promotion, previewPromotion = false }: HomeConten
         onDismiss: () => setPreviewDismissed(true),
       }
     : promotion;
-  const category = <HomeCategorySection key="category" platform={platform} />;
-  const explore = <HomeExploreSection key="explore" />;
-  const bestSellers = <HomeBestSellerSection key="best-sellers" />;
-  const shoeFinder = <HomeShoeFinderSection key="shoe-finder" platform={platform} />;
 
   return (
     <HomeLayout platform={platform}>
       <HomeHeroSection platform={platform} />
-      {platform === 'web'
-        ? [category, shoeFinder, explore, bestSellers]
-        : [category, bestSellers, explore, shoeFinder]}
+      <HomeCategorySection platform={platform} />
+      <HomeShoeFinderSection platform={platform} />
+      <HomeExploreSection />
+      <HomeBestSellerSection />
       {currentPromotion && <HomePromotionDialog {...currentPromotion} />}
     </HomeLayout>
   );
