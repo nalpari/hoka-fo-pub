@@ -4,12 +4,13 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-01T16:25:54+09:00'
+updated: '2026-12-01T23:37:26+00:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/support/terms/_components/TermsDocument.tsx
   - src/app/launch-calendar/_components/LaunchCalendar.recipe.tsx
   - src/app/_components/home.recipe.tsx
   - src/app/mypage/faq/page.tsx
@@ -3550,3 +3551,7 @@ Codex가 Chromium PC 1440px·모바일 390px에서 `/mypage/inquiries/preview-at
 회원정보 조회와 편집 화면은 이메일·문자 다음에 카카오톡 알림톡 수신 여부를 표시한다. 편집 폼은 기존 `kakaoPreference`와 `onKakaoPreferenceChange`를 사용한다.
 
 런 클럽 세션 상세의 포스터 상단 문구는 데스크톱 44px, 모바일 26px이며, 주소는 장소명 다음 줄에 tertiary(#777)로 표시하며 모바일 상단의 장소 주소와 예약금 안내 문구는 15px이다. 신청 시작 안내 앞에는 clock-ten 아이콘(데스크톱 18px·모바일 16px)을 표시한다. 안내 문구는 데스크톱 16px·모바일 15px이며 한글은 600, 날짜와 시간의 숫자는 500이다.
+
+## 푸터와 회원가입의 약관 열람 (2026-12-02)
+
+푸터 이용약관은 /support/terms, 개인정보처리방침은 /support/terms?tab=privacy에서 읽는다. /signup/terms의 자세히 보기는 필수 3종과 선택 마케팅 동의서를 각각 연다. 이용약관은 양쪽에서 TermsOfUse를 공유한다. 첨부본에 없는 과거 버전이나 공고일을 선택지로 표시하지 않는다.

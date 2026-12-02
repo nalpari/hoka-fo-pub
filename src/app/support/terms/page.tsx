@@ -1,10 +1,6 @@
 'use client';
 
-/**
- * [ 개발팀 바인딩 ]
- * terms/privacy 각각의 versions/document와 조회 연결은 통합 소유자가 추가합니다. 현재 연결 Context·요청은 없습니다.
- * 시행일 선택은 versionId, 탭은 URL tab 값으로 조회합니다. 이전/다음 탐색에서도 같은 조건을 반영하고 BO 본문은 어댑터에서 안전하게 렌더링합니다.
- */
+/** [ 개발팀 바인딩 ] 푸터의 tab 값으로 제공받은 정적 약관 원문을 선택한다. 과거 버전과 서버 조회는 연결하지 않는다. */
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 

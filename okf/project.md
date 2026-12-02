@@ -4,12 +4,13 @@ title: '프로젝트 개요'
 description: '서비스 목적, 기술 버전과 구현 범위를 설명한다.'
 tags: [hoka, frontend, overview]
 status: draft
-updated: '2026-12-01T01:28:28Z'
+updated: '2026-12-01T23:37:26+00:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
 source_revision: c9e8b1a75bdd4a2d52308410b8ce77773464a9e6
 working_tree_sources:
+  - src/data/legal/TermsOfUse.tsx
   - src/app/products/featured/[gender]/[listing]/featuredProductFixture.ts
   - src/app/cart/cart-preview.ts
   - src/app/checkout/checkout-summary.ts
@@ -407,3 +408,9 @@ EveryRun 프리뷰는 제공 시안의 6개 사이즈와 4개 항목을 고정 �
 ## 양말 상품의 사이즈 가이드 표시 데이터 (2026-11-27)
 
 상품상세 통합 소유자는 양말 가이드가 필요한 용품에 선택적 `Product.sizeGuide` 값 `socks`를 전달한다. 상세는 현재 상품의 값을 확인해 고객센터 사이즈가이드의 용품 공용 표를 표시한다. 고객센터와 상품상세가 `size-guide.data.ts`의 표를 읽는다. 구매 사이즈는 상품의 `sizes`에서 읽고, 본문 실측표는 `measurementChart`로 별도 공급한다. 화면에서는 모달 열기와 닫기를 로컬로 처리한다. 출처는 `src/mocks/products.ts`와 상품상세 표시 모델 작업 트리다. [IA와 화면](architecture/routing.md#양말-상품-상세와-사이즈-가이드-2026-11-27).
+
+## 회원가입·푸터 약관 원문 (2026-12-02)
+
+개인정보처리방침 표 8개와 회원가입 동의서 표 3개는 각각 해당 Word 원본의 열 너비 비율을 colgroup에 백분율로 지정한다.
+
+2026년 12월 2일 전달된 호카 온라인 이용약관 ver3, 개인정보처리방침 ver1.3, 개인정보 수집 및 이용 안내·제3자 제공 동의·마케팅 목적 동의 ver1을 src/data/legal에 보관한다. Word의 변경 추적은 최종 표시 본문을 기준으로 읽으며 검토 메모는 제외한다.

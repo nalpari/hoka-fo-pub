@@ -1,6 +1,4 @@
 'use client';
-import { type ReactNode } from 'react';
-
 import { css } from 'styled-system/css';
 import { Box, HStack, Stack } from 'styled-system/jsx';
 
@@ -10,18 +8,28 @@ import { Divider } from '@/components/common/atoms/Divider';
 import { StatusMessage } from '@/components/common/atoms/StatusMessage';
 import { Typography } from '@/components/common/atoms/Typography';
 
-import { ContentHeader } from '@/components/common/molecules/ContentHeader';
-import { PreviousTermsPicker } from '@/components/common/molecules/PreviousTermsPicker';
+import { LegalDocument } from '@/components/common/molecules/LegalDocument';
 
 import { AccountPageLayout } from '@/components/common/layouts/AccountPageLayout';
 import { ModalDialog } from '@/components/common/layouts/ModalDialog';
 import { modalTermsContentRecipe } from '@/components/common/layouts/ModalDialog.recipe';
+
+import { CollectionConsent } from '@/data/legal/CollectionConsent';
+import { MarketingConsent } from '@/data/legal/MarketingConsent';
+import { TermsOfUse } from '@/data/legal/TermsOfUse';
+import { ThirdPartyConsent } from '@/data/legal/ThirdPartyConsent';
+
 const signupTerms = [
-  { label: 'HOKA Korea 이용약관 동의', required: true },
-  { label: '개인정보 수집 및 이용 동의', required: true },
-  { label: '개인정보 제3자 제공동의', required: true },
-  { label: '마케팅 목적의 개인정보 수집, 이용동의', required: false },
+  { label: '호카 온라인 이용약관', required: true, Document: TermsOfUse },
+  { label: '개인정보 수집 및 이용 안내', required: true, Document: CollectionConsent },
+  { label: '개인정보 제3자 제공 동의', required: true, Document: ThirdPartyConsent },
+  {
+    label: '마케팅 목적의 개인정보 수집 및 이용 동의',
+    required: false,
+    Document: MarketingConsent,
+  },
 ] as const;
+
 const termsLink = css({ flexShrink: '0', '--button-padding-x': '0px' });
 type SignupTermsAgreementListProps = {
   fixedErrors?: boolean;
@@ -80,125 +88,45 @@ function SignupTermsAgreementList(props: SignupTermsAgreementListProps) {
     </Stack>
   );
 }
-type TermsDialogProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  title: ReactNode;
-  label: ReactNode;
-  children: ReactNode;
-  dates?: ReactNode;
-  version?: {
-    previous: boolean;
-    onChange: () => void;
-  };
-};
-function TermsDialog({
-  open,
-  onOpenChange,
-  title,
-  label,
-  children,
-  dates,
-  version,
-}: TermsDialogProps) {
-  const termsClasses = modalTermsContentRecipe();
+function SignupTermsDetail({
+  selected,
+  onClose,
+}: {
+  selected: (typeof signupTerms)[number] | null;
+  onClose: () => void;
+}) {
+  const classes = modalTermsContentRecipe();
   return (
     <ModalDialog
       variant="terms"
-      open={open}
-      onOpenChange={onOpenChange}
-      title={title}
-      closeLabel="약관 닫기"
-      mobilePresentation="fullscreen"
-      actions={{ kind: 'single', onConfirm: () => onOpenChange(false) }}
-    >
-      <div className={termsClasses.root}>
-        <div className={termsClasses.details}>
-          <div className={termsClasses.heading}>
-            <p className={termsClasses.label}>{label}</p>
-            {version ? (
-              <Button variant="link" size="sm" className={termsLink} onClick={version.onChange}>
-                <Typography variant="b8M">
-                  {version.previous ? '현재 약관 보기' : '이전 약관 보기'}
-                </Typography>
-              </Button>
-            ) : null}
-          </div>
-          <article className={termsClasses.document} tabIndex={0} aria-label="약관 내용">
-            {children}
-          </article>
-        </div>
-        {dates ? <p className={termsClasses.date}>{dates}</p> : null}
-      </div>
-    </ModalDialog>
-  );
-}
-type Props = {
-  selected: {
-    label: string;
-    required: boolean;
-    body?: ReactNode;
-    dates?: string;
-    previousVersions?: readonly {
-      id: string;
-      label: string;
-      body: ReactNode;
-      dates?: string;
-    }[];
-  } | null;
-  previousVersionId?: string;
-  previous: boolean;
-  onClose: () => void;
-  onPrevious: () => void;
-};
-function SignupTermsDetail({ selected, previous, onClose, onPrevious }: Props) {
-  return (
-    <TermsDialog
       open={selected !== null}
       onOpenChange={(open) => {
         if (!open) onClose();
       }}
-      title="HOKA Korea 이용약관"
-      label={`${selected?.required ? '[필수]' : '(선택)'} ${selected?.label ?? ''}`}
-      version={{ previous, onChange: onPrevious }}
-      dates={'공고일자 : 2025년 08월 25일 / 시행일자 : 2025년 09월 01일'}
+      title={selected?.label}
+      closeLabel="약관 닫기"
+      mobilePresentation="fullscreen"
+      actions={{ kind: 'single', onConfirm: onClose }}
     >
-      {previous ? (
-        <Box mb="4">
-          <Typography as="p" variant="b8">
-            이전 약관은 등록 준비 중입니다.
-          </Typography>
-        </Box>
-      ) : (
-        [1, 2].map((number) => (
-          <ContentHeader
-            key={number}
-            gap="12px"
-            titleAs="h2"
-            title={<>약관 타이틀{number}</>}
-            titleProps={{ variant: 'b6' }}
-            description={<>{'약관내용'.repeat(155)}</>}
-            descriptionProps={{ variant: 'b6' }}
-          />
-        ))
+      {selected && (
+        <article className={classes.document} tabIndex={0} aria-label={selected.label}>
+          <LegalDocument>
+            <selected.Document />
+          </LegalDocument>
+        </article>
       )}
-    </TermsDialog>
+    </ModalDialog>
   );
 }
+
 type SignupTermsContentProps = {
   fixedErrors?: boolean;
   agreements: boolean[];
   detail: number | null;
-  previous: boolean;
-  previousPickerOpen: boolean;
   notice: string;
   onAllChange: (checked: boolean) => void;
   onChange: (index: number, checked: boolean) => void;
   onDetail: (index: number | null) => void;
-  onPrevious: () => void;
-  onPreviousPickerClose: () => void;
-  previousVersionId?: string;
-  onPreviousVersionSelect: (id?: string) => void;
   onCancel?: () => void;
   onNext?: () => void;
 };
@@ -206,7 +134,6 @@ type SignupTermsContentProps = {
 export function SignupTermsContent(props: SignupTermsContentProps) {
   const terms = signupTerms;
   const selected = props.detail === null ? null : terms[props.detail];
-  const versions = undefined;
   return (
     <AccountPageLayout
       title="약관동의"
@@ -221,22 +148,7 @@ export function SignupTermsContent(props: SignupTermsContentProps) {
         </>
       }
       outsideContent={
-        <>
-          <SignupTermsDetail
-            selected={props.previousPickerOpen ? null : (selected ?? null)}
-            previous={props.previous}
-            previousVersionId={props.previousVersionId}
-            onClose={() => props.onDetail(null)}
-            onPrevious={props.onPrevious}
-          />
-          <PreviousTermsPicker
-            key={props.detail}
-            versions={versions}
-            open={props.previousPickerOpen}
-            onClose={props.onPreviousPickerClose}
-            onSelect={props.onPreviousVersionSelect}
-          />
-        </>
+        <SignupTermsDetail selected={selected ?? null} onClose={() => props.onDetail(null)} />
       }
     >
       <Box>

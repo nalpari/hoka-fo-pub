@@ -4,12 +4,13 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-01T16:25:54+09:00'
+updated: '2026-12-01T23:37:26+00:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/components/common/molecules/LegalDocument.tsx
   - src/components/common/molecules/Breadcrumb.tsx
   - src/components/support/CustomerCenterLayout.tsx
   - src/components/common/atoms/Icon.assets.ts
@@ -6826,3 +6827,7 @@ PC 목록의 필터 버튼은 120px이고, 세션 사진은 직각 프레임을 
 세션 유무와 관계없이 같은 필터와 신청 내역 링크를 사용한다. PC는 라운드 탭 아래 오른쪽, 모바일은 러닝 유형 필터 오른쪽에 링크를 표시한다.
 
 런 클럽 세션 상세의 포스터 상단 문구는 데스크톱 44px, 모바일 26px이며, 주소는 장소명 다음 줄에 tertiary(#777)로 표시하며 모바일 상단의 장소 주소와 예약금 안내 문구는 15px이다. 신청 시작 안내의 추가 하단 여백 24px을 제거했다. 신청 시작 안내 앞에는 clock-ten 아이콘(데스크톱 18px·모바일 16px)을 표시한다. 안내 문구는 데스크톱 16px·모바일 15px이며 한글은 600, 날짜와 시간의 숫자는 500이다.
+
+## 약관 원문 표시 (2026-12-02)
+
+LegalDocument는 푸터 약관 탭과 회원가입 약관 모달에서 문단·강조·목록·표를 표시한다. 약관 표 머리글은 PC·모바일 모두 Bold(700)이다. 셀 병합을 보존하고 좁은 화면에서는 표 안에서 가로 스크롤한다. 개인정보처리방침의 시행일은 원문에 명시된 2027년 1월 1일이다.
