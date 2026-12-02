@@ -10,6 +10,8 @@ export type CheckoutRow = {
   };
   amount: number;
   originalAmount?: number;
+  /** 주문서 연결 소유자가 제공하는 상품 할인율 표시 문구입니다. */
+  discountLabel?: string;
 };
 
 /** 주문서의 독립적인 시안 표시 데이터입니다. (Independent checkout display fixtures.) */
@@ -30,6 +32,7 @@ export const checkoutPreviewRows: CheckoutRow[] = [1, 2].map((index) => ({
   },
   amount: 240000,
   originalAmount: index === 1 ? 280000 : undefined,
+  discountLabel: index === 1 ? '14%' : undefined,
 }));
 
 /** 모바일 주문서에 명시된 세 상품의 준비된 표시값입니다. */
