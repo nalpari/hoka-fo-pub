@@ -252,9 +252,7 @@ export function ReviewsContent({
                     <Typography variant="b6M" language="en">
                       {totalCount}
                     </Typography>
-                    <Typography variant="b6">
-                      {platform === 'mobile' && !written ? '개' : '건'}
-                    </Typography>
+                    <Typography variant="b6">건</Typography>
                   </HStack>
                 </HStack>
               </HStack>

@@ -499,7 +499,7 @@ export function RouteContent({
                       <Typography variant="b6">총</Typography>
                       <Typography variant="b6M">
                         {visibleCoupons.length}
-                        <Typography variant="b6">건</Typography>
+                        <Typography variant="b6">개</Typography>
                       </Typography>
                     </HStack>
                   </HStack>

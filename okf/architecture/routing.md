@@ -3561,3 +3561,7 @@ Codex가 Chromium PC 1440px·모바일 390px에서 `/mypage/inquiries/preview-at
 주문상품 정보 및 할인 적용 영역은 PC·모바일 모두 주문 행의 `discountLabel`이 있으면 판매가 앞에 강조색으로 표시한다.
 
 소셜 가입은 /signup/terms?provider=naver 또는 kakao에서 약관과 선택 수신 채널을 표시한다. /signup/complete의 같은 provider 값은 완료 문구의 제공자 이름을 결정한다. 실제 인증과 가입 성공 전환은 서비스 연결 소유자가 처리한다.
+
+마이페이지 보유 쿠폰 목록은 총수 단위를 ‘개’로 표시한다.
+
+상품리뷰의 두 탭은 PC·모바일 모두 총수 단위를 ‘건’으로 표시한다.
