@@ -141,8 +141,8 @@ export function InquiryAttachments({
         orientation: 'horizontal',
         gap: '8px',
         titleProps: {
-          web: 'h10B',
-          mo: 'b4S',
+          web: 'h10',
+          mo: 'b4B',
           className: inquiryFieldStyles.sectionTitle,
         },
         action: (

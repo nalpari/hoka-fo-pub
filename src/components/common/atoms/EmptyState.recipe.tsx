@@ -420,8 +420,8 @@ const emptyStateTypographyRecipe = sva({
         },
       },
       notices: { title: { ...bodyTitle, color: 'var(--color-text-subtle)' } },
-      inquiries: { title: tertiaryBody },
-      inquiryPreview: { title: tertiaryBody },
+      inquiries: { title: { ...headingTitleSize, color: 'black.100' } },
+      inquiryPreview: { title: { ...headingTitleSize, color: 'black.100' } },
       faq: {
         title: {
           ...tertiaryBody,

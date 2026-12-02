@@ -28,8 +28,9 @@ const styles = {
   contactRow: css.raw({ gap: '2' }),
   storeName: css({ '&': { color: '#000000' } }),
   body: css({ '&': { lineHeight: 'body', color: '#4D4D4D' } }),
+  number: css({ '&': { lineHeight: 'body', color: 'black.100' } }),
   phoneLink: css({
-    '&': { lineHeight: 'body', color: '#4D4D4D' },
+    '&': { lineHeight: 'body', color: 'black.100' },
     _mobile: { textDecoration: 'underline', textUnderlineOffset: '2px' },
   }),
 };
@@ -64,7 +65,7 @@ export function StoreResults({ stores }: { stores: readonly StoreResult[] }) {
                 {mobile ? (
                   <Typography
                     as="a"
-                    language="ko"
+                    language="en"
                     web="b4"
                     mo="b6"
                     href={store.phoneHref}
@@ -73,7 +74,7 @@ export function StoreResults({ stores }: { stores: readonly StoreResult[] }) {
                     {store.phone}
                   </Typography>
                 ) : (
-                  <Typography language="ko" web="b4" mo="b6" className={styles.body}>
+                  <Typography language="en" web="b4" mo="b6" className={styles.number}>
                     {store.phone}
                   </Typography>
                 )}
@@ -90,7 +91,22 @@ export function StoreResults({ stores }: { stores: readonly StoreResult[] }) {
                     운영시간
                   </Typography>
                   <Typography language="ko" web="b4" mo="b6" className={styles.body}>
-                    {store.hours}
+                    {store.hours.split(/(\d+(?:[:–~ -]+\d+)*)/).map((part, index) =>
+                      /^\d/.test(part) ? (
+                        <Typography
+                          as="span"
+                          key={index}
+                          language="en"
+                          web="b4"
+                          mo="b6"
+                          className={styles.number}
+                        >
+                          {part}
+                        </Typography>
+                      ) : (
+                        part
+                      ),
+                    )}
                   </Typography>
                 </HStack>
               )}
