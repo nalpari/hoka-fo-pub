@@ -32,7 +32,7 @@ const signupTerms = [
 
 const termsLink = css({ flexShrink: '0', '--button-padding-x': '0px' });
 type SignupTermsAgreementListProps = {
-  social?: boolean;
+  channels?: readonly string[];
   fixedErrors?: boolean;
   agreements: boolean[];
   notice: string;
@@ -86,12 +86,12 @@ function SignupTermsAgreementList(props: SignupTermsAgreementListProps) {
           </HStack>
         ))}
       </Stack>
-      {props.social && (
+      {Boolean(props.channels?.length) && (
         <Stack gap="4" pt="2" pb="6" borderBottom="1px solid var(--color-black-20)">
           <Typography as="h2" variant="b4S">
             마케팅 정보 수신 동의
           </Typography>
-          {['이메일 알림', '문자메세지(SMS)', '카카오톡 알림톡'].map((channel, index) => (
+          {props.channels?.map((channel, index) => (
             <Checkbox
               key={channel}
               variant="consent"
@@ -142,7 +142,7 @@ function SignupTermsDetail({
 }
 
 type SignupTermsContentProps = {
-  social?: boolean;
+  channels?: readonly string[];
   fixedErrors?: boolean;
   agreements: boolean[];
   detail: number | null;
@@ -166,7 +166,7 @@ export function SignupTermsContent(props: SignupTermsContentProps) {
             취소
           </Button>
           <Button variant="primary" fullWidth onClick={props.onNext}>
-            {props.social ? '다음' : '확인'}
+            {props.channels?.length ? '다음' : '확인'}
           </Button>
         </>
       }
@@ -176,7 +176,7 @@ export function SignupTermsContent(props: SignupTermsContentProps) {
     >
       <Box>
         <SignupTermsAgreementList
-          social={props.social}
+          channels={props.channels}
           fixedErrors={props.fixedErrors}
           agreements={props.agreements}
           notice={props.notice}
