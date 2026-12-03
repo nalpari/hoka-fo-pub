@@ -417,4 +417,4 @@ EveryRun 프리뷰는 제공 시안의 6개 사이즈와 4개 항목을 고정 �
 
 - 온라인 이용약관과 회원 혜택 안내에서 ‘유효 기간’의 띄어쓰기를 통일한다.
 
-- 남성 GNB의 Featured 메뉴는 Best, New, Triple Black 순으로 구성한다.
+- 남녀 GNB의 Featured 메뉴는 Best, New, Triple Black 순으로 구성한다.

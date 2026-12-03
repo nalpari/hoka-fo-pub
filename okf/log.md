@@ -1,6 +1,6 @@
-## 2026-12-03 Men Featured 메뉴 정리
+## 2026-12-03 Men·Women Featured 메뉴 정리
 
-- Men 메뉴에서 Coming Soon, Ready for UTMB, 가을 러닝의 시작, Bondi 및 Sale 링크를 제거했다.
+- Men과 Women 메뉴에서 Coming Soon, Ready for UTMB, 가을 러닝의 시작, Bondi 및 Sale 링크를 제거했다.
 
 ## 2026-12-03 상품 이력 카드 색상 수
 

@@ -6848,4 +6848,4 @@ LegalDocument는 푸터 약관 탭과 회원가입 약관 모달에서 문단·�
 
 - 회원 혜택의 쿠폰 안내는 ‘유효 기간’으로 표기한다.
 
-- GNB Men의 Featured에는 Best, New, Triple Black 순서로 표시한다.
+- GNB Men과 Women의 Featured에는 Best, New, Triple Black 순서로 표시한다.
