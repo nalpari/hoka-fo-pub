@@ -2251,20 +2251,27 @@ function SiteHeaderContainer({
     />
   );
 }
-/** Keep the header and its expanded menu in the same sticky hover region. */
+type SiteHeaderScrollMode = 'sticky' | 'pinned' | 'flow';
+
+/** Keep the header and its expanded menu in the same hover region. */
 function SiteHeaderFrame({
   children,
   onLeave,
-  fixedOnScroll = false,
+  scrollMode,
 }: {
   children: ReactNode;
   onLeave: () => void;
-  fixedOnScroll?: boolean;
+  scrollMode: SiteHeaderScrollMode;
 }) {
-  const { markerRef, pinned } = useScrollPin(fixedOnScroll);
-  if (!fixedOnScroll) {
+  const { markerRef, pinned } = useScrollPin(scrollMode === 'pinned');
+  if (scrollMode !== 'pinned') {
     return (
-      <Box pos="sticky" top={0} zIndex={20} onMouseLeave={onLeave}>
+      <Box
+        pos={scrollMode === 'flow' ? 'relative' : 'sticky'}
+        top={0}
+        zIndex={20}
+        onMouseLeave={onLeave}
+      >
         {children}
       </Box>
     );
@@ -2284,7 +2291,7 @@ function SiteHeaderFrame({
   );
 }
 type SiteHeaderProps = {
-  fixedOnScroll?: boolean;
+  scrollMode?: SiteHeaderScrollMode;
   cart: number;
   onMenu: () => void;
   isLoggedIn?: boolean;
@@ -2294,7 +2301,7 @@ type SiteHeaderProps = {
 type MenuFocusPosition = 'first' | 'last';
 /** 사이트 탐색·검색과 사용자 액션을 배치합니다 (Displays the site header composition). */
 function SiteHeader({
-  fixedOnScroll = false,
+  scrollMode = 'sticky',
   cart,
   onMenu,
   isLoggedIn = false,
@@ -2400,7 +2407,7 @@ function SiteHeader({
     <>
       <HeaderPromotionBanner />
 
-      <SiteHeaderFrame onLeave={closeMegaMenu} fixedOnScroll={fixedOnScroll}>
+      <SiteHeaderFrame onLeave={closeMegaMenu} scrollMode={scrollMode}>
         <SiteHeaderContainer
           cart={cart}
           isLoggedIn={isLoggedIn}
@@ -2463,6 +2470,12 @@ function AppLayout({
   const pathname = usePathname();
   const searchPage =
     platform === 'mobile' && (pathname === '/search' || pathname === '/search/preview-no-results');
+  const headerScrollMode =
+    pathname === '/our-story'
+      ? 'flow'
+      : platform === 'mobile' && pathname === '/products'
+        ? 'pinned'
+        : 'sticky';
   if (platform === 'web' && menuOpen) {
     setMenuOpen(false);
   }
@@ -2471,7 +2484,7 @@ function AppLayout({
     <>
       <div className={shellStyles.shopShellContent}>
         <SiteHeader
-          fixedOnScroll={platform === 'mobile' && pathname === '/products'}
+          scrollMode={headerScrollMode}
           cart={cart}
           onMenu={() => setMenuOpen(true)}
           isLoggedIn={isLoggedIn}

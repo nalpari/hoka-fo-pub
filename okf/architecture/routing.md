@@ -4,12 +4,16 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-03T01:07:53Z'
+updated: '2026-12-03T05:14:38Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/our-story/page.tsx
+  - src/app/our-story/_components/OurStoryContent.tsx
+  - src/app/our-story/ourStory.data.ts
+  - public/images/our-story/
   - src/app/support/terms/_components/TermsDocument.tsx
   - src/app/launch-calendar/_components/LaunchCalendar.recipe.tsx
   - src/app/_components/home.recipe.tsx
@@ -494,6 +498,16 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 푸터 Our Story (2026-12-03)
+
+Company → Our Story와 IA 243이 `/our-story`로 연결된다. 정적 서버 라우트가 영어 캠페인 본문과 페이지 메타데이터를 제공하며, 한국 사이트 공통 헤더·푸터를 사용한다. 768px 이하에서는 사진 구도, 일부 이미지 파일, 영어 본문 줄바꿈을 모바일용으로 전환한다. 1024px 자동 플랫폼 경계는 공통 셸에 적용된다.
+
+공식 본문의 이미지 28개와 일몰 영상 1개를 `public/images/our-story/`에서 제공한다. `next/image`의 `getImageProps`와 `picture`가 해당 화면에서 사용하는 이미지 소스를 선택한다. 본문 스크롤은 레이어별 이동, 산 배경 그라데이션과 사진 확대, 본문 페이드를 갱신한다. 모바일 산 배경의 그라데이션은 이미지 높이와 별개로 뷰포트 너비에 비례해 움직인다. 사진 확대는 해당 사진이 화면에 들어오는 동안 갱신한다. 무음 반복 영상에는 원본 영상의 첫 프레임 포스터와 재생·일시정지 버튼이 있다. 동작 줄이기 환경에서는 본문을 일반 문서 순서로 읽을 수 있고 영상은 버튼으로 재생한다. 캠페인 출처는 [HOKA 미국 공식 Our Story](https://www.hoka.com/en/us/about-hoka.html).
+
+2026-12-03 Codex 로컬 검증. 원본과 로컬 페이지를 PC와 390px 모바일에서 비교했다. 이미지 파일 28개를 디코딩했고, 데스크톱 영상 자동재생·클릭 일시정지·키보드 재생과 모바일 산 배경 이미지 전환·스크롤 본문 표시·마지막 로고를 확인했다. 320·390·768px에서 영어 본문 줄이 화면 안에 들어오는 것을 확인했고, 768/769px에서 캠페인 배치가 바뀌는 것을 확인했다.
+
+2026-12-03 원본 대조. 데스크톱 1236px의 스크롤 3783px 지점에서 산 배경 그라데이션과 신발, 주요 사진, 푸터 시작 위치를 확인했다. 모바일 390px의 스크롤 2532px 지점에서 산 배경과 첫 본문 블록의 위치가 일치했고, 스크롤 15192px 지점에서 마감 이미지와 푸터 시작 위치를 확인했다. 좁은 화면에서 영문이 잘리지 않도록 320·390·768px에서 재검사했다. Our Story 헤더의 스크롤 동작은 [공통 상태 문서](state.md#our-story-헤더-스크롤-2026-12-03)에 기록했다.
 
 `/login/account-locked`, `/support/inquiries/new/preview-order-required`와 러닝세션 결과 Alert 미리보기는 [공통 Alert 본문 크기](ui.md#공통-alert-본문-크기-2026-12-01)를 사용한다.
 
