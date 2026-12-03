@@ -599,7 +599,7 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 `src/app/screen-index/sourceGraph.generated.json`의 주문 상세 연결 목록을 현재 import 관계로 갱신해 사용하지 않는 `BottomSheet.tsx`를 제외했다. `OrderDetails.tsx`의 참조와 `npm run screen-files` 재실행 결과를 확인했으며 화면 URL과 라우트 동작에는 영향이 없다.
 
-홈 `/`의 PC 섹션 순서는 Hero → Shop by category → Find my HOKA → Explore → Best sellers다. [Find my HOKA 제목](home-product-design.md#find-my-hoka-제목-2026-12-01)은 PC 44px·모바일 30px의 공통 영문 Heading을 사용한다. 모바일 순서는 Hero → Shop by category → Best sellers → Explore → Find my HOKA다. `HomeContent.tsx`가 플랫폼과 순서를 결정하며, 동일한 키로 각 섹션의 상태를 보존한다. Hero 행동 링크와 Best sellers 카테고리 라벨의 줄높이는 PC·모바일 모두 1이다. [메인 시안과 검증](home-product-design.md#메인-섹션-실측-2026-11-27).
+홈 `/`의 PC·모바일 섹션 순서는 Hero → Shop by category → Find my HOKA → Explore → Best sellers다. [Find my HOKA 제목](home-product-design.md#find-my-hoka-제목-2026-12-01)은 PC 44px·모바일 30px의 공통 영문 Heading을 사용한다. `HomeContent.tsx`에서 두 플랫폼의 섹션을 동일한 순서로 렌더링한다. Hero 행동 링크와 Best sellers 카테고리 라벨의 줄높이는 PC·모바일 모두 1이다. [메인 시안과 검증](home-product-design.md#메인-섹션-실측-2026-11-27).
 
 홈 전용 Panda 스타일과 반응형 변수의 소유자는 `src/app/_components/home.recipe.tsx`다.
 
@@ -2356,6 +2356,8 @@ CheckoutDiscountSummary의 마일리지 안내 두 문구 삭제를 검토했다
 
 `/support/store` 경로와 기존 IA 연결을 유지한다. 사용자 최종 요청에 따라 지역 탭 및 tab 쿼리 연결을 추가하지 않고 준비된 세 매장 목록을 표시한다. page는 라우트 구성, `_components/StoreContent.tsx`는 목록 UI, `store.data.ts`는 표시 fixture를 소유한다. API·지도·길 찾기는 연결하지 않는다. 1920px·375px 직접 진입에서 탭 없는 목록을 확인했다. 상세 규격과 검증 범위는 [목록 시안 보정](ui.md#매장-찾기-목록-시안-보정-2026-11-17)을 따른다.
 
+매장 전화번호와 운영시간 숫자는 PC·모바일 모두 영문 서체와 black.100을 사용한다.
+
 ## 매장 찾기 표기 통일 (2026-11-17)
 
 /support/store의 PC·모바일 제목과 breadcrumb를 `매장 찾기`로 통일해 기존 고객센터 내비게이션과 일치시켰다. 제목 분기에만 쓰던 usePlatform 호출을 제거했으며 경로·목록·반응형 스타일은 유지한다. 작업 트리 출처: src/app/support/store/page.tsx. 기록: codex/gpt-6, 2026-11-17T07:58:26.211800+00:00.
@@ -3555,3 +3557,33 @@ Codex가 Chromium PC 1440px·모바일 390px에서 `/mypage/inquiries/preview-at
 ## 푸터와 회원가입의 약관 열람 (2026-12-02)
 
 푸터 이용약관은 /support/terms, 개인정보처리방침은 /support/terms?tab=privacy에서 읽는다. /signup/terms의 자세히 보기는 필수 3종과 선택 마케팅 동의서를 각각 연다. 이용약관은 양쪽에서 TermsOfUse를 공유한다. 첨부본에 없는 과거 버전이나 공고일을 선택지로 표시하지 않는다.
+
+주문결제 보유 쿠폰 조회에서 상품별 드롭다운 아래에 장바구니 쿠폰 라디오 4행을 표시한다. PC와 모바일 모두 쿠폰 없음만 선택할 수 있으며 할인 합계는 고정 표시값이다.
+
+주문상품 정보 및 할인 적용 영역은 PC·모바일 모두 주문 행의 `discountLabel`이 있으면 판매가 앞에 강조색으로 표시한다.
+
+소셜 가입은 /signup/terms?provider=naver 또는 kakao에서 약관과 선택 수신 채널을 표시한다. /signup/complete의 같은 provider 값은 완료 문구의 제공자 이름을 결정한다. 실제 인증과 가입 성공 전환은 서비스 연결 소유자가 처리한다.
+
+마이페이지 보유 쿠폰 목록은 총수 단위를 ‘개’로 표시한다.
+
+IA 구조도의 회원가입 → 소셜회원 → 카카오톡·네이버 아래에서 각 가입 약관과 완료 화면을 열 수 있다.
+
+상품리뷰의 두 탭은 PC·모바일 모두 총수 단위를 ‘건’으로 표시한다.
+
+네이버 가입의 수신 동의는 이메일·SMS 두 항목이며 카카오톡 가입에만 알림톡이 추가된다.
+
+마이페이지와 고객센터의 접수완료 문의는 공통 제목 버튼으로 본문·첨부·주문상품을 접고 펼친다.
+
+1:1 문의의 접수완료·첨부파일 미리보기는 아래에 첨부파일과 답변일이 있는 답변완료 문의를 펼쳐 표시한다.
+
+- 1:1 문의 목록의 모바일 하단 문의하기 버튼 높이는 44px이다.
+
+- 문의 작성 화면의 파일 첨부 제목은 PC·모바일 모두 Bold(700)로 표시한다.
+
+- 문의 목록·작성 제목은 PC 32px, 모바일 22px이며 목록 문의하기 버튼 높이는 PC 40px, 모바일 44px이다.
+
+- 공지사항 상세 게시글 제목은 PC 24px, 모바일 18px이며 굵기는 모두 Medium이다.
+
+- 마이페이지 상단의 회원 이름은 데스크톱과 모바일 모두 34px로 표시한다.
+
+- 취소·반품내역의 데스크톱 수량 열은 숫자 뒤에 ‘개’를 붙여 표시한다.

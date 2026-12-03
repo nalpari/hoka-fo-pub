@@ -78,15 +78,13 @@ function InquiryQuestion({ item, open }: { item: InquiryListItemProps['item']; o
           {item.title}
         </Typography>
       </Box>
-      {item.answered && (
-        <Box as="span" gridArea="toggle" justifySelf="center" aria-hidden="true">
-          <Icon
-            name="chevron-down-regular"
-            size="16px"
-            style={{ transform: open ? 'rotate(180deg)' : undefined }}
-          />
-        </Box>
-      )}
+      <Box as="span" gridArea="toggle" justifySelf="center" aria-hidden="true">
+        <Icon
+          name="chevron-down-regular"
+          size="16px"
+          style={{ transform: open ? 'rotate(180deg)' : undefined }}
+        />
+      </Box>
     </Grid>
   );
 }
@@ -348,7 +346,6 @@ export function InquiryListItem({
 }: InquiryListItemProps) {
   const [questionOpen, setQuestionOpen] = useState(defaultOpen);
   const questionId = useId();
-  const question = <InquiryQuestion item={item} open={questionOpen} />;
   return (
     <Stack
       as="article"
@@ -358,38 +355,29 @@ export function InquiryListItem({
       _first={{ pt: '0' }}
       _last={{ borderBottom: '0', pb: '0' }}
     >
-      {item.answered ? (
-        <button
-          type="button"
-          aria-label={`${item.title} 문의 내용 ${questionOpen ? '접기' : '펼치기'}`}
-          aria-expanded={questionOpen}
-          aria-controls={questionId}
-          onClick={() => setQuestionOpen((open) => !open)}
-          className={css({
-            display: 'block',
-            w: '100%',
-            p: '0',
-            border: '0',
-            bg: 'transparent',
-            textAlign: 'left',
-            cursor: 'pointer',
-            _focusVisible: {
-              outline: '2px solid var(--color-focus-ring)',
-              outlineOffset: '2px',
-            },
-          })}
-        >
-          {question}
-        </button>
-      ) : (
-        question
-      )}
-      <Box
-        id={item.answered ? questionId : undefined}
-        role={item.answered ? 'region' : undefined}
-        aria-label={item.answered ? '문의 내용' : undefined}
-        hidden={item.answered && !questionOpen}
+      <button
+        type="button"
+        aria-label={`${item.title} 문의 내용 ${questionOpen ? '접기' : '펼치기'}`}
+        aria-expanded={questionOpen}
+        aria-controls={questionId}
+        onClick={() => setQuestionOpen((open) => !open)}
+        className={css({
+          display: 'block',
+          w: '100%',
+          p: '0',
+          border: '0',
+          bg: 'transparent',
+          textAlign: 'left',
+          cursor: 'pointer',
+          _focusVisible: {
+            outline: '2px solid var(--color-focus-ring)',
+            outlineOffset: '2px',
+          },
+        })}
       >
+        <InquiryQuestion item={item} open={questionOpen} />
+      </button>
+      <Box id={questionId} role="region" aria-label="문의 내용" hidden={!questionOpen}>
         <Typography
           as="p"
           web="b4"

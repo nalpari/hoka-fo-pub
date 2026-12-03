@@ -103,10 +103,10 @@ export const commonBenefits = [
   },
   {
     title: '카카오 친구 5천원 쿠폰',
-    description: 'HOKA 카카오 친구 추가 시 발급, 유효기간 6개월 / 최초 1회 지급',
+    description: 'HOKA 카카오 친구 추가 시 발급, 유효 기간 6개월 / 최초 1회 지급',
     accountMobile: {
       description: 'HOKA 카카오 친구 추가 시 발급 / 최초 1회 지급',
-      validity: '유효기간 6개월',
+      validity: '유효 기간 6개월',
     },
   },
 ] as const;
@@ -123,6 +123,6 @@ export const membershipBenefitsPreview: MembershipBenefitsDisplay = {
     '구매 금액은 쿠폰 할인 적용 후 실제 결제한 금액을 기준으로 산정됩니다.',
     '등급 산정 이후 반품이 발생한 경우, 해당 반품 금액은 구매 금액에서 차감 반영됩니다.',
     '등급 쿠폰은 분기별 3일에 발행됩니다. (1, 4, 7, 10월)',
-    '쿠폰 유효기간 및 세부 사용조건은 쿠폰 별로 상이할 수 있으므로 반드시 각 쿠폰 유의사항에서 확인 부탁드립니다.',
+    '쿠폰 유효 기간 및 세부 사용조건은 쿠폰 별로 상이할 수 있으므로 반드시 각 쿠폰 유의사항에서 확인 부탁드립니다.',
   ],
 };

@@ -51,7 +51,7 @@ export default function Page() {
         <ContentHeader
           title={notice.title}
           titleAs="h2"
-          titleProps={{ variant: 'b3M' }}
+          titleProps={{ web: 'b1M', mo: 'b3M' }}
           gap="2"
           description={notice.date}
           descriptionAs="time"

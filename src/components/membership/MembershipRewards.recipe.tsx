@@ -104,7 +104,6 @@ export const membershipStyles = {
     _mobile: {
       py: '20px',
       '&:first-child:not([data-follows-member-perks] > *)': { pt: '0' },
-      '&:last-child': { pb: '0' },
       '&:not(:last-child)': { borderBottom: '1px solid var(--color-border-subtle)' },
     },
   }),

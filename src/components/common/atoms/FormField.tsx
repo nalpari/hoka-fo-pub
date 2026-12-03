@@ -116,7 +116,12 @@ function FormFieldRoot({
       <BaseField.Label
         htmlFor={htmlFor}
         render={(props) => (
-          <Typography {...props} as="label" variant={boxed ? 'b8' : 'b6'}>
+          <Typography
+            {...props}
+            as="label"
+            variant={boxed ? 'b8' : 'b6'}
+            tone={disabled ? 'black.100' : undefined}
+          >
             {props.children}
           </Typography>
         )}

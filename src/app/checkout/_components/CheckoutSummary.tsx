@@ -3,7 +3,7 @@
 import { usePlatform } from '@/context/platform';
 
 import { css } from 'styled-system/css';
-import { Grid, Stack } from 'styled-system/jsx';
+import { Grid, HStack, Stack } from 'styled-system/jsx';
 
 import { dataListRecipe } from '@/components/common/atoms/DataList.recipe';
 import { Typography } from '@/components/common/atoms/Typography';
@@ -15,6 +15,22 @@ import { ContentSection } from '@/components/common/layouts/ContentSection';
 import { type CheckoutRow } from '@/app/checkout/checkout-summary';
 import { formatProductOptions } from '@/lib/formatProductOptions';
 import { getCartImage } from '@/mocks/cartDisplay';
+
+function CheckoutSellingPrice({
+  amount,
+  discountLabel,
+}: Pick<CheckoutRow, 'amount' | 'discountLabel'>) {
+  return (
+    <HStack gap="4px">
+      {discountLabel && (
+        <Typography variant="b6M" language="en" tone="accent">
+          {discountLabel}
+        </Typography>
+      )}
+      <Typography variant="b6M">{amount.toLocaleString()}원</Typography>
+    </HStack>
+  );
+}
 
 /** 주문 상품의 준비된 수량·정상가·판매가를 표시합니다. (Displays prepared checkout quantities, original prices, and selling prices.) */
 export function CheckoutSummary({ rows }: { rows: readonly CheckoutRow[] }) {
@@ -43,7 +59,7 @@ export function CheckoutSummary({ rows }: { rows: readonly CheckoutRow[] }) {
             ))}
           </Grid>
         ) : null}
-        {rows.map(({ item, product, amount, originalAmount }) => (
+        {rows.map(({ item, product, amount, originalAmount, discountLabel }) => (
           <Grid
             key={item.id}
             data-list-item
@@ -73,7 +89,7 @@ export function CheckoutSummary({ rows }: { rows: readonly CheckoutRow[] }) {
                             {originalAmount.toLocaleString()}원
                           </Typography>
                         ) : null}
-                        <Typography variant="b6M">{amount.toLocaleString()}원</Typography>
+                        <CheckoutSellingPrice amount={amount} discountLabel={discountLabel} />
                       </Stack>
                     ),
                   }
@@ -99,7 +115,7 @@ export function CheckoutSummary({ rows }: { rows: readonly CheckoutRow[] }) {
                       {originalAmount.toLocaleString()}원
                     </Typography>
                   ) : null}
-                  <Typography variant="b6M">{amount.toLocaleString()}원</Typography>
+                  <CheckoutSellingPrice amount={amount} discountLabel={discountLabel} />
                 </Stack>
               </>
             ) : null}

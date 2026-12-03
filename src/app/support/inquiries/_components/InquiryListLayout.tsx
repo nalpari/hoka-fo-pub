@@ -39,7 +39,7 @@ export function InquiryListLayout({
           textGroupProps={{ gap: { base: '3', _mobile: '4' }, minW: '0', flex: '1' }}
           title="1:1 문의"
           titleAs="h1"
-          titleProps={{ web: 'h4', mo: 'h7' }}
+          titleProps={{ web: 'h6', mo: 'h7' }}
           action={
             <ButtonLink
               href={newInquiryHref}
@@ -48,7 +48,6 @@ export function InquiryListLayout({
               className={css({
                 flexShrink: '0',
                 '&&': {
-                  '--button-height': '36px',
                   '--button-label-size': '14px',
                   '--button-padding-x': '24px',
                 },
@@ -74,7 +73,10 @@ export function InquiryListLayout({
         variant: 'primary',
         size: 'tall',
         width: 'compact',
-        containerProps: css.raw({ display: 'none', _mobile: { display: 'block', pt: '6' } }),
+        containerProps: css.raw({
+          display: 'none',
+          _mobile: { display: 'block', pt: '6', '& > a': { '--button-height': '44px' } },
+        }),
       }}
     >
       <Stack gap="0" mt={{ base: '8', _mobile: '4' }}>

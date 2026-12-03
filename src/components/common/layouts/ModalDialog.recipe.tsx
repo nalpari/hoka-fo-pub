@@ -806,7 +806,6 @@ export const modalDialogRecipe = sva({
       overflow: 'auto',
       borderRadius: '10px',
       bg: 'white.0',
-      boxShadow: '0 4px 4px color-mix(in srgb, var(--color-black-100) 25%, transparent)',
       _mobile: { maxH: 'calc(100dvh - 32px)' },
     },
     header: {
@@ -876,7 +875,7 @@ export const modalDialogRecipe = sva({
       productSelection: productSelectionModal,
       orderLookup: {
         ...contentModal,
-        popup: { borderRadius: '0', boxShadow: 'none' },
+        popup: { borderRadius: '0' },
         header: {
           pt: '40px',
           px: '32px',
@@ -968,7 +967,6 @@ export const modalDialogRecipe = sva({
       detail: contentModal,
       image: {
         popup: {
-          boxShadow: 'none',
           _mobile: { maxH: '100dvh', borderRadius: '20px 20px 0 0' },
         },
         header: { mb: '24px' },

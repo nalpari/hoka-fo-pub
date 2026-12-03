@@ -319,6 +319,7 @@ export function ProductIdentity({
         <Badge
           variant="plain"
           data-product-promotion
+          weight="medium"
           tone="accent"
           web={variant === 'history' ? 'b6M' : undefined}
           mo={variant === 'history' ? 'b7M' : undefined}

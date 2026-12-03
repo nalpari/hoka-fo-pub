@@ -90,6 +90,7 @@ export function InquiryListPreview({
             answer: '답변 내용 노출 영역 '.repeat(6),
             attachments,
           },
+          ...(state === 'pending-attachments' ? [{ ...previewInquiries[1], attachments }] : []),
         ]
     : items;
   const listItems: readonly InquiryListItemProps['item'][] =
