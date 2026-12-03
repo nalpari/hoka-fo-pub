@@ -211,7 +211,7 @@ function MyPageProductHistoryGrid({
           activityLabels={!entries && !item.apparel ? ['데일리 러닝', '워킹'] : undefined}
           liked={liked.includes(item.id)}
           onLikedChange={(active) => onLikedChange(item.id, active)}
-          options={['promotion', 'like', 'colors']}
+          options={['promotion', 'like', 'color-count']}
           product={item.product}
         />
       ))}
@@ -228,7 +228,7 @@ const product: Product = {
   use: 'Trail Running',
   primaryImage: '/images/mypage/speedgoat-7-gtx.png',
   hoverImage: '/images/mypage/speedgoat-7-gtx.png',
-  colors: ['black', 'cream', 'blue', 'green', 'brown'],
+  colors: ['black', 'cream', 'blue', 'green', 'brown', 'gray'],
   colorThumbnails: [1, 2, 3, 4, 5].map((index) => ({
     id: `speedgoat-color-${index}`,
     label: `색상 ${index}`,
