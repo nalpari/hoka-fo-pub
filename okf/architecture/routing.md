@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-01T23:37:26+00:00'
+updated: '2026-12-03T01:07:53Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -3587,3 +3587,7 @@ IA 구조도의 회원가입 → 소셜회원 → 카카오톡·네이버 아래
 - 마이페이지 상단의 회원 이름은 데스크톱과 모바일 모두 34px로 표시한다.
 
 - 취소·반품내역의 데스크톱 수량 열은 숫자 뒤에 ‘개’를 붙여 표시한다.
+
+## 상품 상세 재입고 신청 완료 안내 (2026-12-03)
+
+고정 상태 `/products/pdp-preview/restock-complete`의 알림 수단 안내를 카카오톡에서 SMS로 변경했다. 소스 주석에는 1월 이후 카카오톡 가입 완료 시 기존 문구로 복원할 예정임을 기록했다. 실제 발송 서비스나 경로 변경은 포함하지 않는다. 출처: `src/app/products/[id]/productDetailPreviews.ts` 작업 트리. Codex는 변경 diff를 확인했으며 브라우저 검증은 수행하지 않았다.

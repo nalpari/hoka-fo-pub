@@ -110,8 +110,9 @@ export const productDetailPreviews = [
     notice: {
       variant: 'alert',
       message: '입고 알림 신청되었습니다.',
-      description: '상품의 입고가 추가되면 카카오톡으로 알려드리겠습니다.',
+      description: '상품의 입고가 추가되면 SMS로 알려드리겠습니다.',
     },
+    // ※. 1월 이후 카카오톡 가입이 완료되면 카카오톡 메세지로 복원해야함
   },
   {
     state: 'restock-confirm',
