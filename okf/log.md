@@ -1,3 +1,7 @@
+## 2026-12-03 Our Impact 캠페인 페이지
+
+- Company → Our Impact와 IA 244를 새 페이지에 연결했다. 공식 영어 본문과 이미지, PC·모바일 레이아웃, People·Planet 및 보고서 링크를 적용했다.
+
 ## 2026-12-03 Our Story 브랜드 소개
 
 - Company → Our Story와 IA 243을 새 `/our-story`에 연결했다. HOKA 미국 공식 페이지의 영어 본문, 이미지, 영상과 PC·모바일 스크롤 연출을 적용했다.

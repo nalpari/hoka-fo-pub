@@ -4,7 +4,7 @@ title: '프로젝트 개요'
 description: '서비스 목적, 기술 버전과 구현 범위를 설명한다.'
 tags: [hoka, frontend, overview]
 status: draft
-updated: '2026-12-03T02:17:50Z'
+updated: '2026-12-03T05:37:05Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -121,6 +121,10 @@ MEN 예시는 남성·공용, WOMEN 예시는 여성의 기존 상품에서 색�
 기획전 목록 IA 166은 `[ 11/16 기획 원복 ]` 비고와 함께 다시 활성화했다. 기획전 화면의 카테고리·상품은 확인용 고정 fixture이며, 실제 기획전 통합 소유자가 카테고리 ID·타이틀·대표 이미지와 정렬된 상품 표시 모델, 조회·실패·재시도·최신 응답 갱신을 연결한다. 이 변경은 기획전 상세, 인증, 저장이나 상품 재고·가격 결정을 구현하지 않는다. 경로와 화면 규격은 [라우팅 기록](architecture/routing.md#기획전-목록-원복-2026-11-16)을 참고한다.
 
 # 프로젝트 개요
+
+## Company 메뉴의 Our Impact (2026-12-03)
+
+PC 푸터와 모바일 Company 아코디언은 `src/data/footerData.ts`의 Our Impact 링크를 공유한다. 목적지는 `/our-impact`다. [페이지 구성과 출처](architecture/routing.md#푸터-our-impact-2026-12-03).
 
 ## Company 메뉴의 Our Story (2026-12-03)
 

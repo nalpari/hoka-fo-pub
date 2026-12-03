@@ -1,5 +1,6 @@
 # 아키텍처
 
+- [푸터 Our Impact](routing.md#푸터-our-impact-2026-12-03) - 공식 캠페인 이미지와 반응형 레이아웃, 푸터와 IA 244 연결.
 - [푸터 Our Story](routing.md#푸터-our-story-2026-12-03) · [헤더 스크롤](state.md#our-story-헤더-스크롤-2026-12-03) - 공식 캠페인 미디어와 반응형 스크롤의 원본 대조.
 
 - [공통 Alert 본문 크기](ui.md#공통-alert-본문-크기-2026-12-01) - PC 20px·모바일 18px 메시지 규격과 사용처 검증.
