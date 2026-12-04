@@ -55,11 +55,7 @@ const genderMenu = (gender: 'men' | 'women', label: string): MegaMenu => ({
       items: [
         { label: 'Best', to: featuredProductHref(gender, 'best') },
         { label: 'New', to: featuredProductHref(gender, 'new') },
-        { label: 'Coming Soon', to: productLink(`gender=${gender}&sort=coming-soon`) },
         { label: 'Triple Black', to: productLink(`gender=${gender}&color=black`) },
-        { label: 'Ready for UTMB', to: productLink(`gender=${gender}&collection=utmb`) },
-        { label: '가을 러닝의 시작, Bondi', to: productLink(`gender=${gender}&model=bondi`) },
-        { label: 'Sale', to: productLink(`gender=${gender}&sort=sale`) },
       ],
     },
     {

@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-03T05:37:05Z'
+updated: '2026-12-04T03:37:28Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -32,6 +32,7 @@ working_tree_sources:
   - src/lib/featuredProductRoutes.ts
   - src/app/products/featured/[gender]/[listing]/page.tsx
   - src/app/products/featured/[gender]/[listing]/_components/FeaturedProductResults.tsx
+  - src/app/products/featured/[gender]/[listing]/featuredProductFixture.ts
   - src/app/mypage/coupons/_components/CouponManagement.recipe.tsx
   - src/app/support/store/page.tsx
   - src/app/checkout/_components/CheckoutComplete.tsx
@@ -455,6 +456,10 @@ sources:
     title: '장바구니 추가 완료'
 ---
 
+## 상품 상세 컬러 제목 연결 (2026-12-04)
+
+일반 상품 상세와 고정 미리보기는 [ProductDetailContent](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)의 공통 컬러 선택기를 사용한다. 화면별 접두어 설정을 제거하고 [공통 상세 제목 규칙](ui.md#상품-상세의-첫-번째-컬러명-표시-2026-12-04)을 적용한다. 일반 상세와 미리보기의 주소, 상태 진입점과 선택값 전달 방식은 기존과 같다.
+
 ## 상품리뷰 팝업과 IA 연결 제거 (2026-12-01)
 
 상품리뷰 IA 191은 기본 목록, 작성 가능·작성한 리뷰와 각 빈 상태 주소를 유지한다. 작성·수정·입력 오류 팝업의 직접 주소와 IA 연결을 제거했다. 등록·수정 행 IA 192·193은 현재 구조도에서 제외하고 원본 FO 기록은 보존한다. 출처는 리뷰 라우트, `screenConnections.ts`, `screenRegistry.ts` 작업 트리다.
@@ -470,6 +475,10 @@ IA는 동일 기능을 비교하는 상태를 Case 폴더로 표시한다. 폴�
 ## IA 활동별 신발 진입점 (2026-12-01)
 
 IA의 MEN·WOMEN 신발 활동과 SHOES 성별 활동 목록은 GNB와 같은 `menu=footwear`를 포함한다. 액티비티 목록의 기존 주소는 유지한다. 출처는 `src/app/screen-index/productListingIaRoute.ts` 작업 트리다. [현재 메뉴 표시](state.md#gnb-신발과-액티비티-활성-표시-2026-12-01).
+
+## 상품 목록의 신발 옵션 요약 예시 (2026-12-04)
+
+`/products`의 기본 목록과 `/products/featured/{men|women}/{best|new}`에서 `productKind: 'footwear'`인 첫 예시 카드에 색상 수와 발볼 수를 표시한다. Featured에서 추가로 표시하는 색상별 복제 카드는 기본 색상 요약을 사용한다. 일반 목록의 서비스 제공 데이터와 `/search`는 기존 요약 규칙을 사용한다. 출처는 `ProductListingPage.tsx`, `featuredProductFixture.ts`, `FeaturedProductResults.tsx`의 작업 트리다.
 
 ## Featured Best·New 전용 목록 (2026-12-01)
 
@@ -3619,3 +3628,7 @@ IA 구조도의 회원가입 → 소셜회원 → 카카오톡·네이버 아래
 고정 상태 `/products/pdp-preview/restock-complete`의 알림 수단 안내를 카카오톡에서 SMS로 변경했다. 소스 주석에는 1월 이후 카카오톡 가입 완료 시 기존 문구로 복원할 예정임을 기록했다. 실제 발송 서비스나 경로 변경은 포함하지 않는다. 출처: `src/app/products/[id]/productDetailPreviews.ts` 작업 트리. Codex는 변경 diff를 확인했으며 브라우저 검증은 수행하지 않았다.
 
 - 관심상품과 최근 본 상품 카드 하단은 PC·모바일 모두 상품의 색상 수를 6 Colors 형식으로 표시한다.
+
+- 결제 수단은 신용카드(기본), 네이버페이, 카카오페이, 토스페이, 삼성페이, 페이코 순이며 결제 동의에는 주문 내용 확인 항목만 표시한다.
+
+상품 상세 경로 `/products/[id]`에서 신발 300mm의 입고 알림 선택을 확인할 수 있다.

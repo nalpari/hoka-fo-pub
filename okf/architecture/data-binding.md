@@ -254,3 +254,5 @@ ProfileStatePreview의 기본정보는 표시 fixture이며 저장·탈퇴·인�
 주문 화면의 고정 표시와 최소 로컬 탐색은 `src/app/mypage/orders/_components/OrdersPage.tsx`가 소유하고, 표시 영역은 같은 폴더의 목록·상태·상품·상세·배송추적 컴포넌트로 나뉜다. 주문 fixture와 정책 모듈은 `src/components/orders`에 유지한다. 실제 데이터·요청 계약은 이번 화면 파일 정리 범위에 포함하지 않는다.
 
 2026-11-19 경로 갱신: 회원등급 데이터와 본문을 membership 도메인으로 옮겨 고객센터·마이페이지가 같은 `MembershipRewards`를 사용한다. summary/benefits 현재 표시 props와 showSummary(기본 true)를 사용하며 실제 조회는 미연결이다. 기존 감사의 출처 커밋은 유지하고 현재 작업 파일 링크만 갱신했다. 출처: `src/components/membership/MembershipRewards.tsx`, `src/components/membership/rewards-data.ts` 작업 트리. 상세 검증은 [공유 본문 기록](support-design.md#온라인-회원등급-안내와-공유-본문-2026-11-19)을 따른다.
+
+상품 상세에서는 상품 또는 발볼별 `restockSizes`에 포함된 품절 사이즈만 입고 알림을 선택할 수 있다. 빈 배열은 알림 미제공이며, 생략하면 기존처럼 품절 옵션 전체가 대상이다.
