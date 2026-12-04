@@ -820,12 +820,17 @@ function ProductTechnicalScale({
   );
 }
 
-type ProductTechSpecsProps = {
-  specifications: readonly ProductDetailSpecification[];
-  attributes: readonly ProductDetailSpecification[];
-  scales: readonly ProductTechnicalScaleData[];
-};
-function ProductTechSpecs({ specifications, attributes, scales }: ProductTechSpecsProps) {
+type ProductTechSpecsPresentation = Pick<
+  ReturnType<typeof getProductDetailPresentation>,
+  'specifications' | 'attributes' | 'scales'
+>;
+
+/** [ 개발팀 바인딩 ] 상품 상세 소유자가 PC·모바일에 현재 상품의 표시용 사양·속성·척도를 전달합니다. 무게와 드롭은 전달된 사양에 있을 때 표시하며 이 영역은 별도 조회를 하지 않습니다. */
+function ProductTechSpecs({
+  presentation: { specifications, attributes, scales },
+}: {
+  presentation: ProductTechSpecsPresentation;
+}) {
   return (
     <ContentSection
       title="Tech Specs"
@@ -1375,13 +1380,7 @@ function ProductDetailSections({
           gap="96px"
           _mobile={{ gap: '12' }}
         >
-          {footwear && (
-            <ProductTechSpecs
-              specifications={presentation.specifications}
-              attributes={presentation.attributes}
-              scales={presentation.scales}
-            />
-          )}
+          {footwear && <ProductTechSpecs presentation={presentation} />}
           {features.length > 0 && <ProductDetailEditorial apparel={apparel} features={features} />}
         </Stack>
         <ProductDetailPlaceholder className={apparel ? pdpStyles.editorial.apparelImc : undefined}>
@@ -2851,11 +2850,16 @@ function ProductDetailPanel({
               apparel={apparel}
             />
           ) : (
-            <ProductDetailSupportRegion
-              platform="mobile"
-              inquiriesEmpty={inquiriesEmpty}
-              productKind={product.productKind}
-            />
+            <>
+              {!apparel && product.productKind !== 'accessories' && (
+                <ProductTechSpecs presentation={getProductDetailPresentation(product)} />
+              )}
+              <ProductDetailSupportRegion
+                platform="mobile"
+                inquiriesEmpty={inquiriesEmpty}
+                productKind={product.productKind}
+              />
+            </>
           ))}
       </Stack>
     </Box>
