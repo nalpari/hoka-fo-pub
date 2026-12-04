@@ -4,7 +4,7 @@ title: '프로젝트 개요'
 description: '서비스 목적, 기술 버전과 구현 범위를 설명한다.'
 tags: [hoka, frontend, overview]
 status: draft
-updated: '2026-12-01T23:37:26+00:00'
+updated: '2026-12-04T10:32:31+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -186,6 +186,8 @@ HOKA 쇼핑몰의 PC·모바일 화면을 구현하는 퍼블리싱·데모 프�
 홈, 상품 목록·상세, 검색, 장바구니·주문/결제, 로그인·회원가입, 마이페이지, 고객지원, 런클럽·러닝 콘텐츠 화면을 제공한다. URL 목록은 `src/app/**/page.tsx`가 결정한다. 현재 README는 작업 트리의 주문/결제 화면과 기능별 UI 조합, 실행·검증 절차를 반영한다.
 
 `src/data/screenRegistry.ts`는 IA 화면 메타데이터다. IA에 등록된 화면이 실제 라우트나 완성된 기능이라는 뜻은 아니다. 상품 정보는 `src/mocks/products.ts`, 기능별 정적 콘텐츠는 해당 기능 폴더에서 관리한다. 첫 번째 상품(`shoe-1`, Clifton 11 GTX)은 생성된 기본 상품을 덮어써 자체 색상·폭·갤러리를 가진다.
+
+Clifton 11 GTX와 Bondi 9 신발 이미지가 지정된 목 상품은 `productKind: 'footwear'`를 제공한다. 일반 상품목록과 Featured의 색상·발볼 동시 표시 예시는 이 분류를 사용한다. 출처는 `src/mocks/products.ts` 작업 트리다.
 
 2026-11-26 작업 트리의 `Product.colorThumbnails`는 목록 소유자가 제공하는 색상별 상세 주소 `href`를 선택적으로 받는다. 기존 퍼블리싱 상품에는 색상별 주소가 제공되지 않아 대표 상세로 연결된다. [카드 상세 링크 규칙](architecture/ui.md#목록-카드의-색상별-상품-상세-이동-2026-11-26)
 
@@ -416,3 +418,5 @@ EveryRun 프리뷰는 제공 시안의 6개 사이즈와 4개 항목을 고정 �
 2026년 12월 2일 전달된 호카 온라인 이용약관 ver3, 개인정보처리방침 ver1.3, 개인정보 수집 및 이용 안내·제3자 제공 동의·마케팅 목적 동의 ver1을 src/data/legal에 보관한다. Word의 변경 추적은 최종 표시 본문을 기준으로 읽으며 검토 메모는 제외한다.
 
 - 온라인 이용약관과 회원 혜택 안내에서 ‘유효 기간’의 띄어쓰기를 통일한다.
+
+- 남녀 GNB의 Featured 메뉴는 Best, New, Triple Black 순으로 구성한다.

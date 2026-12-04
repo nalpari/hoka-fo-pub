@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-01T23:37:26+00:00'
+updated: '2026-12-04T10:32:31+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1088,6 +1088,12 @@ Breadcrumb의 기본값은 `standard`다. Featured 네 화면에서 사용하는
 PC 1440px·모바일 375px 및 390px에서 남녀 Best·New 네 경로의 좌우 여백, Breadcrumb 색상, 카드 타이포그래피의 계산값과 수평 넘침 여부를 확인했다. 모바일 남성 Best에서는 이미지와 본문 10px 간격, 본문 좌우 10px, 성별과 상품명 사이 2px, 상품 정보와 가격 사이 4px을 확인했다.
 
 Best·New는 `ProductCard.thumbnailInteraction="color-chips"`와 `listing` 프레임을 사용한다. 대표 이미지 영역에 포인터가 들어오거나 키보드 포커스가 카드에 들어오면 PC의 `n Colors` 영역을 컬러칩으로 바꾼다. 활동명과 상품명·가격은 계속 표시한다. 모바일은 색상 썸네일이 제공되면 컬러칩을 처음부터 표시한다. 컬러칩을 선택하면 대표 이미지가 바뀌고 상세 주소는 제공된 색상 경로 또는 대표 상품 경로를 사용한다. `thumbnailInteraction` 생략·undefined 및 `hover-image`는 기존 호버 이미지와 옵션 요약 전환을 사용한다.
+
+### 신발 카드의 색상·발볼 요약 예시 (2026-12-04)
+
+`ProductCard.variantSummaryDisplay`에 `colors-widths`를 전달하면 상품 데이터의 색상 수와 발볼 수를 표시한다. 모바일에서는 기존 색상 칩 위에 문구를 표시하고 PC에서는 기존 호버·포커스 미리보기를 사용한다. 생략 또는 `undefined`는 기존 카드별 요약 표시를 따른다. 일반 상품목록의 기본 예시와 BEST·NEW는 첫 신발 카드에만 `colors-widths`를 지정한다. 출처는 `ProductCard.tsx`, `ProductListingPage.tsx`, `FeaturedProductResults.tsx`와 Featured fixture의 작업 트리다.
+
+2026-12-04에 Codex가 Chromium PC 1440px와 모바일 390px에서 기본 상품목록과 남성·여성 BEST·NEW를 열어 각 목록에 신발 카드의 동시 요약 문구가 한 건씩 표시되는 것을 확인했다.
 
 일반 목록과 Featured는 추가 조회 감지용 `useListingLoadMore`를 공유한다. Featured의 운영 목록은 전달된 현재 상품 배열을 모두 표시하며 요청 중 상태, 실패 후 기존 목록·재시도, 완료 빈 목록을 구분한다. 출처는 `ProductCard.tsx`, `FeaturedProductResults.tsx`, `useListingLoadMore.ts`의 작업 트리다.
 
@@ -6847,3 +6853,5 @@ LegalDocument는 푸터 약관 탭과 회원가입 약관 모달에서 문단·�
 - 상품 카드 프로모션 문구는 PC·모바일 모두 Medium이며 관심상품·최근 본 상품 카드의 모바일 성별 표기는 13px이다.
 
 - 회원 혜택의 쿠폰 안내는 ‘유효 기간’으로 표기한다.
+
+- GNB Men과 Women의 Featured에는 Best, New, Triple Black 순서로 표시한다.

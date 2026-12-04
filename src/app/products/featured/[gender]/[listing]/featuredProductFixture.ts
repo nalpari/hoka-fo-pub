@@ -1,6 +1,9 @@
 import type { Promotion } from '@/components/common/atoms/Badge';
 
-import type { ProductCardProduct } from '@/components/common/molecules/ProductCard/ProductCard';
+import type {
+  ProductCardProduct,
+  ProductVariantSummaryDisplay,
+} from '@/components/common/molecules/ProductCard/ProductCard';
 
 import type { FeaturedProductGender, FeaturedProductListing } from '@/lib/featuredProductRoutes';
 import { products } from '@/mocks/products';
@@ -11,6 +14,7 @@ export type FeaturedProductItem = {
   href?: string;
   soldOut?: boolean;
   liked?: boolean;
+  variantSummaryDisplay?: ProductVariantSummaryDisplay;
 };
 
 const promotionOrder: readonly Promotion[] = ['New', 'Best', 'Exclusive', 'Goretex'];
@@ -28,6 +32,7 @@ export function getFeaturedProductFixture(
     return matchesGender && Boolean(colorThumbnails?.length);
   });
   const ordered = listing === 'new' ? [...eligible].reverse() : eligible;
+  const summaryExample = ordered.find(({ productKind }) => productKind === 'footwear');
   const entries = ordered.map((product): FeaturedProductItem => {
     const displayProduct = { ...product };
     const promotions = product.promotion ?? [];
@@ -39,6 +44,7 @@ export function getFeaturedProductFixture(
       product: displayProduct,
       href: `/products/${product.id}`,
       soldOut: product.listingSoldOut,
+      variantSummaryDisplay: product === summaryExample ? 'colors-widths' : undefined,
     };
   });
 
@@ -49,6 +55,7 @@ export function getFeaturedProductFixture(
         ...entry,
         key: `${entry.key}/${color.id}`,
         product: { ...entry.product, primaryImage: color.image },
+        variantSummaryDisplay: undefined,
       })),
     ),
   ];
