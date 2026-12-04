@@ -6853,3 +6853,5 @@ LegalDocument는 푸터 약관 탭과 회원가입 약관 모달에서 문단·�
 - 상품 카드 프로모션 문구는 PC·모바일 모두 Medium이며 관심상품·최근 본 상품 카드의 모바일 성별 표기는 13px이다.
 
 - 회원 혜택의 쿠폰 안내는 ‘유효 기간’으로 표기한다.
+
+- GNB Men과 Women의 Featured에는 Best, New, Triple Black 순서로 표시한다.
