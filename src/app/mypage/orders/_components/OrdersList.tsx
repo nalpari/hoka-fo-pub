@@ -1,7 +1,7 @@
 import { usePlatform } from '@/context/platform';
 
 import { css } from 'styled-system/css';
-import { Box, Grid, Stack } from 'styled-system/jsx';
+import { Box, Grid, HStack, Stack } from 'styled-system/jsx';
 
 import { dataListRecipe } from '@/components/common/atoms/DataList.recipe';
 import { EmptyState } from '@/components/common/atoms/EmptyState';
@@ -15,7 +15,7 @@ import { OrderProductSummary } from '@/components/common/molecules/OrderProductS
 
 import type { ClaimHistoryItem, OrderRecord } from '@/components/orders/orders.types';
 
-import { OrderCard, type OrderCardActions } from './OrdersProducts';
+import { OrderCard, type OrderCardActions, OrderDateAndNumber } from './OrdersProducts';
 import { type OrderStatusItem, OrderStatusTracker } from './OrdersStatus';
 
 type OrdersListContentProps = OrderCardActions & {
@@ -27,7 +27,7 @@ type OrdersListContentProps = OrderCardActions & {
   returns?: boolean;
 };
 
-/** [ 개발팀 바인딩 ] items는 호출자가 준비한 상품·line.quantity·날짜·PC/MO 상태 문구입니다. PC 표는 빈 목록에도 헤더를 유지하고 수량은 전달된 숫자 뒤에 개 단위를 붙여 표시합니다. 상품 분류와 상태 결정은 연결 소유자가 담당하며 onDetail은 전달된 orderId/claimId로 상세를 여는 로컬 UI 콜백입니다. */
+/** [ 개발팀 바인딩 ] items는 호출자가 준비한 주문 그룹입니다. orderDate·orderNumber·status를 머리글과 상태에 쓰고, line과 additionalLines를 같은 그룹 안에 표시합니다. 상품 분류와 상태 결정은 연결 소유자가 담당하며 onDetail은 전달된 orderId/claimId로 상세를 여는 로컬 UI 콜백입니다. */
 /** 취소·반품 내역을 PC 표와 모바일 목록으로 표시합니다. (Displays claim history as a desktop table and mobile list.) */
 function ClaimHistoryList({
   items,
@@ -55,54 +55,68 @@ function ClaimHistoryList({
       >
         {items.map((item) => (
           <Stack as="li" key={item.key} gap="0">
-            <Box display="flex" pb="16px" borderBottom="1px solid var(--color-border-subtle)">
-              <Typography variant="b6" tone="tertiary">
-                <Typography as="span" variant="b6M" tone="primary">
-                  <Typography as="span" variant="b6M" language="en">
-                    {platform === 'mobile'
-                      ? (item.mobileOrderDate ?? item.orderDate)
-                      : item.orderDate}
-                  </Typography>{' '}
-                  주문
+            <HStack
+              gap="2px"
+              flexWrap="wrap"
+              pb="16px"
+              borderBottom="1px solid var(--color-border-subtle)"
+            >
+              <HStack gap="4px">
+                <Typography variant="b6M" language="en">
+                  {item.mobileOrderDate ?? item.orderDate}
                 </Typography>
-                {' · 주문번호 '}
-                <Typography as="span" variant="b6" language="en" tone="tertiary">
+                <Typography variant="b6M">주문</Typography>
+              </HStack>
+              <HStack aria-hidden="true" justifyContent="center" flexShrink="0" boxSize="8px">
+                <Box boxSize="2px" borderRadius="full" bg="black.100" />
+              </HStack>
+              <HStack gap="4px" minW="0">
+                <Typography variant="b6" tone="tertiary">
+                  주문번호
+                </Typography>
+                <Typography variant="b6" language="en" tone="tertiary">
                   {item.orderNumber}
                 </Typography>
-              </Typography>
-            </Box>
-            <Box py="16px">
-              <OrderProductSummary
-                variant="history"
-                image={item.line.image}
-                name={item.line.name}
-                amount={
-                  item.line.displayAmount === undefined
-                    ? undefined
-                    : platform === 'mobile'
-                      ? (item.line.mobileDisplayAmount ?? item.line.displayAmount)
-                      : item.line.displayAmount
-                }
-                amountLanguage="en"
-                onClick={() => onDetail(item.orderId, item.claimId)}
-                statusText={item.status.mobile}
-              />
-            </Box>
+              </HStack>
+            </HStack>
+            {[item.line, ...(item.additionalLines ?? [])].map((line) => (
+              <Box
+                key={line.key}
+                pt="16px"
+                pb="15px"
+                borderBottom="1px solid var(--color-border-subtle)"
+                _last={{ borderBottomWidth: '0' }}
+              >
+                <OrderProductSummary
+                  variant="history"
+                  image={line.image}
+                  name={line.name}
+                  amount={
+                    line.displayAmount === undefined
+                      ? undefined
+                      : (line.mobileDisplayAmount ?? line.displayAmount)
+                  }
+                  amountLanguage="en"
+                  compactAmount
+                  onClick={() => onDetail(item.orderId, item.claimId)}
+                  statusText={item.status.mobile}
+                />
+              </Box>
+            ))}
           </Stack>
         ))}
       </Stack>
     );
   }
 
-  const columns =
-    'minmax(0, 344fr) minmax(0, 120fr) minmax(0, 120fr) minmax(0, 140fr) minmax(0, 120fr)';
+  const columns = 'minmax(0, 404fr) minmax(0, 120fr) minmax(0, 200fr) minmax(0, 120fr)';
 
   return (
     <Stack
-      gap="0"
+      gap={items.length ? '16px' : '0'}
       className={
         dataListRecipe({
-          top: 'thickSubtle',
+          top: items.length ? 'none' : 'thickSubtle',
           rowBorder: 'semanticSubtle',
           columnGap: 'unchanged',
           headerTypography: 'headingBold',
@@ -117,7 +131,7 @@ function ClaimHistoryList({
         data-list-header
         className={dataListRecipe().header}
       >
-        {['상품정보', '주문일자', '수량', '금액', '처리상태'].map((label) => (
+        {['상품정보', '수량', '금액', '처리상태'].map((label) => (
           <span key={label} data-list-cell>
             {label}
           </span>
@@ -126,46 +140,65 @@ function ClaimHistoryList({
       {!items.length && (
         <EmptyState variant="plain" layout="claimHistory" title="취소나 환불한 상품이 없습니다." />
       )}
-      {items.map((item) => (
+      {items.map((item, groupIndex) => (
         <Stack key={item.key} data-list-item gap="0" pt="32px">
-          <Typography variant="b4" tone="tertiary">
-            주문번호{' '}
-            <Typography as="span" variant="b4" language="en" tone="tertiary">
-              {item.orderNumber}
-            </Typography>
-          </Typography>
-          <Grid gridTemplateColumns={columns} alignItems="center" gap="0" pt="16px" pb="32px">
-            <Box pe="24px">
-              <OrderProductSummary
-                variant="history"
-                image={item.line.image}
-                name={item.line.name}
-                amountLanguage="en"
-                onClick={() => onDetail(item.orderId, item.claimId)}
-              />
-            </Box>
-            <Typography variant="b4M" language="en" className={css({ textAlign: 'center' })}>
-              {item.orderDate}
-            </Typography>
-            <Typography variant="b4M" language="en" className={css({ textAlign: 'center' })}>
-              {item.line.quantity}개
-            </Typography>
-            <Typography variant="b4M" className={css({ textAlign: 'center' })}>
-              {item.line.displayAmount === undefined ? (
-                '-'
-              ) : (
-                <>
+          <Box pb="24px" borderBottom="1px solid token(colors.black.100)">
+            <OrderDateAndNumber
+              appearance="claimHistory"
+              date={item.orderDate}
+              orderNumber={item.orderNumber}
+            />
+          </Box>
+          {[item.line, ...(item.additionalLines ?? [])].map((line) => (
+            <Grid
+              key={line.key}
+              gridTemplateColumns={columns}
+              alignItems="center"
+              gap="0"
+              pt="24px"
+              pb="32px"
+              borderBottom="1px solid var(--color-border-subtle)"
+              _last={{
+                borderBottomWidth: '0',
+                pb: groupIndex === 0 || groupIndex === items.length - 1 ? '24px' : '32px',
+              }}
+            >
+              <Box pe="24px">
+                <OrderProductSummary
+                  variant="history"
+                  image={line.image}
+                  name={line.name}
+                  amountLanguage="en"
+                  onClick={() => onDetail(item.orderId, item.claimId)}
+                />
+              </Box>
+              <Box px="24px" textAlign="right">
+                <Typography variant="b4M">
                   <Typography as="span" variant="b4M" language="en">
-                    {item.line.displayAmount.toLocaleString()}
+                    {line.quantity}
                   </Typography>
-                  원
-                </>
-              )}
-            </Typography>
-            <Typography variant="b4M" className={css({ textAlign: 'center' })}>
-              {item.status.web}
-            </Typography>
-          </Grid>
+                  개
+                </Typography>
+              </Box>
+              <Box px="24px" textAlign="right">
+                <Typography variant="b4M">
+                  {line.displayAmount === undefined ? (
+                    '-'
+                  ) : (
+                    <>
+                      <Typography as="span" variant="b4M" language="en">
+                        {line.displayAmount.toLocaleString()}
+                      </Typography>
+                      원
+                    </>
+                  )}
+                </Typography>
+              </Box>
+              <Typography variant="b4M" className={css({ textAlign: 'center' })}>
+                {item.status.web}
+              </Typography>
+            </Grid>
+          ))}
         </Stack>
       ))}
     </Stack>

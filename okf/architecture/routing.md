@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-04T04:05:05Z'
+updated: '2026-12-04T06:15:15Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -447,6 +447,16 @@ sources:
     resource: https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design?node-id=2780-94996
     title: '장바구니 추가 완료'
 ---
+
+## 취소·반품내역의 주문일자 위치 (2026-12-04)
+
+`/mypage/returns`의 PC 항목은 [주문/배송조회와 공유하는 주문 정보](../../src/app/mypage/orders/_components/OrdersProducts.tsx)를 사용해 주문일자를 주문번호 앞에 표시한다. 모바일은 기존 날짜와 주문번호를 별도 그룹으로 배치한다. [취소·반품 목록](../../src/app/mypage/orders/_components/OrdersList.tsx)의 PC·모바일 화면 및 빈 목록 주소와 상세 열기 콜백은 기존과 같다. [시안 수치와 검증](ui.md#취소반품내역-pc모바일-시안-2026-12-04)을 참고한다.
+
+PC 1920px에서 주문/배송조회 날짜 22px를 확인했다. PC 1920px·모바일 375px의 `/mypage/returns/preview-empty`에서 기존 빈 안내와 PC 전용 4열 머리글을 확인했다.
+
+사용자 화면 코멘트에 따라 PC `/mypage/returns`에 항목이 있을 때 기간 필터 아래 목록 시작선을 제거했다. PC 1920px·모바일 375px에서 시작선 0px와 항목 내 구분선 1px을 확인했다. PC 빈 목록의 기존 시작선은 2px이다.
+
+두 플랫폼의 기본 목업은 [PC 기준 공통 주문 그룹](../../src/components/orders/orders.data.ts)을 사용한다. 준비된 `line`에 `additionalLines`가 있으면 한 주문정보 아래 같은 상세 진입 식별자로 표시한다. 기존 단일 상품 데이터와 외부에서 제공한 현재 목록도 그대로 표시한다. PC·모바일에서 취소완료와 환불완료를 각각 눌러 대응하는 상세 제목이 표시되는 것을 확인했다.
 
 ## 모바일 신발 상세 Tech Specs (2026-12-04)
 

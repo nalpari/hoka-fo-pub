@@ -54,6 +54,8 @@ type OrderProductSummaryContentProps = {
   optionAction?: ReactNode;
   amount?: number | string;
   amountLanguage?: 'en';
+  /** Defaults to false. Compact amounts use 13px Medium and a 13px Bold currency suffix. */
+  compactAmount?: boolean;
   gender?: string;
   variant?: SummaryVariant;
   orderDate?: string;
@@ -75,6 +77,7 @@ function OrderProductSummaryContent({
   optionAction,
   amount,
   amountLanguage,
+  compactAmount = false,
   gender,
   variant = 'checkout',
   children,
@@ -149,15 +152,25 @@ function OrderProductSummaryContent({
               </HStack>
             ) : null}
             {!hideAmount && amount !== undefined ? (
-              <Typography variant="b6" weight={variant === 'coupon' ? undefined : 'medium'}>
+              <Typography
+                variant={compactAmount ? 'b7M' : 'b6'}
+                weight={compactAmount || variant === 'coupon' ? undefined : 'medium'}
+              >
                 {numericAmount && amountLanguage === 'en' ? (
-                  <Typography as="span" variant="b6M" language="en">
+                  <Typography as="span" variant={compactAmount ? 'b7M' : 'b6M'} language="en">
                     {formattedAmount}
                   </Typography>
                 ) : (
                   formattedAmount
                 )}
-                {numericAmount ? '원' : null}
+                {numericAmount &&
+                  (compactAmount ? (
+                    <Typography as="span" variant="b7B" language="ko">
+                      원
+                    </Typography>
+                  ) : (
+                    '원'
+                  ))}
               </Typography>
             ) : null}
           </Stack>
@@ -222,6 +235,7 @@ export type OrderProductSummaryProps = SummaryImageProps & {
         optionAction?: never;
         amount?: never;
         amountLanguage?: never;
+        compactAmount?: never;
         gender?: never;
         children?: never;
         hideAmount?: never;
@@ -262,6 +276,7 @@ export function OrderProductSummary({
   optionAction,
   amount,
   amountLanguage,
+  compactAmount = false,
   gender,
   variant = 'checkout',
   children,
@@ -341,6 +356,7 @@ export function OrderProductSummary({
           optionAction={optionAction}
           amount={amount}
           amountLanguage={amountLanguage}
+          compactAmount={compactAmount}
           gender={gender}
           variant={variant}
           hideAmount={hideAmount}
