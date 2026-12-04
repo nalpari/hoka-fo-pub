@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-04T03:37:28Z'
+updated: '2026-12-04T04:05:05Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -447,6 +447,12 @@ sources:
     resource: https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design?node-id=2780-94996
     title: '장바구니 추가 완료'
 ---
+
+## 모바일 신발 상세 Tech Specs (2026-12-04)
+
+일반 신발의 모바일 상세에도 구매 옵션 아래에 PC와 같은 `ProductTechSpecs`를 표시한다. 상세 전체를 표시하는 기존 미리보기와 클리프톤에도 공통 컴포넌트를 사용한다. 무게와 힐투토 드롭은 현재 상품의 표시 사양에 있는 항목만 표시하며, 일반 신발은 제공된 용도·발볼·쿠셔닝·안정성을 표시한다. 출처는 사용자 요청과 [ProductDetailContent 작업 트리](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)의 상세 표시 분기다.
+
+모바일 390px에서 `/products` 목록의 신발 카드를 눌러 `/products/shoe-19` 진입을 확인했다. PC 1440px과 같은 사양 내용이 한 번 표시되며 무게·드롭 행은 없다. 모바일 `/products/shoe-1`에서 312g·43/38mm (5mm)를 확인했고, 의류 미리보기에서는 Tech Specs가 표시되지 않았다.
 
 ## 상품 상세 컬러 제목 연결 (2026-12-04)
 
