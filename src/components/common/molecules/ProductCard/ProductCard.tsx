@@ -418,6 +418,7 @@ function ProductVariantSummary({
   );
   if (
     display === 'widths' ||
+    (history && display === 'colors-widths') ||
     (display === 'colors' && !colorSelection) ||
     (platform === 'web' && !history)
   ) {

@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-04T03:37:28Z'
+updated: '2026-12-04T15:41:41+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -456,6 +456,22 @@ sources:
     title: '장바구니 추가 완료'
 ---
 
+## 취소·반품내역의 주문일자 위치 (2026-12-04)
+
+`/mypage/returns`의 PC 항목은 [주문/배송조회와 공유하는 주문 정보](../../src/app/mypage/orders/_components/OrdersProducts.tsx)를 사용해 주문일자를 주문번호 앞에 표시한다. 모바일은 기존 날짜와 주문번호를 별도 그룹으로 배치한다. [취소·반품 목록](../../src/app/mypage/orders/_components/OrdersList.tsx)의 PC·모바일 화면 및 빈 목록 주소와 상세 열기 콜백은 기존과 같다. [시안 수치와 검증](ui.md#취소반품내역-pc모바일-시안-2026-12-04)을 참고한다.
+
+PC 1920px에서 주문/배송조회 날짜 22px를 확인했다. PC 1920px·모바일 375px의 `/mypage/returns/preview-empty`에서 기존 빈 안내와 PC 전용 4열 머리글을 확인했다.
+
+사용자 화면 코멘트에 따라 PC `/mypage/returns`에 항목이 있을 때 기간 필터 아래 목록 시작선을 제거했다. PC 1920px·모바일 375px에서 시작선 0px와 항목 내 구분선 1px을 확인했다. PC 빈 목록의 기존 시작선은 2px이다.
+
+두 플랫폼의 기본 목업은 [PC 기준 공통 주문 그룹](../../src/components/orders/orders.data.ts)을 사용한다. 준비된 `line`에 `additionalLines`가 있으면 한 주문정보 아래 같은 상세 진입 식별자로 표시한다. 기존 단일 상품 데이터와 외부에서 제공한 현재 목록도 그대로 표시한다. PC·모바일에서 취소완료와 환불완료를 각각 눌러 대응하는 상세 제목이 표시되는 것을 확인했다.
+
+## 모바일 신발 상세 Tech Specs (2026-12-04)
+
+일반 신발의 모바일 상세에도 구매 옵션 아래에 PC와 같은 `ProductTechSpecs`를 표시한다. 상세 전체를 표시하는 기존 미리보기와 클리프톤에도 공통 컴포넌트를 사용한다. 무게와 힐투토 드롭은 현재 상품의 표시 사양에 있는 항목만 표시하며, 일반 신발은 제공된 용도·발볼·쿠셔닝·안정성을 표시한다. 출처는 사용자 요청과 [ProductDetailContent 작업 트리](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)의 상세 표시 분기다.
+
+모바일 390px에서 `/products` 목록의 신발 카드를 눌러 `/products/shoe-19` 진입을 확인했다. PC 1440px과 같은 사양 내용이 한 번 표시되며 무게·드롭 행은 없다. 모바일 `/products/shoe-1`에서 312g·43/38mm (5mm)를 확인했고, 의류 미리보기에서는 Tech Specs가 표시되지 않았다.
+
 ## 상품 상세 컬러 제목 연결 (2026-12-04)
 
 일반 상품 상세와 고정 미리보기는 [ProductDetailContent](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)의 공통 컬러 선택기를 사용한다. 화면별 접두어 설정을 제거하고 [공통 상세 제목 규칙](ui.md#상품-상세의-첫-번째-컬러명-표시-2026-12-04)을 적용한다. 일반 상세와 미리보기의 주소, 상태 진입점과 선택값 전달 방식은 기존과 같다.
@@ -479,6 +495,8 @@ IA의 MEN·WOMEN 신발 활동과 SHOES 성별 활동 목록은 GNB와 같은 `m
 ## 상품 목록의 신발 옵션 요약 예시 (2026-12-04)
 
 `/products`의 기본 목록과 `/products/featured/{men|women}/{best|new}`에서 `productKind: 'footwear'`인 첫 예시 카드에 색상 수와 발볼 수를 표시한다. Featured에서 추가로 표시하는 색상별 복제 카드는 기본 색상 요약을 사용한다. 일반 목록의 서비스 제공 데이터와 `/search`는 기존 요약 규칙을 사용한다. 출처는 `ProductListingPage.tsx`, `featuredProductFixture.ts`, `FeaturedProductResults.tsx`의 작업 트리다.
+
+`/mypage/wishlist`와 `/mypage/recent`의 기본 화면은 `MyPageProductHistory.tsx`에 준비된 첫 Speedgoat 7 GTX 카드에 각각 색상 수와 발볼 수를 표시한다. 통합 소유자가 `entries`를 전달하면 기본 색상 수 표시를 사용한다.
 
 ## Featured Best·New 전용 목록 (2026-12-01)
 
@@ -3627,7 +3645,7 @@ IA 구조도의 회원가입 → 소셜회원 → 카카오톡·네이버 아래
 
 고정 상태 `/products/pdp-preview/restock-complete`의 알림 수단 안내를 카카오톡에서 SMS로 변경했다. 소스 주석에는 1월 이후 카카오톡 가입 완료 시 기존 문구로 복원할 예정임을 기록했다. 실제 발송 서비스나 경로 변경은 포함하지 않는다. 출처: `src/app/products/[id]/productDetailPreviews.ts` 작업 트리. Codex는 변경 diff를 확인했으며 브라우저 검증은 수행하지 않았다.
 
-- 관심상품과 최근 본 상품 카드 하단은 PC·모바일 모두 상품의 색상 수를 6 Colors 형식으로 표시한다.
+- 관심상품과 최근 본 상품 카드 하단은 PC·모바일 모두 기본적으로 상품의 색상 수를 `6 Colors` 형식으로 표시한다.
 
 - 결제 수단은 신용카드(기본), 네이버페이, 카카오페이, 토스페이, 삼성페이, 페이코 순이며 결제 동의에는 주문 내용 확인 항목만 표시한다.
 

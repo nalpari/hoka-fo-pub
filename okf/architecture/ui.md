@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-04T03:37:28Z'
+updated: '2026-12-04T15:41:41+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1057,6 +1057,16 @@ sources:
 
 # 컴포넌트와 스타일
 
+## 취소·반품내역 PC·모바일 시안 (2026-12-04)
+
+PC 주문일자는 20px/700이며 주문번호 그룹과의 간격은 12px, 그룹 내부는 4px이다. 주문정보 아래 검정 1px 선의 위·아래 여백은 각각 24px이고, 상품 행 아래 선은 1px `#E9EAEB`다. 844px 본문에서 상품·수량·금액·처리상태 열은 404/120/200/120px이다. 수량과 금액은 좌우 24px 안쪽 여백에 우측 정렬하며 일반 본문은 16px/500을 사용한다.
+
+모바일 주문일자 그룹·점·주문번호 그룹 사이 간격은 2px, 각 텍스트 그룹 내부는 4px이다. 주문정보 아래와 같은 주문의 상품 사이에는 1px `#E9EAEB`, 주문 그룹 끝에는 1px 검정선을 표시한다. PC는 주문정보 아래 검정선과 상품 사이·주문 그룹 끝 회색선을 사용한다. 주문일자는 모바일 14px/500, 주문번호는 14px/400이다. `OrderProductSummary.compactAmount`의 기본값은 `false`이며, 취소·반품내역 모바일에서만 지정한다. 해당 가격의 숫자는 The Future HOKA Medium 13px/500, `원`은 Pretendard Bold 13px/700이다.
+
+출처는 [HOKA 취소·반품내역 PC·모바일 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)과 [OrderProductSummary 작업 트리](../../src/components/common/molecules/OrderProductSummary.tsx)다. PC 1920px·모바일 375px에서 간격·테두리·열·타이포 계산값과 빈 목록을 확인했다. 주문/배송조회에서 PC 날짜 22px·모바일 가격 14px/500 기본값도 확인했다.
+
+PC 기준 공통 목업의 주문 그룹은 3개이고 상품 수는 1·2·2개다. 날짜·주문번호·상태는 두 플랫폼에서 같으며 상품 행 순서는 취소완료 3개와 환불완료 2개다. 1배율 스크린샷에서 PC 구분선의 x=682px·폭 844px와 모바일 x=16px·폭 343px가 시안과 일치했다. PC 첫 구분선은 시안 y=421px·로컬 y=470px이며 첫 선 기준 나머지 선의 위치 차이는 최대 2px였다. 모바일 첫 선은 y=395px·398px이고 상품 행 높이 128px와 그룹 간격 24px가 일치했다. 모바일 시안의 2·1·1·1개 구성과 달라 마지막 선은 시안 y=1221px·로컬 y=1162px였다.
+
 ## 상품 상세의 첫 번째 컬러명 표시 (2026-12-04)
 
 PC·모바일 상품 상세 제목은 접두어 없이 첫 번째 컬러명만 표시한다. 예를 들어 `Lilac Cream / Tangerine Glow`는 `Lilac Cream`으로 보인다. 썸네일의 접근성 이름과 선택 이벤트에는 전체 값을 사용한다. 장바구니용 분기는 기존 `컬러:` 접두어와 전체 값을 표시한다.
@@ -1100,6 +1110,10 @@ Best·New는 `ProductCard.thumbnailInteraction="color-chips"`와 `listing` 프�
 `ProductCard.variantSummaryDisplay`에 `colors-widths`를 전달하면 상품 데이터의 색상 수와 발볼 수를 표시한다. 모바일에서는 기존 색상 칩 위에 문구를 표시하고 PC에서는 기존 호버·포커스 미리보기를 사용한다. 생략 또는 `undefined`는 기존 카드별 요약 표시를 따른다. 일반 상품목록의 기본 예시와 BEST·NEW는 첫 신발 카드에만 `colors-widths`를 지정한다. 출처는 `ProductCard.tsx`, `ProductListingPage.tsx`, `FeaturedProductResults.tsx`와 Featured fixture의 작업 트리다.
 
 2026-12-04에 Codex가 Chromium PC 1440px와 모바일 390px에서 기본 상품목록과 남성·여성 BEST·NEW를 열어 각 목록에 신발 카드의 동시 요약 문구가 한 건씩 표시되는 것을 확인했다.
+
+관심상품과 최근 본 상품의 첫 Speedgoat 7 GTX 예시는 `history` 카드의 기존 텍스트 영역에 `6 colors, 2 widths`를 표시한다. 발볼 수는 해당 예시에 준비한 Regular·Wide 옵션을 사용한다. 나머지 카드는 색상 수를 표시한다. 출처는 `ProductCard.tsx`와 `MyPageProductHistory.tsx`의 작업 트리다.
+
+2026-12-04에 Codex가 Chromium PC 1440px와 모바일 390px의 두 화면에서 각 신발 예시 한 건과 색상 수만 표시하는 나머지 다섯 건을 확인했다. 최근 본 상품 빈 화면에 상품 카드가 없음을 확인했다.
 
 일반 목록과 Featured는 추가 조회 감지용 `useListingLoadMore`를 공유한다. Featured의 운영 목록은 전달된 현재 상품 배열을 모두 표시하며 요청 중 상태, 실패 후 기존 목록·재시도, 완료 빈 목록을 구분한다. 출처는 `ProductCard.tsx`, `FeaturedProductResults.tsx`, `useListingLoadMore.ts`의 작업 트리다.
 

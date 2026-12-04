@@ -16,8 +16,47 @@ import type { OrderClaim, OrderLine, OrderRecord } from '@/components/orders/ord
 import { formatProductOptions } from '@/lib/formatProductOptions';
 
 const styles = {
+  claimHistoryDate: css({ '&&': { fontSize: '20px' } }),
   orderAction: css({ minW: '107px', _mobile: { minW: '0', '&&': { '--button-height': '44px' } } }),
 };
+
+/** PC 목록 행의 주문일자와 주문번호를 나란히 표시합니다. (Displays the order date and number side by side on desktop.) */
+export function OrderDateAndNumber({
+  date,
+  orderNumber,
+  appearance = 'order',
+}: {
+  date: string;
+  orderNumber: string;
+  /** Defaults to the order-list presentation. */
+  appearance?: 'order' | 'claimHistory';
+}) {
+  return (
+    <HStack gap="12px" pe="24px" alignItems="baseline">
+      <Typography
+        web="h10"
+        mo="h8"
+        className={appearance === 'claimHistory' ? styles.claimHistoryDate : undefined}
+      >
+        {date}
+      </Typography>
+      {appearance === 'claimHistory' ? (
+        <HStack gap="4px" alignItems="baseline">
+          <Typography variant="b4" tone="tertiary">
+            주문번호
+          </Typography>
+          <Typography variant="b4" language="en" tone="tertiary">
+            {orderNumber}
+          </Typography>
+        </HStack>
+      ) : (
+        <Typography variant="b4" tone="tertiary">
+          주문번호 {orderNumber}
+        </Typography>
+      )}
+    </HStack>
+  );
+}
 
 /** [ 개발팀 바인딩 ] 주문 화면 소유자가 제공한 line의 옵션·PC/MO 수량·표시 금액을 OrderProductSummary에 전달합니다. 공통 컴포넌트는 OrderLine을 해석하거나 금액을 계산하지 않으며 cartAction은 미연결 표시 버튼입니다. */
 /** 주문 일자·번호와 상세 진입을 표시합니다. (Displays order identification and its detail action.) */
@@ -193,14 +232,7 @@ export function OrderCard({ order, ...actions }: { order: OrderRecord } & OrderC
             borderBottom={{ base: '1px solid var(--colors-black-20)', _mobile: '0' }}
           >
             {platform !== 'mobile' && index === 0 ? (
-              <HStack gap="12px" pe="24px" alignItems="baseline">
-                <Typography web="h10" mo="h8">
-                  {order.date.replaceAll('-', '.')}
-                </Typography>
-                <Typography variant="b4" tone="tertiary">
-                  주문번호 {order.id}
-                </Typography>
-              </HStack>
+              <OrderDateAndNumber date={order.date.replaceAll('-', '.')} orderNumber={order.id} />
             ) : null}
             <HStack justifyContent="space-between" pe={{ base: '24px', _mobile: '0' }}>
               <HStack gap="2px" flexWrap="wrap">
