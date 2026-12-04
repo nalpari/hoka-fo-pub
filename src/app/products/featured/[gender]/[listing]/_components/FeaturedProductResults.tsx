@@ -49,6 +49,7 @@ const cardOptions: readonly ProductCardOption[] = ['promotion', 'like', 'colors'
  * totalCount, hasMore, pending, error와 추가 조회·재시도 콜백을 data에 전달합니다. 응답마다 최신 목록과 건수를 교체하고
  * 실패 시 기존 목록을 유지하며 이전 요청의 응답을 폐기합니다. 실제 상품·뱃지 판정과 관심상품 저장은 통합 소유자가 담당합니다.
  * onLikedChange 연결 시 현재 항목의 liked를 전달하고 상품 ID를 기준으로 성공 갱신과 실패 복원을 처리합니다.
+ * variantSummaryDisplay는 항목별 옵션 요약 모드입니다. 고정 예시는 첫 신발 카드에 색상과 발볼을 함께 표시합니다.
  */
 type FeaturedResultsData = {
   items: readonly FeaturedProductItem[];
@@ -136,7 +137,7 @@ export function FeaturedProductResults({
       <Stack css={styles.content} gap="24px">
         {items.length > 0 && (
           <Grid as="section" css={styles.products} aria-label={`${title}, ${totalCount}개 상품`}>
-            {items.map(({ key, product, href, soldOut, liked }) => (
+            {items.map(({ key, product, href, soldOut, liked, variantSummaryDisplay }) => (
               <ProductCard
                 key={key}
                 bodyPresentation="featured"
@@ -153,6 +154,7 @@ export function FeaturedProductResults({
                 thumbnailInteraction="color-chips"
                 thumbnailSizes={thumbnailSizes}
                 variant="listing"
+                variantSummaryDisplay={variantSummaryDisplay}
               />
             ))}
           </Grid>
