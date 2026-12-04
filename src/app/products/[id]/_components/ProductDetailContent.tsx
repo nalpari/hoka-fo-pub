@@ -1751,7 +1751,7 @@ function ProductSizeSelector({
   return (
     <>
       <SizeSelector
-        mobileColumns={guideKind === 'apparel' ? 4 : undefined}
+        mobileColumns={4}
         action={
           chart ? (
             <Button
@@ -1776,6 +1776,7 @@ function ProductSizeSelector({
         options={productSizeOptions(selectedWidth, sizes)}
         value={value}
         onValueChange={onValueChange}
+        onReselect={onValueChange}
         // 1차 제외: 사이즈 추천
         // description={
         //   <Typography as="p" variant="body4" tone="tertiary">
@@ -3149,6 +3150,10 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
     );
   };
   const onRemove = (index: number) => {
+    const removed = selectedItems[index];
+    if (removed?.color === color && removed.width === width && removed.size === selectedSize) {
+      setRequestedSize('');
+    }
     setSelectedItems((items) => items.filter((_, itemIndex) => itemIndex !== index));
     if (platform === 'mobile' && selectedItems.length === 1) setOptionsOpen(false);
   };
@@ -3172,6 +3177,7 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
   const onWidthChange = (nextWidth: string) => {
     if (!availableWidths.some((option) => option.label === nextWidth)) return;
     setRestockSize('');
+    setRequestedSize('');
     setWidth(nextWidth);
   };
   const openOptions = (size?: string) => {
@@ -3200,7 +3206,7 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
     }
     setRestockSize('');
     setSizeRequired(false);
-    if (apparel || accessories) setRequestedSize(nextSize);
+    setRequestedSize(nextSize);
     setSelectedItems((items) => {
       const matches = (item: CartItem) =>
         item.color === color && item.width === width && item.size === nextSize;

@@ -107,7 +107,13 @@ export type SizeSelectorProps = {
   allowSoldOutSelection?: boolean;
   size?: 'compact' | 'medium' | 'regular';
 } & (
-  | { mode: 'single'; value: string; onValueChange: (value: string) => void }
+  | {
+      mode: 'single';
+      value: string;
+      onValueChange: (value: string) => void;
+      /** Optional action for clicking the current choice. */
+      onReselect?: (value: string) => void;
+    }
   | { mode: 'multiple'; value: string[]; onValueChange: (value: string[]) => void }
 );
 
@@ -165,6 +171,7 @@ export function SizeSelector(props: SizeSelectorProps) {
         disabled={disabled}
         aria-label={label}
         className={className}
+        onClick={selected && props.onReselect ? () => props.onReselect?.(value) : undefined}
       >
         {content}
       </Radio.Root>

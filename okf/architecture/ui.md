@@ -1065,6 +1065,8 @@ PC·모바일 결과의 옵션명은 14px/400, 행 금액 숫자와 원 단위�
 
 상품 상세의 선택 컬러, 선택 결과 및 상품 정보는 첫 번째 컬러명을 표시한다. 선택용 식별자와 원본 옵션 값은 유지한다. 상품 설명을 렌더링할 내용이 없으면 빈 설명 컨테이너를 렌더링하지 않는다. `shoe-6` 모바일의 상품 정보에서 빈 노드가 없고 제목과 첫 항목 사이가 24px임을 확인했다. 출처는 [HOKA 상품 상세 옵션 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)과 [상품 상세 작업 트리](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)다.
 
+[HOKA 디자인 시스템의 Size Selector (PDP)](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0) Selected는 검정 배경·흰 글자, 높이 40px, 영문 Body B6 14px/400이다. 상품 상세가 [공통 사이즈 선택기](../../src/components/common/molecules/SizeSelector/SizeSelector.tsx)에 선택값을 전달하면 기존 스타일과 `aria-checked`가 함께 적용된다. [상품 옵션 사이즈 선택기](../../src/components/common/molecules/ProductOptionSelectors/ProductSizeSelector.tsx)는 선택된 버튼을 다시 누르는 동작을 선택적 콜백으로 전달한다. Codex가 2026-12-04 KST에 `shoe-6` 모바일 522px와 PC 1025px에서 색상, 높이, 글자 크기·굵기 및 선택 접근성 상태를 실측했다.
+
 ## 주문 상품 조회 모달 제목 굵기 (2026-12-04)
 
 사용자 화면 코멘트에 따라 [ModalDialog 레시피](../../src/components/common/layouts/ModalDialog.recipe.tsx)의 `orderLookup` 제목은 PC 24px·모바일 20px에서 굵기 700을 사용한다. 고객센터 `/support/inquiries/new/order-products` PC 1199px·모바일 375px와 마이페이지 `/mypage/inquiries/new/order-products` PC 1440px에서 계산값과 모달의 접근성 제목 연결을 확인했다.
