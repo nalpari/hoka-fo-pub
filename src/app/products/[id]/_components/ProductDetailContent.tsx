@@ -19,7 +19,7 @@ import {
 } from 'react';
 import { type Platform, usePlatform } from '@/context/platform';
 
-import { css } from 'styled-system/css';
+import { css, cx } from 'styled-system/css';
 import { Box, Flex, Grid, HStack, Stack, VStack } from 'styled-system/jsx';
 
 import { Accordion, type AccordionEntry } from '@/components/common/atoms/Accordion';
@@ -96,7 +96,7 @@ import {
   type Unit,
 } from '@/app/support/size-guide/size-guide.data';
 import { InquiryCautions } from '@/components/support/InquiryCautions';
-import { formatProductOptions } from '@/lib/formatProductOptions';
+import { formatProductOptions, getPrimaryProductColor } from '@/lib/formatProductOptions';
 import {
   type Product,
   type ProductMeasurementChart,
@@ -1202,7 +1202,11 @@ function ProductDetailNoticeTable({ items }: { items: readonly ProductDetailSpec
         ),
         description: (
           <Typography variant="b6">
-            {typeof value === 'string' ? value : value.join(' | ')}
+            {Array.isArray(value)
+              ? value.join(' | ')
+              : typeof value === 'string' && label === '컬러'
+                ? getPrimaryProductColor(value)
+                : value}
           </Typography>
         ),
       }))}
@@ -1988,6 +1992,7 @@ function ProductInformation({ apparel, id, sections, specifications }: ProductIn
   const descriptionContent = description?.content
     ? (description.formatContent?.(description.content) ?? description.content)
     : null;
+  const visibleFeatures = expanded || overflows === false ? features : [];
 
   useEffect(() => {
     const root = descriptionRoot.current;
@@ -2041,24 +2046,24 @@ function ProductInformation({ apparel, id, sections, specifications }: ProductIn
       }}
     >
       <Stack gap="10">
-        <Stack gap="6" _mobile={{ gap: '7' }} alignItems="start">
-          <Stack id={contentId} gap="6" _mobile={{ gap: '7' }} w="100%" ref={descriptionRoot}>
-            {description?.title ? (
-              <ContentHeader
-                gap="5"
-                titleAs="h3"
-                title={description.title}
-                titleProps={titleProps}
-                description={descriptionContent}
-                descriptionProps={descriptionProps}
-              />
-            ) : description?.content ? (
-              <Typography as="p" {...descriptionProps}>
-                {descriptionContent}
-              </Typography>
-            ) : null}
-            {(expanded || overflows === false) &&
-              features.map((section) => (
+        {(description?.title || descriptionContent || visibleFeatures.length > 0) && (
+          <Stack gap="6" _mobile={{ gap: '7' }} alignItems="start">
+            <Stack id={contentId} gap="6" _mobile={{ gap: '7' }} w="100%" ref={descriptionRoot}>
+              {description?.title ? (
+                <ContentHeader
+                  gap="5"
+                  titleAs="h3"
+                  title={description.title}
+                  titleProps={titleProps}
+                  description={descriptionContent}
+                  descriptionProps={descriptionProps}
+                />
+              ) : description?.content ? (
+                <Typography as="p" {...descriptionProps}>
+                  {descriptionContent}
+                </Typography>
+              ) : null}
+              {visibleFeatures.map((section) => (
                 <ContentHeader
                   gap="5"
                   className={pdpStyles.information.feature}
@@ -2070,23 +2075,24 @@ function ProductInformation({ apparel, id, sections, specifications }: ProductIn
                   descriptionProps={productInformationDescriptionProps}
                 />
               ))}
+            </Stack>
+            {description && overflows && (
+              <Button
+                variant="link"
+                colorway="black"
+                size="md"
+                className={pdpStyles.information.toggleButton}
+                aria-expanded={expanded}
+                aria-controls={contentId}
+                onClick={() => setExpansion({ content: description.content, expanded: !expanded })}
+              >
+                <Typography as="span" variant="b6S" className={pdpStyles.information.toggle}>
+                  {expanded ? '닫기' : '더 보기'}
+                </Typography>
+              </Button>
+            )}
           </Stack>
-          {description && overflows && (
-            <Button
-              variant="link"
-              colorway="black"
-              size="md"
-              className={pdpStyles.information.toggleButton}
-              aria-expanded={expanded}
-              aria-controls={contentId}
-              onClick={() => setExpansion({ content: description.content, expanded: !expanded })}
-            >
-              <Typography as="span" variant="b6S" className={pdpStyles.information.toggle}>
-                {expanded ? '닫기' : '더 보기'}
-              </Typography>
-            </Button>
-          )}
-        </Stack>
+        )}
         <DescriptionList
           items={specifications.map(({ label, collapsedLabel, value }) => ({
             term: expanded ? label : (collapsedLabel ?? label),
@@ -2265,7 +2271,7 @@ function ProductDetailContent({
             : apparel
               ? [{ label: '추천 활동', value: '데일리 러닝, 트레일 러닝' }]
               : [
-                  { label: '컬러', value: color },
+                  { label: '컬러', value: getPrimaryProductColor(color) },
                   { label: '스타일코드', value: product.styleCode },
                   ...(product.productKind === 'accessories'
                     ? []
@@ -2927,7 +2933,6 @@ function ProductDetailFooter({
 type ProductSelectedOptionsProps = {
   items: readonly (CartItem & { amount?: number })[];
   unitPrice: number;
-  previewTotal?: number;
   onQuantityChange: (index: number, quantity: number) => void;
   onRemove: (index: number) => void;
 };
@@ -2937,26 +2942,16 @@ function ProductSelectedOptions({
   unitPrice,
   onQuantityChange,
   onRemove,
-  previewTotal,
 }: ProductSelectedOptionsProps) {
   if (!items.length) return null;
   return (
     <Stack gap="0" aria-label="선택한 상품 옵션">
-      <Box
-        as="ul"
-        m="0"
-        p="0"
-        listStyleType="none"
-        className={
-          dataListRecipe({
-            top: 'unchanged',
-            columnGap: 'unchanged',
-            itemLayout: 'selectedOptions',
-          }).root
-        }
-      >
+      <Box as="ul" m="0" p="0" listStyleType="none" className={pdpStyles.purchase.resultsList}>
         {items.map((item, index) => {
-          const label = formatProductOptions(item);
+          const label = formatProductOptions({
+            ...item,
+            color: getPrimaryProductColor(item.color),
+          });
           return (
             <li key={JSON.stringify([item.id, item.color, item.width, item.size])}>
               <Stack data-list-option>
@@ -2966,13 +2961,13 @@ function ProductSelectedOptions({
                   alignItems="center"
                   justifyContent="space-between"
                 >
-                  <Typography variant="b6" language="en">
+                  <Typography variant="b6" language="en" className={pdpStyles.purchase.resultLabel}>
                     {label}
                   </Typography>
                   <Button
                     variant="icon"
                     aria-label={`${label} 삭제`}
-                    size="24px"
+                    size={18}
                     onClick={() => onRemove(index)}
                   >
                     <Icon name="xmark-regular" size={18} />
@@ -2986,13 +2981,24 @@ function ProductSelectedOptions({
                 >
                   <NumberStepper
                     ariaLabel={`${label} 수량`}
+                    className={pdpStyles.purchase.resultQuantity}
                     min={1}
                     value={item.quantity}
                     onChange={(quantity) => onQuantityChange(index, quantity)}
+                    trash
+                    onTrash={() => onRemove(index)}
                   />
-                  <Typography variant="b4M" language="en">
+                  <Typography
+                    variant="b4M"
+                    language="en"
+                    className={pdpStyles.purchase.resultPrice}
+                  >
                     {(item.amount ?? unitPrice).toLocaleString('ko-KR')}
-                    <Typography web="b4B" mo="b7B" language="ko">
+                    <Typography
+                      variant="b4B"
+                      language="ko"
+                      className={pdpStyles.purchase.resultPrice}
+                    >
                       원
                     </Typography>
                   </Typography>
@@ -3002,25 +3008,37 @@ function ProductSelectedOptions({
           );
         })}
       </Box>
-      <HStack
-        justifyContent="space-between"
-        py="5"
-        className={dataListBoundaryRecipe({ top: 'thickSubtle' })}
-        aria-live="polite"
-      >
-        <Typography web="b4B" mo="b6B" language="ko">
-          {previewTotal === undefined ? '합계' : '총 3개'}
-        </Typography>
-        <HStack alignItems="baseline" gap="0.5">
-          <Typography web="b3M" mo="b4M" language="en">
-            {(previewTotal ?? unitPrice).toLocaleString()}
-          </Typography>
-          <Typography web="b3B" mo="b4B" language="ko">
-            원
-          </Typography>
-        </HStack>
-      </HStack>
     </Stack>
+  );
+}
+
+function ProductSelectedOptionsTotal({
+  unitPrice,
+  previewTotal,
+}: {
+  unitPrice: number;
+  previewTotal?: { quantity: number; amount: number };
+}) {
+  return (
+    <HStack
+      justifyContent="space-between"
+      pt="6"
+      _mobile={{ pt: '5', pb: '4', minH: '62px' }}
+      className={cx(dataListBoundaryRecipe({ top: 'strong' }), pdpStyles.purchase.resultTotal)}
+      aria-live="polite"
+    >
+      <Typography web="b4B" mo="b6B" language="ko" className={pdpStyles.purchase.resultLabel}>
+        {previewTotal ? `총 ${previewTotal.quantity}개` : '합계'}
+      </Typography>
+      <HStack alignItems="baseline" gap="0">
+        <Typography variant="b3M" language="en" className={pdpStyles.purchase.resultTotalAmount}>
+          {(previewTotal?.amount ?? unitPrice).toLocaleString()}
+        </Typography>
+        <Typography variant="b3B" language="ko" className={pdpStyles.purchase.resultPrice}>
+          원
+        </Typography>
+      </HStack>
+    </HStack>
   );
 }
 
@@ -3046,7 +3064,7 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
   const accessories = product?.productKind === 'accessories';
   const revised = baseProduct?.id === 'shoe-1';
   const allSoldOut = preview === 'sold-out';
-  const optionsPreview = preview === 'options-selected' || preview === 'options-scroll';
+  const optionsPreview = getSelectedOptionsPreview(preview);
   // [ 개발팀 바인딩 ] 처음부터 열린 안내는 직접 URL용 fixture입니다. PDP 통합 소유자가 상품·옵션 ID와 수량으로 요청을 연결하고 결과에 맞는 안내를 열며, 처리 중 중복을 막고 실패 시 선택을 유지해 재시도하거나 성공 시 장바구니를 갱신합니다.
   const previewEntry = productDetailPreviews.find(({ state }) => state === preview);
   const previewNotice = previewEntry && 'notice' in previewEntry ? previewEntry.notice : undefined;
@@ -3077,16 +3095,18 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
   const [requestedSize, setRequestedSize] = useState<string>();
   const selectedSize = requestedSize ?? (preview === 'apparel' && platform === 'web' ? 'M' : '');
   const [selectedItems, setSelectedItems] = useState<(CartItem & { amount?: number })[]>(() =>
-    getSelectedOptionsPreview(preview).map((option) => ({
+    (optionsPreview?.items ?? []).map((option) => ({
       ...option,
       id: 'shoe-1',
       width: 'Regular',
     })),
   );
-  const [optionsOpen, setOptionsOpen] = useState(optionsPreview);
+  const [optionsOpen, setOptionsOpen] = useState(Boolean(optionsPreview));
+  const [sizeRequired, setSizeRequired] = useState(false);
   const returnFocus = useRef<HTMLElement | null>(null);
+  const returnSize = useRef<string | null>(null);
   const [wish, setWish] = useState(false);
-  const error = preview === 'selection-required' ? '사이즈를 선택해주세요.' : '';
+  const error = preview === 'selection-required' || sizeRequired ? '사이즈를 선택해주세요.' : '';
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
   const viewerOrigin = useRef<{
     element: HTMLElement | null;
@@ -3130,15 +3150,18 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
   };
   const onRemove = (index: number) => {
     setSelectedItems((items) => items.filter((_, itemIndex) => itemIndex !== index));
+    if (platform === 'mobile' && selectedItems.length === 1) setOptionsOpen(false);
   };
-  const selectedOptions = !restock && (
+  const selectedOptions = selectedItems.length > 0 && !restock && (
     <ProductSelectedOptions
       items={selectedItems}
       unitPrice={product.price}
-      previewTotal={optionsPreview ? 720000 : undefined}
       onQuantityChange={onQuantityChange}
       onRemove={onRemove}
     />
+  );
+  const selectedOptionsTotal = selectedItems.length > 0 && !restock && (
+    <ProductSelectedOptionsTotal unitPrice={product.price} previewTotal={optionsPreview?.total} />
   );
   const onColorChange = (nextColor: string) => {
     setRestockSize('');
@@ -3151,6 +3174,24 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
     setRestockSize('');
     setWidth(nextWidth);
   };
+  const openOptions = (size?: string) => {
+    returnSize.current = size ?? null;
+    returnFocus.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setOptionsOpen(true);
+  };
+  const onOpenSelectedOptions = () => {
+    if (selectedItems.length) {
+      openOptions();
+      return;
+    }
+    setSizeRequired(true);
+    document
+      .querySelector<HTMLElement>(
+        '[data-pdp-panel] [aria-label="사이즈 선택"] [role="radio"]:not([data-disabled]):not([data-restock])',
+      )
+      ?.focus();
+  };
   const onSizeChange = (nextSize: string) => {
     if (!selectedWidth?.sizes.includes(nextSize)) return;
     if (selectedWidth.soldOut.includes(nextSize)) {
@@ -3158,6 +3199,7 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
       return;
     }
     setRestockSize('');
+    setSizeRequired(false);
     if (apparel || accessories) setRequestedSize(nextSize);
     setSelectedItems((items) => {
       const matches = (item: CartItem) =>
@@ -3166,6 +3208,7 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
         ? items.map((item) => (matches(item) ? { ...item, quantity: item.quantity + 1 } : item))
         : [...items, { id: product.id, color, width, size: nextSize, quantity: 1 }];
     });
+    if (platform === 'mobile' && !optionsOpen) openOptions(nextSize);
   };
   return (
     <ProductDetailLayout
@@ -3192,15 +3235,7 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
           recommendations={recommendations}
           alsoViewed={alsoViewed}
           onRequestRestock={onRequestRestock}
-          onOpenOptions={
-            revised
-              ? () => {
-                  returnFocus.current =
-                    document.activeElement instanceof HTMLElement ? document.activeElement : null;
-                  setOptionsOpen(true);
-                }
-              : undefined
-          }
+          onOpenOptions={onOpenSelectedOptions}
         />
       }
     >
@@ -3240,7 +3275,14 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
         restock={restock}
         onRequestRestock={onRequestRestock}
         revised={revised}
-        selectedOptions={platform === 'web' || !revised ? selectedOptions : null}
+        selectedOptions={
+          platform === 'web' && selectedOptions ? (
+            <Stack gap="0">
+              {selectedOptions}
+              {selectedOptionsTotal}
+            </Stack>
+          ) : null
+        }
         color={color}
         error={error}
         gallery={gallery}
@@ -3310,44 +3352,42 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
               })}
         />
       )}
-      {platform === 'mobile' && revised && (
+      {platform === 'mobile' && (
         <ModalDialog
           variant="selection"
-          open={optionsOpen}
+          open={optionsOpen && selectedItems.length > 0 && !restock}
           onOpenChange={setOptionsOpen}
-          finalFocus={() =>
-            returnFocus.current ?? document.querySelector<HTMLElement>('[data-pdp-panel]')
-          }
+          finalFocus={() => {
+            requestAnimationFrame(() => {
+              const panel = document.querySelector<HTMLElement>('[data-pdp-panel]');
+              const sizeButton = returnSize.current
+                ? Array.from(
+                    panel?.querySelectorAll<HTMLElement>(
+                      '[aria-label="사이즈 선택"] [role="radio"]',
+                    ) ?? [],
+                  ).find((option) => option.textContent?.trim() === returnSize.current)
+                : undefined;
+              const target =
+                sizeButton ?? (returnFocus.current?.isConnected ? returnFocus.current : panel);
+              target?.focus({ preventScroll: true });
+            });
+            return false;
+          }}
           title="상품 옵션"
           closeLabel="상품 옵션 닫기"
           mobilePresentation="bottomSheet"
-          scrollable={preview === 'options-scroll'}
-          popupClassName={preview === 'options-scroll' ? pdpStyles.purchase.maxSheet : undefined}
+          headerProps={{ css: { srOnly: true } }}
+          contentClassName={pdpStyles.purchase.resultsSheetContent}
+          popupClassName={pdpStyles.purchase.maxSheet}
+          footerProps={{ className: pdpStyles.purchase.resultsSheetFooter }}
           footer={
-            <ProductPurchaseActions
-              restock={restock}
-              placement="sheet"
-              onRequestRestock={onRequestRestock}
-            />
+            <>
+              {selectedOptionsTotal}
+              <ProductPurchaseActions placement="sheet" />
+            </>
           }
         >
-          <Stack gap="6">
-            {(!optionsPreview || !selectedItems.length) && (
-              <ProductVariantSelectors
-                apparel={apparel}
-                product={product}
-                gallery={gallery}
-                color={color}
-                width={width}
-                size={restockSize || selectedSize}
-                error={error}
-                onColorChange={onColorChange}
-                onWidthChange={onWidthChange}
-                onSizeChange={onSizeChange}
-              />
-            )}
-            {selectedOptions}
-          </Stack>
+          {selectedOptions}
         </ModalDialog>
       )}
     </ProductDetailLayout>
