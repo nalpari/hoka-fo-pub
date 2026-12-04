@@ -92,7 +92,11 @@ const pill = cva({
 
 export type SizeOptionState = 'available' | 'soldOut' | 'unavailable';
 
-export type SizeSelectorOption = { value: string; state?: SizeOptionState };
+export type SizeSelectorOption = {
+  value: string;
+  state?: SizeOptionState;
+  restockEligible?: boolean;
+};
 
 export type SizeSelectorProps = {
   options: readonly SizeSelectorOption[];
@@ -125,9 +129,10 @@ export function SizeSelector(props: SizeSelectorProps) {
     size = 'compact',
     allowSoldOutSelection = false,
   } = props;
-  const children = options.map(({ value, state = 'available' }) => {
+  const children = options.map(({ value, state = 'available', restockEligible = true }) => {
     const soldOut = state === 'soldOut';
-    const disabled = state === 'unavailable' || (soldOut && !allowSoldOutSelection);
+    const canRequestRestock = soldOut && allowSoldOutSelection && restockEligible;
+    const disabled = state === 'unavailable' || (soldOut && !canRequestRestock);
     const selected =
       !disabled && (props.mode === 'single' ? props.value === value : props.value.includes(value));
     const className = pill({
@@ -135,17 +140,16 @@ export function SizeSelector(props: SizeSelectorProps) {
       selected,
       disabled,
       unavailableAppearance: disabled || soldOut ? soldOutAppearance : undefined,
-      restock: soldOut && allowSoldOutSelection,
+      restock: canRequestRestock,
     });
-    const label =
-      soldOut && allowSoldOutSelection
-        ? `${value}mm, 품절, 입고 알림 선택`
-        : stateLabels[state]
-          ? `${value}mm, ${stateLabels[state]}`
-          : `${value}mm`;
+    const label = canRequestRestock
+      ? `${value}mm, 품절, 입고 알림 선택`
+      : stateLabels[state]
+        ? `${value}mm, ${stateLabels[state]}`
+        : `${value}mm`;
     const content = (
       <>
-        {soldOut && allowSoldOutSelection && (
+        {canRequestRestock && (
           <Icon name="bell-regular" size="14px" className={css({ order: 1 })} />
         )}
         <Typography variant="b6" style={{ color: 'inherit' }}>
@@ -157,7 +161,7 @@ export function SizeSelector(props: SizeSelectorProps) {
       <Radio.Root
         key={value}
         value={value}
-        data-restock={soldOut && allowSoldOutSelection ? '' : undefined}
+        data-restock={canRequestRestock ? '' : undefined}
         disabled={disabled}
         aria-label={label}
         className={className}
@@ -168,7 +172,7 @@ export function SizeSelector(props: SizeSelectorProps) {
       <Checkbox.Root
         key={value}
         value={value}
-        data-restock={soldOut && allowSoldOutSelection ? '' : undefined}
+        data-restock={canRequestRestock ? '' : undefined}
         disabled={disabled}
         aria-label={label}
         className={className}

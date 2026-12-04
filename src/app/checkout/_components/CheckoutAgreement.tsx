@@ -9,7 +9,7 @@ import { Typography } from '@/components/common/atoms/Typography';
 
 const detailsLink = css({ flexShrink: '0', whiteSpace: 'nowrap', fontWeight: 'medium' });
 
-/** 결제 필수 동의 두 항목을 표시합니다. (Displays the two required checkout agreements.) */
+/** 주문 내용 확인 및 결제 동의를 표시합니다. (Displays the order and payment agreement.) */
 export function CheckoutAgreement({ showError = false }: { showError?: boolean }) {
   return (
     <Stack gap={{ base: '10px', _mobile: '16px' }}>
@@ -26,31 +26,6 @@ export function CheckoutAgreement({ showError = false }: { showError?: boolean }
           label={<Typography variant="b6">주문 내용을 확인하였으며 결제에 동의합니다.</Typography>}
         />
         <ButtonLink variant="link" size="md" href="/support/terms" className={detailsLink}>
-          전문보기
-        </ButtonLink>
-      </Flex>
-      <Flex
-        alignItems="flex-start"
-        justifyContent="space-between"
-        gap={{ base: '8px', _mobile: '24px' }}
-      >
-        <Checkbox
-          className={css({
-            alignItems: 'flex-start',
-          })}
-          interactiveLabel
-          label={
-            <Typography variant="b6">
-              개인정보 수집 · 이용내용을 확인하였으며 결제에 동의합니다.
-            </Typography>
-          }
-        />
-        <ButtonLink
-          variant="link"
-          size="md"
-          href="/support/terms?tab=privacy"
-          className={detailsLink}
-        >
           전문보기
         </ButtonLink>
       </Flex>

@@ -1812,6 +1812,7 @@ function productWidthOptions(product: Product, color: string): ProductWidthOptio
         label: product.width,
         sizes: product.sizes,
         soldOut: product.soldOut,
+        restockSizes: product.restockSizes,
       },
     ]
   );

@@ -10,6 +10,7 @@ export function productSizeOptions(
 ): SizeSelectorOption[] {
   return sizes.map((value) => ({
     value,
+    restockEligible: width?.restockSizes?.includes(value),
     state: !width?.sizes.includes(value)
       ? 'unavailable'
       : width.soldOut.includes(value)

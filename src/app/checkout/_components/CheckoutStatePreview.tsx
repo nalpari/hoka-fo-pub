@@ -35,7 +35,7 @@ export function CheckoutStatePreview({
     | 'delivery-request';
 }) {
   const platform = usePlatform();
-  const [payment, setPayment] = useState<PaymentMethod>('kakao');
+  const [payment, setPayment] = useState<PaymentMethod>('card');
   const [requiredFieldsOpen, setRequiredFieldsOpen] = useState(state === 'required-fields');
   const showErrors = state === 'error' || state === 'required-fields';
   return (
