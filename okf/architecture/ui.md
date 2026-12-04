@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-04T10:32:31+09:00'
+updated: '2026-12-04T03:37:28Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1056,6 +1056,12 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## 상품 상세의 첫 번째 컬러명 표시 (2026-12-04)
+
+PC·모바일 상품 상세 제목은 접두어 없이 첫 번째 컬러명만 표시한다. 예를 들어 `Lilac Cream / Tangerine Glow`는 `Lilac Cream`으로 보인다. 썸네일의 접근성 이름과 선택 이벤트에는 전체 값을 사용한다. 장바구니용 분기는 기존 `컬러:` 접두어와 전체 값을 표시한다.
+
+출처는 사용자 첨부 및 후속 요청과 [ProductColorSelector 작업 트리](../../src/components/common/molecules/ProductOptionSelectors/ProductColorSelector.tsx)다. `/products/shoe-19`의 PC 1440px·모바일 390px에서 초기 제목 `Lilac Cream`, 두 번째 썸네일 선택 후 제목 `Black`, 선택된 썸네일의 전체 이름을 확인했다. `/products/pdp-preview/apparel` 모바일에서도 제목 `Black`을 확인했다.
 
 ## 상품리뷰 목록의 작성·수정 버튼 (2026-12-01)
 
@@ -2182,7 +2188,7 @@ ProductColorSelector의 상세 모드는 선택 컬러명의 언어·클래스�
 
 ## 모바일 의류 PDP 간격 (2026-11-30)
 
-공통 `ProductColorSelector` 상세 모드는 `showDetailLabelPrefix`를 생략하거나 `undefined`로 전달하면 컬러 접두어를 표시한다. 모바일 의류 PDP는 이 옵션을 끄고 현재 컬러명을 표시한다. 사이즈 가이드 라벨은 12px, 자 아이콘은 16px이고 아이콘·라벨 간격은 8px이다. 상품 정보의 추천 활동 레이블은 16px/600, 값은 16px/400이다. 375px에서 레이블은 x=16px, 값은 x=104px에 있다. [상품상세 시안과 작업 트리 출처](routing.md#상품-정보-pc모바일-타이포와-간격-2026-11-27).
+컬러 제목은 [상품 상세의 첫 번째 컬러명 표시](#상품-상세의-첫-번째-컬러명-표시-2026-12-04)를 따른다. 사이즈 가이드 라벨은 12px, 자 아이콘은 16px이고 아이콘·라벨 간격은 8px이다. 상품 정보의 추천 활동 레이블은 16px/600, 값은 16px/400이다. 375px에서 레이블은 x=16px, 값은 x=104px에 있다. [상품상세 시안과 작업 트리 출처](routing.md#상품-정보-pc모바일-타이포와-간격-2026-11-27).
 
 모바일 의류의 상품 고시 정보·배송 및 반품·관리 방법 트리거는 최소 46px이며 구분선을 포함한 접힌 행은 47px이다. 빈 상품 문의 상태에서는 안내 목록 앞의 기존 24px 외부 간격을 제거한다. 스타일은 `pdp.recipe.tsx`에서 관리한다. Codex가 375px 브라우저에서 세 행의 높이와 각 항목의 열기·닫기를 확인했다. [시안과 작업 트리 출처](routing.md#신발-pc의류-모바일-상품상세-시안-대조-2026-11-30).
 

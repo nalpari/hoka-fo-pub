@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-04T10:32:31+09:00'
+updated: '2026-12-04T03:37:28Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -447,6 +447,10 @@ sources:
     resource: https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design?node-id=2780-94996
     title: '장바구니 추가 완료'
 ---
+
+## 상품 상세 컬러 제목 연결 (2026-12-04)
+
+일반 상품 상세와 고정 미리보기는 [ProductDetailContent](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)의 공통 컬러 선택기를 사용한다. 화면별 접두어 설정을 제거하고 [공통 상세 제목 규칙](ui.md#상품-상세의-첫-번째-컬러명-표시-2026-12-04)을 적용한다. 일반 상세와 미리보기의 주소, 상태 진입점과 선택값 전달 방식은 기존과 같다.
 
 ## 상품리뷰 팝업과 IA 연결 제거 (2026-12-01)
 
