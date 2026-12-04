@@ -1495,7 +1495,6 @@ function ProductColorSelector({
       options={options}
       value={value}
       onValueChange={onValueChange}
-      showDetailLabelPrefix={!apparelMobile}
       selectedLabelProps={
         apparelMobile
           ? { language: 'ko', className: pdpStyles.options.apparelColorLabel }
