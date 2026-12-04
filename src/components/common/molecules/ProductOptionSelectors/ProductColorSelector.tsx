@@ -20,6 +20,7 @@ import {
 } from '@/components/common/molecules/ProductOptionList';
 
 import { centerHorizontalScroll } from '@/lib/centerHorizontalScroll';
+import { getPrimaryProductColor } from '@/lib/formatProductOptions';
 
 import { ProductOptionSection } from './ProductOptionSection';
 
@@ -116,7 +117,7 @@ export function ProductColorSelector({
           </>
         ) : (
           <Typography variant="b6" {...selectedLabelProps}>
-            {value.split(' / ', 1)[0]}
+            {getPrimaryProductColor(value)}
           </Typography>
         )
       }

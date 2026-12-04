@@ -412,6 +412,31 @@ export const pdpStyles = {
   },
 
   purchase: {
+    resultsSheetContent: css({ '&&': { p: '24px 16px 0' } }),
+    resultsSheetFooter: css({
+      '&&': {
+        flexDirection: 'column',
+        alignItems: 'stretch',
+        gap: '0',
+        mt: '0',
+        pt: '0',
+        pb: '32px',
+      },
+    }),
+    resultsList: css({
+      '& [data-list-option]': {
+        gap: '16px',
+        pt: '23px',
+        pb: '24px',
+        borderTop: '1px solid var(--color-black-20)',
+        _mobile: { gap: '12px', pt: '19px', pb: '20px' },
+      },
+    }),
+    resultLabel: css({ '&&': { lineHeight: '1' } }),
+    resultPrice: css({ '&&': { lineHeight: '1.3' } }),
+    resultTotalAmount: css({ '&&': { lineHeight: '20.8px' } }),
+    resultTotal: css({ _web: { '& span': productInformationTrim } }),
+    resultQuantity: css({ _mobile: { '& input': { fontSize: '12.44px', lineHeight: '16.18px' } } }),
     maxSheet: css({
       _mobile: { maxH: 'calc(100dvh - 92px)' },
     }),
@@ -448,6 +473,7 @@ export const pdpStyles = {
 export const pdpPurchaseActionsRecipe = cva({
   base: {
     gridTemplateColumns: '1fr 1fr',
+    _mobile: { '& > button': { minH: '44px' } },
   },
   variants: {
     withWishlist: {
@@ -455,7 +481,7 @@ export const pdpPurchaseActionsRecipe = cva({
     },
     placement: {
       inline: { _mobile: { display: 'none' } },
-      sheet: {},
+      sheet: { w: 'full' },
       fixed: {
         display: 'none',
         _mobile: {
@@ -470,7 +496,6 @@ export const pdpPurchaseActionsRecipe = cva({
           pb: '8',
           boxShadow: 'inset 0 1px 0 var(--color-black-20)',
           bg: 'var(--color-white-000)',
-          '& > button': { minH: '44px' },
         },
       },
     },

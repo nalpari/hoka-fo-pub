@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-04T15:41:41+09:00'
+updated: '2026-12-04T08:45:18Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -447,6 +447,14 @@ sources:
     resource: https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design?node-id=2780-94996
     title: '장바구니 추가 완료'
 ---
+
+## 상품 상세 모바일 상품 옵션 바텀시트 (2026-12-04)
+
+상품 상세에서 컬러·발볼·사이즈를 본문에서 선택한다. 모바일에서 구매 가능한 사이즈를 선택하면 선택 결과를 공통 바텀시트에 표시한다. 하단 장바구니·구매하기 버튼은 선택 결과가 있으면 같은 시트를 다시 열고, 선택 전에는 본문 사이즈 안내를 표시한다. 모바일 시트에는 선택 상품·수량·금액과 합계·구매 버튼만 있으며 PC는 선택 결과를 인라인에 표시한다. 품절 사이즈에는 기존 입고 알림 표시를 사용한다. 출처는 사용자 화면 코멘트와 [ProductDetailContent](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx), [Panda 레시피](../../src/app/products/%5Bid%5D/_components/pdp.recipe.tsx) 작업 트리다.
+
+옵션 선택 및 최대 높이 미리보기의 직접 URL을 유지한다. 선택 예시는 3개·720,000원, 최대 높이 예시는 8개·1,920,000원의 고정 표시값을 사용한다. 구매·장바구니 요청 및 금액 계산은 연결되지 않았다.
+
+모바일 공통화 과정에서 신발 두 상품과 의류·용품·양말의 사이즈 선택, 직접 미리보기, 발볼 옵션 수, 일부·전체 품절을 확인했다. 결과 전용 시트의 규격은 [옵션 결과 PC·모바일 시안](ui.md#상품-상세-옵션-결과-pc모바일-시안-2026-12-04)에 기록한다.
 
 ## 취소·반품내역의 주문일자 위치 (2026-12-04)
 

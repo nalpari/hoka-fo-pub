@@ -318,11 +318,17 @@ const selectedOptions = [
 ];
 
 export function getSelectedOptionsPreview(preview?: ProductDetailPreview) {
-  if (preview !== 'options-selected' && preview !== 'options-scroll') return [];
-  return preview === 'options-selected'
-    ? selectedOptions
-    : ['220', '225', '230', '235', '240', '245', '250', '255'].map((size) => ({
+  if (preview === 'options-selected') {
+    return { items: selectedOptions, total: { quantity: 3, amount: 720000 } };
+  }
+  if (preview === 'options-scroll') {
+    return {
+      items: ['220', '225', '230', '235', '240', '245', '250', '255'].map((size) => ({
         ...selectedOptions[0],
         size,
-      }));
+      })),
+      total: { quantity: 8, amount: 1920000 },
+    };
+  }
+  return undefined;
 }
