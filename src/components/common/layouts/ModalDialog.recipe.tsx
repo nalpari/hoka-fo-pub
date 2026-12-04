@@ -885,10 +885,10 @@ export const modalDialogRecipe = sva({
         },
         title: {
           fontSize: 'heading.24',
-          fontWeight: '400',
+          fontWeight: '700',
           lineHeight: 'koreanHeading',
           fontStyle: 'normal',
-          _mobile: { fontSize: 'heading.20', fontWeight: '700' },
+          _mobile: { fontSize: 'heading.20' },
         },
         content: { ...contentModal.content, p: '24px 32px 0', _mobile: { p: '24px 16px 64px' } },
         footer: {
