@@ -204,6 +204,7 @@ export function prepareProductDetailPreview(
       colors: ['Black', 'Pink', 'Red', 'Blue'],
       sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
       soldOut: ['XXL'],
+      restockSizes: ['XXL'],
       colorOptions: undefined,
       galleryImages: [94538, 94539, 94540, 94541, 94542, 94543].map(apparelImage),
       primaryImage: apparelImage(94538),
