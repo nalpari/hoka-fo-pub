@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-04T06:15:15Z'
+updated: '2026-12-04T15:41:41+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1110,6 +1110,10 @@ Best·New는 `ProductCard.thumbnailInteraction="color-chips"`와 `listing` 프�
 `ProductCard.variantSummaryDisplay`에 `colors-widths`를 전달하면 상품 데이터의 색상 수와 발볼 수를 표시한다. 모바일에서는 기존 색상 칩 위에 문구를 표시하고 PC에서는 기존 호버·포커스 미리보기를 사용한다. 생략 또는 `undefined`는 기존 카드별 요약 표시를 따른다. 일반 상품목록의 기본 예시와 BEST·NEW는 첫 신발 카드에만 `colors-widths`를 지정한다. 출처는 `ProductCard.tsx`, `ProductListingPage.tsx`, `FeaturedProductResults.tsx`와 Featured fixture의 작업 트리다.
 
 2026-12-04에 Codex가 Chromium PC 1440px와 모바일 390px에서 기본 상품목록과 남성·여성 BEST·NEW를 열어 각 목록에 신발 카드의 동시 요약 문구가 한 건씩 표시되는 것을 확인했다.
+
+관심상품과 최근 본 상품의 첫 Speedgoat 7 GTX 예시는 `history` 카드의 기존 텍스트 영역에 `6 colors, 2 widths`를 표시한다. 발볼 수는 해당 예시에 준비한 Regular·Wide 옵션을 사용한다. 나머지 카드는 색상 수를 표시한다. 출처는 `ProductCard.tsx`와 `MyPageProductHistory.tsx`의 작업 트리다.
+
+2026-12-04에 Codex가 Chromium PC 1440px와 모바일 390px의 두 화면에서 각 신발 예시 한 건과 색상 수만 표시하는 나머지 다섯 건을 확인했다. 최근 본 상품 빈 화면에 상품 카드가 없음을 확인했다.
 
 일반 목록과 Featured는 추가 조회 감지용 `useListingLoadMore`를 공유한다. Featured의 운영 목록은 전달된 현재 상품 배열을 모두 표시하며 요청 중 상태, 실패 후 기존 목록·재시도, 완료 빈 목록을 구분한다. 출처는 `ProductCard.tsx`, `FeaturedProductResults.tsx`, `useListingLoadMore.ts`의 작업 트리다.
 
