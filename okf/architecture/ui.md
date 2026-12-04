@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-04T03:37:28Z'
+updated: '2026-12-04T06:15:15Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1056,6 +1056,16 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## 취소·반품내역 PC·모바일 시안 (2026-12-04)
+
+PC 주문일자는 20px/700이며 주문번호 그룹과의 간격은 12px, 그룹 내부는 4px이다. 주문정보 아래 검정 1px 선의 위·아래 여백은 각각 24px이고, 상품 행 아래 선은 1px `#E9EAEB`다. 844px 본문에서 상품·수량·금액·처리상태 열은 404/120/200/120px이다. 수량과 금액은 좌우 24px 안쪽 여백에 우측 정렬하며 일반 본문은 16px/500을 사용한다.
+
+모바일 주문일자 그룹·점·주문번호 그룹 사이 간격은 2px, 각 텍스트 그룹 내부는 4px이다. 주문정보 아래와 같은 주문의 상품 사이에는 1px `#E9EAEB`, 주문 그룹 끝에는 1px 검정선을 표시한다. PC는 주문정보 아래 검정선과 상품 사이·주문 그룹 끝 회색선을 사용한다. 주문일자는 모바일 14px/500, 주문번호는 14px/400이다. `OrderProductSummary.compactAmount`의 기본값은 `false`이며, 취소·반품내역 모바일에서만 지정한다. 해당 가격의 숫자는 The Future HOKA Medium 13px/500, `원`은 Pretendard Bold 13px/700이다.
+
+출처는 [HOKA 취소·반품내역 PC·모바일 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)과 [OrderProductSummary 작업 트리](../../src/components/common/molecules/OrderProductSummary.tsx)다. PC 1920px·모바일 375px에서 간격·테두리·열·타이포 계산값과 빈 목록을 확인했다. 주문/배송조회에서 PC 날짜 22px·모바일 가격 14px/500 기본값도 확인했다.
+
+PC 기준 공통 목업의 주문 그룹은 3개이고 상품 수는 1·2·2개다. 날짜·주문번호·상태는 두 플랫폼에서 같으며 상품 행 순서는 취소완료 3개와 환불완료 2개다. 1배율 스크린샷에서 PC 구분선의 x=682px·폭 844px와 모바일 x=16px·폭 343px가 시안과 일치했다. PC 첫 구분선은 시안 y=421px·로컬 y=470px이며 첫 선 기준 나머지 선의 위치 차이는 최대 2px였다. 모바일 첫 선은 y=395px·398px이고 상품 행 높이 128px와 그룹 간격 24px가 일치했다. 모바일 시안의 2·1·1·1개 구성과 달라 마지막 선은 시안 y=1221px·로컬 y=1162px였다.
 
 ## 상품 상세의 첫 번째 컬러명 표시 (2026-12-04)
 

@@ -121,7 +121,7 @@ export type OrderFilters = {
   query: string;
 };
 
-/** 취소·반품 목록 한 행의 준비된 표시값과 상세 선택 식별자입니다. */
+/** 취소·반품 목록 한 주문 그룹의 준비된 표시값과 상세 선택 식별자입니다. */
 export type ClaimHistoryItem = {
   key: string;
   orderId: string;
@@ -130,5 +130,7 @@ export type ClaimHistoryItem = {
   mobileOrderDate?: string;
   orderNumber: string;
   line: OrderLine;
+  /** 첫 상품과 같은 주문정보 및 상세 진입을 사용하는 추가 상품입니다. */
+  additionalLines?: readonly OrderLine[];
   status: { web: string; mobile: string };
 };
