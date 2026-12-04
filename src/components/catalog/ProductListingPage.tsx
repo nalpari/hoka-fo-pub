@@ -756,6 +756,7 @@ const catalogProductCardOptions: readonly ProductCardOption[] = ['promotion', 'l
 
 type ProductListingResultsProps = {
   isSearchPage: boolean;
+  showVariantSummaryExample: boolean;
   pending?: boolean;
   error?: string;
   hasMore: boolean;
@@ -766,6 +767,7 @@ type ProductListingResultsProps = {
 };
 function ProductListingResults({
   isSearchPage,
+  showVariantSummaryExample,
   pending,
   error,
   hasMore,
@@ -775,6 +777,11 @@ function ProductListingResults({
   onReset,
 }: ProductListingResultsProps) {
   const loadMoreRef = useListingLoadMore(hasMore && !pending && !error, onLoadMore);
+  const summaryExample = showVariantSummaryExample
+    ? shown.find(({ productKind }) => productKind === 'footwear')
+    : undefined;
+  const defaultSummaryDisplay =
+    showVariantSummaryExample && platform === 'web' ? 'colors' : undefined;
   return (
     <CatalogResults>
       {shown.length ? (
@@ -795,6 +802,9 @@ function ProductListingResults({
                 options={catalogProductCardOptions}
                 product={product}
                 soldOut={product.listingSoldOut}
+                variantSummaryDisplay={
+                  product === summaryExample ? 'colors-widths' : defaultSummaryDisplay
+                }
               />
             ))}
           </Grid>
@@ -820,6 +830,7 @@ function ProductListingResults({
 }
 type ProductListingContentProps = {
   isSearchPage: boolean;
+  showVariantSummaryExample: boolean;
   onRetry?: () => void;
   pending?: boolean;
   error?: string;
@@ -839,6 +850,7 @@ type ProductListingContentProps = {
 /** 상품 필터와 목록을 구성하고 고정 영역 또는 시트로 배치합니다. (Composes shared product filters in a sticky area or bottom sheet.) */
 function ProductListingContent({
   isSearchPage,
+  showVariantSummaryExample,
   onRetry,
   hasMore,
   pending,
@@ -890,6 +902,7 @@ function ProductListingContent({
         )}
         <ProductListingResults
           isSearchPage={isSearchPage}
+          showVariantSummaryExample={showVariantSummaryExample}
           hasMore={hasMore ?? shown.length < result.length}
           pending={pending}
           error={error}
@@ -1174,6 +1187,7 @@ type ProductListingLayoutProps = {
   onSortChange: (sort: string) => void;
   hasActiveFilters: boolean;
   isSearchPage: boolean;
+  showVariantSummaryExample: boolean;
   platform: Platform;
   productListingTitle: string;
   mobileResultCount: number;
@@ -1201,6 +1215,7 @@ function ProductListingLayout({
   onSortChange,
   hasActiveFilters,
   isSearchPage,
+  showVariantSummaryExample,
   platform,
   productListingTitle,
   mobileResultCount,
@@ -1229,6 +1244,7 @@ function ProductListingLayout({
   const content = (
     <ProductListingContent
       isSearchPage={isSearchPage}
+      showVariantSummaryExample={showVariantSummaryExample}
       onRetry={onRetry}
       hasMore={hasMore}
       pending={pending}
@@ -1290,6 +1306,7 @@ function ProductListingLayout({
 /**
  * [ 개발팀 바인딩 ] 정렬 선택은 일반 목록의 sort, Featured 목록의 order에 기록합니다. Featured의 sort 토큰은 분류이고 정렬 기본값은 신상품순입니다.
  * 통합 소유자가 분류·정렬·q·필터 변경에 따라 재조회하고 최신 상품·건수·추가 조회 가능 여부·요청 중/오류를 data로 전달합니다. 실패 시 재시도와 이전 응답 제외도 통합 소유자가 담당합니다. 현재 정렬은 예시 상품에 적용됩니다.
+ * 색상·발볼 동시 표기 예시는 미연결 상품 목록의 첫 신발 카드에 적용합니다.
  */
 type ProductListingPageProps = {
   data?: {
@@ -1516,6 +1533,7 @@ export function ProductListingPage({ searchQuery = '', data }: ProductListingPag
       onReset={reset}
       onSortChange={(nextSort) => update(sortKey, nextSort)}
       isSearchPage={isSearchPage}
+      showVariantSummaryExample={!data && !isSearchPage}
       hasActiveFilters={
         facetKeys.some((key) => params.has(key)) ||
         minPrice !== productListingPriceRange.min ||

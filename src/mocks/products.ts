@@ -93,12 +93,14 @@ const bondiColorThumbnails = [
 }));
 const hokaProductImages = [
   {
+    productKind: 'footwear',
     primaryImage:
       'https://dms.deckers.com/hoka/image/upload/f_auto/q_auto/dpr_auto/b_rgb:F7F7F9/w_800/v1787757169/1162012-MLLW_1.png?bgcolor=F3F3F3',
     hoverImage:
       'https://dms.deckers.com/hoka/image/upload/f_auto/q_auto/dpr_auto/b_rgb:F7F7F9/w_800/v1787757169/1162012-MLLW_4.png?bgcolor=F3F3F3',
   },
   {
+    productKind: 'footwear',
     primaryImage:
       'https://dms.deckers.com/hoka/image/upload/f_auto/q_auto/dpr_auto/b_rgb:F7F7F9/w_800/v1787757160/1162011-SYSQ_1.png?bgcolor=F3F3F3',
     hoverImage:
@@ -207,6 +209,7 @@ const cliftonGalleryImages = Array.from(
 products[0] = {
   ...products[0],
   name: 'Clifton 11 GTX',
+  productKind: 'footwear',
   category: '러닝',
   gender: "Men's",
   price: 240000,

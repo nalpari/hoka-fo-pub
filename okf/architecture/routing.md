@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-03T01:07:53Z'
+updated: '2026-12-04T10:32:31+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -24,6 +24,7 @@ working_tree_sources:
   - src/lib/featuredProductRoutes.ts
   - src/app/products/featured/[gender]/[listing]/page.tsx
   - src/app/products/featured/[gender]/[listing]/_components/FeaturedProductResults.tsx
+  - src/app/products/featured/[gender]/[listing]/featuredProductFixture.ts
   - src/app/mypage/coupons/_components/CouponManagement.recipe.tsx
   - src/app/support/store/page.tsx
   - src/app/checkout/_components/CheckoutComplete.tsx
@@ -462,6 +463,10 @@ IA는 동일 기능을 비교하는 상태를 Case 폴더로 표시한다. 폴�
 ## IA 활동별 신발 진입점 (2026-12-01)
 
 IA의 MEN·WOMEN 신발 활동과 SHOES 성별 활동 목록은 GNB와 같은 `menu=footwear`를 포함한다. 액티비티 목록의 기존 주소는 유지한다. 출처는 `src/app/screen-index/productListingIaRoute.ts` 작업 트리다. [현재 메뉴 표시](state.md#gnb-신발과-액티비티-활성-표시-2026-12-01).
+
+## 상품 목록의 신발 옵션 요약 예시 (2026-12-04)
+
+`/products`의 기본 목록과 `/products/featured/{men|women}/{best|new}`에서 `productKind: 'footwear'`인 첫 예시 카드에 색상 수와 발볼 수를 표시한다. Featured에서 추가로 표시하는 색상별 복제 카드는 기본 색상 요약을 사용한다. 일반 목록의 서비스 제공 데이터와 `/search`는 기존 요약 규칙을 사용한다. 출처는 `ProductListingPage.tsx`, `featuredProductFixture.ts`, `FeaturedProductResults.tsx`의 작업 트리다.
 
 ## Featured Best·New 전용 목록 (2026-12-01)
 
