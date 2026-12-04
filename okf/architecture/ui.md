@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-04T15:41:41+09:00'
+updated: '2026-12-04T08:06:18Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1056,6 +1056,10 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## 주문 상품 조회 모달 제목 굵기 (2026-12-04)
+
+사용자 화면 코멘트에 따라 [ModalDialog 레시피](../../src/components/common/layouts/ModalDialog.recipe.tsx)의 `orderLookup` 제목은 PC 24px·모바일 20px에서 굵기 700을 사용한다. 고객센터 `/support/inquiries/new/order-products` PC 1199px·모바일 375px와 마이페이지 `/mypage/inquiries/new/order-products` PC 1440px에서 계산값과 모달의 접근성 제목 연결을 확인했다.
 
 ## 취소·반품내역 PC·모바일 시안 (2026-12-04)
 
