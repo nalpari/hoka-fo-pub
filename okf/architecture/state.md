@@ -924,3 +924,5 @@ PC와 모바일 검색 패널에서 최근 검색어를 한꺼번에 지우는 �
 ShopShell의 AppLayout은 /screen-index와 /screen-review에서 공통 쇼핑 헤더·푸터를 생략하고 독립 IA 목록을 표시한다. 두 경로 모두 기존 플랫폼 컨텍스트로 반응형 스타일을 적용한다. 출처는 src/context/ShopShell.tsx 작업 트리다.
 
 헤더 알림 개수 라벨은 ShopShell 레시피에서 body.10 크기와 줄높이 1을 적용한다.
+
+공통 푸터의 통신판매 신고번호는 `src/context/ShopShell.tsx`에서 정적 사업자 정보로 표시한다.
