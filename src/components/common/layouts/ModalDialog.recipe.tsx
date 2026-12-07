@@ -824,7 +824,7 @@ export const modalDialogRecipe = sva({
       flex: '1',
       fontFamily: 'ko',
       fontSize: 'heading.24',
-      fontWeight: '400',
+      fontWeight: '700',
       lineHeight: 'koreanHeading',
       letterSpacing: 'korean',
       _mobile: { fontSize: 'heading.20' },
@@ -883,13 +883,7 @@ export const modalDialogRecipe = sva({
           borderBottom: '0',
           _mobile: { pt: '24px', px: '16px', h: 'auto' },
         },
-        title: {
-          fontSize: 'heading.24',
-          fontWeight: '400',
-          lineHeight: 'koreanHeading',
-          fontStyle: 'normal',
-          _mobile: { fontSize: 'heading.20', fontWeight: '700' },
-        },
+        title: { fontStyle: 'normal' },
         content: { ...contentModal.content, p: '24px 32px 0', _mobile: { p: '24px 16px 64px' } },
         footer: {
           ...contentModal.footer,
@@ -975,7 +969,6 @@ export const modalDialogRecipe = sva({
       },
       sizeGuide: {
         popup: { maxW: 'var(--modal-size-guide-width, 768px)' },
-        title: { fontWeight: '900', lineHeight: 'koreanHeading', _mobile: { fontWeight: '700' } },
         content: { p: '24px 32px 40px', overflowX: 'auto', _mobile: { p: '24px 16px 32px' } },
       },
     },

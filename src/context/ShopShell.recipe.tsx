@@ -311,6 +311,7 @@ export const searchFormFieldRoot = (hasError: boolean, mobile: boolean) =>
   css.raw({
     borderColor: hasError ? 'red.80' : 'black.100',
     display: mobile ? 'flex' : 'none',
+    '&:has(input:focus)': { borderWidth: '2px', px: '11px' },
   });
 
 export const searchFormFieldInput = css.raw({

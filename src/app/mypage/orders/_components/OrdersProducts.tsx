@@ -282,7 +282,7 @@ export function OrderCard({ order, ...actions }: { order: OrderRecord } & OrderC
                       image={line.image}
                       name={line.name}
                       optionText={formatProductOptions(line)}
-                      cartAction
+                      cartAction="compact"
                     />
                   </Box>
                   <Typography variant="b4M" className={css({ textAlign: 'center' })}>

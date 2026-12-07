@@ -282,6 +282,8 @@ Typography의 화면 전용 variant를 표준 heading/body scale로 바꾼 변�
 
 `ShopShell`은 기존 검색어·자동완성·닫기 상태를 사용하며 자동완성의 일치 문자열을 굵게 표시한다. Chromium PC 1920px와 모바일 375px에서 `러닝`을 입력해 일치 글자의 계산 굵기 700을 확인했다. 출처는 `src/context/ShopShell.tsx`다.
 
+닫기 행의 하단선을 PC·모바일 모두 제거했다. 모바일 검색 입력에 포커스가 있을 때 테두리는 2px이며 포커스가 닫기 버튼으로 이동하면 1px이다. Chromium PC 1920px·모바일 375px에서 하단선 0px, 일치 문자열 700과 패널 닫기 동작을 확인했다. 출처는 `SearchHeader.tsx`, `ShopShell.recipe.tsx`와 Figma 검색 공통 피드백이다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)
+
 ## Our Story 헤더 스크롤 (2026-12-03)
 
 `ShopShell`의 헤더 프레임은 `/our-story`에서 한국 사이트 메뉴를 유지하면서 본문과 함께 스크롤한다. 상품 목록 모바일은 기존 스크롤 고정 방식을 쓰고 다른 경로는 기본 sticky 모드를 쓴다. 1236px PC와 390px 모바일에서 Our Story 헤더가 스크롤에 따라 화면 밖으로 나가는 것을 확인했다. 모바일 상품 목록의 844px 스크롤에서는 헤더가 상단에 고정됐다. [본문 원본 대조](routing.md#푸터-our-story-2026-12-03).

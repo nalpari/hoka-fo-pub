@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-07T14:47:37+09:00'
+updated: '2026-12-07T15:52:27+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -532,6 +532,8 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 ## UI 피드백 확인 경로 (2026-12-07)
 
+- 최근 본 상품 빈 화면의 제목과 설명은 `/mypage/recent/preview-empty`에서 확인한다. [안내 문구 규격](ui.md#최근-본-상품-빈-화면의-안내-문구-2026-12-07).
+- `/mypage/orders`의 PC 상품 정보와 장바구니 담기 사이 간격은 [주문 목록의 장바구니 담기 간격](ui.md#주문-목록의-장바구니-담기-간격-2026-12-07)을 따른다.
 - 재입고 알림 상품 행은 `/mypage/restock-alerts`에서 확인한다.
 - 주문 목록과 상세는 `/mypage/orders`, `/mypage/orders/preview-detail`, `/mypage/orders/preview-cancel-detail`, `/mypage/orders/preview-return-detail`, `/mypage/orders/preview-tracking`에서 확인한다.
 - 취소·반품내역 빈 화면은 `/mypage/returns/preview-empty`에서 PC 상단 여백과 구분선을 확인한다. [PC 빈 화면 규격](ui.md#취소반품내역-pc-빈-화면-2026-12-07).

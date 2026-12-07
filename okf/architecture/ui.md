@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-07T14:47:37+09:00'
+updated: '2026-12-07T15:52:27+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1057,7 +1057,21 @@ sources:
 
 # 컴포넌트와 스타일
 
+## 공통 모달 제목 굵기 (2026-12-07)
+
+고객센터 Figma의 모달 공통 수정 주석에 따라 `ModalDialog.recipe.tsx`의 제목 기본 굵기를 PC·모바일 Bold(700)로 지정했다. 주문 상품 조회와 사이즈 가이드도 공통 굵기를 사용한다. Chromium 1920px·375px에서 주문 상품 조회, 사이즈 가이드, 필수 입력 안내, 로그아웃 확인, 배송조회, 보유 쿠폰 조회 제목의 굵기 700과 크기 24px·20px를 확인했다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)
+
+## 주문 목록의 장바구니 담기 간격 (2026-12-07)
+
+`OrdersProducts.tsx`의 PC 주문 목록 상품 행에 `OrderProductSummary.cartAction="compact"`를 적용해 상품 정보와 장바구니 담기 사이 간격을 32px에서 8px로 줄였다. 간격 수치는 Figma의 축소 요청에 맞춰 선택한 구현값이다. Chromium에서 PC 1920px 주문 목록 8px과 주문 상세 32px, 모바일 375px 주문 목록 12px을 확인했다. 출처는 장바구니/주문하기 피드백과 `OrdersProducts.tsx`, `OrderProductSummary.tsx` 작업 트리다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)
+
+## 최근 본 상품 빈 화면의 안내 문구 (2026-12-07)
+
+`MyPageProductHistory.tsx`의 빈 화면 제목·설명에서 강제 줄바꿈을 제거했다. 최대 320px의 기존 내용 영역에서 문구가 공간에 맞춰 표시된다. Chromium PC 1920px(내용 영역 320px)·모바일 375px(304px)에서 제목과 설명이 각각 한 줄로 표시됨을 확인했다. 출처는 사용자 확인 요청과 [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)의 최근 본 상품 빈 화면 주석이다.
+
 ## 마이페이지·검색 UI 피드백 (2026-12-07)
+
+- 검색 패널 닫기 행의 하단선을 양쪽 플랫폼에서 제거하고 모바일 검색 입력 포커스 선을 2px로 표시한다. [입력과 닫기 검증](state.md#공통-검색-패널의-입력-강조-2026-12-07).
 
 - 재입고 알림 상품 행 상하 패딩은 PC 24px, 모바일 16px이다. 최근 본 상품의 빈 안내는 최대 320px 영역을 사용한다. 출처는 `MyPageProductHistory.tsx`와 `EmptyState.recipe.tsx`다.
 - 모바일 빈 검색 결과의 숫자는 16px이며 PC·모바일 빈 안내 설명은 검정이다. 공통 검색 자동완성의 일치 글자는 700이다. 출처는 `ProductListingPage.tsx`, `EmptyState.recipe.tsx`, `ShopShell.tsx`다.

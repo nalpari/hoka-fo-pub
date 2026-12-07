@@ -316,8 +316,8 @@ const config = {
   },
   recent: {
     title: '최근 본 상품',
-    empty: '최근 본 상품\n목록이 비어있습니다',
-    emptyDescription: '상품 페이지를 방문하시면\n이곳에 표시됩니다.',
+    empty: '최근 본 상품 목록이 비어있습니다',
+    emptyDescription: '상품 페이지를 방문하시면 이곳에 표시됩니다.',
     note: '* 최근 본 상품은 최근에 본 순서대로 최대 50개까지의 상품을 보여드리며, 14일간 유지됩니다.',
   },
   'restock-alerts': {
@@ -346,9 +346,6 @@ export function MyPageProductHistory({
   const restock = kind === 'restock-alerts';
   const recent = kind === 'recent';
   const isEmpty = items.length === 0;
-  const emptyTextProps = recent
-    ? { className: css({ _mobile: { whiteSpace: 'pre-line' } }) }
-    : undefined;
 
   // [ 개발팀 바인딩 ] 최근 본 상품 전체삭제는 표시용입니다. 통합 소유자가 해당 계정 또는 세션의
   // 전체 열람 이력을 대상으로 클릭 시 요청하고, 요청 중 중복 방지와 실패 시 기존 목록 유지 및 재시도를 처리합니다.
@@ -403,8 +400,6 @@ export function MyPageProductHistory({
             variant="page"
             role="status"
             title={`${current.empty}${recent || (kind === 'wishlist' && platform === 'web') ? '' : '.'}`}
-            titleProps={emptyTextProps}
-            descriptionProps={emptyTextProps}
             description={
               recent
                 ? config.recent.emptyDescription

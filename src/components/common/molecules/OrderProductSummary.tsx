@@ -60,7 +60,8 @@ type OrderProductSummaryContentProps = {
   variant?: SummaryVariant;
   orderDate?: string;
   statusText?: string;
-  cartAction?: boolean;
+  /** `true`는 기본 간격, `'compact'`는 PC에서 8px입니다. 생략하면 버튼을 숨깁니다. */
+  cartAction?: boolean | 'compact';
   children?: ReactNode;
   hideAmount?: boolean;
   optionTone?: 'primary' | 'subtle';
@@ -108,7 +109,7 @@ function OrderProductSummaryContent({
       <Stack
         minW="0"
         flex={columns ? '260 1 0px' : undefined}
-        gap={{ base: '32px', _mobile: '12px' }}
+        gap={{ base: cartAction === 'compact' ? '8px' : '32px', _mobile: '12px' }}
         minH={isHistory ? '96px' : undefined}
       >
         <Stack gap={isReview ? '6px' : '4px'}>
