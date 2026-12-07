@@ -189,7 +189,7 @@ export function OrderCard({ order, ...actions }: { order: OrderRecord } & OrderC
       as="li"
       gap={{ base: '16px', _mobile: '0' }}
       py={{ base: '32px', _mobile: '0' }}
-      borderBottom="1px solid token(colors.black.100)"
+      className={dataListBoundaryRecipe({ bottom: 'strongToSubtle' })}
       _last={{ borderBottomWidth: '0' }}
       listStyleType="none"
     >
@@ -198,7 +198,7 @@ export function OrderCard({ order, ...actions }: { order: OrderRecord } & OrderC
           justifyContent="space-between"
           alignItems="flex-end"
           py="16px"
-          borderBottom="1px solid var(--colors-black-20)"
+          className={dataListBoundaryRecipe({ bottom: 'strong' })}
         >
           <HStack
             gap={{ base: '16px', _mobile: '4px' }}

@@ -1386,7 +1386,7 @@ function SearchOverlay({
                 <Button variant="plain" onClick={() => search(match)}>
                   <Typography variant="b4">
                     {match.slice(0, index)}
-                    <Box as="mark" bg="transparent" color="blue.100">
+                    <Box as="mark" bg="transparent" color="blue.100" fontWeight="700">
                       {match.slice(index, index + normalized.length)}
                     </Box>
                     {match.slice(index + normalized.length)}

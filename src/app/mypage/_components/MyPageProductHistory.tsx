@@ -105,8 +105,7 @@ function MyPageRestockList({ items, entries }: Props) {
             alignItems="center"
             data-list-item
             rowGap="0"
-            py="32px"
-            _mobile={{ py: '24px' }}
+            py={{ base: '24px', _mobile: '16px' }}
           >
             <Box role="cell" display="flex" alignItems="center" pe={{ _web: '24px' }} minW="0">
               <OrderProductSummary

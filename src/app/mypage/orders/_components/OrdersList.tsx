@@ -37,7 +37,7 @@ function ClaimHistoryList({
   onDetail: (orderId: string, claimId: string) => void;
 }) {
   const platform = usePlatform();
-  if (!items.length && platform === 'mobile') {
+  if (items.length === 0) {
     return (
       <EmptyState variant="plain" layout="claimHistory" title="취소나 환불한 상품이 없습니다." />
     );
@@ -113,10 +113,10 @@ function ClaimHistoryList({
 
   return (
     <Stack
-      gap={items.length ? '16px' : '0'}
+      gap="16px"
       className={
         dataListRecipe({
-          top: items.length ? 'none' : 'thickSubtle',
+          top: 'none',
           rowBorder: 'semanticSubtle',
           columnGap: 'unchanged',
           headerTypography: 'headingBold',
@@ -137,9 +137,6 @@ function ClaimHistoryList({
           </span>
         ))}
       </Grid>
-      {!items.length && (
-        <EmptyState variant="plain" layout="claimHistory" title="취소나 환불한 상품이 없습니다." />
-      )}
       {items.map((item, groupIndex) => (
         <Stack key={item.key} data-list-item gap="0" pt="32px">
           <Box pb="24px" borderBottom="1px solid token(colors.black.100)">

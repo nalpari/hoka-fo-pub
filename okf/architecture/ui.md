@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-04T15:41:41+09:00'
+updated: '2026-12-07T14:47:37+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1056,6 +1056,17 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## 마이페이지·검색 UI 피드백 (2026-12-07)
+
+- 재입고 알림 상품 행 상하 패딩은 PC 24px, 모바일 16px이다. 최근 본 상품의 빈 안내는 최대 320px 영역을 사용한다. 출처는 `MyPageProductHistory.tsx`와 `EmptyState.recipe.tsx`다.
+- 모바일 빈 검색 결과의 숫자는 16px이며 PC·모바일 빈 안내 설명은 검정이다. 공통 검색 자동완성의 일치 글자는 700이다. 출처는 `ProductListingPage.tsx`, `EmptyState.recipe.tsx`, `ShopShell.tsx`다.
+- 모바일 주문 목록은 날짜 아래에 검정 선을, 주문 끝에 연한 선을 사용한다. 주문 상세의 받는사람 정보와 결제수단 행은 PC 16px이며 결제수단 값은 라벨 옆에 왼쪽 정렬한다. 취소·반품 상세는 검정 1px 시작선과 모바일 섹션 사이 40px을 적용한다. 배송조회 상품추적 표 시작선은 검정 1px이다. 출처는 `OrdersProducts.tsx`, `OrderDetails.tsx`, `OrderTrackingDialog.tsx`다.
+- 주문 조회 PC 빈 화면의 안내 영역 하단선을 제거했다. 출처는 `EmptyState.recipe.tsx`다.
+
+### 취소·반품내역 PC 빈 화면 (2026-12-07)
+
+첨부 시안과 브라우저 코멘트에 따라 `/mypage/returns/preview-empty`의 빈 영역 시작점과 안내 문구 사이를 240px로 지정하고 위아래 구분선을 제거했다. `OrdersList.tsx`의 빈 분기가 공통 `EmptyState`를 표시하고 PC 간격은 `EmptyState.recipe.tsx`의 `plain`과 `claimHistory` 조합에서 관리한다. Chromium PC 1920px에서 안내문까지 240px과 상하 구분선 0px, 모바일 375px에서 기존 빈 영역 120px, PC 항목이 있는 상태에서 3개 주문 행을 확인했다.
 
 ## 취소·반품내역 PC·모바일 시안 (2026-12-04)
 
