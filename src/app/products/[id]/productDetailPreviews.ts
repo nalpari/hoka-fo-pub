@@ -129,6 +129,15 @@ export const productDetailPreviews = [
     notice: restockPhoneRequiredNotice,
   },
   {
+    state: 'cart-limit-exceeded',
+    label: '상품 상세 · 장바구니 구매가능 수량 초과',
+    notice: {
+      variant: 'alert',
+      message: '장바구니에 추가할 수 없습니다.',
+      description: '구매가능 수량을 초과하였습니다.',
+    },
+  },
+  {
     state: 'cart-added',
     label: '상품 상세 · 장바구니 추가 완료',
     notice: {
@@ -156,7 +165,7 @@ const widthPreviews: Partial<Record<ProductDetailPreview, { count: number; soldO
 const apparelImage = (id: number) => `/images/products/everyrun/pdp-${id}.png`;
 
 // [ 개발팀 바인딩 ] 의류·할인·품절과 아래 선택/완료 값은 PDP 인계용 표시 데이터입니다.
-// 상세 통합 소유자가 상품별 이미지, 옵션과 가격, 선택 항목/합계 및 추가 완료 응답을 공급합니다.
+// 상세 통합 소유자가 상품별 이미지, 옵션과 가격, 선택 항목/합계 및 장바구니 추가 결과를 공급합니다.
 // 구매 요청의 pending, 실패 시 선택 유지·재시도, 성공 후 장바구니 갱신은 통합 소유자가 관리합니다.
 export function prepareProductDetailPreview(
   product: Product,
