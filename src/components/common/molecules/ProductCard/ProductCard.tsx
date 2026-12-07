@@ -378,7 +378,7 @@ function ProductActivity({ activities, variant }: ProductActivityProps) {
   );
 }
 
-type ProductVariantSummaryDisplay = 'colors' | 'widths' | 'colors-widths';
+export type ProductVariantSummaryDisplay = 'colors' | 'widths' | 'colors-widths';
 
 type ProductVariantSummaryProps = {
   colorSelection?: Pick<
@@ -396,7 +396,7 @@ type ProductVariantSummaryProps = {
 function ProductVariantSummary({
   colorCount,
   colorSelection,
-  display = 'colors-widths',
+  display,
   history = false,
   options,
   platform,
@@ -406,25 +406,34 @@ function ProductVariantSummary({
     colors: `${colorCount} Colors`,
     widths: `${widthCount} widths`,
     'colors-widths': `${colorCount} colors, ${widthCount} widths`,
-  }[display];
-  if ((display === 'colors' && !colorSelection) || (platform === 'web' && !history)) {
-    return (
-      <Typography
-        variant="b6"
-        tone="subtle"
-        data-product-color-count={display === 'colors' || undefined}
-      >
-        {summaryText}
-      </Typography>
-    );
+  }[display ?? 'colors-widths'];
+  const summary = (
+    <Typography
+      variant="b6"
+      tone="subtle"
+      data-product-color-count={display === 'colors' || undefined}
+    >
+      {summaryText}
+    </Typography>
+  );
+  if (
+    display === 'widths' ||
+    (history && display === 'colors-widths') ||
+    (display === 'colors' && !colorSelection) ||
+    (platform === 'web' && !history)
+  ) {
+    return summary;
   }
   return (
-    <ProductOptionList
-      layout={history && platform === 'web' ? 'preview' : 'scroll'}
-      options={options}
-      selectedId={colorSelection?.selectedId}
-      onSelect={colorSelection?.onSelect}
-    />
+    <>
+      {display === 'colors-widths' && summary}
+      <ProductOptionList
+        layout={history && platform === 'web' ? 'preview' : 'scroll'}
+        options={options}
+        selectedId={colorSelection?.selectedId}
+        onSelect={colorSelection?.onSelect}
+      />
+    </>
   );
 }
 
@@ -467,7 +476,7 @@ function ProductDetailsOptions({
 
   if (platform === 'web' && colorPreview) {
     // 숨긴 캐러셀도 높이 계산에 참여해 OS별 스크롤바 높이가 호버 레이아웃을 바꾸지 않게 합니다.
-    const swapColorCountOnly = variantSummaryDisplay === 'colors';
+    const { keepActivity } = colorPreview;
     const preview = (
       <Grid gap="0" gridTemplateColumns="minmax(0, 1fr)" alignItems="start" minW="0" w="full">
         <VStack
@@ -477,7 +486,7 @@ function ProductDetailsOptions({
           visibility={colorPreview.open ? 'hidden' : 'visible'}
           aria-hidden={colorPreview.open}
         >
-          {!swapColorCountOnly && activity}
+          {!keepActivity && activity}
           {colorSummary}
         </VStack>
         <Box
@@ -497,7 +506,7 @@ function ProductDetailsOptions({
         </Box>
       </Grid>
     );
-    return swapColorCountOnly && activity ? (
+    return keepActivity && activity ? (
       <VStack gap="3" alignItems="flex-start" minW="0" w="full">
         {activity}
         {preview}
@@ -518,6 +527,7 @@ function ProductDetailsOptions({
 type ProductDetailsProps = {
   colorPreview?: {
     open: boolean;
+    keepActivity: boolean;
     selectedId?: string;
     onSelect: (id: string) => void;
   };
@@ -725,6 +735,8 @@ export type ProductCardProps = {
   onLikedChange?: (liked: boolean) => void;
   onAddToCart?: () => void;
   options?: readonly ProductCardOption[];
+  /** 옵션 요약 문구를 선택합니다. 생략 또는 undefined이면 기존 카드별 표시를 따릅니다. */
+  variantSummaryDisplay?: ProductVariantSummaryDisplay;
   product: ProductCardProduct;
   /** null이면 표시 전용 카드이며, 생략 또는 undefined이면 기본 상품 상세 링크를 사용합니다. */
   href?: string | null;
@@ -741,6 +753,7 @@ export type ProductCardProps = {
  * 추천 목록은 id/name/price/primaryImage와 선택적 gender/href만 전달할 수 있으며 미제공 활동·색상·스펙을 만들어 채우지 않습니다.
  * 선택 ID는 현재 옵션에서 찾으며, PC 미리보기·모바일에서 선택 이미지와 상세 링크를 함께 반영합니다.
  * 색상 URL이 없으면 카드 href 또는 대표 상품 ID 경로를 사용합니다. 표시 전용 고정 예시는 href를 null로 전달합니다.
+ * variantSummaryDisplay는 표시 모드이며 개수는 전달된 상품의 색상·발볼 옵션을 사용합니다.
  * 칩 선택은 로컬 상태만 갱신하고, 이미지·목록 상품명 링크를 눌렀을 때 상세로 이동합니다.
  */
 /** 상품 이미지와 요약을 표시하고 목록에서 색상 미리보기를 제공합니다. (Displays product imagery, details, and color previews in listings.) */
@@ -754,6 +767,7 @@ export function ProductCard({
   onLikedChange,
   onAddToCart,
   options = [],
+  variantSummaryDisplay,
   product,
   variant = 'listing',
   thumbnailVariant,
@@ -877,6 +891,7 @@ export function ProductCard({
           canSelectColor
             ? {
                 open: showColorPreview,
+                keepActivity: displayColorChips,
                 selectedId: selectedColor?.id,
                 onSelect: setSelectedColorId,
               }
@@ -899,7 +914,9 @@ export function ProductCard({
         originalPrice={product.originalPrice}
         promotion={hasOption('promotion') ? product.promotion : undefined}
         showVariantSummary={showColorCount || hasOption('colors')}
-        variantSummaryDisplay={showColorCount || displayColorChips ? 'colors' : undefined}
+        variantSummaryDisplay={
+          variantSummaryDisplay ?? (showColorCount || displayColorChips ? 'colors' : undefined)
+        }
         variant={bodyPresentation === 'plp' ? 'listing' : variant}
         widthCount={productWidthCount(product)}
       />

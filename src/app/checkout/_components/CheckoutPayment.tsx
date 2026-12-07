@@ -57,10 +57,10 @@ function CheckoutPaymentMark({ method }: { method: PaymentMethod }) {
 }
 
 const paymentMethods = [
-  { value: 'kakao', label: '카카오페이' },
-  { value: 'naver', label: '네이버페이' },
-  { value: 'toss', label: '토스페이' },
   { value: 'card', label: '신용카드' },
+  { value: 'naver', label: '네이버페이' },
+  { value: 'kakao', label: '카카오페이' },
+  { value: 'toss', label: '토스페이' },
   { value: 'samsung', label: '삼성페이' },
   { value: 'payco', label: '페이코' },
 ] as const;

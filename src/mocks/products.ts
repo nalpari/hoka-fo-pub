@@ -3,6 +3,8 @@ export type ProductWidthOption = {
   label: 'Regular' | 'Wide' | 'X-Wide';
   sizes: string[];
   soldOut: string[];
+  /** 알림 신청이 가능한 품절 사이즈. 생략하면 기존 품절 옵션 전체를 사용합니다. */
+  restockSizes?: string[];
   /** Prepared width-level sold-out state supplied independently of size availability. */
   isSoldOut?: boolean;
 };
@@ -41,6 +43,8 @@ export type Product = {
   /** [ 개발팀 바인딩 ] 상품상세 통합 소유자가 양말 표 대상 상품에 'socks'를 전달합니다. */
   sizeGuide?: 'socks';
   soldOut: string[];
+  /** 알림 신청이 가능한 품절 사이즈. 생략하면 기존 품절 옵션 전체를 사용합니다. */
+  restockSizes?: string[];
   rating: number;
   /** 목록 카드의 품절 표시이며 실제 재고 판정은 연결 소유자가 전달합니다. */
   listingSoldOut?: boolean;
@@ -93,12 +97,14 @@ const bondiColorThumbnails = [
 }));
 const hokaProductImages = [
   {
+    productKind: 'footwear',
     primaryImage:
       'https://dms.deckers.com/hoka/image/upload/f_auto/q_auto/dpr_auto/b_rgb:F7F7F9/w_800/v1787757169/1162012-MLLW_1.png?bgcolor=F3F3F3',
     hoverImage:
       'https://dms.deckers.com/hoka/image/upload/f_auto/q_auto/dpr_auto/b_rgb:F7F7F9/w_800/v1787757169/1162012-MLLW_4.png?bgcolor=F3F3F3',
   },
   {
+    productKind: 'footwear',
     primaryImage:
       'https://dms.deckers.com/hoka/image/upload/f_auto/q_auto/dpr_auto/b_rgb:F7F7F9/w_800/v1787757160/1162011-SYSQ_1.png?bgcolor=F3F3F3',
     hoverImage:
@@ -164,8 +170,9 @@ export const products: Product[] = Array.from({ length: 24 }, (_, i) => ({
   originalPrice: i === 2 ? 290000 : undefined,
   discountLabel: i === 2 ? '20%' : undefined,
   colors: [catalogColors[i % catalogColors.length], catalogColors[(i + 5) % catalogColors.length]],
-  sizes: ['230', '240', '250', '260', '270', '280'],
-  soldOut: i % 4 === 0 ? ['260', '280'] : [],
+  sizes: ['230', '240', '250', '260', '270', '280', '300'],
+  soldOut: i % 4 === 0 ? ['260', '280', '300'] : ['300'],
+  restockSizes: ['300'],
   rating: Number((4.2 + (i % 8) * 0.1).toFixed(1)),
   reviewCount: 12 + i * 7,
   colorOptions:
@@ -174,7 +181,11 @@ export const products: Product[] = Array.from({ length: 24 }, (_, i) => ({
           {
             color: catalogColors[i % catalogColors.length],
             widths: [
-              { label: 'Regular', sizes: ['230', '240', '250', '260', '270', '280'], soldOut: [] },
+              {
+                label: 'Regular',
+                sizes: ['230', '240', '250', '260', '270', '280', '300'],
+                soldOut: ['300'],
+              },
             ],
           },
           {
@@ -182,10 +193,16 @@ export const products: Product[] = Array.from({ length: 24 }, (_, i) => ({
             widths: [
               {
                 label: 'Regular',
-                sizes: ['230', '240', '250', '260', '270', '280'],
-                soldOut: ['260'],
+                sizes: ['230', '240', '250', '260', '270', '280', '300'],
+                soldOut: ['260', '300'],
+                restockSizes: ['300'],
               },
-              { label: 'Wide', sizes: ['240', '250', '260', '270', '280'], soldOut: ['280'] },
+              {
+                label: 'Wide',
+                sizes: ['240', '250', '260', '270', '280', '300'],
+                soldOut: ['280', '300'],
+                restockSizes: ['300'],
+              },
             ],
           },
         ]
@@ -207,6 +224,7 @@ const cliftonGalleryImages = Array.from(
 products[0] = {
   ...products[0],
   name: 'Clifton 11 GTX',
+  productKind: 'footwear',
   category: '러닝',
   gender: "Men's",
   price: 240000,
@@ -279,13 +297,14 @@ products[0] = {
             '280',
             '285',
             '290',
+            '300',
           ],
-          soldOut: [],
+          soldOut: ['300'],
         },
         {
           label: 'X-Wide',
-          sizes: ['240', '245', '250', '255', '260', '265', '270', '275', '280'],
-          soldOut: [],
+          sizes: ['240', '245', '250', '255', '260', '265', '270', '275', '280', '300'],
+          soldOut: ['300'],
         },
       ],
     },
@@ -313,8 +332,8 @@ products.splice(1, 0, {
   })),
   colorOptions: catalogColors.map((color) => ({
     color,
-    widths: [{ label: 'Regular', sizes: [...products[1].sizes], soldOut: [] }],
+    widths: [{ label: 'Regular', sizes: [...products[1].sizes], soldOut: ['300'] }],
   })),
-  soldOut: [],
+  soldOut: ['300'],
   launchStatus: 'IN_STOCK',
 });

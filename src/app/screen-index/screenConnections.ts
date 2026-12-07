@@ -24,6 +24,14 @@ export type ScreenConnection = {
   sourceFiles: string[];
 };
 const connections: Record<number, ScreenConnection> = {
+  243: {
+    route: '/our-story',
+    sourceFiles: ['src/app/our-story/page.tsx'],
+  },
+  244: {
+    route: '/our-impact',
+    sourceFiles: ['src/app/our-impact/page.tsx'],
+  },
   166: {
     route: '/collection',
     sourceFiles: ['src/app/collection/page.tsx'],

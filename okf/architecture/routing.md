@@ -4,12 +4,20 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-03T01:07:53Z'
+updated: '2026-12-04T15:41:41+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/our-impact/page.tsx
+  - src/app/our-impact/_components/OurImpactContent.tsx
+  - src/app/our-impact/ourImpact.data.ts
+  - public/images/our-impact/
+  - src/app/our-story/page.tsx
+  - src/app/our-story/_components/OurStoryContent.tsx
+  - src/app/our-story/ourStory.data.ts
+  - public/images/our-story/
   - src/app/support/terms/_components/TermsDocument.tsx
   - src/app/launch-calendar/_components/LaunchCalendar.recipe.tsx
   - src/app/_components/home.recipe.tsx
@@ -24,6 +32,7 @@ working_tree_sources:
   - src/lib/featuredProductRoutes.ts
   - src/app/products/featured/[gender]/[listing]/page.tsx
   - src/app/products/featured/[gender]/[listing]/_components/FeaturedProductResults.tsx
+  - src/app/products/featured/[gender]/[listing]/featuredProductFixture.ts
   - src/app/mypage/coupons/_components/CouponManagement.recipe.tsx
   - src/app/support/store/page.tsx
   - src/app/checkout/_components/CheckoutComplete.tsx
@@ -447,6 +456,26 @@ sources:
     title: '장바구니 추가 완료'
 ---
 
+## 취소·반품내역의 주문일자 위치 (2026-12-04)
+
+`/mypage/returns`의 PC 항목은 [주문/배송조회와 공유하는 주문 정보](../../src/app/mypage/orders/_components/OrdersProducts.tsx)를 사용해 주문일자를 주문번호 앞에 표시한다. 모바일은 기존 날짜와 주문번호를 별도 그룹으로 배치한다. [취소·반품 목록](../../src/app/mypage/orders/_components/OrdersList.tsx)의 PC·모바일 화면 및 빈 목록 주소와 상세 열기 콜백은 기존과 같다. [시안 수치와 검증](ui.md#취소반품내역-pc모바일-시안-2026-12-04)을 참고한다.
+
+PC 1920px에서 주문/배송조회 날짜 22px를 확인했다. PC 1920px·모바일 375px의 `/mypage/returns/preview-empty`에서 기존 빈 안내와 PC 전용 4열 머리글을 확인했다.
+
+사용자 화면 코멘트에 따라 PC `/mypage/returns`에 항목이 있을 때 기간 필터 아래 목록 시작선을 제거했다. PC 1920px·모바일 375px에서 시작선 0px와 항목 내 구분선 1px을 확인했다. PC 빈 목록의 기존 시작선은 2px이다.
+
+두 플랫폼의 기본 목업은 [PC 기준 공통 주문 그룹](../../src/components/orders/orders.data.ts)을 사용한다. 준비된 `line`에 `additionalLines`가 있으면 한 주문정보 아래 같은 상세 진입 식별자로 표시한다. 기존 단일 상품 데이터와 외부에서 제공한 현재 목록도 그대로 표시한다. PC·모바일에서 취소완료와 환불완료를 각각 눌러 대응하는 상세 제목이 표시되는 것을 확인했다.
+
+## 모바일 신발 상세 Tech Specs (2026-12-04)
+
+일반 신발의 모바일 상세에도 구매 옵션 아래에 PC와 같은 `ProductTechSpecs`를 표시한다. 상세 전체를 표시하는 기존 미리보기와 클리프톤에도 공통 컴포넌트를 사용한다. 무게와 힐투토 드롭은 현재 상품의 표시 사양에 있는 항목만 표시하며, 일반 신발은 제공된 용도·발볼·쿠셔닝·안정성을 표시한다. 출처는 사용자 요청과 [ProductDetailContent 작업 트리](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)의 상세 표시 분기다.
+
+모바일 390px에서 `/products` 목록의 신발 카드를 눌러 `/products/shoe-19` 진입을 확인했다. PC 1440px과 같은 사양 내용이 한 번 표시되며 무게·드롭 행은 없다. 모바일 `/products/shoe-1`에서 312g·43/38mm (5mm)를 확인했고, 의류 미리보기에서는 Tech Specs가 표시되지 않았다.
+
+## 상품 상세 컬러 제목 연결 (2026-12-04)
+
+일반 상품 상세와 고정 미리보기는 [ProductDetailContent](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)의 공통 컬러 선택기를 사용한다. 화면별 접두어 설정을 제거하고 [공통 상세 제목 규칙](ui.md#상품-상세의-첫-번째-컬러명-표시-2026-12-04)을 적용한다. 일반 상세와 미리보기의 주소, 상태 진입점과 선택값 전달 방식은 기존과 같다.
+
 ## 상품리뷰 팝업과 IA 연결 제거 (2026-12-01)
 
 상품리뷰 IA 191은 기본 목록, 작성 가능·작성한 리뷰와 각 빈 상태 주소를 유지한다. 작성·수정·입력 오류 팝업의 직접 주소와 IA 연결을 제거했다. 등록·수정 행 IA 192·193은 현재 구조도에서 제외하고 원본 FO 기록은 보존한다. 출처는 리뷰 라우트, `screenConnections.ts`, `screenRegistry.ts` 작업 트리다.
@@ -462,6 +491,12 @@ IA는 동일 기능을 비교하는 상태를 Case 폴더로 표시한다. 폴�
 ## IA 활동별 신발 진입점 (2026-12-01)
 
 IA의 MEN·WOMEN 신발 활동과 SHOES 성별 활동 목록은 GNB와 같은 `menu=footwear`를 포함한다. 액티비티 목록의 기존 주소는 유지한다. 출처는 `src/app/screen-index/productListingIaRoute.ts` 작업 트리다. [현재 메뉴 표시](state.md#gnb-신발과-액티비티-활성-표시-2026-12-01).
+
+## 상품 목록의 신발 옵션 요약 예시 (2026-12-04)
+
+`/products`의 기본 목록과 `/products/featured/{men|women}/{best|new}`에서 `productKind: 'footwear'`인 첫 예시 카드에 색상 수와 발볼 수를 표시한다. Featured에서 추가로 표시하는 색상별 복제 카드는 기본 색상 요약을 사용한다. 일반 목록의 서비스 제공 데이터와 `/search`는 기존 요약 규칙을 사용한다. 출처는 `ProductListingPage.tsx`, `featuredProductFixture.ts`, `FeaturedProductResults.tsx`의 작업 트리다.
+
+`/mypage/wishlist`와 `/mypage/recent`의 기본 화면은 `MyPageProductHistory.tsx`에 준비된 첫 Speedgoat 7 GTX 카드에 각각 색상 수와 발볼 수를 표시한다. 통합 소유자가 `entries`를 전달하면 기본 색상 수 표시를 사용한다.
 
 ## Featured Best·New 전용 목록 (2026-12-01)
 
@@ -494,6 +529,24 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 푸터 Our Impact (2026-12-03)
+
+Company → Our Impact와 IA 244는 `/our-impact`를 가리킨다. 정적 서버 라우트가 영어 캠페인 표시 데이터와 페이지 메타데이터를 제공한다. 모바일 전용 히어로 이미지는 991px 이하에서 선택한다. 767px 이하에서는 사진과 문구를 세로로 배치하고 People·Planet 카드도 한 열로 표시한다. 한국 사이트 검색·메뉴·헤더·푸터는 공통 셸에서 제공한다.
+
+이미지 원본 7개는 `public/images/our-impact/`에 보관한다. 히어로는 `next/image`의 `getImageProps`를 이용해 화면별 이미지를 선택한다. People·Planet CTA와 카드는 공식 세부 페이지로 연결되고, 연간 지속가능성 보고서는 원본과 같이 새 탭에서 열린다. 캠페인 출처는 [HOKA 미국 공식 Our Impact](https://www.hoka.com/en/us/hoka-impact/).
+
+2026-12-03 Codex 검증. 원본과 로컬 화면을 PC 1236px과 모바일 390px에서 비교했다. 767/768px 본문 배치와 991/992px 히어로 전환, 푸터 진입과 IA 보기 링크를 확인했다. 공식 People 이동은 원본에서, Planet 이동은 로컬에서 실행했으며 보고서 링크의 새 탭 설정을 확인했다. 국내 공통 폰트의 글자 크기를 조정해 원본의 본문 줄 수와 배치를 맞췄다.
+
+## 푸터 Our Story (2026-12-03)
+
+Company → Our Story와 IA 243이 `/our-story`로 연결된다. 정적 서버 라우트가 영어 캠페인 본문과 페이지 메타데이터를 제공하며, 한국 사이트 공통 헤더·푸터를 사용한다. 768px 이하에서는 사진 구도, 일부 이미지 파일, 영어 본문 줄바꿈을 모바일용으로 전환한다. 1024px 자동 플랫폼 경계는 공통 셸에 적용된다.
+
+공식 본문의 이미지 28개와 일몰 영상 1개를 `public/images/our-story/`에서 제공한다. `next/image`의 `getImageProps`와 `picture`가 해당 화면에서 사용하는 이미지 소스를 선택한다. 본문 스크롤은 레이어별 이동, 산 배경 그라데이션과 사진 확대, 본문 페이드를 갱신한다. 모바일 산 배경의 그라데이션은 이미지 높이와 별개로 뷰포트 너비에 비례해 움직인다. 사진 확대는 해당 사진이 화면에 들어오는 동안 갱신한다. 무음 반복 영상에는 원본 영상의 첫 프레임 포스터와 재생·일시정지 버튼이 있다. 동작 줄이기 환경에서는 본문을 일반 문서 순서로 읽을 수 있고 영상은 버튼으로 재생한다. 캠페인 출처는 [HOKA 미국 공식 Our Story](https://www.hoka.com/en/us/about-hoka.html).
+
+2026-12-03 Codex 로컬 검증. 원본과 로컬 페이지를 PC와 390px 모바일에서 비교했다. 이미지 파일 28개를 디코딩했고, 데스크톱 영상 자동재생·클릭 일시정지·키보드 재생과 모바일 산 배경 이미지 전환·스크롤 본문 표시·마지막 로고를 확인했다. 320·390·768px에서 영어 본문 줄이 화면 안에 들어오는 것을 확인했고, 768/769px에서 캠페인 배치가 바뀌는 것을 확인했다.
+
+2026-12-03 원본 대조. 데스크톱 1236px의 스크롤 3783px 지점에서 산 배경 그라데이션과 신발, 주요 사진, 푸터 시작 위치를 확인했다. 모바일 390px의 스크롤 2532px 지점에서 산 배경과 첫 본문 블록의 위치가 일치했고, 스크롤 15192px 지점에서 마감 이미지와 푸터 시작 위치를 확인했다. 좁은 화면에서 영문이 잘리지 않도록 320·390·768px에서 재검사했다. Our Story 헤더의 스크롤 동작은 [공통 상태 문서](state.md#our-story-헤더-스크롤-2026-12-03)에 기록했다.
 
 `/login/account-locked`, `/support/inquiries/new/preview-order-required`와 러닝세션 결과 Alert 미리보기는 [공통 Alert 본문 크기](ui.md#공통-alert-본문-크기-2026-12-01)를 사용한다.
 
@@ -3592,4 +3645,8 @@ IA 구조도의 회원가입 → 소셜회원 → 카카오톡·네이버 아래
 
 고정 상태 `/products/pdp-preview/restock-complete`의 알림 수단 안내를 카카오톡에서 SMS로 변경했다. 소스 주석에는 1월 이후 카카오톡 가입 완료 시 기존 문구로 복원할 예정임을 기록했다. 실제 발송 서비스나 경로 변경은 포함하지 않는다. 출처: `src/app/products/[id]/productDetailPreviews.ts` 작업 트리. Codex는 변경 diff를 확인했으며 브라우저 검증은 수행하지 않았다.
 
-- 관심상품과 최근 본 상품 카드 하단은 PC·모바일 모두 상품의 색상 수를 6 Colors 형식으로 표시한다.
+- 관심상품과 최근 본 상품 카드 하단은 PC·모바일 모두 기본적으로 상품의 색상 수를 `6 Colors` 형식으로 표시한다.
+
+- 결제 수단은 신용카드(기본), 네이버페이, 카카오페이, 토스페이, 삼성페이, 페이코 순이며 결제 동의에는 주문 내용 확인 항목만 표시한다.
+
+상품 상세 경로 `/products/[id]`에서 신발 300mm의 입고 알림 선택을 확인할 수 있다.

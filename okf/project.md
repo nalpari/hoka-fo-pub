@@ -4,12 +4,13 @@ title: '프로젝트 개요'
 description: '서비스 목적, 기술 버전과 구현 범위를 설명한다.'
 tags: [hoka, frontend, overview]
 status: draft
-updated: '2026-12-01T23:37:26+00:00'
+updated: '2026-12-04T10:32:31+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
 source_revision: c9e8b1a75bdd4a2d52308410b8ce77773464a9e6
 working_tree_sources:
+  - src/data/footerData.ts
   - src/data/legal/TermsOfUse.tsx
   - src/app/products/featured/[gender]/[listing]/featuredProductFixture.ts
   - src/app/cart/cart-preview.ts
@@ -121,6 +122,14 @@ MEN 예시는 남성·공용, WOMEN 예시는 여성의 기존 상품에서 색�
 
 # 프로젝트 개요
 
+## Company 메뉴의 Our Impact (2026-12-03)
+
+PC 푸터와 모바일 Company 아코디언은 `src/data/footerData.ts`의 Our Impact 링크를 공유한다. 목적지는 `/our-impact`다. [페이지 구성과 출처](architecture/routing.md#푸터-our-impact-2026-12-03).
+
+## Company 메뉴의 Our Story (2026-12-03)
+
+`src/data/footerData.ts`의 Company → Our Story는 홈이 아닌 `/our-story`로 이동한다. PC 푸터와 모바일 Company 아코디언은 같은 링크 데이터를 사용한다. 다른 Company 링크와 별도 GNB Story는 변경하지 않았다. [페이지 구성과 출처](architecture/routing.md#푸터-our-story-2026-12-03).
+
 ## 주문서와 마이페이지의 배송지 예시 공유 (2026-11-12)
 
 두 화면의 동일한 목록 표시를 위해 `initialAddresses`를 `src/data/addressPreview.ts`로 이동했다. 마이페이지 목록과 주문서 배송지 목록 팝업이 같은 표시 fixture와 AddressList를 사용한다. 기존 항목과 ID·전화번호·주소는 유지하며 저장·삭제·주문 배송지 선택 API를 구현하지 않는다. [공유 목록](architecture/ui.md#주문서마이페이지-공유-배송지-목록-2026-11-12). 출처: 관련 작업 트리, Codex, 2026-11-12T04:25:50Z.
@@ -186,6 +195,8 @@ HOKA 쇼핑몰의 PC·모바일 화면을 구현하는 퍼블리싱·데모 프�
 홈, 상품 목록·상세, 검색, 장바구니·주문/결제, 로그인·회원가입, 마이페이지, 고객지원, 런클럽·러닝 콘텐츠 화면을 제공한다. URL 목록은 `src/app/**/page.tsx`가 결정한다. 현재 README는 작업 트리의 주문/결제 화면과 기능별 UI 조합, 실행·검증 절차를 반영한다.
 
 `src/data/screenRegistry.ts`는 IA 화면 메타데이터다. IA에 등록된 화면이 실제 라우트나 완성된 기능이라는 뜻은 아니다. 상품 정보는 `src/mocks/products.ts`, 기능별 정적 콘텐츠는 해당 기능 폴더에서 관리한다. 첫 번째 상품(`shoe-1`, Clifton 11 GTX)은 생성된 기본 상품을 덮어써 자체 색상·폭·갤러리를 가진다.
+
+Clifton 11 GTX와 Bondi 9 신발 이미지가 지정된 목 상품은 `productKind: 'footwear'`를 제공한다. 일반 상품목록과 Featured의 색상·발볼 동시 표시 예시는 이 분류를 사용한다. 출처는 `src/mocks/products.ts` 작업 트리다.
 
 2026-11-26 작업 트리의 `Product.colorThumbnails`는 목록 소유자가 제공하는 색상별 상세 주소 `href`를 선택적으로 받는다. 기존 퍼블리싱 상품에는 색상별 주소가 제공되지 않아 대표 상세로 연결된다. [카드 상세 링크 규칙](architecture/ui.md#목록-카드의-색상별-상품-상세-이동-2026-11-26)
 
@@ -418,3 +429,6 @@ EveryRun 프리뷰는 제공 시안의 6개 사이즈와 4개 항목을 고정 �
 - 온라인 이용약관과 회원 혜택 안내에서 ‘유효 기간’의 띄어쓰기를 통일한다.
 
 - 온라인 이용약관 제13조(회원 탈퇴) 제1항은 후속 항과 동일하게 문단에 원문자 ①을 직접 표기한다.
+- 남녀 GNB의 Featured 메뉴는 Best, New, Triple Black 순으로 구성한다.
+
+신발 상품 상세의 300mm 옵션으로 PC·모바일에서 입고 알림 선택 상태를 확인할 수 있다.

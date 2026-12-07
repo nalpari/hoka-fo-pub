@@ -10,7 +10,7 @@ import type { PaymentMethod } from './_components/CheckoutPayment';
 /** 준비된 주문서 상품과 로컬 입력을 표시합니다. (Displays prepared checkout rows and local inputs.) */
 export default function Page() {
   const platform = usePlatform();
-  const [payment, setPayment] = useState<PaymentMethod>('kakao');
+  const [payment, setPayment] = useState<PaymentMethod>('card');
   return (
     <CheckoutLayout completed={false}>
       <CheckoutContent

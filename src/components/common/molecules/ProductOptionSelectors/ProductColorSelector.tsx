@@ -1,7 +1,7 @@
 /**
- * [개발팀 바인딩]
- * 색상 선택지의 id/라벨/이미지와 현재 선택값을 부모에서 전달합니다. 변경 이벤트로 같은 상품의 갤러리·발볼·사이즈·재고를 함께 갱신합니다.
- * 표시 색상 이름을 서버 SKU로 사용하지 말고 부모 어댑터에서 실제 옵션 식별자로 변환합니다. 이 컴포넌트는 원격 조회를 하지 않습니다.
+ * [ 개발팀 바인딩 ]
+ * 부모가 색상 선택지의 id/라벨/이미지와 현재 선택값을 전달합니다. 상세 제목의 컬러명은 슬래시로 구분된 선택값 중 첫 번째 이름을 사용합니다.
+ * onValueChange에는 전체 선택값을 전달하며, 부모가 갤러리·발볼·사이즈 등 후속 표시를 갱신합니다. 이 선택기 자체에는 조회 요청이 연결되어 있지 않습니다.
  */
 
 import Image from 'next/image';
@@ -81,8 +81,6 @@ export type ProductColorSelectorProps = {
   value: string;
   onValueChange: (color: string) => void;
   appearance?: 'detail' | 'cart';
-  /** Detail labels include the colour prefix by default. */
-  showDetailLabelPrefix?: boolean;
   selectedLabelProps?: Pick<TypographyProps, 'className' | 'language'>;
 };
 
@@ -92,7 +90,6 @@ export function ProductColorSelector({
   value,
   onValueChange,
   appearance = 'detail',
-  showDetailLabelPrefix = true,
   selectedLabelProps,
 }: ProductColorSelectorProps) {
   const platform = usePlatform();
@@ -118,12 +115,9 @@ export function ProductColorSelector({
             </Typography>
           </>
         ) : (
-          <>
-            {showDetailLabelPrefix ? '컬러: ' : null}
-            <Typography variant="b6" {...selectedLabelProps}>
-              {value}
-            </Typography>
-          </>
+          <Typography variant="b6" {...selectedLabelProps}>
+            {value.split(' / ', 1)[0]}
+          </Typography>
         )
       }
     >

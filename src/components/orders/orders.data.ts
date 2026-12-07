@@ -425,17 +425,33 @@ export const previewOrders: OrderRecord[] = [
   },
 ];
 
-/** 취소·반품 목록 시안용 고정 행입니다. 상품 추출·수량 계산·상태 판단을 하지 않습니다. */
-export const previewClaimHistory: readonly ClaimHistoryItem[] = [1, 2, 3, 4].map((index) => ({
-  key: `claim-history-${index}`,
+const claimHistoryFixture = (
+  key: string,
+  orderDate: string,
+  orderNumber: string,
+  status: '취소완료' | '환불완료',
+  additionalLines?: readonly OrderLine[],
+): ClaimHistoryItem => ({
+  key,
   orderId: '202609250192',
-  claimId: index % 2 ? '912375821759832' : '912375821759833',
-  orderDate: '2026.10.08',
-  mobileOrderDate: '2026.12.22',
-  orderNumber: 'HK2026091635153701',
-  line: { ...line(`claim-history-${index}`), displayAmount: 298000, mobileDisplayAmount: 240000 },
-  status: { web: '취소완료', mobile: '환불완료' },
-}));
+  claimId: status === '취소완료' ? '912375821759832' : '912375821759833',
+  orderDate,
+  orderNumber,
+  line: { ...line(key), displayAmount: 298000, mobileDisplayAmount: 240000 },
+  additionalLines,
+  status: { web: status, mobile: status },
+});
+
+/** 취소·반품내역의 PC·모바일이 공유하는 주문 그룹 목업입니다. */
+export const previewClaimHistory: readonly ClaimHistoryItem[] = [
+  claimHistoryFixture('claim-history-1', '2026.07.25', 'HK2026091635153701', '취소완료'),
+  claimHistoryFixture('claim-history-2', '2026.07.25', 'HK2026091635156665', '취소완료', [
+    { ...line('claim-history-2-extra'), displayAmount: 298000 },
+  ]),
+  claimHistoryFixture('claim-history-3', '2026.07.30', 'HK2026091635156665', '환불완료', [
+    { ...line('claim-history-3-extra'), displayAmount: 298000 },
+  ]),
+];
 
 /** 반품 신청 시안의 두 상품을 표시하는 명시적 fixture입니다. 실제 주문 목록을 변형하지 않습니다. */
 export const previewReturnRequestOrder: OrderRecord = {

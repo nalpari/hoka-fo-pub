@@ -4,7 +4,7 @@ title: '공통 상태와 데모 데이터'
 description: '로그인, 장바구니와 목 데이터의 수명 및 제약을 설명한다.'
 tags: [react, state, mock-data]
 status: draft
-updated: '2026-12-01T01:41:38Z'
+updated: '2026-12-03T05:14:38Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -277,6 +277,10 @@ Typography의 화면 전용 variant를 표준 heading/body scale로 바꾼 변�
 2026-11-13: `body3/body4`의 반복 Medium·Semibold 호출을 고정 variant로 치환했지만, conditional weight 다섯 곳과 화면별 상태 판정은 유지했다. `ShopShell`을 포함한 호출부의 메뉴·장바구니·주문 상태와 데이터 흐름은 변경하지 않는다. 출처: `src/components/common/atoms/Typography.tsx`, 관련 호출부 작업 트리, Codex.
 
 # 공통 상태와 데모 데이터
+
+## Our Story 헤더 스크롤 (2026-12-03)
+
+`ShopShell`의 헤더 프레임은 `/our-story`에서 한국 사이트 메뉴를 유지하면서 본문과 함께 스크롤한다. 상품 목록 모바일은 기존 스크롤 고정 방식을 쓰고 다른 경로는 기본 sticky 모드를 쓴다. 1236px PC와 390px 모바일에서 Our Story 헤더가 스크롤에 따라 화면 밖으로 나가는 것을 확인했다. 모바일 상품 목록의 844px 스크롤에서는 헤더가 상단에 고정됐다. [본문 원본 대조](routing.md#푸터-our-story-2026-12-03).
 
 ## 배송지 수정·추가 팝업의 preview seed (2026-11-12)
 

@@ -15,7 +15,10 @@ import { Typography } from '@/components/common/atoms/Typography';
 
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
 import { OrderProductSummary } from '@/components/common/molecules/OrderProductSummary';
-import { ProductCard } from '@/components/common/molecules/ProductCard/ProductCard';
+import {
+  ProductCard,
+  type ProductVariantSummaryDisplay,
+} from '@/components/common/molecules/ProductCard/ProductCard';
 
 import { ContentSection } from '@/components/common/layouts/ContentSection';
 import { ModalDialog } from '@/components/common/layouts/ModalDialog';
@@ -24,7 +27,10 @@ import { MyPageFrame } from '@/app/mypage/_components/MyPageFrame';
 import { type Product, products } from '@/mocks/products';
 import { type HistoryItem } from '@/types/mypage-display';
 
-type PreviewItem = HistoryItem & { apparel?: boolean };
+type PreviewItem = HistoryItem & {
+  apparel?: boolean;
+  variantSummaryDisplay?: ProductVariantSummaryDisplay;
+};
 
 type Props = {
   entries?: readonly HistoryItem[];
@@ -213,6 +219,7 @@ function MyPageProductHistoryGrid({
           onLikedChange={(active) => onLikedChange(item.id, active)}
           options={['promotion', 'like', 'color-count']}
           product={item.product}
+          variantSummaryDisplay={entries ? undefined : item.variantSummaryDisplay}
         />
       ))}
     </Grid>
@@ -262,9 +269,26 @@ const shoePreview = {
   discountLabel: '20%',
 } satisfies Product;
 
+// [ 개발팀 바인딩 ] 아래 색상·발볼 요약과 옵션은 고정 예시입니다. 통합 소유자가 전달하는 entries는 기존 색상 수를 표시합니다.
+const shoeSummaryExample = {
+  product: {
+    ...shoePreview,
+    colorOptions: [
+      {
+        color: 'black',
+        widths: [
+          { label: 'Regular', sizes: shoePreview.sizes, soldOut: [] },
+          { label: 'Wide', sizes: shoePreview.sizes, soldOut: [] },
+        ],
+      },
+    ],
+  } satisfies Product,
+  variantSummaryDisplay: 'colors-widths',
+} satisfies Pick<PreviewItem, 'product' | 'variantSummaryDisplay'>;
+
 const previewItems = {
   wishlist: [
-    { id: '0', product: shoePreview, liked: true },
+    { id: '0', ...shoeSummaryExample, liked: true },
     { id: '1', product: wishlistApparelPreview, liked: true, apparel: true },
     { id: '2', product: shoePreview, liked: true },
     { id: '3', product: wishlistApparelPreview, liked: true, apparel: true },
@@ -272,7 +296,7 @@ const previewItems = {
     { id: '5', product: wishlistApparelPreview, liked: true, apparel: true },
   ],
   recent: [
-    { id: '0', product: shoePreview, liked: true },
+    { id: '0', ...shoeSummaryExample, liked: true },
     { id: '1', product: shoePreview, liked: false },
     { id: '2', product: shoePreview, liked: true },
     { id: '3', product: shoePreview, liked: false },
