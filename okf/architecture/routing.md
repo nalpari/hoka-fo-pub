@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-04T08:45:18Z'
+updated: '2026-12-07T04:31:31Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -2338,6 +2338,14 @@ ProfileContent의 비밀번호 설정 모달에서 안내문 padding-top8px를 �
 출처는 위 디자인과 `productDetailPreviews.ts`, `ProductDetailContent.tsx`, `CheckoutStatePreview.tsx`, `preview-required-fields/page.tsx`, `screenConnections.ts` 작업 트리다. 기록: codex/gpt-6, 2026-11-26 KST.
 
 검증은 프로덕션 빌드의 PC 1440px와 모바일 375px에서 수행했다. 7개 모두 직접 진입 시 안내 하나가 열리고, 확인·취소 또는 Escape로 같은 경로에서 닫히며 새로고침 시 다시 열렸다. 모달 폭은 PC 640px, 모바일 343px이었다. IA의 상태명 검색, 링크와 모달 유형을 확인했다. 변경 파일 ESLint·Prettier, TypeScript, 소스 그래프 생성과 프로덕션 빌드를 통과했다. 관련 테스트 20개 중 19개가 통과했고, 기존 고객센터 첨부 방법 미리보기의 IA 소스 경로 검사가 실패했다.
+
+### 상품 상세 장바구니 구매가능 수량 초과 (2026-12-07)
+
+상품 상세 IA `eland_hca_02`에서 ‘장바구니 구매가능 수량 초과’를 열면 기존 상품구매 Alert에 “장바구니에 추가할 수 없습니다.”와 “구매가능 수량을 초과하였습니다.”가 표시된다. 직접 URL은 `/products/pdp-preview/cart-limit-exceeded`다. 장바구니 요청을 연결할 때 상품 상세 통합 소유자가 실제 수량 초과 결과를 이 안내로 연결하고 선택 옵션과 수량을 유지한다.
+
+PC 1440px과 모바일 390px에서 직접 진입·새로고침으로 열린 상태를 확인했다. PC의 확인 버튼, 모바일의 닫기 버튼, 두 화면의 Escape가 팝업을 닫았다. 두 화면의 IA에서 상태명과 URL로 검색해 링크 표시를 확인했다. 기존 장바구니 추가 완료와 기본 상품 상세도 확인했다.
+
+출처는 사용자 첨부 상품구매 시안과 `src/app/products/[id]/productDetailPreviews.ts`, `src/app/products/[id]/page.tsx`의 작업 트리다. 기록은 codex/gpt-6, 2026-12-07 KST.
 
 ## 주문서 쿠폰 변경 확인 얼럿 (2026-11-26)
 
