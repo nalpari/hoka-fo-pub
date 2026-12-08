@@ -533,6 +533,10 @@ Chromium PC 1440×900·모바일 390×844의 기본 상세 전후 캡처는 양�
 
 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Launch Calendar Feed·기획전 프레임, 두 목록 컴포넌트와 전용 레시피 작업 트리다. Codex는 2026-11-30 KST에 PC·모바일 기본 목록을 실측하고 Feed 빈 상태와 Upcoming의 PC 격자·모바일 날짜별 목록을 확인했다. TypeScript와 Panda 생성, App Router·IA 링크·러닝 세션 이미지 관련 기존 검사 20개가 통과했다.
 
+## 기획전 상품 카드 표시 (2026-12-08)
+
+`/collection`의 `SpecialExhibitionContent`는 상품 격자에서 공통 `ProductCard`의 `bodyPresentation="exhibition"`을 선택한다. 카드 내부의 반응형 글자 스타일과 간격은 [공통 상품 카드 레시피](ui.md#기획전-상품-카드의-글자-스타일과-간격-2026-12-08)가 담당한다. Codex는 2026-12-08 KST에 이 경로를 PC·모바일 Chromium에서 확인했다. 작업 트리 출처는 `src/app/collection/_components/SpecialExhibitionContent.tsx`다.
+
 ## 기획전 상품 카드 품절 상태 (2026-12-08)
 
 IA 166의 `/collection` 기본 URL에서 트레일 러닝화 첫 카드가 품절이고 같은 줄의 다른 카드는 일반 상태다. 라우트가 준비한 `categories`를 `SpecialExhibitionContent`에 전달한다. 화면은 현재 상품 데이터의 `listingSoldOut`을 `ProductCard.soldOut`에 전달하고 `soldOutPresentation="tile"`을 사용한다. 상품 ID는 상세 링크에 사용한다. 실제 조회를 연결할 때는 기획전 통합 소유자가 API의 품절 값을 매핑하고 조회 중·실패·재시도·이전 응답 폐기를 처리한다.

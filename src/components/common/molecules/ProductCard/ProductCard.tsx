@@ -330,7 +330,7 @@ export function ProductIdentity({
     />
   );
   return (
-    <VStack css={styles.identity}>
+    <VStack css={styles.identity} data-product-identity>
       {promotion && (
         <Badge
           variant="plain"
@@ -430,6 +430,7 @@ function ProductVariantSummary({
       variant="b6"
       tone="subtle"
       data-product-color-count={display === 'colors' || undefined}
+      data-product-variant-summary
     >
       {summaryText}
     </Typography>
@@ -498,6 +499,7 @@ function ProductDetailsOptions({
     const preview = (
       <Grid gap="0" gridTemplateColumns="minmax(0, 1fr)" alignItems="start" minW="0" w="full">
         <VStack
+          data-product-options
           gridArea="1 / 1"
           gap="3"
           alignItems="flex-start"
@@ -525,7 +527,7 @@ function ProductDetailsOptions({
       </Grid>
     );
     return keepActivity && activity ? (
-      <VStack gap="3" alignItems="flex-start" minW="0" w="full">
+      <VStack data-product-options gap="3" alignItems="flex-start" minW="0" w="full">
         {activity}
         {preview}
       </VStack>
@@ -535,7 +537,7 @@ function ProductDetailsOptions({
   }
 
   return (
-    <VStack css={productCardBodyRecipe.raw({ variant }).options}>
+    <VStack css={productCardBodyRecipe.raw({ variant }).options} data-product-options>
       {activity}
       {colorSummary}
     </VStack>
@@ -586,7 +588,7 @@ function ProductDetails({
 }: ProductDetailsProps) {
   return (
     <Card.Content className={productCardContentRecipe({ variant })}>
-      <VStack css={productCardBodyRecipe.raw({ variant }).details}>
+      <VStack css={productCardBodyRecipe.raw({ variant }).details} data-product-details>
         <ProductIdentity
           discountLabel={discountLabel}
           promotion={promotion}
@@ -750,8 +752,10 @@ export type ProductCardProps = {
    * 카드 안쪽의 타이포와 간격을 선택합니다.
    * 생략 또는 undefined는 카드 variant 기본값을 사용합니다.
    * featured는 Best·New 모바일 타일, recommendation은 추천 캐러셀 상품 카드에 적용합니다.
+   * exhibition은 기획전 목록의 PC·모바일 글자 스타일과 간격을 적용합니다.
    */
-  bodyPresentation?: 'default' | 'plp' | 'bestSeller' | 'featured' | 'recommendation';
+  bodyPresentation?:
+    'default' | 'plp' | 'bestSeller' | 'featured' | 'recommendation' | 'exhibition';
   /** 생략 또는 undefined이면 기존 굵기를 유지하며 지정한 표시 부위에만 Medium을 적용합니다. */
   textWeights?: { identity?: 'medium'; promotion?: 'medium'; cart?: 'medium' };
   discountLabel?: string;

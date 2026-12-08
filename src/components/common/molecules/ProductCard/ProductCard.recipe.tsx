@@ -24,6 +24,12 @@ const orderPriceText = css.raw({
 
 const cartPriceText = css.raw({ _web: { fontSize: 'body.14' } });
 
+const exhibitionBodyText = css.raw({
+  fontSize: 'body.16',
+  lineHeight: 'body',
+  _mobile: { fontSize: 'body.13' },
+});
+
 export const orderProductTypographyRecipe = sva({
   slots: ['name', 'options', 'optionAction', 'originalPrice', 'sellingPrice', 'unit'],
   base: {
@@ -104,6 +110,44 @@ export const productCardRecipe = cva({
     },
     bodyPresentation: {
       default: {},
+      exhibition: {
+        gap: '2.5',
+        '&& :is([data-product-details], [data-product-identity], [data-product-options])': {
+          gap: '1.5',
+        },
+        '&& [data-product-identity-details]': { gap: '1' },
+        '&& [data-product-identity-labels]': { gap: '0', _mobile: { gap: '0.5' } },
+        '&& [data-product-promotion] > span:not([aria-hidden])': {
+          fontSize: 'body.14',
+          fontWeight: 'medium',
+          lineHeight: 'body',
+          _mobile: { fontSize: 'body.13' },
+        },
+        '&&& :is([data-product-gender], [data-product-name], [aria-label$=" 할인"], [data-product-selling-price])':
+          { ...exhibitionBodyText, fontFamily: 'en', fontWeight: 'medium' },
+        '&&& [data-product-selling-price] > span': {
+          ...exhibitionBodyText,
+          fontWeight: 'bold',
+        },
+        '&&& [data-product-price] :is(del, del > span)': {
+          ...exhibitionBodyText,
+          color: 'black.50',
+          fontWeight: 'normal',
+        },
+        '&&& [data-product-activity]': {
+          pt: '1.5',
+          pb: '0',
+          fontSize: 'body.14',
+          fontWeight: 'normal',
+          lineHeight: 'body',
+          _mobile: { pt: '0.5', fontSize: 'body.12' },
+        },
+        '&& [data-product-variant-summary]': {
+          fontSize: 'body.14',
+          fontWeight: 'normal',
+          lineHeight: 'body',
+        },
+      },
       recommendation: {
         _mobile: { gap: '3' },
         '&& [data-product-identity-labels]': { gap: '0', _mobile: { gap: '0.5' } },

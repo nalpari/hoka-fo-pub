@@ -6873,6 +6873,14 @@ FAQ와 1:1 문의의 답변 배경은 Panda 의미 토큰 `surface.answer`를 �
 
 Codex가 생성 CSS를 개별 선택자로 펼쳐 선언 5,030개가 일치함을 확인했다. Chromium PC 1440×900과 모바일 390×844에서 홈 Explore와 퍼블리싱 가이드 캐러셀을 이동 전후 비교했다. 모바일은 두 쌍의 모든 픽셀이 일치했고 PC는 각각 공통 헤더의 2픽셀과 6픽셀에 차이가 있었다. [사용 경로](routing.md#메인-콘텐츠-카드-사용-경로-2026-12-01).
 
+## 기획전 상품 카드의 글자 스타일과 간격 (2026-12-08)
+
+[ProductCard.recipe.tsx](../../src/components/common/molecules/ProductCard/ProductCard.recipe.tsx)의 `bodyPresentation="exhibition"`은 기획전 카드에서 배지를 PC 14px·모바일 13px Medium(500), 성별·상품명·판매가 숫자를 PC 16px·모바일 13px Medium으로 표시한다. 판매가 원 단위는 같은 크기의 Bold(700)이며 활동 태그는 PC 14px·모바일 12px Regular(400), PC 옵션 요약은 14px Regular다. 행간은 150%다. 할인 상품의 정상가와 할인율도 PC 16px·모바일 13px이며 정상가는 Regular, 할인율은 Medium이다.
+
+썸네일과 본문 사이는 10px, 본문 그룹과 배지 아래는 6px, 상품명에서 가격까지는 4px다. 성별과 상품명 사이는 PC 0px·모바일 2px, 활동 태그 위 패딩은 PC 6px·모바일 2px이다. 모바일 본문 좌우 패딩은 기존 10px을 사용한다.
+
+Codex는 2026-12-08T17:01:57+09:00에 Chromium의 1440×900 및 390×900 뷰포트에서 일반·할인 카드의 크기, 굵기, 행간과 간격을 확인했다. 출처는 공통 카드와 레시피의 작업 트리 및 [HOKA Design 파일의 기획전 PC·모바일 카드 수정 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)이다.
+
 ## 기획전 상품 카드 품절 오버레이 (2026-12-08)
 
 `ProductCard`는 `soldOut`이 참일 때 PC·모바일 모두 썸네일 전체에 검정 30% 딤을 표시한다. 딤은 링크에 대한 포인터 이벤트를 막지 않는다. `soldOutPresentation="tile"`은 기획전 썸네일 가운데 흰색 The Future HOKA 24px Bold 700 `Sold Out`을 표시한다. `soldOutPresentation`을 생략하거나 `undefined` 또는 `"default"`를 전달하면 기본 PC·모바일별 라벨을 사용한다.
