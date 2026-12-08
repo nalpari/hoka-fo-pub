@@ -392,6 +392,7 @@ export const previewOrders: OrderRecord[] = [
             productAmount: 3350000,
             fee: 0,
             refund: 3300000,
+            feeNote: '(무료반품 쿠폰적용)',
           },
           mobile: {
             orderDate: '2026.12.22',
