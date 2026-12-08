@@ -1057,6 +1057,10 @@ sources:
 
 # 컴포넌트와 스타일
 
+## 문의 첨부파일 삭제 버튼 (2026-12-08)
+
+문의 작성의 파일명 옆 삭제 버튼은 공통 `Button`의 `icon` 옵션을 사용한다. `Icon`의 `hoka-attachment-closed`는 배경과 테두리를 포함한 디자인 원본 SVG를 표시한다. [디자인과 검증](support-design.md#문의-첨부파일-삭제-버튼-2026-12-08).
+
 ## 고객센터 PC 글자 크기 (2026-12-08)
 
 `SidebarNavigationLayout`의 고객센터 모드는 사이드바 제목에 PC 22px Bold를 사용한다. 메인 바로가기 제목은 `SupportQuickLinks`에서 PC 20px Bold로 지정한다. [모바일 표시와 검증](support-design.md#고객센터-pc-글자-크기-2026-12-08).

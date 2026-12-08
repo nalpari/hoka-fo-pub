@@ -101,6 +101,12 @@ sources:
 
 # 고객센터 첨부 시안 반영
 
+## 문의 첨부파일 삭제 버튼 (2026-12-08)
+
+고객센터와 마이페이지가 공유하는 1:1 문의 작성 목록은 삭제 버튼을 파일명 오른쪽에 표시한다. PC·모바일 모두 24px 버튼 안에 16px `Attachment Closed` 아이콘을 배치한다. 아이콘에는 원본의 흰 배경과 1px `#E9EAEB` 테두리가 포함된다. [고객센터 검수 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design), [HOKA 디자인 시스템](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0).
+
+작업 트리 출처는 `src/app/support/inquiries/new/_components/InquiryFormContent.tsx`, `src/components/common/atoms/Icon.assets.ts`, `public/images/icon/hoka-attachment-closed.svg`다. 2026-12-08 Codex는 고객센터 PC 1440px와 모바일 390px에서 파일명과 아이콘 사이 12px 및 실제 아이콘 크기 16px를 확인했다. PC Enter 키와 모바일 클릭으로 선택한 파일 한 개가 제거되는 것을 확인했고, 마이페이지 모바일에서도 동일한 배치를 확인했다. 변경 파일 ESLint와 TypeScript 검사를 통과했다.
+
 ## 고객센터 PC 글자 크기 (2026-12-08)
 
 공통 사이드바의 `SUPPORT` 제목은 PC 22px Bold, 고객센터 메인 바로가기 `1:1 문의`와 `FAQs` 제목은 PC 20px Bold로 표시한다. [HOKA 디자인 고객센터 검수 주석](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
