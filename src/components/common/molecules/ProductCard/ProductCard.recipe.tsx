@@ -8,6 +8,67 @@ const mobileTilePrice = css.raw({
   '& [data-product-price] span > span': { fontWeight: 'normal' },
 });
 
+const orderName = css.raw({
+  fontFamily: 'en',
+  fontWeight: 'medium',
+  fontSize: 'body.16',
+  lineHeight: 'body',
+  _mobile: { fontSize: 'body.13' },
+});
+
+const orderPriceText = css.raw({
+  fontSize: 'body.16',
+  lineHeight: 'body',
+  _mobile: { fontSize: 'body.13' },
+});
+
+const cartPriceText = css.raw({ _web: { fontSize: 'body.14' } });
+
+export const orderProductTypographyRecipe = sva({
+  slots: ['name', 'options', 'optionAction', 'originalPrice', 'sellingPrice', 'unit'],
+  base: {
+    name: orderName,
+    options: {
+      fontFamily: 'ko',
+      fontSize: 'body.14',
+      fontWeight: 'normal',
+      lineHeight: 'body',
+      letterSpacing: 'korean',
+      color: 'text.subtle',
+      _mobile: { fontSize: 'body.12' },
+    },
+    optionAction: {
+      fontFamily: 'ko',
+      fontSize: 'body.14',
+      fontWeight: 'medium',
+      letterSpacing: 'korean',
+      _mobile: { fontSize: 'body.13' },
+    },
+    originalPrice: {
+      '&&': { ...orderPriceText, fontWeight: 'normal', fontFamily: 'ko', letterSpacing: 'korean' },
+    },
+    sellingPrice: {
+      '&&': { ...orderPriceText, fontWeight: 'medium', fontFamily: 'en', letterSpacing: 'normal' },
+    },
+    unit: {
+      '&&': { ...orderPriceText, fontWeight: 'bold', fontFamily: 'ko', letterSpacing: 'korean' },
+    },
+  },
+  variants: {
+    variant: {
+      cart: {
+        name: cartPriceText,
+        originalPrice: { '&&': cartPriceText },
+        sellingPrice: { '&&': cartPriceText },
+        unit: { '&&': cartPriceText },
+      },
+      checkout: {},
+      coupon: { options: { _web: { color: 'text.primary' } } },
+    },
+  },
+  defaultVariants: { variant: 'checkout' },
+});
+
 export const productCardRecipe = cva({
   base: {
     minW: '0',

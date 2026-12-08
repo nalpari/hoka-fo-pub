@@ -3,12 +3,14 @@
 import { usePlatform } from '@/context/platform';
 
 import { css } from 'styled-system/css';
-import { Grid, HStack, Stack } from 'styled-system/jsx';
+import { Grid, Stack } from 'styled-system/jsx';
 
 import { dataListRecipe } from '@/components/common/atoms/DataList.recipe';
 import { Typography } from '@/components/common/atoms/Typography';
 
 import { OrderProductSummary } from '@/components/common/molecules/OrderProductSummary';
+import { ProductPrice } from '@/components/common/molecules/ProductCard/ProductCard';
+import { orderProductTypographyRecipe } from '@/components/common/molecules/ProductCard/ProductCard.recipe';
 
 import { ContentSection } from '@/components/common/layouts/ContentSection';
 
@@ -16,21 +18,7 @@ import { type CheckoutRow } from '@/app/checkout/checkout-summary';
 import { formatProductOptions } from '@/lib/formatProductOptions';
 import { getCartImage } from '@/mocks/cartDisplay';
 
-function CheckoutSellingPrice({
-  amount,
-  discountLabel,
-}: Pick<CheckoutRow, 'amount' | 'discountLabel'>) {
-  return (
-    <HStack gap="4px">
-      {discountLabel && (
-        <Typography variant="b6M" language="en" tone="accent">
-          {discountLabel}
-        </Typography>
-      )}
-      <Typography variant="b6M">{amount.toLocaleString()}원</Typography>
-    </HStack>
-  );
-}
+const productTypography = orderProductTypographyRecipe({ variant: 'checkout' });
 
 /** 주문 상품의 준비된 수량·정상가·판매가를 표시합니다. (Displays prepared checkout quantities, original prices, and selling prices.) */
 export function CheckoutSummary({ rows }: { rows: readonly CheckoutRow[] }) {
@@ -72,33 +60,23 @@ export function CheckoutSummary({ rows }: { rows: readonly CheckoutRow[] }) {
               variant="history"
               imageSize={{ web: 96, mobile: 80 }}
               image={getCartImage(item, product.primaryImage ?? '/images/cart/speedgoat-black.png')}
-              {...(mobile
-                ? {
-                    content: (
-                      <Stack gap="4px" minW="0">
-                        <Typography variant="b6M">{product.name}</Typography>
-                        <Typography variant="b8" tone="subtle">
-                          {formatProductOptions(item, item.quantity)}
-                        </Typography>
-                        {originalAmount ? (
-                          <Typography
-                            variant="b8"
-                            tone="tertiary"
-                            className={css({ textDecoration: 'line-through' })}
-                          >
-                            {originalAmount.toLocaleString()}원
-                          </Typography>
-                        ) : null}
-                        <CheckoutSellingPrice amount={amount} discountLabel={discountLabel} />
-                      </Stack>
-                    ),
-                  }
-                : {
-                    optionText: formatProductOptions(item),
-                    optionWeight: 'regular',
-                    hideAmount: true,
-                  })}
               name={product.name}
+              content={
+                <Stack gap="4px" minW="0">
+                  <Typography className={productTypography.name}>{product.name}</Typography>
+                  <Typography className={productTypography.options}>
+                    {formatProductOptions(item, mobile ? item.quantity : undefined)}
+                  </Typography>
+                  {mobile && (
+                    <ProductPrice
+                      variant="checkout"
+                      price={amount}
+                      originalPrice={originalAmount}
+                      discountLabel={discountLabel}
+                    />
+                  )}
+                </Stack>
+              }
             />
             {!mobile ? (
               <>
@@ -106,16 +84,13 @@ export function CheckoutSummary({ rows }: { rows: readonly CheckoutRow[] }) {
                   {item.quantity}개
                 </Typography>
                 <Stack gap="0" alignItems="flex-end" pr="24px">
-                  {originalAmount ? (
-                    <Typography
-                      variant="b6"
-                      tone="tertiary"
-                      className={css({ textDecoration: 'line-through' })}
-                    >
-                      {originalAmount.toLocaleString()}원
-                    </Typography>
-                  ) : null}
-                  <CheckoutSellingPrice amount={amount} discountLabel={discountLabel} />
+                  <ProductPrice
+                    variant="checkout"
+                    align="end"
+                    price={amount}
+                    originalPrice={originalAmount}
+                    discountLabel={discountLabel}
+                  />
                 </Stack>
               </>
             ) : null}

@@ -1057,6 +1057,14 @@ sources:
 
 # 컴포넌트와 스타일
 
+## 장바구니·주문 결제 상품 목록 글자 규격 (2026-12-08)
+
+모바일 상품명·성별·옵션 변경은 Medium 13px, 상품 옵션은 Regular 12px이다. PC의 주문 결제·보유 쿠폰 조회 상품 가격은 16px, PC 장바구니 상품 가격은 14px, 모바일 상품 가격은 13px이다. 정상가는 Regular, 할인율·판매가 숫자는 Medium, 판매가의 원 단위는 Bold다. 상품명·옵션·가격의 행간은 150%이며 옵션 변경 버튼은 공통 버튼 기본 행간을 사용한다. 모바일 장바구니 하단 총 결제금액 라벨과 숫자는 Medium, 원 단위는 Bold다. [HOKA 장바구니·주문 화면 검수 보드](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
+
+`ProductCard.recipe.tsx`의 `orderProductTypographyRecipe`에서 세 화면의 상품명·옵션·가격 스타일을 관리한다. `ProductPrice`는 장바구니·주문 결제 가격 표시를 공유한다. 작업 트리 출처는 해당 레시피와 `ProductCard.tsx`, `CartProductSection.tsx`, `CartOrderActions.tsx`, `CheckoutSummary.tsx`, `CheckoutCouponDialog.tsx`다.
+
+2026-12-08 Codex는 브라우저에서 장바구니·주문 결제·보유 쿠폰 조회의 PC 1440px 및 모바일 390px 글자 크기·굵기·행간을 확인했다.
+
 ## PC 보유 쿠폰 조회 금액 요약 (2026-12-08)
 
 `CheckoutCouponDialog`의 주문금액·할인금액에는 `styles.primarySummaryRow`, 상품할인·장바구니에는 `styles.discountSummaryRow`를 적용한다. 공통 `AmountRow`가 제공하는 라벨·금액·숫자 속성을 사용해 PC 라벨을 Regular로, 세부 할인 라벨과 금액을 `#4D4D4D`로 표시한다. PC 금액은 Medium이다. 총 결제금액은 모달 레시피의 쿠폰 스타일에서 라벨 Medium, 금액 숫자 Bold, 통화 단위 Medium을 적용한다. [화면과 시안](routing.md#pc-보유-쿠폰-조회-금액-요약-2026-12-08).

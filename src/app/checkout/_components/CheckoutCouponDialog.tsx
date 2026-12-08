@@ -13,6 +13,8 @@ import { Typography } from '@/components/common/atoms/Typography';
 
 import { AmountRow } from '@/components/common/molecules/AmountRow';
 import { OrderProductSummary } from '@/components/common/molecules/OrderProductSummary';
+import { ProductPrice } from '@/components/common/molecules/ProductCard/ProductCard';
+import { orderProductTypographyRecipe } from '@/components/common/molecules/ProductCard/ProductCard.recipe';
 
 import { ModalDialog } from '@/components/common/layouts/ModalDialog';
 import { modalProductSelectionContentRecipe } from '@/components/common/layouts/ModalDialog.recipe';
@@ -22,6 +24,8 @@ import { checkoutCartCoupons, checkoutCouponGroups } from '@/app/checkout/checko
 const classes = modalProductSelectionContentRecipe({ content: 'coupon' });
 
 const contentStyles = modalProductSelectionContentRecipe.raw({ content: 'coupon' });
+
+const productTypography = orderProductTypographyRecipe({ variant: 'coupon' });
 
 const styles = {
   content: css({ _mobile: { pb: '24px' } }),
@@ -113,9 +117,16 @@ export function CheckoutCouponDialog({ onClose }: { onClose: () => void }) {
                   variant="coupon"
                   image={group.image}
                   name={group.name}
-                  optionText={group.optionText}
-                  amount={group.amount}
                   imageSize={{ web: 96, mobile: 80 }}
+                  content={
+                    <Stack gap="4px" minW="0">
+                      <Typography className={productTypography.name}>{group.name}</Typography>
+                      <Typography className={productTypography.options}>
+                        {group.optionText}
+                      </Typography>
+                      <ProductPrice variant="checkout" price={group.amount} />
+                    </Stack>
+                  }
                 />
               </Box>
               <Box className={styles.couponCount}>{couponCount}</Box>

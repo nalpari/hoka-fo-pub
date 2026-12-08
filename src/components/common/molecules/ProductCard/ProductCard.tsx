@@ -30,6 +30,7 @@ import {
 import { type Product } from '@/mocks/products';
 
 import {
+  orderProductTypographyRecipe,
   productCardActionRecipe,
   productCardBodyRecipe,
   productCardContentRecipe,
@@ -111,7 +112,8 @@ type ProductPriceProps = {
   price: number;
   /** Original price; discount details appear only when this exceeds price. */
   originalPrice?: number;
-  variant?: ProductCardVariant | 'detail';
+  /** 생략·undefined는 listing입니다. cart와 checkout은 주문 상품 목록용 가격입니다. */
+  variant?: ProductCardVariant | 'detail' | 'cart' | 'checkout';
 };
 /** 판매가와 선택적 정상가·할인율을 표시합니다. (Displays the selling price with an optional original price and discount rate.) */
 function ProductPrice({
@@ -124,8 +126,11 @@ function ProductPrice({
 }: ProductPriceProps) {
   const hasDiscount = originalPrice !== undefined && Boolean(discountLabel);
   const historyPrice = variant === 'history';
+  const checkoutPrice = variant === 'checkout';
   const detailPrice = variant === 'detail';
   const detailPriceText = detailPrice ? productDetailIdentityStyles.discount : undefined;
+  const orderTypography =
+    variant === 'cart' || checkoutPrice ? orderProductTypographyRecipe({ variant }) : undefined;
 
   return (
     <VStack
@@ -134,7 +139,7 @@ function ProductPrice({
       gap={detailPrice ? '14px' : '1'}
       alignItems={align === 'end' ? 'flex-end' : 'flex-start'}
     >
-      {hasDiscount ? (
+      {(checkoutPrice ? Boolean(originalPrice) : hasDiscount) ? (
         <Typography
           as="del"
           variant="b4"
@@ -143,21 +148,30 @@ function ProductPrice({
           tone="tertiary"
           language="en"
           aria-label={`정상가 ${won(originalPrice ?? 0)}원`}
-          className={cx(productCardStyles.originalPrice, detailPriceText)}
+          className={cx(
+            productCardStyles.originalPrice,
+            detailPriceText,
+            orderTypography?.originalPrice,
+          )}
         >
           {won(originalPrice ?? 0)}
-          <Typography variant="b4" web={web} mo={historyPrice ? 'b7' : 'b6'}>
+          <Typography
+            variant="b4"
+            web={web}
+            mo={historyPrice ? 'b7' : 'b6'}
+            className={orderTypography?.originalPrice}
+          >
             원
           </Typography>
         </Typography>
       ) : null}
       <HStack gap="2" alignItems="baseline">
-        {hasDiscount ? (
+        {(checkoutPrice ? Boolean(discountLabel) : hasDiscount) ? (
           <Typography
             variant={historyPrice ? 'b4M' : 'b4'}
             web={web}
             mo={historyPrice ? 'b7M' : 'b6'}
-            className={detailPriceText}
+            className={cx(detailPriceText, orderTypography?.sellingPrice)}
             tone="accent"
             aria-label={`${discountLabel} 할인`}
           >
@@ -171,7 +185,9 @@ function ProductPrice({
           variant={detailPrice ? 'b3M' : historyPrice ? 'b4M' : 'b4'}
           web={web}
           mo={detailPrice ? 'b4M' : historyPrice ? 'b7M' : 'b6'}
-          className={detailPrice ? productDetailIdentityStyles.price : undefined}
+          className={
+            detailPrice ? productDetailIdentityStyles.price : orderTypography?.sellingPrice
+          }
         >
           {won(price)}
           <Typography
@@ -179,7 +195,7 @@ function ProductPrice({
             web={web}
             weight={web ? 'bold' : undefined}
             mo={detailPrice ? 'b4B' : historyPrice ? 'b7B' : undefined}
-            className={detailPrice ? productDetailIdentityStyles.unit : undefined}
+            className={detailPrice ? productDetailIdentityStyles.unit : orderTypography?.unit}
           >
             원
           </Typography>
