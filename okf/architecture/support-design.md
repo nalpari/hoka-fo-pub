@@ -101,6 +101,14 @@ sources:
 
 # 고객센터 첨부 시안 반영
 
+## 고객센터 PC 글자 크기 (2026-12-08)
+
+공통 사이드바의 `SUPPORT` 제목은 PC 22px Bold, 고객센터 메인 바로가기 `1:1 문의`와 `FAQs` 제목은 PC 20px Bold로 표시한다. [HOKA 디자인 고객센터 검수 주석](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
+
+작업 트리 출처는 `src/components/common/layouts/SidebarNavigationLayout.tsx`와 `src/app/support/_components/SupportQuickLinks.tsx`다.
+
+2026-12-08 Codex는 로컬 브라우저 1440px에서 고객센터 메인과 FAQ의 해당 계산값을 확인했다. 390px에서는 PC 사이드바가 숨겨지고 바로가기 제목이 20px Bold로 표시되는 것을 확인했다. 변경 파일 ESLint와 TypeScript 검사를 통과했다.
+
 ## 고객센터 운영시간 제목 (2026-12-01)
 
 사용자 브라우저 코멘트에 따라 `/support`의 온라인 스토어 문의와 제품 및 매장 문의는 PC·모바일에서 같은 `운영시간` 제목을 표시한다. 작업 트리 출처는 `src/app/support/_components/SupportContacts.tsx`다.
@@ -109,7 +117,7 @@ sources:
 
 ## 고객센터 PC 제목 굵기 (2026-11-27)
 
-PC 고객센터 메인 제목은 36px, `SUPPORT` 사이드바 제목은 28px, `제품 및 매장 문의`와 `온라인 스토어 문의`는 22px로 각각 Bold 700을 적용한다. 고객센터 하위 페이지의 주 제목, 문의 작성 양식의 소제목과 매장 목록 이름도 같은 굵기를 사용한다. 출처는 사용자 브라우저 코멘트와 `src/app/support/`, `src/components/support/CustomerCenterLayout.tsx`, `src/components/common/layouts/SidebarNavigationLayout.tsx` 작업 트리다.
+PC 고객센터 메인 제목은 36px, `제품 및 매장 문의`와 `온라인 스토어 문의`는 22px로 각각 Bold 700을 적용한다. `SUPPORT` 사이드바 제목은 당시 28px Bold 700이었으며 최신 크기는 [고객센터 PC 글자 크기](#고객센터-pc-글자-크기-2026-12-08)를 따른다. 고객센터 하위 페이지의 주 제목, 문의 작성 양식의 소제목과 매장 목록 이름도 같은 굵기를 사용한다. 출처는 사용자 브라우저 코멘트와 `src/app/support/`, `src/components/support/CustomerCenterLayout.tsx`, `src/components/common/layouts/SidebarNavigationLayout.tsx` 작업 트리다.
 
 로컬 Chromium 1300px에서 메인의 코멘트 4곳, FAQ·공지·문의 목록과 작성·매장 찾기의 변경 제목을 확인했다. 최초 PC 반영 시 390px의 메인 주 제목은 28px/900, 연락처 카드 제목은 22px/900이었다. 후속 모바일 보정에서 해당 제목을 같은 크기의 700으로 바꿨다. FAQ·공지·문의 작성·매장 등 하위 화면 제목과 배송 안내의 해당 소제목에도 적용하며, 모바일 사이드바는 숨김을 유지한다.
 

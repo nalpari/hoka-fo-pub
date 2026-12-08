@@ -1057,6 +1057,10 @@ sources:
 
 # 컴포넌트와 스타일
 
+## 고객센터 PC 글자 크기 (2026-12-08)
+
+`SidebarNavigationLayout`의 고객센터 모드는 사이드바 제목에 PC 22px Bold를 사용한다. 메인 바로가기 제목은 `SupportQuickLinks`에서 PC 20px Bold로 지정한다. [모바일 표시와 검증](support-design.md#고객센터-pc-글자-크기-2026-12-08).
+
 ## 공통 모달 제목 굵기 (2026-12-07)
 
 고객센터 Figma의 모달 공통 수정 주석에 따라 `ModalDialog.recipe.tsx`의 제목 기본 굵기를 PC·모바일 Bold(700)로 지정했다. 주문 상품 조회와 사이즈 가이드도 공통 굵기를 사용한다. Chromium 1920px·375px에서 주문 상품 조회, 사이즈 가이드, 필수 입력 안내, 로그아웃 확인, 배송조회, 보유 쿠폰 조회 제목의 굵기 700과 크기 24px·20px를 확인했다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)
