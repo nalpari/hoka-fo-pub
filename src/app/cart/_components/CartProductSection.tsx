@@ -58,7 +58,7 @@ function CartProductItem({
         _mobile: '16px 96px minmax(0, 1fr) 20px',
       }}
       rowGap="0"
-      py={{ base: '16px', _mobile: '24px' }}
+      py={{ base: '24px', _mobile: '16px' }}
       alignItems="start"
     >
       <Checkbox

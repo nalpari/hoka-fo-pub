@@ -65,7 +65,7 @@ export function CheckoutSummary({ rows }: { rows: readonly CheckoutRow[] }) {
             data-list-item
             gridTemplateColumns={{ base: 'minmax(0, 1fr) 158px 200px', _mobile: '1fr' }}
             rowGap="0"
-            py={{ base: '32px', _mobile: '24px' }}
+            py={{ base: '24px', _mobile: '16px' }}
             alignItems="center"
           >
             <OrderProductSummary
