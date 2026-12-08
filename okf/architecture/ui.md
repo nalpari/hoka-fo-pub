@@ -6816,11 +6816,13 @@ Codex가 생성 CSS를 개별 선택자로 펼쳐 선언 5,030개가 일치함�
 
 ## 기획전 상품 카드 품절 오버레이 (2026-12-08)
 
-`ProductCard`는 `soldOut`이 참일 때 PC·모바일 모두 썸네일 전체에 기존 검정 50% 딤을 표시한다. 딤은 링크에 대한 포인터 이벤트를 막지 않는다. `soldOutPresentation="tile"`은 기획전 썸네일 가운데 흰색 The Future HOKA 24px Bold 700 `Sold Out`을 표시한다. `soldOutPresentation`을 생략하거나 `undefined` 또는 `"default"`를 전달하면 기본 PC·모바일별 라벨을 사용한다.
+`ProductCard`는 `soldOut`이 참일 때 PC·모바일 모두 썸네일 전체에 검정 30% 딤을 표시한다. 딤은 링크에 대한 포인터 이벤트를 막지 않는다. `soldOutPresentation="tile"`은 기획전 썸네일 가운데 흰색 The Future HOKA 24px Bold 700 `Sold Out`을 표시한다. `soldOutPresentation`을 생략하거나 `undefined` 또는 `"default"`를 전달하면 기본 PC·모바일별 라벨을 사용한다.
 
 [HOKA 디자인 시스템](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0)의 Product Tiles에서 `Ratio Components (3:4)`의 품절 PC Semi-Large(293.6 × 391.47px)와 MO Small(183.5 × 244.67px)의 PNG와 텍스트 스타일을 확인했다. 작업 트리 출처는 `src/components/common/molecules/ProductCard/ProductCard.tsx`와 `ProductCard.recipe.tsx`다. 기록은 Codex, 2026-12-08T15:42:10+09:00이다.
 
 Chromium에서 PC 1920·1431px과 모바일 375px로 기획전 카드의 초기 적용 결과를 확인했다. 품절 오버레이는 각각 293.59 × 367.19px, 306 × 382.70px, 176 × 220.11px로 상품 이미지 링크와 일치했다. 중앙 라벨은 세 화면에서 24px·700이고 옆 일반 카드에 오버레이가 없었다.
+
+공통 딤 통일 후 Chromium PC 1431px과 모바일 375px에서 `/collection`과 `/products/preview-sold-out`의 품절 카드 딤이 모두 검정 30%이고 해당 썸네일 전체와 일치함을 확인했다. 기획전 라벨은 양쪽 24px, 기본 목록 라벨은 PC 36px·모바일 20px였다. 베스트/뉴 또한 코드에서 공통 `ProductCard.soldOut`을 사용하며, 확인한 MEN Best 고정 예시에는 품절 상품이 없었다. 작업 트리 출처는 위 공통 카드 파일이며 기록은 Codex, 2026-12-08T15:56:07+09:00이다.
 
 ## ProductCard 스타일 레시피 통합 2026-12-01
 
