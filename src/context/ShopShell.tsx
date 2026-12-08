@@ -2036,9 +2036,11 @@ function HeaderTools({
         error={searchError}
         open={searchOpen}
       />
-      <HStack data-search-panel-anchor gap={platform === 'mobile' ? '6px' : '16px'}>
-        <HeaderAccount isLoggedIn={isLoggedIn} wishlistCount={wishlistCount} />
-        <HeaderCartLink cart={cart} />
+      <HStack data-search-panel-anchor gap="16px">
+        <HStack gap={platform === 'mobile' ? '6px' : '4px'}>
+          <HeaderAccount isLoggedIn={isLoggedIn} wishlistCount={wishlistCount} />
+          <HeaderCartLink cart={cart} />
+        </HStack>
         {platform === 'web' && !isLoggedIn ? <HeaderAuthLink /> : null}
       </HStack>
     </Flex>
