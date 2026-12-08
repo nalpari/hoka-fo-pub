@@ -525,6 +525,12 @@ Chromium PC 1440×900·모바일 390×844의 기본 상세 전후 캡처는 양�
 
 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Launch Calendar Feed·기획전 프레임, 두 목록 컴포넌트와 전용 레시피 작업 트리다. Codex는 2026-11-30 KST에 PC·모바일 기본 목록을 실측하고 Feed 빈 상태와 Upcoming의 PC 격자·모바일 날짜별 목록을 확인했다. TypeScript와 Panda 생성, App Router·IA 링크·러닝 세션 이미지 관련 기존 검사 20개가 통과했다.
 
+## 기획전 상품 카드 품절 상태 (2026-12-08)
+
+IA 166의 `/collection` 기본 URL에서 트레일 러닝화 첫 카드가 품절이고 같은 줄의 다른 카드는 일반 상태다. 라우트가 준비한 `categories`를 `SpecialExhibitionContent`에 전달한다. 화면은 현재 상품 데이터의 `listingSoldOut`을 `ProductCard.soldOut`에 전달하고 `soldOutPresentation="tile"`을 사용한다. 상품 ID는 상세 링크에 사용한다. 실제 조회를 연결할 때는 기획전 통합 소유자가 API의 품절 값을 매핑하고 조회 중·실패·재시도·이전 응답 폐기를 처리한다.
+
+작업 트리 출처는 `src/app/collection/page.tsx`, `SpecialExhibitionContent.tsx`, `specialExhibition.data.ts`다. 기록은 Codex, 2026-12-08T15:42:10+09:00이다. [오버레이 규격](ui.md#기획전-상품-카드-품절-오버레이-2026-12-08).
+
 ## 기획전 목록 원복 (2026-11-16)
 
 `/collection`은 IA 166 기획전 목록의 직접 진입 경로다. route-private `SpecialExhibitionContent`가 대표 이미지 준비 영역, `Winter Trail Collection` 제목, 스크롤 고정 카테고리 앵커와 상품 그리드를 소유하고, `page.tsx`는 그 화면만 연결한다. PC는 1532px 콘텐츠 폭·4열·16px 열 간격·96px 카테고리 간격, 모바일은 2열·8px 열 간격·가로 스크롤 탭을 사용한다.

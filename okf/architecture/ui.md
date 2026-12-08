@@ -6814,6 +6814,14 @@ FAQ와 1:1 문의의 답변 배경은 Panda 의미 토큰 `surface.answer`를 �
 
 Codex가 생성 CSS를 개별 선택자로 펼쳐 선언 5,030개가 일치함을 확인했다. Chromium PC 1440×900과 모바일 390×844에서 홈 Explore와 퍼블리싱 가이드 캐러셀을 이동 전후 비교했다. 모바일은 두 쌍의 모든 픽셀이 일치했고 PC는 각각 공통 헤더의 2픽셀과 6픽셀에 차이가 있었다. [사용 경로](routing.md#메인-콘텐츠-카드-사용-경로-2026-12-01).
 
+## 기획전 상품 카드 품절 오버레이 (2026-12-08)
+
+`ProductCard`는 `soldOut`이 참일 때 PC·모바일 모두 썸네일 전체에 기존 검정 50% 딤을 표시한다. 딤은 링크에 대한 포인터 이벤트를 막지 않는다. `soldOutPresentation="tile"`은 기획전 썸네일 가운데 흰색 The Future HOKA 24px Bold 700 `Sold Out`을 표시한다. `soldOutPresentation`을 생략하거나 `undefined` 또는 `"default"`를 전달하면 기본 PC·모바일별 라벨을 사용한다.
+
+[HOKA 디자인 시스템](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0)의 Product Tiles에서 `Ratio Components (3:4)`의 품절 PC Semi-Large(293.6 × 391.47px)와 MO Small(183.5 × 244.67px)의 PNG와 텍스트 스타일을 확인했다. 작업 트리 출처는 `src/components/common/molecules/ProductCard/ProductCard.tsx`와 `ProductCard.recipe.tsx`다. 기록은 Codex, 2026-12-08T15:42:10+09:00이다.
+
+Chromium에서 PC 1920·1431px과 모바일 375px로 기획전 카드의 초기 적용 결과를 확인했다. 품절 오버레이는 각각 293.59 × 367.19px, 306 × 382.70px, 176 × 220.11px로 상품 이미지 링크와 일치했다. 중앙 라벨은 세 화면에서 24px·700이고 옆 일반 카드에 오버레이가 없었다.
+
 ## ProductCard 스타일 레시피 통합 2026-12-01
 
 [ProductCard.recipe.tsx](../../src/components/common/molecules/ProductCard/ProductCard.recipe.tsx)가 `listing`·`showcase`·`history`의 루트, 본문 타이포·간격, 관심상품 위치와 품절·장바구니 외형을 관리한다. 같은 모듈에 상품상세에서 사용하는 `ProductIdentity`·`ProductPrice` 스타일을 둔다. `ProductCard`는 표시 데이터와 옵션, 색상 미리보기 및 관심상품 동작을 조합한다.
