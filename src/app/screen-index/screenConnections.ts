@@ -593,10 +593,14 @@ const connections: Record<number, ScreenConnection> = {
   },
   '237': {
     route: '/signup/information',
-    previewRoutes: [{ label: '입력 오류', href: '/signup/information/preview-error' }],
+    previewRoutes: [
+      { label: '입력 오류', href: '/signup/information/preview-error' },
+      { label: '아이디 중복확인 성공', href: '/signup/information/preview-id-available' },
+    ],
     sourceFiles: [
       'src/app/signup/information/page.tsx',
       'src/app/signup/information/preview-error/page.tsx',
+      'src/app/signup/information/preview-id-available/page.tsx',
     ],
   },
   '238': {

@@ -1158,7 +1158,7 @@ Best·New는 `ProductCard.thumbnailInteraction="color-chips"`와 `listing` 프�
 
 ### 신발 카드의 색상·발볼 요약 예시 (2026-12-04)
 
-`ProductCard.variantSummaryDisplay`에 `colors-widths`를 전달하면 상품 데이터의 색상 수와 발볼 수를 표시한다. 모바일에서는 기존 색상 칩 위에 문구를 표시하고 PC에서는 기존 호버·포커스 미리보기를 사용한다. 생략 또는 `undefined`는 기존 카드별 요약 표시를 따른다. 일반 상품목록의 기본 예시와 BEST·NEW는 첫 신발 카드에만 `colors-widths`를 지정한다. 출처는 `ProductCard.tsx`, `ProductListingPage.tsx`, `FeaturedProductResults.tsx`와 Featured fixture의 작업 트리다.
+`ProductCard.variantSummaryDisplay`에 `colors-widths`를 전달하면 상품 데이터의 색상 수와 발볼 수를 표시한다. 각 수가 1이면 단수, 그 외에는 복수로 표기한다. 색상 단독은 `1 Color`, 조합은 `1 color, 2 widths` 형식이다. 모바일에서는 기존 색상 칩 위에 문구를 표시하고 PC에서는 기존 호버·포커스 미리보기를 사용한다. 생략 또는 `undefined`는 기존 카드별 요약 표시를 따른다. 일반 상품목록의 기본 예시와 BEST·NEW는 첫 신발 카드에만 `colors-widths`를 지정한다. 출처는 `ProductCard.tsx`, `ProductListingPage.tsx`, `FeaturedProductResults.tsx`와 Featured fixture의 작업 트리다.
 
 2026-12-04에 Codex가 Chromium PC 1440px와 모바일 390px에서 기본 상품목록과 남성·여성 BEST·NEW를 열어 각 목록에 신발 카드의 동시 요약 문구가 한 건씩 표시되는 것을 확인했다.
 
@@ -1706,7 +1706,7 @@ ProfilePhoneVerification은 6자리 코드 불일치를 SingleActionDialog로 �
 
 ## 회원정보 주소·이메일 편집 재사용 (2026-10-26)
 
-첨부 모바일 시안에 맞춰 ProfileEditForm의 휴대폰 인증 뒤에 기존 AddressFields(boxed)와 EmailAddressFields를 조합했다. 우편번호 찾기와 비활성 우편번호/기본주소, 필수 상세주소, 이메일 아이디/도메인 입력과 직접입력·naver.com·gmail.com·daum.net 선택을 제공한다. 도메인 목록 선택 시 자동 입력·비활성화하고 직접입력 선택 시 비운 도메인을 편집한다. 기존 공용 컴포넌트 API를 확장하거나 새 입력 컴포넌트를 추가하지 않았다.
+첨부 모바일 시안에 맞춰 ProfileEditForm의 휴대폰 인증 뒤에 기존 AddressFields(boxed)와 EmailAddressFields를 조합했다. 주소 찾기와 비활성 우편번호/기본주소, 필수 상세주소, 이메일 아이디/도메인 입력과 직접입력·naver.com·gmail.com·daum.net 선택을 제공한다. 도메인 목록 선택 시 자동 입력·비활성화하고 직접입력 선택 시 비운 도메인을 편집한다. 기존 공용 컴포넌트 API를 확장하거나 새 입력 컴포넌트를 추가하지 않았다.
 
 MyPageProfile은 주소/이메일 초안과 저장값, 주소 팝업 열림 상태를 소유한다. 이메일은 기존 shared/lib/emailValidation을 재사용해 아이디·도메인을 각각 검사하고 저장 시 전체 이메일로 합친다. 우편번호 5자리와 기본/상세주소 필수값도 저장 전에 검사한다. 저장 후 조회 화면에 변경 주소·이메일을 표시하고 취소하면 해당 초안을 마지막 저장값으로 되돌린다. 비밀번호 팝업과 휴대폰 인증 영역은 유지한다. AddressFields의 AddressSearchModal은 실제 주소 검색 API 연결 전의 수동 미리보기 입력이며 입력 변경은 부모 초안에 즉시 반영되는 기존 동작을 유지한다.
 
@@ -2972,7 +2972,7 @@ RunClubApplicationNotice, MyPageReviews, MyPageProfile의 탈퇴 확인, MyPageA
 
 브라우저에서 계정 찾기 모달 3종의 PC/모바일 footer, 리뷰 필수값 검증과 저장, 배송지 삭제, 탈퇴/로그아웃 취소, 런클럽 확인 후 닫기를 확인했다. JSX 이전 후 회원가입 4개 상태와 기존 홈·상품·국가 선택·마이페이지·런클럽·배송 안내의 DOM/좌표 비교도 통과했다.
 
-회원가입의 우편번호 찾기는 기능 내부 `AddressSearchModal`로 분리했다. open·postalCode·address·변경 콜백·idPrefix를 받는 controlled API로 회원가입 데이터 타입에 의존하지 않는다. 현재 수동 입력 안내와 기존 label/id·입력 즉시 반영·확인 시 닫기를 유지하고 확인 버튼은 ModalDialog.footer에 둔다. 이후 공용 팝업 작업에서 organisms/Address로 승격하고 마이페이지에도 연결했다. 현재는 주소 검색 서비스 연동을 제공하지 않는다. Registration Storybook의 AddressSearch·MobileAddressSearch는 부모 입력 상태를 함께 제어한다.
+회원가입의 주소 찾기는 기능 내부 `AddressSearchModal`로 분리했다. open·postalCode·address·변경 콜백·idPrefix를 받는 controlled API로 회원가입 데이터 타입에 의존하지 않는다. 현재 수동 입력 안내와 기존 label/id·입력 즉시 반영·확인 시 닫기를 유지하고 확인 버튼은 ModalDialog.footer에 둔다. 이후 공용 팝업 작업에서 organisms/Address로 승격하고 마이페이지에도 연결했다. 현재는 주소 검색 서비스 연동을 제공하지 않는다. Registration Storybook의 AddressSearch·MobileAddressSearch는 부모 입력 상태를 함께 제어한다.
 
 ## 기능별 모달 구성 분리 (2026-10-16)
 
@@ -5808,7 +5808,7 @@ EmptyState의 claimHistory layout은 PC 높이267px·중앙 배치·하단 #E9EA
 
 - 회원정보 수정에서 비밀번호 설정 완료 표시를 버튼 아래에 배치하고 완료 미리보기에서 확인할 수 있다. 실제 저장 성공 여부는 연동 상태가 전달한다.
 
-- 배송지 편집의 우편번호 입력란은 기본 비활성이며 우편번호 찾기 버튼으로 주소 검색을 연다.
+- 배송지 편집의 우편번호 입력란은 기본 비활성이며 주소 찾기 버튼으로 주소 검색을 연다.
 
 - 배송지 추가·수정의 기본 주소 입력란은 우편번호와 같이 비활성으로 표시한다.
 
@@ -6711,7 +6711,7 @@ Chromium PC 1440px·모바일 375px에서 숫자와 단위의 계산 폰트·굵
 
 마이페이지 회원등급의 제목선과 재입고 알림 상품 목록 상단선은 1px이며 모바일 등급 행의 위쪽 여백과 우측 배지의 시작점은 28px이다. 신청내역의 상태 라벨은 PC 16px·모바일 14px이다. FAQ의 `Q`는 700이고 질문 첫 줄의 기준선에 맞춘다.
 
-회원정보의 PC 값 열은 마케팅 수신 여부 열과 같은 시작점을 사용한다. 편집 시 인증번호 요청 버튼 전후 간격은 24px이고 마케팅 동의 제목은 700이다. 배송지 관리 제목은 700이며 목록 제목선은 1px, 추가·수정과 빈 목록의 제목선은 제거했다. 회원정보·배송지 오류 문구는 폼 오류 색을 사용한다. 두 화면의 우편번호 찾기 버튼은 오류가 있어도 입력 상자의 세로 가운데에 놓이며 검색 팝업 반경은 8px이다. 상품리뷰·배송지 빈 상태의 제목은 [EmptyState 공통 규칙](#emptystate-고정-디자인-규칙-2026-11-18)을 따른다.
+회원정보의 PC 값 열은 마케팅 수신 여부 열과 같은 시작점을 사용한다. 편집 시 인증번호 요청 버튼 전후 간격은 24px이고 마케팅 동의 제목은 700이다. 배송지 관리 제목은 700이며 목록 제목선은 1px, 추가·수정과 빈 목록의 제목선은 제거했다. 회원정보·배송지 오류 문구는 폼 오류 색을 사용한다. 두 화면의 주소 찾기 버튼은 오류가 있어도 입력 상자의 세로 가운데에 놓이며 검색 팝업 반경은 8px이다. 상품리뷰·배송지 빈 상태의 제목은 [EmptyState 공통 규칙](#emptystate-고정-디자인-규칙-2026-11-18)을 따른다.
 
 추가 사용자 브라우저 주석에 따라 문서의 기본 글자색을 공통 Primary 검정 `#000000`으로 연결했다. 세션 장소와 거리 사이의 세로 Divider는 PC·모바일에서 1×10px과 `black.40`을 사용한다. 출처는 `src/styles/global.scss`와 `RunningSessionEntriesContent.tsx` 작업 트리다.
 

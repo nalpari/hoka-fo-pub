@@ -432,3 +432,5 @@ EveryRun 프리뷰는 제공 시안의 6개 사이즈와 4개 항목을 고정 �
 - 남녀 GNB의 Featured 메뉴는 Best, New, Triple Black 순으로 구성한다.
 
 신발 상품 상세의 300mm 옵션으로 PC·모바일에서 입고 알림 선택 상태를 확인할 수 있다.
+
+- 공통 푸터의 Customer Care 링크는 `FAQs`, 주소 검색 버튼과 팝업 제목은 `주소 찾기`로 표기한다.

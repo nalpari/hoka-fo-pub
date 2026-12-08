@@ -73,21 +73,28 @@ type RegistrationIdFieldsProps = Pick<
   RegistrationContentProps,
   'information' | 'fieldErrors' | 'onChange' | 'onDuplicateCheck' | 'duplicateNotice'
 >;
-/** 회원 아이디를 입력하고 중복확인 동작을 제공합니다. (Collects the member ID and exposes its duplicate-check action.) */
+
+/** [ 개발팀 바인딩 ] 가입 화면 소유자가 onDuplicateCheck에서 현재 information.id로 조회하고, 해당 아이디의 성공 응답만 duplicateNotice로 전달합니다. 진행 중 중복 요청 차단, 오류와 재시도, 아이디 변경 후 이전 안내 해제와 늦게 도착한 응답 무시는 연결 소유자가 처리합니다. */
 function RegistrationIdFields(props: RegistrationIdFieldsProps) {
   return (
     <Stack gap="6">
-      <RegistrationField
-        information={props.information}
-        fieldErrors={props.fieldErrors}
-        onChange={props.onChange}
-        fieldKey="id"
-        label="아이디"
-      />
+      <Stack gap="2">
+        <RegistrationField
+          information={props.information}
+          fieldErrors={props.fieldErrors}
+          onChange={props.onChange}
+          fieldKey="id"
+          label="아이디"
+        />
+        {props.duplicateNotice ? (
+          <StatusMessage textProps={{ variant: 'b8', tone: 'inherit' }}>
+            {props.duplicateNotice}
+          </StatusMessage>
+        ) : null}
+      </Stack>
       <Button variant="primary" fullWidth onClick={props.onDuplicateCheck}>
         아이디 중복확인
       </Button>
-      {props.duplicateNotice ? <StatusMessage>{props.duplicateNotice}</StatusMessage> : null}
     </Stack>
   );
 }

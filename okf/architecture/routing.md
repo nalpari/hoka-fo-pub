@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-07T15:52:27+09:00'
+updated: '2026-12-08T04:53:30Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -48,6 +48,7 @@ working_tree_sources:
   - src/app/cart/_components/CartOrderActions.tsx
   - src/app/signup/information/_components/RegistrationContent.tsx
   - src/app/signup/information/_components/RegistrationStatePreview.tsx
+  - src/app/signup/information/preview-id-available/page.tsx
   - src/app/signup/information/preview-marketing-consent/page.tsx
   - src/app/checkout/preview-coupon-change/page.tsx
   - src/app/checkout/_components/CheckoutStatePreview.tsx
@@ -2529,7 +2530,7 @@ origin/pub-psh-1015의 ReviewsContent 이동·리뷰 표시 구조와 현재 브
 
 - 회원정보 수정 화면의 성별·휴대폰 표시, 비밀번호 버튼 위치와 모바일·PC 간격 및 구분선을 시안에 맞췄다.
 
-- 회원정보 수정의 모바일 회원탈퇴 링크를 왼쪽에 정렬하고 우편번호 찾기 버튼 문구를 변경했다.
+- 회원정보 수정의 모바일 회원탈퇴 링크를 왼쪽에 정렬하고 주소 찾기 버튼 문구를 변경했다.
 
 - 회원정보 수정 모바일 수신 동의 하단선을 black.20으로 지정하고, 하단 버튼과 탈퇴 안내 간격을 조정했다.
 
@@ -3430,7 +3431,7 @@ PC 주문/배송조회 목록의 주문 정보와 상태, 주문·취소·반품
 
 `/mypage`는 인사말을 표시하고 `/mypage/preview-logout`은 확인창을 처음부터 연다. 취소·닫기는 표시 상태를 유지하고 확인은 기존 로컬 헤더 표시를 전환한다. `/mypage/rewards`, `/mypage/event-entries`, `/mypage/restock-alerts`에서 등급·상태 라벨·목록선을 확인한다.
 
-`/mypage/profile`은 값 열, `/mypage/profile/preview-error`는 고정 오류와 인증번호 요청 간격을 확인한다. `/mypage/addresses`는 목록, `/mypage/addresses/preview-new`와 `/mypage/addresses/preview-error`는 추가·오류, `/mypage/addresses/preview-empty`와 `/mypage/reviews/preview-empty`는 빈 화면 제목을 확인한다. 우편번호 찾기는 기존 로컬 팝업이며 검색 서비스 연결은 기존 주소 검색 소유자가 맡는다. `/support/faq`에서 두 줄 질문의 첫 줄과 `Q` 정렬을 확인한다. [적용 규격과 소스](ui.md#마이페이지와-faq-ui-검수-반영-2026-11-27).
+`/mypage/profile`은 값 열, `/mypage/profile/preview-error`는 고정 오류와 인증번호 요청 간격을 확인한다. `/mypage/addresses`는 목록, `/mypage/addresses/preview-new`와 `/mypage/addresses/preview-error`는 추가·오류, `/mypage/addresses/preview-empty`와 `/mypage/reviews/preview-empty`는 빈 화면 제목을 확인한다. 주소 찾기는 기존 로컬 팝업이며 검색 서비스 연결은 기존 주소 검색 소유자가 맡는다. `/support/faq`에서 두 줄 질문의 첫 줄과 `Q` 정렬을 확인한다. [적용 규격과 소스](ui.md#마이페이지와-faq-ui-검수-반영-2026-11-27).
 
 ## 양말 상품 상세와 사이즈 가이드 (2026-11-27)
 
@@ -3692,3 +3693,11 @@ IA 구조도의 회원가입 → 소셜회원 → 카카오톡·네이버 아래
 ## 주문서 결제수단 (2026-12-07)
 
 1월 오픈 범위에서 토스페이가 제외되어 `/checkout`은 결제수단 5개를 표시한다. 재오픈용 옵션과 안내 문구는 `src/app/checkout/_components/CheckoutPayment.tsx`의 주석에 보관한다.
+
+## 회원가입 아이디 중복확인 성공 (2026-12-08)
+
+IA 237 회원 정보 입력의 `아이디 중복확인 성공`에서 `/signup/information/preview-id-available`을 연다. 예제 아이디 `hoka2026` 입력창 아래, 중복확인 버튼 위에 “사용가능한 아이디입니다.”를 표시한다. 입력창과 문구 간격은 8px이며, 비밀번호 안내와 같은 Typography `b8`을 적용한다.
+
+현재 경로는 고정 퍼블리싱 예시다. 실제 연동 시 가입 화면 소유자가 현재 아이디로 중복확인을 요청하고 해당 아이디의 응답에 맞춰 안내를 갱신한다. 출처는 사용자 화면 캡처와 검수 코멘트, 회원가입 미리보기 및 IA 연결 작업 트리다.
+
+Codex는 PC 1440px·모바일 390px에서 두 안내문의 글꼴·굵기·줄높이·색상과 8px 간격을 대조하고, IA 검색에서 상태명·URL과 기본 화면 링크를 확인했다.

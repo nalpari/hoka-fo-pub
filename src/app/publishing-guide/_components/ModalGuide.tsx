@@ -201,7 +201,7 @@ const groups: { id: string; title: string; description: string; items: ModalExam
       {
         id: 'popup',
         usage:
-          '기본 팝업 방식 사용: 쿠폰 상세·재입고 알림 취소·우편번호 찾기. 크기·본문·버튼은 화면별로 다릅니다.',
+          '기본 팝업 방식 사용: 쿠폰 상세·재입고 알림 취소·주소 찾기. 크기·본문·버튼은 화면별로 다릅니다.',
         source: 'CouponManagement.tsx / MyPageProductHistory.tsx / AddressFields.tsx',
         title: '팝업 · popup',
         desktop: '중앙 팝업 · 최대 640px',

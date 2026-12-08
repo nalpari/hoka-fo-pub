@@ -35,18 +35,25 @@ const fixedErrors = {
   addressDetail: '상세주소를 입력해 주세요.',
 };
 /** [ 개발팀 바인딩 ] 현재는 준비된 표시 데이터와 고정 상태의 마크업입니다. 입력·선택·열람·열기/닫기만 로컬로 처리하며 인증·조회·저장·삭제·결제·완료 전환은 실행하지 않습니다. 실제 회원·인증 연결 소유자가 표시 모델과 식별자·입력/선택 payload, 요청 중/실패/성공/재시도 및 응답 갱신을 별도로 구현해야 합니다. */
-/** 가입 입력 오류 또는 수신내역 모달을 표시합니다. (Displays fixed registration errors or the marketing summary.) */
+/** 기본 회원 정보와 가입 상태 미리보기를 표시합니다. (Displays the default member information form and fixed registration states.) */
 export function RegistrationStatePreview({
   marketing = false,
   errors = true,
+  idAvailable = false,
 }: {
   marketing?: boolean;
   errors?: boolean;
+  idAvailable?: boolean;
 }) {
   const [information, setInformation] = useState(
     errors
       ? emptyInformation
-      : { ...emptyInformation, birthDate: '19830522', phone: '010-6698-5552' },
+      : {
+          ...emptyInformation,
+          id: idAvailable ? 'hoka2026' : '',
+          birthDate: '19830522',
+          phone: '010-6698-5552',
+        },
   );
   const [preferences, setPreferences] = useState<MarketingPreferences>({
     email: 'no',
@@ -61,7 +68,7 @@ export function RegistrationStatePreview({
         information={information}
         preferences={preferences}
         notice=""
-        duplicateNotice=""
+        duplicateNotice={idAvailable ? '사용가능한 아이디입니다.' : ''}
         fieldErrors={
           !errors
             ? { id: '', email: '', name: '', password: '', confirmation: '' }
