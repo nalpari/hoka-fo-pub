@@ -1094,6 +1094,20 @@ sources:
 
 첨부 시안과 브라우저 코멘트에 따라 `/mypage/returns/preview-empty`의 빈 영역 시작점과 안내 문구 사이를 240px로 지정하고 위아래 구분선을 제거했다. `OrdersList.tsx`의 빈 분기가 공통 `EmptyState`를 표시하고 PC 간격은 `EmptyState.recipe.tsx`의 `plain`과 `claimHistory` 조합에서 관리한다. Chromium PC 1920px에서 안내문까지 240px과 상하 구분선 0px, 모바일 375px에서 기존 빈 영역 120px, PC 항목이 있는 상태에서 3개 주문 행을 확인했다.
 
+## 상품 상세 옵션 결과 PC·모바일 시안 (2026-12-04)
+
+PC·모바일 결과의 옵션명은 14px/400, 행 금액 숫자와 원 단위는 16px/500·700, 합계 금액은 18px/500·700이다. 옵션 행 상단은 1px `#E9EAEB`, 합계 상단은 2px 검정이다. 모바일 구매 버튼 글자는 15px/700이고 장바구니 외곽선은 1px 검정이다. 모바일 수량 입력은 12.44px/400이며 기존 공통 아이콘 크기를 사용한다.
+
+모바일 375×815px 1배율 대조에서 기본·최대 높이 시트 상단 y=437·92px, 첫 옵션선 y=473·128px, 행 높이 102px, 합계선 y=677px, 버튼 상단 y=739px·높이 44px와 간격 8px를 확인했다. PC 1920px에서는 목록 폭 484px, 행 높이 118px, 옵션선 1px 회색과 합계선 2px 검정을 확인했다. PC에서 옵션이 없을 때 사이즈 선택기와 구매 버튼 사이에는 빈 선택 목록을 두지 않아 간격이 40px이다.
+
+상품 상세의 선택 컬러, 선택 결과 및 상품 정보는 첫 번째 컬러명을 표시한다. 선택용 식별자와 원본 옵션 값은 유지한다. 상품 설명을 렌더링할 내용이 없으면 빈 설명 컨테이너를 렌더링하지 않는다. `shoe-6` 모바일의 상품 정보에서 빈 노드가 없고 제목과 첫 항목 사이가 24px임을 확인했다. 출처는 [HOKA 상품 상세 옵션 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)과 [상품 상세 작업 트리](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)다.
+
+[HOKA 디자인 시스템의 Size Selector (PDP)](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0) Selected는 검정 배경·흰 글자, 높이 40px, 영문 Body B6 14px/400이다. 상품 상세가 [공통 사이즈 선택기](../../src/components/common/molecules/SizeSelector/SizeSelector.tsx)에 선택값을 전달하면 기존 스타일과 `aria-checked`가 함께 적용된다. [상품 옵션 사이즈 선택기](../../src/components/common/molecules/ProductOptionSelectors/ProductSizeSelector.tsx)는 선택된 버튼을 다시 누르는 동작을 선택적 콜백으로 전달한다. Codex가 2026-12-04 KST에 `shoe-6` 모바일 522px와 PC 1025px에서 색상, 높이, 글자 크기·굵기 및 선택 접근성 상태를 실측했다.
+
+## 주문 상품 조회 모달 제목 굵기 (2026-12-04)
+
+사용자 화면 코멘트에 따라 [ModalDialog 레시피](../../src/components/common/layouts/ModalDialog.recipe.tsx)의 `orderLookup` 제목은 PC 24px·모바일 20px에서 굵기 700을 사용한다. 고객센터 `/support/inquiries/new/order-products` PC 1199px·모바일 375px와 마이페이지 `/mypage/inquiries/new/order-products` PC 1440px에서 계산값과 모달의 접근성 제목 연결을 확인했다.
+
 ## 취소·반품내역 PC·모바일 시안 (2026-12-04)
 
 PC 주문일자는 20px/700이며 주문번호 그룹과의 간격은 12px, 그룹 내부는 4px이다. 주문정보 아래 검정 1px 선의 위·아래 여백은 각각 24px이고, 상품 행 아래 선은 1px `#E9EAEB`다. 844px 본문에서 상품·수량·금액·처리상태 열은 404/120/200/120px이다. 수량과 금액은 좌우 24px 안쪽 여백에 우측 정렬하며 일반 본문은 16px/500을 사용한다.
@@ -6714,6 +6728,12 @@ Codex는 2026-11-27 KST에 Chromium PC 1440px·모바일 375px에서 인사말�
 ## 주문 취소·반품 상태 문구 2026-11-27
 
 주문 취소·반품의 사유 코드 `mind`와 관련 상세 예시는 `단순 변심`으로 표시한다. 반품 상세의 완료 예시는 두 플랫폼 모두 `환불완료`를 사용한다. 출처는 `src/components/orders/order-policy.ts`, `src/components/orders/orders.data.ts` 작업 트리와 사용자 확인이다.
+
+## 반품 상세 무료반품 쿠폰 문구 2026-12-08
+
+반품 상세의 환불안내에서 반품비 라벨과 금액의 상단을 맞춘다. 금액과 `(무료반품 쿠폰적용)`은 PC·모바일 모두 2px 간격으로 세로 배치하고 오른쪽에 맞춘다. 모바일의 금액 영역은 최대 189px이며, 좁은 화면에서는 96px 라벨을 뺀 가용 너비 안에서 줄어든다. 쿠폰 문구는 Pretendard Regular(400), PC 16px, 모바일 14px, 행간 150%, `#4D4D4D`를 사용한다. 금액과 원 단위는 Medium(500)이며, PC 숫자는 Pretendard, 모바일 숫자는 The Future HOKA를 사용한다. `ClaimDetailDisplay.feeNote`가 있을 때 쿠폰 문구를 표시하며, 운영 데이터의 문구는 주문 기능 소유자가 준비한다.
+
+출처는 [HOKA Design 반품비 PC·모바일 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design), 사용자 브라우저 코멘트와 상단 정렬 요청, `OrderDetails.tsx`와 `orders.data.ts` 작업 트리다. 로컬 Chromium에서 [반품 상세 미리보기](http://localhost:3000/mypage/orders/preview-return-detail)의 PC 1440px과 모바일 390px·320px에서 라벨과 금액의 상단 위치, 세로 2px 간격, 오른쪽 정렬, 반품비 행의 영역 내 표시를 확인했다. 취소 상세에는 해당 문구가 표시되지 않았다.
 
 ## 회원등급 진행 금액과 단위 줄바꿈 2026-11-27
 

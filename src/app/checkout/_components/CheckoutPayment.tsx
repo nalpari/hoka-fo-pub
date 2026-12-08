@@ -41,7 +41,10 @@ const styles = {
 /** 결제 타일의 원본 브랜드 이미지를 표시합니다. (Displays the original payment brand artwork.) */
 function CheckoutPaymentMark({ method }: { method: PaymentMethod }) {
   const mobile = usePlatform() === 'mobile';
-  const height = method === 'toss' ? 30 : method === 'card' ? 18 : 14;
+  const height =
+    // 토스페이 오픈 시 로고 높이도 복원한다.
+    // method === 'toss' ? 30 :
+    method === 'card' ? 18 : 14;
   return (
     <Box h="14px" w="60px" pos="relative" aria-hidden="true">
       <Image
@@ -60,7 +63,8 @@ const paymentMethods = [
   { value: 'card', label: '신용카드' },
   { value: 'naver', label: '네이버페이' },
   { value: 'kakao', label: '카카오페이' },
-  { value: 'toss', label: '토스페이' },
+  // 1월 오픈 제외. 재오픈 시 옵션과 아래 안내 문구를 함께 복원한다.
+  // { value: 'toss', label: '토스페이' },
   { value: 'samsung', label: '삼성페이' },
   { value: 'payco', label: '페이코' },
 ] as const;
@@ -78,13 +82,13 @@ const paymentNotices: Record<PaymentMethod, readonly string[]> = {
     '주문 변경 시 카드사 혜택 및 할부 적용 여부는 해당 카드사 정책에 따라 변경될 수 있습니다.',
     '네이버페이에서 제공하는 카드사별 무이자, 할인혜택을 받을 수 있습니다.',
   ],
-  toss: [
-    '토스는 비밀번호 혹은 지문인식 등의 간단한 방법으로 결제할 수 있는 간편 결제 서비스입니다.',
-    '토스에서 제공되는 카드사별 무이자, 할인혜택을 받을 수 있습니다.',
-    '단 한번의 인증으로 소유한 여러 계좌를 한번에 관리할 수 있습니다.',
-    '결제에 사용할 은행계좌는 휴대폰명의자와 일치해야합니다.',
-    '토스머니 잔액 부족 시 자동 충전 후 결제됩니다.취소 시 토스머니로 환불됩니다.',
-  ],
+  // toss: [
+  //   '토스는 비밀번호 혹은 지문인식 등의 간단한 방법으로 결제할 수 있는 간편 결제 서비스입니다.',
+  //   '토스에서 제공되는 카드사별 무이자, 할인혜택을 받을 수 있습니다.',
+  //   '단 한번의 인증으로 소유한 여러 계좌를 한번에 관리할 수 있습니다.',
+  //   '결제에 사용할 은행계좌는 휴대폰명의자와 일치해야합니다.',
+  //   '토스머니 잔액 부족 시 자동 충전 후 결제됩니다.취소 시 토스머니로 환불됩니다.',
+  // ],
   samsung: [
     '삼성페이 간편결제는 삼성에서 운영하는 온 / 오프라인 통합 간편결제 서비스입니다.',
     '일부 카드사별 제휴 서비스는 카드 상품에 따라 지원 여부가 상이하므로, 카드사 고객센터에 문의하시기 바랍니다.',

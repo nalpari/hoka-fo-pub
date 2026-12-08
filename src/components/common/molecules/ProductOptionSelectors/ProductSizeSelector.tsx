@@ -47,6 +47,7 @@ export type ProductSizeSelectorProps = {
   options: readonly SizeSelectorOption[];
   value: string;
   onValueChange: (size: string) => void;
+  onReselect?: (size: string) => void;
   appearance?: 'detail' | 'cart';
   /** Falls back to four columns for cart or error states, and five for other states. */
   mobileColumns?: number;
@@ -64,6 +65,7 @@ export function ProductSizeSelector({
   options,
   value,
   onValueChange,
+  onReselect,
   appearance = 'detail',
   mobileColumns,
   allowSoldOutSelection = false,
@@ -88,6 +90,7 @@ export function ProductSizeSelector({
       options={options}
       value={value}
       onValueChange={onValueChange}
+      onReselect={onReselect}
     />
   );
 
