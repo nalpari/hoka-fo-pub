@@ -1057,6 +1057,14 @@ sources:
 
 # 컴포넌트와 스타일
 
+## PC 보유 쿠폰 조회 금액 요약 (2026-12-08)
+
+`CheckoutCouponDialog`의 주문금액·할인금액에는 `styles.primarySummaryRow`, 상품할인·장바구니에는 `styles.discountSummaryRow`를 적용한다. 공통 `AmountRow`가 제공하는 라벨·금액·숫자 속성을 사용해 PC 라벨을 Regular로, 세부 할인 라벨과 금액을 `#4D4D4D`로 표시한다. PC 금액은 Medium이다. 총 결제금액은 모달 레시피의 쿠폰 스타일에서 라벨 Medium, 금액 숫자 Bold, 통화 단위 Medium을 적용한다. [화면과 시안](routing.md#pc-보유-쿠폰-조회-금액-요약-2026-12-08).
+
+작업 트리 출처는 `src/app/checkout/_components/CheckoutCouponDialog.tsx`, `src/components/common/layouts/ModalDialog.recipe.tsx`, `src/components/common/molecules/AmountRow.tsx`다.
+
+2026-12-08 Codex는 로컬 미리보기의 PC 1440px에서 해당 크기·굵기·색상을 확인했다. 모바일 390px은 시안과 주문금액·할인금액 14px, 상품할인·장바구니 라벨 12px, 총 결제금액 라벨 14px 및 숫자·통화 단위 16px가 일치했다. 모바일 세부 할인 통화 단위는 구현 14px·시안 12px이고, 총 결제금액 통화 단위는 구현 Regular·시안 Medium이다.
+
 ## 모바일 주문 상품 조회 구분선 (2026-12-08)
 
 `modalOrderLookupContentRecipe`의 `order` 슬롯은 PC와 모바일의 주문 사이 구분선에 같은 `black.20` 색상을 사용한다. `orders` 슬롯의 목록 시작선은 기존 `thinStrong`을 사용한다. [시안과 검증](support-design.md#모바일-주문-상품-조회-구분선-2026-12-08).

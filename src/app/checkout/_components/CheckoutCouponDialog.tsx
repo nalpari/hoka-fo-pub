@@ -32,8 +32,23 @@ const styles = {
     '& > label[data-disabled]': { color: 'black.40' },
   }),
   couponCount: css({ py: '16px' }),
+  primarySummaryRow: css({
+    _web: {
+      '& > [data-amount-label], & > [data-amount-value]': { fontSize: 'body.16' },
+      '& > [data-amount-label]': { fontWeight: '400' },
+      '& [data-amount-number]': { fontFamily: 'en', letterSpacing: 'normal' },
+    },
+  }),
   discountSummaryRow: css({
-    '& > :first-child': { color: 'text.subtle', _mobile: { fontSize: 'body.12' } },
+    '& > [data-amount-label]': {
+      color: 'text.subtle',
+      fontWeight: '400',
+      _mobile: { fontSize: 'body.12' },
+    },
+    _web: {
+      '& > [data-amount-value]': { color: 'text.subtle' },
+      '& [data-amount-number]': { fontFamily: 'en', letterSpacing: 'normal' },
+    },
   }),
   footer: css.raw({
     '--modal-product-button-width': '238px',
@@ -158,8 +173,13 @@ export function CheckoutCouponDialog({ onClose }: { onClose: () => void }) {
         />
         <Stack css={contentStyles.summary}>
           <Stack css={contentStyles.summaryBody}>
-            <AmountRow label="주문금액" amount={3350000} />
-            <AmountRow label="할인금액" amount={15000} discount />
+            <AmountRow label="주문금액" amount={3350000} className={styles.primarySummaryRow} />
+            <AmountRow
+              label="할인금액"
+              amount={15000}
+              discount
+              className={styles.primarySummaryRow}
+            />
             <AmountRow label="상품할인" amount={0} className={styles.discountSummaryRow} />
             <AmountRow label="장바구니" amount={0} className={styles.discountSummaryRow} />
           </Stack>

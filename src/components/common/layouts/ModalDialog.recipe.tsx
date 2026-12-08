@@ -274,7 +274,19 @@ export const modalProductSelectionContentRecipe = sva({
         },
         summary: { mt: '24px' },
         summaryBody: { px: '20px' },
-        summaryTotal: { px: '20px' },
+        summaryTotal: {
+          px: '20px',
+          '&& > span': { _web: { fontSize: 'body.16' } },
+          '&& > div > span:first-child': {
+            _web: {
+              fontFamily: 'en',
+              fontSize: 'body.20',
+              fontWeight: '700',
+              letterSpacing: 'normal',
+            },
+          },
+          '&& > div > span:last-child': { _web: { fontSize: 'body.20', fontWeight: '500' } },
+        },
       },
       claim: {
         sectionTitle: {

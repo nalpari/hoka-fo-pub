@@ -3507,6 +3507,10 @@ FAQ 질문 행의 Q는 영문 Bold(700)로 표시하며, 줄바꿈되는 질문�
 
 Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 주문 상세 날짜의 계산 스타일과 하단선, 주문 목록 시작선과 주문 카드 구분선을 확인했다. 모바일 취소·반품 목록의 하단선도 검정 1px로 확인했다. 주문 상세 미리보기의 주문일은 준비된 PC ‘2026.07.25’, 모바일 ‘2026.12.22’를 사용한다.
 
+## PC 보유 쿠폰 조회 금액 요약 (2026-12-08)
+
+`/checkout/preview-coupons`과 주문 결제의 쿠폰 조회 버튼은 공통 보유 쿠폰 조회 팝업을 사용한다. PC 금액 요약의 주문금액·할인금액은 16px, 상품할인·장바구니는 14px, 총 결제금액은 라벨 16px과 금액 20px로 표시한다. [HOKA 주문·결제 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
+
 ## 주문 결제 안내 글자 스타일 (2026-12-08)
 
 `/checkout`의 상품 수량 변경 안내, 쿠폰 적용 안내, 결제수단 안내는 PC 14px·모바일 13px, Regular(400), `#777777`을 사용한다. 상품 안내와 결제수단 안내에 기존 쿠폰 안내와 같은 Typography 옵션을 적용했다. [HOKA 주문·결제 검수 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
