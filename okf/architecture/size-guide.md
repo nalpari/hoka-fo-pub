@@ -69,6 +69,12 @@ sources:
 
 ‘측정 방법 안내’ 제목도 다른 사이즈 가이드 소제목과 같은 스타일을 사용한다. Chromium에서 신발·의류의 제목이 PC 22px/700, 모바일 20px/700으로 표시되는 것을 확인했다. 출처는 사용자 브라우저 코멘트와 `src/app/support/size-guide/_components/SizeGuidePanel.tsx` 작업 트리다.
 
+## 상품 상세 사이즈 가이드 글자 크기 (2026-12-08)
+
+상품 상세 팝업의 사이즈표 제목은 PC 20px, 모바일 18px이다. cm/inch 스위치는 PC·모바일 모두 14px이고 모바일 치수표의 헤더와 값은 13px이다. 상품 상세 스위치의 글자 크기는 PDP 스타일에서 지정하며 고객센터 가이드는 공통 스위치 기본값을 사용한다. [PDP 검수 보드](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
+
+작업 트리 출처는 `src/app/products/[id]/_components/ProductDetailContent.tsx`와 `src/app/products/[id]/_components/pdp.recipe.tsx`다. Panda 생성, 변경 파일 ESLint와 TypeScript 검사를 통과했다. 로컬 브라우저에서는 사이즈 가이드 버튼의 팝업 열림을 확인하지 못했다.
+
 ## 고객센터와 상품 상세 단위 버튼 통일 (2026-11-27)
 
 사용자 브라우저 코멘트의 상품 상세 의류 팝업을 기준으로 고객센터의 cm/inch 버튼을 맞췄다. 두 화면은 공통 `SegmentedControl`의 `compactPill` 표현을 사용한다. 전체 크기는 PC 96×32px, 모바일 88×30px이며 회색 바탕, 흰색 선택 표시, 12px/600 글자를 사용한다. 라벨은 버튼 가로·세로 중앙에 정렬된다. 고객센터 차트 제목 행은 PC 최소 36px, 모바일 최소 32px을 확보한다.

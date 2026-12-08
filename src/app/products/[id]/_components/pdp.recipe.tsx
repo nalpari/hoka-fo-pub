@@ -35,7 +35,7 @@ const sizeGuideTable = css.raw({
   '& th, & td': { border: '1px solid #E9EAEB', h: '52px', px: '4px', fontWeight: '400' },
   '& thead th': { bg: '#F5F5F7', fontWeight: '600' },
   '& tbody tr:nth-child(even)': { bg: '#F5F5F7' },
-  _mobile: { fontSize: 'body.12', '& th, & td': { h: '46px', px: '2px' } },
+  _mobile: { fontSize: 'body.13', '& th, & td': { h: '46px', px: '2px' } },
 });
 
 const socksTableBorder = '1px solid #E9EAEB';
@@ -316,6 +316,7 @@ export const pdpStyles = {
 
   sizeGuide: {
     compactPopup: css({ '--modal-size-guide-width': '640px' }),
+    unitSwitch: css({ '&& > button': { fontSize: 'body.14' } }),
     socksHeader: css.raw({
       minH: '69px',
       '& > h2': { alignSelf: 'start' },
@@ -343,7 +344,7 @@ export const pdpStyles = {
     apparelTable: css({
       '& th, & td': { fontSize: 'body.12' },
       '& tbody td:nth-child(-n+2)': { fontWeight: '600' },
-      _mobile: { '& th, & td': { fontSize: 'body.10' } },
+      _mobile: { '& th, & td': { fontSize: 'body.13' } },
     }),
     measurementImage: css({ w: '100%', h: 'auto', borderRadius: '4px' }),
   },

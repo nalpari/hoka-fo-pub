@@ -3515,6 +3515,10 @@ Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 주문 상세 날짜
 
 `/cart`와 `/checkout`의 상품 행은 PC 상하 각 24px, 모바일 상하 각 16px이다. 2026-12-08 Codex는 PC 1440px 및 모바일 390px에서 상하 패딩의 계산값을 확인했다. [장바구니·주문 결제 검수 보드](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
 
+## 상품 상세 사이즈 가이드 글자 크기 (2026-12-08)
+
+`/products/[id]`에서 여는 사이즈 가이드의 표 제목, 단위 스위치와 모바일 표에 상품 상세 공통 글자 크기를 적용한다. [크기와 검증](size-guide.md#상품-상세-사이즈-가이드-글자-크기-2026-12-08).
+
 ## PC 보유 쿠폰 조회 금액 요약 (2026-12-08)
 
 `/checkout/preview-coupons`과 주문 결제의 쿠폰 조회 버튼은 공통 보유 쿠폰 조회 팝업을 사용한다. PC 금액 요약의 주문금액·할인금액은 16px, 상품할인·장바구니는 14px, 총 결제금액은 라벨 16px과 금액 20px로 표시한다. [HOKA 주문·결제 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
