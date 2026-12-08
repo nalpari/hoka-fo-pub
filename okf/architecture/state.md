@@ -258,7 +258,9 @@ Codex가 2026-12-09 Chromium 1440px에서 Men·Women·Shoes·Story의 두 세로
 
 ## PC GNB 회원과 장바구니 아이콘 간격 (2026-12-08)
 
-`ShopShell.tsx`의 `HeaderTools`에서 회원과 장바구니 아이콘 사이의 간격은 PC 4px·모바일 6px다. PC 비로그인 상태의 장바구니와 로그인·회원가입 링크 사이는 16px다.
+`ShopShell.tsx`의 `HeaderTools`에서 회원과 장바구니 아이콘을 내부 `HStack`으로 묶는다. 이 그룹은 기본 4px을 사용하고 Panda의 `_mobile` 조건에서 6px을 적용한다. PC 비로그인 상태의 장바구니와 로그인·회원가입 링크 사이는 바깥 `HStack`의 16px 간격을 따른다.
+
+2026-12-10 Chromium에서 1440px·1025px의 아이콘 간격 4px, 1024px·390px의 간격 6px을 확인했다. 바깥 그룹 간격은 네 화면 폭에서 모두 16px로 계산됐다.
 
 출처는 [HKIT-3761 첨부 화면](https://hokakorea.atlassian.net/browse/HKIT-3761)과 `src/context/ShopShell.tsx` 작업 트리다. Codex가 2026-12-08 Chromium에서 PC 1440px의 로그인·비로그인 상태와 모바일 390px의 로그인 상태를 확인했다. 두 아이콘 링크의 클릭 영역은 34×36px이었다. 뷰포트 1025px와 1024px에서도 각각 4px와 6px를 확인했다.
 
