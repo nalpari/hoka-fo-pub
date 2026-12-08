@@ -6934,3 +6934,5 @@ LegalDocument는 푸터 약관 탭과 회원가입 약관 모달에서 문단·�
 - GNB Men과 Women의 Featured에는 Best, New, Triple Black 순서로 표시한다.
 
 사이즈 선택기는 입고 알림 대상인 품절 옵션에만 종 아이콘을 표시하며, 알림 미제공 품절 옵션은 비활성화한다.
+
+공통 Wishlist 버튼은 black.100을 지정하며 선택·미선택 하트는 해당 색상을 상속한다.
