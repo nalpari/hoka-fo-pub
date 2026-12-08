@@ -1121,7 +1121,7 @@ Best·New는 `ProductCard.thumbnailInteraction="color-chips"`와 `listing` 프�
 
 ### 신발 카드의 색상·발볼 요약 예시 (2026-12-04)
 
-`ProductCard.variantSummaryDisplay`에 `colors-widths`를 전달하면 상품 데이터의 색상 수와 발볼 수를 표시한다. 모바일에서는 기존 색상 칩 위에 문구를 표시하고 PC에서는 기존 호버·포커스 미리보기를 사용한다. 생략 또는 `undefined`는 기존 카드별 요약 표시를 따른다. 일반 상품목록의 기본 예시와 BEST·NEW는 첫 신발 카드에만 `colors-widths`를 지정한다. 출처는 `ProductCard.tsx`, `ProductListingPage.tsx`, `FeaturedProductResults.tsx`와 Featured fixture의 작업 트리다.
+`ProductCard.variantSummaryDisplay`에 `colors-widths`를 전달하면 상품 데이터의 색상 수와 발볼 수를 표시한다. 각 수가 1이면 단수, 그 외에는 복수로 표기한다. 색상 단독은 `1 Color`, 조합은 `1 color, 2 widths` 형식이다. 모바일에서는 기존 색상 칩 위에 문구를 표시하고 PC에서는 기존 호버·포커스 미리보기를 사용한다. 생략 또는 `undefined`는 기존 카드별 요약 표시를 따른다. 일반 상품목록의 기본 예시와 BEST·NEW는 첫 신발 카드에만 `colors-widths`를 지정한다. 출처는 `ProductCard.tsx`, `ProductListingPage.tsx`, `FeaturedProductResults.tsx`와 Featured fixture의 작업 트리다.
 
 2026-12-04에 Codex가 Chromium PC 1440px와 모바일 390px에서 기본 상품목록과 남성·여성 BEST·NEW를 열어 각 목록에 신발 카드의 동시 요약 문구가 한 건씩 표시되는 것을 확인했다.
 
