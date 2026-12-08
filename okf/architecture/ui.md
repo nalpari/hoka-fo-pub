@@ -1057,6 +1057,10 @@ sources:
 
 # 컴포넌트와 스타일
 
+## 모바일 주문 상품 조회 구분선 (2026-12-08)
+
+`modalOrderLookupContentRecipe`의 `order` 슬롯은 PC와 모바일의 주문 사이 구분선에 같은 `black.20` 색상을 사용한다. `orders` 슬롯의 목록 시작선은 기존 `thinStrong`을 사용한다. [시안과 검증](support-design.md#모바일-주문-상품-조회-구분선-2026-12-08).
+
 ## 문의 첨부파일 삭제 버튼 (2026-12-08)
 
 문의 작성의 파일명 옆 삭제 버튼은 공통 `Button`의 `icon` 옵션을 사용한다. `Icon`의 `hoka-attachment-closed`는 배경과 테두리를 포함한 디자인 원본 SVG를 표시한다. [디자인과 검증](support-design.md#문의-첨부파일-삭제-버튼-2026-12-08).

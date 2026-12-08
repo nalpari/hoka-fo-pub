@@ -101,6 +101,12 @@ sources:
 
 # 고객센터 첨부 시안 반영
 
+## 모바일 주문 상품 조회 구분선 (2026-12-08)
+
+1:1 문의 주문 상품 조회 팝업의 모바일 주문 사이 구분선은 PC와 같은 1px `#E9EAEB`을 사용한다. 총 건수 아래 목록 시작선은 검정 1px이며, 펼친 주문 내부의 상품 영역 시작선은 1px `#E9EAEB`이다. [고객센터 검수 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
+
+작업 트리 출처는 `src/components/common/layouts/ModalDialog.recipe.tsx`다. 2026-12-08 Codex는 고객센터 주문 상품 조회 직접설정 미리보기의 모바일 390px 및 PC 1440px에서 목록 시작선, 주문 구분선 5개, 펼친 상품 영역 시작선의 계산 스타일을 확인했다.
+
 ## 문의 첨부파일 삭제 버튼 (2026-12-08)
 
 고객센터와 마이페이지가 공유하는 1:1 문의 작성 목록은 삭제 버튼을 파일명 오른쪽에 표시한다. PC·모바일 모두 24px 버튼 안에 16px `Attachment Closed` 아이콘을 배치한다. 아이콘에는 원본의 흰 배경과 1px `#E9EAEB` 테두리가 포함된다. [고객센터 검수 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design), [HOKA 디자인 시스템](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0).

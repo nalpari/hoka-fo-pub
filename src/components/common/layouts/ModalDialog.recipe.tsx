@@ -669,10 +669,7 @@ export const modalOrderLookupContentRecipe = sva({
       },
     },
     orders: dataListBoundaryRecipe.raw({ top: 'thinStrong' }),
-    order: {
-      borderBottom: '1px solid var(--color-black-20)',
-      _mobile: { borderBottomColor: 'black.100' },
-    },
+    order: { borderBottom: '1px solid var(--color-black-20)' },
     orderHeader: {
       alignItems: 'center',
       columnGap: '16px',
