@@ -525,12 +525,12 @@ export function OrderClaimDetail({
     fee,
     refund,
   } = display;
-  const money = (value: number | undefined) =>
+  const money = (value: number | undefined, language: 'en' | 'ko' = 'en') =>
     value === undefined ? (
       '-'
     ) : (
       <>
-        <Typography as="span" web="b4M" mo="b6M" language="en">
+        <Typography as="span" web="b4M" mo="b6M" language={language}>
           {value.toLocaleString()}
         </Typography>
         원
@@ -742,27 +742,50 @@ export function OrderClaimDetail({
             py={{ base: '32px', _mobile: '16px' }}
             pr={{ base: '32px', _mobile: '0' }}
           >
-            {[
-              { label: '상품금액', value: money(amount) },
-              // 무료배송 정책으로 배송비 행을 숨깁니다.
-              // ...(!mobile ? [{ label: '배송비', value: '0원' }] : []),
-              { label: '반품비', value: money(fee) },
-            ].map((row) => (
-              <HStack key={row.label} justifyContent="space-between" gap="8px">
-                <Typography web="b4" mo="b6" tone="subtle">
-                  {row.label}
+            <HStack justifyContent="space-between" gap="8px">
+              <Typography web="b4" mo="b6" tone="subtle">
+                상품금액
+              </Typography>
+              <Typography web="b4M" mo="b6M">
+                {money(amount)}
+              </Typography>
+            </HStack>
+            {/* 무료배송 정책으로 배송비 행을 숨깁니다. */}
+            <HStack
+              justifyContent="space-between"
+              alignItems={cancel ? 'center' : 'flex-start'}
+              flexWrap={cancel ? undefined : { base: 'wrap', _mobile: 'nowrap' }}
+              gap={cancel ? '8px' : '0'}
+            >
+              <Typography
+                web="b4"
+                mo="b6"
+                tone="subtle"
+                className={cancel ? undefined : css({ w: '96px' })}
+              >
+                반품비
+              </Typography>
+              <Stack
+                gap="2px"
+                alignItems="flex-end"
+                w={cancel ? undefined : { _mobile: '189px' }}
+                maxW={cancel ? undefined : { _mobile: 'calc(100% - 96px)' }}
+              >
+                <Typography web="b4M" mo="b6M" className={css({ whiteSpace: 'nowrap' })}>
+                  {money(fee, mobile || cancel ? 'en' : 'ko')}
                 </Typography>
-                <Typography web="b4M" mo="b6M">
-                  {row.value}
-                  {row.label === '반품비' && display.feeNote ? (
-                    <Typography as="span" variant="b8" tone="subtle">
-                      {' '}
-                      {display.feeNote}
-                    </Typography>
-                  ) : null}
-                </Typography>
-              </HStack>
-            ))}
+                {display.feeNote ? (
+                  <Typography
+                    web="b4"
+                    mo="b6"
+                    tone="subtle"
+                    className={css({ textAlign: 'right' })}
+                  >
+                    {display.feeNote}
+                  </Typography>
+                ) : null}
+              </Stack>
+            </HStack>
             {mobile ? (
               <HStack justifyContent="space-between">
                 <Typography variant="b6" tone="subtle">
