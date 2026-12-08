@@ -3525,6 +3525,12 @@ Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 주문 상세 날짜
 
 `/cart`와 `/checkout`의 상품 행은 PC 상하 각 24px, 모바일 상하 각 16px이다. 2026-12-08 Codex는 PC 1440px 및 모바일 390px에서 상하 패딩의 계산값을 확인했다. [장바구니·주문 결제 검수 보드](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
 
+## 상품 상세 구매 버튼 외곽선 (2026-12-08)
+
+`/products/[id]` PC 구매 패널의 스크롤 경계 안쪽에 4px 공간을 확보해 장바구니 버튼의 활성·키보드 포커스 외곽선을 표시한다. 패널에 같은 크기의 음수 좌우 마진을 적용해 버튼 위치를 유지한다. 작업 트리 출처는 `src/app/products/[id]/_components/ProductDetailContent.tsx`다. [PDP 검수 보드](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
+
+Codex는 PC 1440px·1200px에서 키보드 포커스 외곽선 4px와 왼쪽 공간 4px을 확인했다. PC 1440px에서 패널에 가로 스크롤이 없었으며 두 PC 너비에서 문서 가로 넘침이 없었다. 모바일 390px에서는 패널 안쪽 여백 16px을 확인했다.
+
 ## 상품 상세 사이즈 가이드 글자 크기 (2026-12-08)
 
 `/products/[id]`에서 여는 사이즈 가이드의 표 제목, 단위 스위치와 모바일 표에 상품 상세 공통 글자 크기를 적용한다. [크기와 검증](size-guide.md#상품-상세-사이즈-가이드-글자-크기-2026-12-08).

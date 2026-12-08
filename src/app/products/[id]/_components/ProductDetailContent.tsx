@@ -2802,7 +2802,8 @@ function ProductDetailPanel({
       overflowY="auto"
       overscrollBehavior="contain"
       scrollbarWidth="thin"
-      px="0"
+      mx={{ base: '-4px', _mobile: '0' }}
+      px="4px"
       _mobile={{ position: 'static', maxH: 'none', overflowY: 'visible', px: '4', pt: '3' }}
     >
       <Stack
