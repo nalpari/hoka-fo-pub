@@ -117,6 +117,7 @@ export const menuDrawerShoppingStyles = {
 export const megaMenuAdLink = (isMobile: boolean) =>
   css({
     display: 'block',
+    alignSelf: isMobile ? undefined : 'start',
     w: isMobile ? '100%' : '358px',
     aspectRatio: isMobile ? '1' : undefined,
     color: isMobile ? 'var(--color-white-000)' : undefined,
