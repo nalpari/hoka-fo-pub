@@ -6692,6 +6692,12 @@ Codex는 2026-11-27 KST에 Chromium PC 1440px·모바일 375px에서 인사말�
 
 주문 취소·반품의 사유 코드 `mind`와 관련 상세 예시는 `단순 변심`으로 표시한다. 반품 상세의 완료 예시는 두 플랫폼 모두 `환불완료`를 사용한다. 출처는 `src/components/orders/order-policy.ts`, `src/components/orders/orders.data.ts` 작업 트리와 사용자 확인이다.
 
+## 반품 상세 무료반품 쿠폰 문구 2026-12-08
+
+반품 상세의 환불안내에서 반품비 라벨과 금액의 상단을 맞춘다. 금액과 `(무료반품 쿠폰적용)`은 PC·모바일 모두 2px 간격으로 세로 배치하고 오른쪽에 맞춘다. 모바일의 금액 영역은 최대 189px이며, 좁은 화면에서는 96px 라벨을 뺀 가용 너비 안에서 줄어든다. 쿠폰 문구는 Pretendard Regular(400), PC 16px, 모바일 14px, 행간 150%, `#4D4D4D`를 사용한다. 금액과 원 단위는 Medium(500)이며, PC 숫자는 Pretendard, 모바일 숫자는 The Future HOKA를 사용한다. `ClaimDetailDisplay.feeNote`가 있을 때 쿠폰 문구를 표시하며, 운영 데이터의 문구는 주문 기능 소유자가 준비한다.
+
+출처는 [HOKA Design 반품비 PC·모바일 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design), 사용자 브라우저 코멘트와 상단 정렬 요청, `OrderDetails.tsx`와 `orders.data.ts` 작업 트리다. 로컬 Chromium에서 [반품 상세 미리보기](http://localhost:3000/mypage/orders/preview-return-detail)의 PC 1440px과 모바일 390px·320px에서 라벨과 금액의 상단 위치, 세로 2px 간격, 오른쪽 정렬, 반품비 행의 영역 내 표시를 확인했다. 취소 상세에는 해당 문구가 표시되지 않았다.
+
 ## 회원등급 진행 금액과 단위 줄바꿈 2026-11-27
 
 진행 금액 행은 PC 기본 너비를 최소 너비로 사용하고 숫자와 원 단위를 한 줄에 표시한다. 숫자와 단위의 기존 폰트와 굵기는 유지한다. Codex는 마이페이지 회원등급과 로그인 상태 고객센터에서 1424px, 1025px, 375px, 320px로 한 줄 표시와 금액 영역 가로 넘침 여부를 확인했다. 출처는 사용자 브라우저 코멘트와 src/components/membership/MembershipRewards.tsx 작업 트리다.
