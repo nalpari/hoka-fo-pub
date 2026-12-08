@@ -250,6 +250,12 @@ sources:
     title: 'src/app/cart/page.tsx'
 ---
 
+## PC GNB 회원과 장바구니 아이콘 간격 (2026-12-08)
+
+`ShopShell.tsx`의 `HeaderTools`에서 회원과 장바구니 아이콘 사이의 간격은 PC 4px·모바일 6px다. PC 비로그인 상태의 장바구니와 로그인·회원가입 링크 사이는 16px다.
+
+출처는 [HKIT-3761 첨부 화면](https://hokakorea.atlassian.net/browse/HKIT-3761)과 `src/context/ShopShell.tsx` 작업 트리다. Codex가 2026-12-08 Chromium에서 PC 1440px의 로그인·비로그인 상태와 모바일 390px의 로그인 상태를 확인했다. 두 아이콘 링크의 클릭 영역은 34×36px이었다. 뷰포트 1025px와 1024px에서도 각각 4px와 6px를 확인했다.
+
 ## PC 메가메뉴 썸네일 클릭 영역 (2026-12-08)
 
 PC 메가메뉴 그리드의 광고 링크는 행의 시작에 맞춰 썸네일과 동일한 358×358px의 클릭 영역을 사용한다. 메뉴 항목 열이 더 길어도 광고 링크가 행 높이만큼 늘어나지 않는다.
