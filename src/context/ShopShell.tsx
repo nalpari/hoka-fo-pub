@@ -726,7 +726,7 @@ function FooterLegalLinks() {
           <Typography as="span">
             통신판매 신고번호 :{' '}
             <Typography variant="b8" tone="inverse">
-              제 2026-서울금천-2470호
+              2026-서울금천-2470
             </Typography>
           </Typography>
         </Flex>
