@@ -243,7 +243,7 @@ export const productCardStyles = {
     pos: 'absolute',
     inset: '0',
     placeItems: 'center',
-    bg: 'black.100/50',
+    bg: 'black.100/30',
     pointerEvents: 'none',
   }),
   cart: css.raw({ pt: '2px', _mobile: { pt: '0', mt: '-4px', px: '10px' } }),

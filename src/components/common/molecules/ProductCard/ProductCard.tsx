@@ -650,12 +650,15 @@ function ProductCardFooter({ product, showSpecifications }: ProductCardFooterPro
   );
 }
 
+type ProductCardSoldOutPresentation = 'default' | 'tile';
+
 type ProductCardHeaderProps = {
   platform: Platform;
   selectedImage?: string;
   product: ProductCardProduct;
   href?: string;
   soldOut?: boolean;
+  soldOutPresentation: ProductCardSoldOutPresentation;
   hoverThumbnail: boolean;
   thumbnailSizes?: string;
   onThumbnailPointerEnter?: PointerEventHandler<HTMLDivElement>;
@@ -668,6 +671,7 @@ function ProductCardHeader({
   platform,
   selectedImage,
   soldOut = false,
+  soldOutPresentation,
   hoverThumbnail,
   thumbnailSizes,
   onThumbnailPointerEnter,
@@ -690,7 +694,13 @@ function ProductCardHeader({
       />
       {soldOut && (
         <Grid as="span" css={productCardStyles.soldOut}>
-          <Typography as="span" web="h4B" mo="h8" tone="inverse">
+          <Typography
+            as="span"
+            variant={soldOutPresentation === 'tile' ? 'b1B' : undefined}
+            web={soldOutPresentation === 'default' ? 'h4B' : undefined}
+            mo={soldOutPresentation === 'default' ? 'h8' : undefined}
+            tone="inverse"
+          >
             Sold Out
           </Typography>
         </Grid>
@@ -746,6 +756,8 @@ export type ProductCardProps = {
   textWeights?: { identity?: 'medium'; promotion?: 'medium'; cart?: 'medium' };
   discountLabel?: string;
   soldOut?: boolean;
+  /** 품절 라벨의 타이포를 선택합니다. tile은 B1B를 사용하며 생략 또는 undefined이면 기본 타이포를 사용합니다. */
+  soldOutPresentation?: ProductCardSoldOutPresentation;
   activityLabels?: readonly string[];
   /** 고정 표시 예시의 색상 개수이며, 생략하면 전달된 상품의 색상 데이터로 계산합니다. */
   colorCount?: number;
@@ -781,6 +793,7 @@ export function ProductCard({
   activityLabels,
   colorCount,
   soldOut = false,
+  soldOutPresentation = 'default',
   liked,
   onLikedChange,
   onAddToCart,
@@ -869,6 +882,7 @@ export function ProductCard({
         selectedImage={previewColor?.image}
         product={product}
         soldOut={soldOut}
+        soldOutPresentation={soldOutPresentation}
         variant={thumbnailVariant ?? variant}
       />
 

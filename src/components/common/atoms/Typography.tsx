@@ -53,7 +53,7 @@ export type TypographyProps<T extends ElementType = 'span'> = Omit<
   variant?: ResponsiveTypographyVariant;
   web?: TypographyVariant;
   mo?: ResponsiveTypographyVariant;
-  /** Defaults to auto. Hangul text selects Pretendard. */
+  /** Defaults to auto. Hangul selects Korean typography metrics. */
   language?: 'auto' | TypographyLanguage;
   /** Use a variant suffix for fixed weights. Dynamic states resolve to a registered style. */
   weight?: TypographyWeight;

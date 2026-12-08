@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-07T15:52:27+09:00'
+updated: '2026-12-08T07:30:55Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1056,6 +1056,12 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## 영문·숫자·한글의 유니코드 글꼴 지정 (2026-12-08)
+
+HKIT-3759의 혼합 상품명과 가격을 위해 `--font-family-korean`도 공통 폰트 스택을 사용한다. RootLayout의 문자 범위에 따라 ‘W 마하 PRO’의 영문과 ‘219,000원’의 숫자·쉼표는 The Future HOKA로, ‘마하’와 ‘원’은 Pretendard로 표시한다. 두 폰트가 다루지 않는 문자는 Arial 및 시스템 폴백을 사용한다. Panda `ko` 토큰과 CSS 변수 직접 사용처에 같은 스택이 적용된다. `Typography.language`의 기존 크기·행간·자간·굵기 선택 규칙은 유지한다. 작업 트리 출처는 `src/styles/global.scss`와 `src/components/common/atoms/Typography.tsx`다. [루트 폰트 등록](routing.md#루트-레이아웃의-폰트별-문자-범위-2026-12-08).
+
+2026-12-08 Codex는 Chrome에서 상품 목록의 실제 상품명·가격과 같은 페이지에 삽입한 혼합 검증 문구 ‘W 마하 PRO’, ‘219,000원’을 PC 1440px·모바일 390px로 확인했다. CDP로 문자별 실제 렌더링 폰트를 확인하고, 두 폰트의 모든 face에 문자 범위가 생성되는지 대조했다.
 
 ## 장바구니·주문 결제 상품 목록 글자 규격 (2026-12-08)
 
@@ -6866,6 +6872,16 @@ FAQ와 1:1 문의의 답변 배경은 Panda 의미 토큰 `surface.answer`를 �
 `MainContentCard`의 기존 카드 유형별 Panda 스타일은 `home.recipe.tsx`의 `mainContentCardStyles`에서 관리한다. 홈 카테고리·Explore·신발 찾기의 섹션별 클래스는 같은 파일의 `homeStyles`에서 적용한다. 기존 variant 선언과 raw 헤더 스타일의 합성 순서를 유지했다. 출처는 `home.recipe.tsx`와 `MainContentCard.tsx`의 작업 트리다.
 
 Codex가 생성 CSS를 개별 선택자로 펼쳐 선언 5,030개가 일치함을 확인했다. Chromium PC 1440×900과 모바일 390×844에서 홈 Explore와 퍼블리싱 가이드 캐러셀을 이동 전후 비교했다. 모바일은 두 쌍의 모든 픽셀이 일치했고 PC는 각각 공통 헤더의 2픽셀과 6픽셀에 차이가 있었다. [사용 경로](routing.md#메인-콘텐츠-카드-사용-경로-2026-12-01).
+
+## 기획전 상품 카드 품절 오버레이 (2026-12-08)
+
+`ProductCard`는 `soldOut`이 참일 때 PC·모바일 모두 썸네일 전체에 검정 30% 딤을 표시한다. 딤은 링크에 대한 포인터 이벤트를 막지 않는다. `soldOutPresentation="tile"`은 기획전 썸네일 가운데 흰색 The Future HOKA 24px Bold 700 `Sold Out`을 표시한다. `soldOutPresentation`을 생략하거나 `undefined` 또는 `"default"`를 전달하면 기본 PC·모바일별 라벨을 사용한다.
+
+[HOKA 디자인 시스템](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0)의 Product Tiles에서 `Ratio Components (3:4)`의 품절 PC Semi-Large(293.6 × 391.47px)와 MO Small(183.5 × 244.67px)의 PNG와 텍스트 스타일을 확인했다. 작업 트리 출처는 `src/components/common/molecules/ProductCard/ProductCard.tsx`와 `ProductCard.recipe.tsx`다. 기록은 Codex, 2026-12-08T15:42:10+09:00이다.
+
+Chromium에서 PC 1920·1431px과 모바일 375px로 기획전 카드의 초기 적용 결과를 확인했다. 품절 오버레이는 각각 293.59 × 367.19px, 306 × 382.70px, 176 × 220.11px로 상품 이미지 링크와 일치했다. 중앙 라벨은 세 화면에서 24px·700이고 옆 일반 카드에 오버레이가 없었다.
+
+공통 딤 통일 후 Chromium PC 1431px과 모바일 375px에서 `/collection`과 `/products/preview-sold-out`의 품절 카드 딤이 모두 검정 30%이고 해당 썸네일 전체와 일치함을 확인했다. 기획전 라벨은 양쪽 24px, 기본 목록 라벨은 PC 36px·모바일 20px였다. 베스트/뉴 또한 코드에서 공통 `ProductCard.soldOut`을 사용하며, 확인한 MEN Best 고정 예시에는 품절 상품이 없었다. 작업 트리 출처는 위 공통 카드 파일이며 기록은 Codex, 2026-12-08T15:56:07+09:00이다.
 
 ## ProductCard 스타일 레시피 통합 2026-12-01
 

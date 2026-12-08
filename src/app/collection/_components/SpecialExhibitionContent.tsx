@@ -13,14 +13,21 @@ import { ProductCard } from '@/components/common/molecules/ProductCard/ProductCa
 import { catalogHeading } from '@/components/catalog/catalogHeading.recipe';
 
 import { collectionStyles } from './Collection.recipe';
-import { specialExhibitionCategories } from './specialExhibition.data';
+import type { SpecialExhibitionCategory } from './specialExhibition.data';
 
-/** 기획전의 앵커 카테고리와 고정 상품 목록을 표시합니다. (Displays anchored categories and fixed product listings for a special exhibition.) */
-export function SpecialExhibitionContent() {
-  const [activeCategory, setActiveCategory] = useState(specialExhibitionCategories[0].id);
+type SpecialExhibitionContentProps = {
+  categories: readonly SpecialExhibitionCategory[];
+};
+
+/** 기획전 카테고리와 상품의 판매 상태를 표시합니다. (Displays exhibition categories and product availability.) */
+export function SpecialExhibitionContent({ categories }: SpecialExhibitionContentProps) {
+  const [activeCategory, setActiveCategory] = useState<string>();
+  const selectedCategory = categories.some(({ id }) => id === activeCategory)
+    ? activeCategory
+    : categories[0]?.id;
 
   useEffect(() => {
-    const sections = specialExhibitionCategories
+    const sections = categories
       .map(({ id }) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null);
     const observer = new IntersectionObserver(
@@ -34,7 +41,7 @@ export function SpecialExhibitionContent() {
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [categories]);
 
   const moveToCategory = (id: string) => {
     setActiveCategory(id);
@@ -58,8 +65,8 @@ export function SpecialExhibitionContent() {
 
         <Box css={collectionStyles.tabsBar}>
           <Flex css={collectionStyles.tabs}>
-            {specialExhibitionCategories.map((category) => {
-              const selected = activeCategory === category.id;
+            {categories.map((category) => {
+              const selected = selectedCategory === category.id;
               return (
                 <Button
                   aria-controls={category.id}
@@ -78,7 +85,7 @@ export function SpecialExhibitionContent() {
         </Box>
 
         <Stack css={collectionStyles.categories}>
-          {specialExhibitionCategories.map((category) => (
+          {categories.map((category) => (
             <section id={category.id} key={category.id} className={collectionStyles.category}>
               <Stack css={collectionStyles.categoryContent}>
                 <Typography as="h2" className={collectionStyles.categoryHeading} web="h9B" mo="h8B">
@@ -91,6 +98,8 @@ export function SpecialExhibitionContent() {
                       key={product.id}
                       options={['promotion', 'like', 'colors']}
                       product={product}
+                      soldOut={product.listingSoldOut}
+                      soldOutPresentation="tile"
                       variant="listing"
                     />
                   ))}

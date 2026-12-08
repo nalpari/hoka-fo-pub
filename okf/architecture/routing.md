@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-08T04:53:30Z'
+updated: '2026-12-08T07:30:55Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -533,6 +533,12 @@ Chromium PC 1440×900·모바일 390×844의 기본 상세 전후 캡처는 양�
 
 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Launch Calendar Feed·기획전 프레임, 두 목록 컴포넌트와 전용 레시피 작업 트리다. Codex는 2026-11-30 KST에 PC·모바일 기본 목록을 실측하고 Feed 빈 상태와 Upcoming의 PC 격자·모바일 날짜별 목록을 확인했다. TypeScript와 Panda 생성, App Router·IA 링크·러닝 세션 이미지 관련 기존 검사 20개가 통과했다.
 
+## 기획전 상품 카드 품절 상태 (2026-12-08)
+
+IA 166의 `/collection` 기본 URL에서 트레일 러닝화 첫 카드가 품절이고 같은 줄의 다른 카드는 일반 상태다. 라우트가 준비한 `categories`를 `SpecialExhibitionContent`에 전달한다. 화면은 현재 상품 데이터의 `listingSoldOut`을 `ProductCard.soldOut`에 전달하고 `soldOutPresentation="tile"`을 사용한다. 상품 ID는 상세 링크에 사용한다. 실제 조회를 연결할 때는 기획전 통합 소유자가 API의 품절 값을 매핑하고 조회 중·실패·재시도·이전 응답 폐기를 처리한다.
+
+작업 트리 출처는 `src/app/collection/page.tsx`, `SpecialExhibitionContent.tsx`, `specialExhibition.data.ts`다. 기록은 Codex, 2026-12-08T15:42:10+09:00이다. [오버레이 규격](ui.md#기획전-상품-카드-품절-오버레이-2026-12-08).
+
 ## 기획전 목록 원복 (2026-11-16)
 
 `/collection`은 IA 166 기획전 목록의 직접 진입 경로다. route-private `SpecialExhibitionContent`가 대표 이미지 준비 영역, `Winter Trail Collection` 제목, 스크롤 고정 카테고리 앵커와 상품 그리드를 소유하고, `page.tsx`는 그 화면만 연결한다. PC는 1532px 콘텐츠 폭·4열·16px 열 간격·96px 카테고리 간격, 모바일은 2열·8px 열 간격·가로 스크롤 탭을 사용한다.
@@ -542,6 +548,10 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 루트 레이아웃의 폰트별 문자 범위 (2026-12-08)
+
+`src/app/layout.tsx`의 기존 `next/font/local` 선언에 `declarations`로 `unicode-range`를 지정한다. The Future HOKA의 8개 face는 기본 라틴 인쇄 문자와 굽은 작은따옴표를, Pretendard의 9개 face는 한글 음절과 자모를 담당한다. 루트의 CSS 변수로 모든 앱 경로에 적용하며 각 face의 굵기·기울임, `display: 'swap'`, `preload: false`를 유지한다. 작업 트리 출처는 `src/app/layout.tsx`다. [공통 타이포그래피 연결](ui.md#영문숫자한글의-유니코드-글꼴-지정-2026-12-08).
 
 ## UI 피드백 확인 경로 (2026-12-07)
 

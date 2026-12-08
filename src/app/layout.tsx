@@ -6,6 +6,7 @@ import { Suspense } from 'react';
 import { ShopShell } from '@/context/ShopShell';
 import '@/styles/global.scss';
 import 'simplebar-react/dist/simplebar.min.css';
+
 // Keep all existing faces available without preloading every weight and italic variant.
 const hoka = localFont({
   src: [
@@ -18,11 +19,14 @@ const hoka = localFont({
     { path: '../../public/fonts/TheFutureHOKA-Black.woff2', weight: '900', style: 'normal' },
     { path: '../../public/fonts/TheFutureHOKA-BlackItalic.woff2', weight: '900', style: 'italic' },
   ],
+  // Basic Latin includes the digits, spaces and punctuation used in names and prices.
+  declarations: [{ prop: 'unicode-range', value: 'U+0020-007E, U+2018-2019' }],
   variable: '--font-hoka',
   display: 'swap',
   preload: false,
   adjustFontFallback: false,
 });
+
 const pretendard = localFont({
   src: [
     { path: '../../public/fonts/Pretendard-Thin.woff2', weight: '100', style: 'normal' },
@@ -35,15 +39,24 @@ const pretendard = localFont({
     { path: '../../public/fonts/Pretendard-ExtraBold.woff2', weight: '800', style: 'normal' },
     { path: '../../public/fonts/Pretendard-Black.woff2', weight: '900', style: 'normal' },
   ],
+  // Hangul syllables, jamo, compatibility jamo and extended jamo.
+  declarations: [
+    {
+      prop: 'unicode-range',
+      value: 'U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7FF, U+FFA0-FFDC',
+    },
+  ],
   variable: '--font-pretendard',
   display: 'swap',
   preload: false,
   adjustFontFallback: false,
 });
+
 export const metadata: Metadata = {
   title: 'HOKA Wireframe',
   description: 'Adaptive publishing wireframe',
 };
+
 /** 공통 쇼핑 프레임을 서버 문서에 배치합니다. (Places the shared shopping frame in the server document.) */
 export default function RootLayout({
   children,
