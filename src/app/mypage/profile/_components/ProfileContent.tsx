@@ -315,7 +315,6 @@ export function ProfileEditForm({
                 variant="boxed"
                 searchAppearance="account"
                 idPrefix="profile"
-                searchLabel="우편번호 찾기"
                 detailLayout="columns"
                 value={address}
                 errors={fieldErrors}

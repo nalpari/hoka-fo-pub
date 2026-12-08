@@ -119,7 +119,6 @@ export function AddressEditor({
                 variant="boxed"
                 searchAppearance="account"
                 idPrefix="mypage-address"
-                searchLabel="우편번호 찾기"
                 searchOpen={addressOpen}
                 onSearchOpenChange={onAddressOpenChange}
                 value={{

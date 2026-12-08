@@ -164,8 +164,8 @@ function AddressSearchModal({
         if (!nextOpen) setSubmitted(false);
         onOpenChange(nextOpen);
       }}
-      title="우편번호 찾기"
-      closeLabel="우편번호 찾기 닫기"
+      title="주소 찾기"
+      closeLabel="주소 찾기 닫기"
       actions={{
         kind: 'single',
         onConfirm: () => {

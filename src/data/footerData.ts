@@ -25,7 +25,7 @@ export const footerGroups: FooterGroup[] = [
       { label: '배송 및 반품 안내', to: '/support' },
       { label: '고객센터', to: '/support' },
       { label: '1:1 문의', to: '/support/inquiries' },
-      { label: 'FAQ', to: '/support/faq' },
+      { label: 'FAQs', to: '/support/faq' },
     ],
   },
   {

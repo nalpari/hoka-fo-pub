@@ -2495,7 +2495,7 @@ origin/pub-psh-1015의 ReviewsContent 이동·리뷰 표시 구조와 현재 브
 
 - 회원정보 수정 화면의 성별·휴대폰 표시, 비밀번호 버튼 위치와 모바일·PC 간격 및 구분선을 시안에 맞췄다.
 
-- 회원정보 수정의 모바일 회원탈퇴 링크를 왼쪽에 정렬하고 우편번호 찾기 버튼 문구를 변경했다.
+- 회원정보 수정의 모바일 회원탈퇴 링크를 왼쪽에 정렬하고 주소 찾기 버튼 문구를 변경했다.
 
 - 회원정보 수정 모바일 수신 동의 하단선을 black.20으로 지정하고, 하단 버튼과 탈퇴 안내 간격을 조정했다.
 
@@ -3388,7 +3388,7 @@ PC 주문/배송조회 목록의 주문 정보와 상태, 주문·취소·반품
 
 `/mypage`는 인사말을 표시하고 `/mypage/preview-logout`은 확인창을 처음부터 연다. 취소·닫기는 표시 상태를 유지하고 확인은 기존 로컬 헤더 표시를 전환한다. `/mypage/rewards`, `/mypage/event-entries`, `/mypage/restock-alerts`에서 등급·상태 라벨·목록선을 확인한다.
 
-`/mypage/profile`은 값 열, `/mypage/profile/preview-error`는 고정 오류와 인증번호 요청 간격을 확인한다. `/mypage/addresses`는 목록, `/mypage/addresses/preview-new`와 `/mypage/addresses/preview-error`는 추가·오류, `/mypage/addresses/preview-empty`와 `/mypage/reviews/preview-empty`는 빈 화면 제목을 확인한다. 우편번호 찾기는 기존 로컬 팝업이며 검색 서비스 연결은 기존 주소 검색 소유자가 맡는다. `/support/faq`에서 두 줄 질문의 첫 줄과 `Q` 정렬을 확인한다. [적용 규격과 소스](ui.md#마이페이지와-faq-ui-검수-반영-2026-11-27).
+`/mypage/profile`은 값 열, `/mypage/profile/preview-error`는 고정 오류와 인증번호 요청 간격을 확인한다. `/mypage/addresses`는 목록, `/mypage/addresses/preview-new`와 `/mypage/addresses/preview-error`는 추가·오류, `/mypage/addresses/preview-empty`와 `/mypage/reviews/preview-empty`는 빈 화면 제목을 확인한다. 주소 찾기는 기존 로컬 팝업이며 검색 서비스 연결은 기존 주소 검색 소유자가 맡는다. `/support/faq`에서 두 줄 질문의 첫 줄과 `Q` 정렬을 확인한다. [적용 규격과 소스](ui.md#마이페이지와-faq-ui-검수-반영-2026-11-27).
 
 ## 양말 상품 상세와 사이즈 가이드 (2026-11-27)
 

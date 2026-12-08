@@ -149,7 +149,6 @@ function CheckoutShippingForm({
       ))}
       <AddressFields
         variant="boxed"
-        searchLabel={dialog ? '우편번호 찾기' : undefined}
         fieldOptions={{
           postalCode: { disabled: true, inputProps: { name: 'postalCode', readOnly: true } },
           address: { disabled: !dialog, inputProps: { name: 'address', readOnly: !dialog } },
