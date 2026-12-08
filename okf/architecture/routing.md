@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-07T04:31:31Z'
+updated: '2026-12-08T04:53:30Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -40,6 +40,7 @@ working_tree_sources:
   - src/app/cart/_components/CartOrderActions.tsx
   - src/app/signup/information/_components/RegistrationContent.tsx
   - src/app/signup/information/_components/RegistrationStatePreview.tsx
+  - src/app/signup/information/preview-id-available/page.tsx
   - src/app/signup/information/preview-marketing-consent/page.tsx
   - src/app/checkout/preview-coupon-change/page.tsx
   - src/app/checkout/_components/CheckoutStatePreview.tsx
@@ -3650,3 +3651,11 @@ IA 구조도의 회원가입 → 소셜회원 → 카카오톡·네이버 아래
 ## 주문서 결제수단 (2026-12-07)
 
 1월 오픈 범위에서 토스페이가 제외되어 `/checkout`은 결제수단 5개를 표시한다. 재오픈용 옵션과 안내 문구는 `src/app/checkout/_components/CheckoutPayment.tsx`의 주석에 보관한다.
+
+## 회원가입 아이디 중복확인 성공 (2026-12-08)
+
+IA 237 회원 정보 입력의 `아이디 중복확인 성공`에서 `/signup/information/preview-id-available`을 연다. 예제 아이디 `hoka2026` 입력창 아래, 중복확인 버튼 위에 “사용가능한 아이디입니다.”를 표시한다. 입력창과 문구 간격은 8px이며, 비밀번호 안내와 같은 Typography `b8`을 적용한다.
+
+현재 경로는 고정 퍼블리싱 예시다. 실제 연동 시 가입 화면 소유자가 현재 아이디로 중복확인을 요청하고 해당 아이디의 응답에 맞춰 안내를 갱신한다. 출처는 사용자 화면 캡처와 검수 코멘트, 회원가입 미리보기 및 IA 연결 작업 트리다.
+
+Codex는 PC 1440px·모바일 390px에서 두 안내문의 글꼴·굵기·줄높이·색상과 8px 간격을 대조하고, IA 검색에서 상태명·URL과 기본 화면 링크를 확인했다.
