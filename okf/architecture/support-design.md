@@ -101,6 +101,26 @@ sources:
 
 # 고객센터 첨부 시안 반영
 
+## 모바일 주문 상품 조회 구분선 (2026-12-08)
+
+1:1 문의 주문 상품 조회 팝업의 모바일 주문 사이 구분선은 PC와 같은 1px `#E9EAEB`을 사용한다. 총 건수 아래 목록 시작선은 검정 1px이며, 펼친 주문 내부의 상품 영역 시작선은 1px `#E9EAEB`이다. [고객센터 검수 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
+
+작업 트리 출처는 `src/components/common/layouts/ModalDialog.recipe.tsx`다. 2026-12-08 Codex는 고객센터 주문 상품 조회 직접설정 미리보기의 모바일 390px 및 PC 1440px에서 목록 시작선, 주문 구분선 5개, 펼친 상품 영역 시작선의 계산 스타일을 확인했다.
+
+## 문의 첨부파일 삭제 버튼 (2026-12-08)
+
+고객센터와 마이페이지가 공유하는 1:1 문의 작성 목록은 삭제 버튼을 파일명 오른쪽에 표시한다. PC·모바일 모두 24px 버튼 안에 16px `Attachment Closed` 아이콘을 배치한다. 아이콘에는 원본의 흰 배경과 1px `#E9EAEB` 테두리가 포함된다. [고객센터 검수 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design), [HOKA 디자인 시스템](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0).
+
+작업 트리 출처는 `src/app/support/inquiries/new/_components/InquiryFormContent.tsx`, `src/components/common/atoms/Icon.assets.ts`, `public/images/icon/hoka-attachment-closed.svg`다. 2026-12-08 Codex는 고객센터 PC 1440px와 모바일 390px에서 파일명과 아이콘 사이 12px 및 실제 아이콘 크기 16px를 확인했다. PC Enter 키와 모바일 클릭으로 선택한 파일 한 개가 제거되는 것을 확인했고, 마이페이지 모바일에서도 동일한 배치를 확인했다. 변경 파일 ESLint와 TypeScript 검사를 통과했다.
+
+## 고객센터 PC 글자 크기 (2026-12-08)
+
+공통 사이드바의 `SUPPORT` 제목은 PC 22px Bold, 고객센터 메인 바로가기 `1:1 문의`와 `FAQs` 제목은 PC 20px Bold로 표시한다. [HOKA 디자인 고객센터 검수 주석](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
+
+작업 트리 출처는 `src/components/common/layouts/SidebarNavigationLayout.tsx`와 `src/app/support/_components/SupportQuickLinks.tsx`다.
+
+2026-12-08 Codex는 로컬 브라우저 1440px에서 고객센터 메인과 FAQ의 해당 계산값을 확인했다. 390px에서는 PC 사이드바가 숨겨지고 바로가기 제목이 20px Bold로 표시되는 것을 확인했다. 변경 파일 ESLint와 TypeScript 검사를 통과했다.
+
 ## 고객센터 운영시간 제목 (2026-12-01)
 
 사용자 브라우저 코멘트에 따라 `/support`의 온라인 스토어 문의와 제품 및 매장 문의는 PC·모바일에서 같은 `운영시간` 제목을 표시한다. 작업 트리 출처는 `src/app/support/_components/SupportContacts.tsx`다.
@@ -109,7 +129,7 @@ sources:
 
 ## 고객센터 PC 제목 굵기 (2026-11-27)
 
-PC 고객센터 메인 제목은 36px, `SUPPORT` 사이드바 제목은 28px, `제품 및 매장 문의`와 `온라인 스토어 문의`는 22px로 각각 Bold 700을 적용한다. 고객센터 하위 페이지의 주 제목, 문의 작성 양식의 소제목과 매장 목록 이름도 같은 굵기를 사용한다. 출처는 사용자 브라우저 코멘트와 `src/app/support/`, `src/components/support/CustomerCenterLayout.tsx`, `src/components/common/layouts/SidebarNavigationLayout.tsx` 작업 트리다.
+PC 고객센터 메인 제목은 36px, `제품 및 매장 문의`와 `온라인 스토어 문의`는 22px로 각각 Bold 700을 적용한다. `SUPPORT` 사이드바 제목은 당시 28px Bold 700이었으며 최신 크기는 [고객센터 PC 글자 크기](#고객센터-pc-글자-크기-2026-12-08)를 따른다. 고객센터 하위 페이지의 주 제목, 문의 작성 양식의 소제목과 매장 목록 이름도 같은 굵기를 사용한다. 출처는 사용자 브라우저 코멘트와 `src/app/support/`, `src/components/support/CustomerCenterLayout.tsx`, `src/components/common/layouts/SidebarNavigationLayout.tsx` 작업 트리다.
 
 로컬 Chromium 1300px에서 메인의 코멘트 4곳, FAQ·공지·문의 목록과 작성·매장 찾기의 변경 제목을 확인했다. 최초 PC 반영 시 390px의 메인 주 제목은 28px/900, 연락처 카드 제목은 22px/900이었다. 후속 모바일 보정에서 해당 제목을 같은 크기의 700으로 바꿨다. FAQ·공지·문의 작성·매장 등 하위 화면 제목과 배송 안내의 해당 소제목에도 적용하며, 모바일 사이드바는 숨김을 유지한다.
 

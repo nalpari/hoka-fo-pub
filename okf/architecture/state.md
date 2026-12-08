@@ -4,7 +4,7 @@ title: '공통 상태와 데모 데이터'
 description: '로그인, 장바구니와 목 데이터의 수명 및 제약을 설명한다.'
 tags: [react, state, mock-data]
 status: draft
-updated: '2026-12-01T01:41:38Z'
+updated: '2026-12-07T14:47:37+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -289,6 +289,12 @@ Typography의 화면 전용 variant를 표준 heading/body scale로 바꾼 변�
 2026-11-13: `body3/body4`의 반복 Medium·Semibold 호출을 고정 variant로 치환했지만, conditional weight 다섯 곳과 화면별 상태 판정은 유지했다. `ShopShell`을 포함한 호출부의 메뉴·장바구니·주문 상태와 데이터 흐름은 변경하지 않는다. 출처: `src/components/common/atoms/Typography.tsx`, 관련 호출부 작업 트리, Codex.
 
 # 공통 상태와 데모 데이터
+
+## 공통 검색 패널의 입력 강조 (2026-12-07)
+
+`ShopShell`은 기존 검색어·자동완성·닫기 상태를 사용하며 자동완성의 일치 문자열을 굵게 표시한다. Chromium PC 1920px와 모바일 375px에서 `러닝`을 입력해 일치 글자의 계산 굵기 700을 확인했다. 출처는 `src/context/ShopShell.tsx`다.
+
+닫기 행의 하단선을 PC·모바일 모두 제거했다. 모바일 검색 입력에 포커스가 있을 때 테두리는 2px이며 포커스가 닫기 버튼으로 이동하면 1px이다. Chromium PC 1920px·모바일 375px에서 하단선 0px, 일치 문자열 700과 패널 닫기 동작을 확인했다. 출처는 `SearchHeader.tsx`, `ShopShell.recipe.tsx`와 Figma 검색 공통 피드백이다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)
 
 ## 배송지 수정·추가 팝업의 preview seed (2026-11-12)
 

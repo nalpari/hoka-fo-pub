@@ -67,7 +67,7 @@ function InquiryAttachmentList({ files, onRemove }: InquiryAttachmentListProps) 
       borderColor="black.20"
     >
       {files.map((file, index) => (
-        <HStack as="li" key={`${file.name}-${index}`} justifyContent="space-between" gap="2">
+        <HStack as="li" key={`${file.name}-${index}`} gap="2">
           <Box
             w="10"
             h="10"
@@ -76,18 +76,18 @@ function InquiryAttachmentList({ files, onRemove }: InquiryAttachmentListProps) 
             border="1px solid token(colors.black.40)"
             aria-hidden="true"
           />
-          <Box minW="0" flex="1" overflowWrap="anywhere">
+          <Box minW="0" overflowWrap="anywhere">
             <Typography variant="b8" tone="tertiary">
               {file.name}
             </Typography>
           </Box>
           <Button
-            variant="link"
-            size="md"
+            variant="icon"
+            size={24}
             aria-label={`${file.name} 삭제`}
             onClick={() => onRemove(index)}
           >
-            <Icon name="hoka-action-xmark-regular" size="16px" />
+            <Icon name="hoka-attachment-closed" size="16px" />
           </Button>
         </HStack>
       ))}

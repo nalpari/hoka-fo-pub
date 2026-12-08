@@ -115,7 +115,7 @@ export function StepIndicator({
                   <Circle size="3" bg="white" />
                 )}
               </Circle>
-              <Typography variant="b8" tone="primary">
+              <Typography variant="b8" tone="primary" data-step-label>
                 {itemValue.label}
               </Typography>
             </Stack>

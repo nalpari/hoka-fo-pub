@@ -1600,9 +1600,8 @@ function ProductSizeGuideChart({
           <Typography
             id={headingId}
             as="h3"
-            variant={socks ? undefined : 'b4B'}
-            web={socks ? 'b2B' : undefined}
-            mo={socks ? 'b3B' : undefined}
+            web="b2B"
+            mo="b3B"
             className={socks ? pdpStyles.sizeGuide.socksTitle : undefined}
           >
             {title}
@@ -1611,6 +1610,7 @@ function ProductSizeGuideChart({
             <SegmentedControl
               ariaLabel={apparel ? '치수 단위' : '발길이 단위'}
               variant="compactPill"
+              className={pdpStyles.sizeGuide.unitSwitch}
               onValueChange={onUnitChange}
               options={shoeGuideUnitOptions}
               value={unit}
@@ -2802,7 +2802,8 @@ function ProductDetailPanel({
       overflowY="auto"
       overscrollBehavior="contain"
       scrollbarWidth="thin"
-      px="0"
+      mx={{ base: '-4px', _mobile: '0' }}
+      px="4px"
       _mobile={{ position: 'static', maxH: 'none', overflowY: 'visible', px: '4', pt: '3' }}
     >
       <Stack

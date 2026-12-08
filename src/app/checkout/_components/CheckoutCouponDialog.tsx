@@ -13,6 +13,8 @@ import { Typography } from '@/components/common/atoms/Typography';
 
 import { AmountRow } from '@/components/common/molecules/AmountRow';
 import { OrderProductSummary } from '@/components/common/molecules/OrderProductSummary';
+import { ProductPrice } from '@/components/common/molecules/ProductCard/ProductCard';
+import { orderProductTypographyRecipe } from '@/components/common/molecules/ProductCard/ProductCard.recipe';
 
 import { ModalDialog } from '@/components/common/layouts/ModalDialog';
 import { modalProductSelectionContentRecipe } from '@/components/common/layouts/ModalDialog.recipe';
@@ -23,6 +25,8 @@ const classes = modalProductSelectionContentRecipe({ content: 'coupon' });
 
 const contentStyles = modalProductSelectionContentRecipe.raw({ content: 'coupon' });
 
+const productTypography = orderProductTypographyRecipe({ variant: 'coupon' });
+
 const styles = {
   content: css({ _mobile: { pb: '24px' } }),
   cartCoupons: css({
@@ -32,8 +36,23 @@ const styles = {
     '& > label[data-disabled]': { color: 'black.40' },
   }),
   couponCount: css({ py: '16px' }),
+  primarySummaryRow: css({
+    _web: {
+      '& > [data-amount-label], & > [data-amount-value]': { fontSize: 'body.16' },
+      '& > [data-amount-label]': { fontWeight: '400' },
+      '& [data-amount-number]': { fontFamily: 'en', letterSpacing: 'normal' },
+    },
+  }),
   discountSummaryRow: css({
-    '& > :first-child': { color: 'text.subtle', _mobile: { fontSize: 'body.12' } },
+    '& > [data-amount-label]': {
+      color: 'text.subtle',
+      fontWeight: '400',
+      _mobile: { fontSize: 'body.12' },
+    },
+    _web: {
+      '& > [data-amount-value]': { color: 'text.subtle' },
+      '& [data-amount-number]': { fontFamily: 'en', letterSpacing: 'normal' },
+    },
   }),
   footer: css.raw({
     '--modal-product-button-width': '238px',
@@ -98,9 +117,16 @@ export function CheckoutCouponDialog({ onClose }: { onClose: () => void }) {
                   variant="coupon"
                   image={group.image}
                   name={group.name}
-                  optionText={group.optionText}
-                  amount={group.amount}
                   imageSize={{ web: 96, mobile: 80 }}
+                  content={
+                    <Stack gap="4px" minW="0">
+                      <Typography className={productTypography.name}>{group.name}</Typography>
+                      <Typography className={productTypography.options}>
+                        {group.optionText}
+                      </Typography>
+                      <ProductPrice variant="checkout" price={group.amount} />
+                    </Stack>
+                  }
                 />
               </Box>
               <Box className={styles.couponCount}>{couponCount}</Box>
@@ -158,8 +184,13 @@ export function CheckoutCouponDialog({ onClose }: { onClose: () => void }) {
         />
         <Stack css={contentStyles.summary}>
           <Stack css={contentStyles.summaryBody}>
-            <AmountRow label="주문금액" amount={3350000} />
-            <AmountRow label="할인금액" amount={15000} discount />
+            <AmountRow label="주문금액" amount={3350000} className={styles.primarySummaryRow} />
+            <AmountRow
+              label="할인금액"
+              amount={15000}
+              discount
+              className={styles.primarySummaryRow}
+            />
             <AmountRow label="상품할인" amount={0} className={styles.discountSummaryRow} />
             <AmountRow label="장바구니" amount={0} className={styles.discountSummaryRow} />
           </Stack>

@@ -8,13 +8,7 @@ type SearchHeaderProps = { onClose: () => void };
 /** 전체 검색 패널의 닫기 행을 표시합니다. (Displays the close row of the global search panel.) */
 export function SearchHeader({ onClose }: SearchHeaderProps) {
   return (
-    <HStack
-      h="56px"
-      px="16px"
-      justifyContent="flex-end"
-      gap="0"
-      borderBottom="1px solid {colors.black.20}"
-    >
+    <HStack h="56px" px="16px" justifyContent="flex-end" gap="0">
       <Button variant="icon" aria-label="검색 닫기" size="24px" onClick={onClose}>
         <Icon name="xmark-regular" size={20} />
       </Button>

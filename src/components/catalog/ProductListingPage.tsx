@@ -1011,7 +1011,7 @@ function SearchListingLayout({
         “{query}”에 대한
       </Typography>
       <Typography web="h8B" mo="b4M" className={plpStyles.search.emptyTitle}>
-        <Typography web="h8B" mo="h8">
+        <Typography web="h8B" mo="b4B" language="en">
           {resultCount}
         </Typography>
         개의 검색 결과

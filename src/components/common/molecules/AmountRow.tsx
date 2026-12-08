@@ -46,6 +46,7 @@ export function AmountRow({
   const defaultLabelWeight = orderDetail ? undefined : '700-400';
   const labelContent = (
     <Typography
+      data-amount-label
       variant="b6"
       web={web}
       mo={mo}
@@ -101,13 +102,17 @@ export function AmountRow({
         </HStack>
       ) : (
         <Typography
+          data-amount-value
           variant={orderDetail ? 'b6M' : 'b6'}
           web={web}
           mo={mo}
           tone={discount ? 'accent' : undefined}
         >
-          {discount ? '- ' : ''}
-          {amount.toLocaleString()}원
+          <span data-amount-number>
+            {discount ? '- ' : ''}
+            {amount.toLocaleString()}
+          </span>
+          원
         </Typography>
       )}
     </HStack>

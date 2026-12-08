@@ -16,6 +16,7 @@ import { Typography } from '@/components/common/atoms/Typography';
 import { Wishlist } from '@/components/common/atoms/Wishlist';
 
 import { ProductPrice } from '@/components/common/molecules/ProductCard/ProductCard';
+import { orderProductTypographyRecipe } from '@/components/common/molecules/ProductCard/ProductCard.recipe';
 
 import { itemKey } from '@/app/cart/cart-item';
 import { type CartPreviewRow } from '@/app/cart/cart-preview';
@@ -23,6 +24,8 @@ import { formatProductOptions } from '@/lib/formatProductOptions';
 import { getCartImage } from '@/mocks/cartDisplay';
 
 import { CartDialogs } from './CartDialogs';
+
+const productTypography = orderProductTypographyRecipe({ variant: 'cart' });
 
 function CartProductItem({
   row,
@@ -36,7 +39,6 @@ function CartProductItem({
   onOptions: () => void;
 }) {
   const { item, product, amount, soldOut } = row;
-  const colorAndSize = formatProductOptions({ color: item.color, size: item.size });
   const [quantity, setQuantity] = useState(item.quantity);
   const [favorite, setFavorite] = useState(row.initialFavorite ?? false);
   const price = (mobile = false) => (
@@ -46,7 +48,7 @@ function CartProductItem({
         price={mobile ? (row.mobileAmount ?? amount) : amount}
         originalPrice={row.originalAmount}
         discountLabel={row.discountLabel}
-        web="b6"
+        variant="cart"
       />
     </Box>
   );
@@ -58,7 +60,7 @@ function CartProductItem({
         _mobile: '16px 96px minmax(0, 1fr) 20px',
       }}
       rowGap="0"
-      py={{ base: '16px', _mobile: '24px' }}
+      py={{ base: '24px', _mobile: '16px' }}
       alignItems="start"
     >
       <Checkbox
@@ -108,18 +110,10 @@ function CartProductItem({
         alignSelf={{ base: 'center', _mobile: 'start' }}
       >
         <Stack gap={{ base: '4px', _mobile: '2px' }} opacity={soldOut ? '0.3' : '1'}>
-          <Typography variant="b6M">{product.gender}</Typography>
-          <Typography variant="b6M">{product.name}</Typography>
-          <Typography variant="b6" tone="subtle">
-            {colorAndSize}
-            {item.width?.trim() && (
-              <>
-                {colorAndSize && ', '}
-                <Typography as="span" web="b6" mo="b6M">
-                  {item.width}
-                </Typography>
-              </>
-            )}
+          <Typography className={productTypography.name}>{product.gender}</Typography>
+          <Typography className={productTypography.name}>{product.name}</Typography>
+          <Typography className={productTypography.options}>
+            {formatProductOptions(item)}
           </Typography>
         </Stack>
         <Button
@@ -128,7 +122,7 @@ function CartProductItem({
           onClick={onOptions}
           className={css({ alignSelf: 'flex-start' })}
         >
-          옵션 변경
+          <Typography className={productTypography.optionAction}>옵션 변경</Typography>
         </Button>
         <Box display={{ base: 'none', _mobile: 'block' }} pt="2px">
           {price(true)}
