@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-04T08:45:18Z'
+updated: '2026-12-08T07:30:55Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1056,6 +1056,12 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## 영문·숫자·한글의 유니코드 글꼴 지정 (2026-12-08)
+
+HKIT-3759의 혼합 상품명과 가격을 위해 `--font-family-korean`도 공통 폰트 스택을 사용한다. RootLayout의 문자 범위에 따라 ‘W 마하 PRO’의 영문과 ‘219,000원’의 숫자·쉼표는 The Future HOKA로, ‘마하’와 ‘원’은 Pretendard로 표시한다. 두 폰트가 다루지 않는 문자는 Arial 및 시스템 폴백을 사용한다. Panda `ko` 토큰과 CSS 변수 직접 사용처에 같은 스택이 적용된다. `Typography.language`의 기존 크기·행간·자간·굵기 선택 규칙은 유지한다. 작업 트리 출처는 `src/styles/global.scss`와 `src/components/common/atoms/Typography.tsx`다. [루트 폰트 등록](routing.md#루트-레이아웃의-폰트별-문자-범위-2026-12-08).
+
+2026-12-08 Codex는 Chrome에서 상품 목록의 실제 상품명·가격과 같은 페이지에 삽입한 혼합 검증 문구 ‘W 마하 PRO’, ‘219,000원’을 PC 1440px·모바일 390px로 확인했다. CDP로 문자별 실제 렌더링 폰트를 확인하고, 두 폰트의 모든 face에 문자 범위가 생성되는지 대조했다.
 
 ## 상품 상세 옵션 결과 PC·모바일 시안 (2026-12-04)
 

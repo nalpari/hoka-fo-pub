@@ -18,7 +18,7 @@ $soft: #f2f2f2;
   :root {
     --font-family-base:
       var(--font-hoka, 'The Future HOKA'), var(--font-pretendard, Pretendard), Arial, sans-serif;
-    --font-family-korean: var(--font-pretendard, Pretendard), Arial, sans-serif;
+    --font-family-korean: var(--font-family-base);
     --font-family-mono: 'The Future HOKA Mono', monospace;
     // Reserved until the licensed New Spirit webfont is supplied.
     --font-family-story: 'New Spirit', var(--font-hoka, 'The Future HOKA'), sans-serif;

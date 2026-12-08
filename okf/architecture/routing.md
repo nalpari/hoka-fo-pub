@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-08T04:53:30Z'
+updated: '2026-12-08T07:30:55Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -540,6 +540,10 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 루트 레이아웃의 폰트별 문자 범위 (2026-12-08)
+
+`src/app/layout.tsx`의 기존 `next/font/local` 선언에 `declarations`로 `unicode-range`를 지정한다. The Future HOKA의 8개 face는 기본 라틴 인쇄 문자와 굽은 작은따옴표를, Pretendard의 9개 face는 한글 음절과 자모를 담당한다. 루트의 CSS 변수로 모든 앱 경로에 적용하며 각 face의 굵기·기울임, `display: 'swap'`, `preload: false`를 유지한다. 작업 트리 출처는 `src/app/layout.tsx`다. [공통 타이포그래피 연결](ui.md#영문숫자한글의-유니코드-글꼴-지정-2026-12-08).
 
 `/login/account-locked`, `/support/inquiries/new/preview-order-required`와 러닝세션 결과 Alert 미리보기는 [공통 Alert 본문 크기](ui.md#공통-alert-본문-크기-2026-12-01)를 사용한다.
 
