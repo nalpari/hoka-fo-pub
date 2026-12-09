@@ -1577,7 +1577,7 @@ function MegaMenuList({ columns, onClose }: MegaMenuListProps) {
   return (
     <Grid gridTemplateColumns="repeat(5, minmax(110px, 1fr))" gap="4">
       {columns.map((column) => (
-        <Flex minW={0} direction="column" gap="30px" key={column.title}>
+        <Flex minW={0} direction="column" gap="5" key={column.title}>
           <Typography
             as="h2"
             web={column.title === 'Featured' ? 'h9B' : 'h10B'}
@@ -1596,7 +1596,7 @@ function MegaMenuList({ columns, onClose }: MegaMenuListProps) {
             )}
           </Typography>
           {column.items.length > 0 && (
-            <Grid as="ul" m={0} p={0} listStyle="none" gap="30px">
+            <Grid as="ul" m={0} p={0} listStyle="none" gap="5">
               {column.items.map((item) => {
                 const [itemPath, itemQuery] = item.to.split('?');
                 const isCurrent = currentLocation === getMegaMenuLocationKey(itemPath, itemQuery);

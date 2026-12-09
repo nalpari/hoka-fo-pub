@@ -4,7 +4,7 @@ title: '공통 상태와 데모 데이터'
 description: '로그인, 장바구니와 목 데이터의 수명 및 제약을 설명한다.'
 tags: [react, state, mock-data]
 status: draft
-updated: '2026-12-07T14:47:37+09:00'
+updated: '2026-12-09T15:41:41+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -249,6 +249,12 @@ sources:
     resource: https://github.com/nalpari/hoka-fo-pub/blob/b3f7243062b500eb4909961667ad142cc368ff91/src/app/cart/page.tsx
     title: 'src/app/cart/page.tsx'
 ---
+
+## PC GNB 카테고리 세로 간격 (2026-12-09)
+
+PC 메가메뉴에서 카테고리 제목과 첫 링크 사이, 각 하위 링크 사이의 세로 간격은 20px이다. `ShopShell.tsx`의 `MegaMenuList`에 Panda 간격 토큰 `5`를 적용한다. 출처는 [HKIT-3771 첨부 화면](https://hokakorea.atlassian.net/jira/browse/HKIT-3771)과 `src/context/ShopShell.tsx` 작업 트리다.
+
+Codex가 2026-12-09 Chromium 1440px에서 Men·Women·Shoes·Story의 두 세로 간격을 20px로 실측했다. 390px에서 모바일 전체메뉴가 열리고 PC 패널이 렌더링되지 않는 것도 확인했다.
 
 ## PC GNB 회원과 장바구니 아이콘 간격 (2026-12-08)
 
