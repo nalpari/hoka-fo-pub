@@ -950,3 +950,5 @@ ShopShell의 AppLayout은 /screen-index와 /screen-review에서 공통 쇼핑 �
 공통 푸터의 통신판매 신고번호는 `src/context/ShopShell.tsx`에서 정적 사업자 정보로 표시한다. 표기값은 `2026-서울금천-2470`이다.
 
 공통 푸터의 개인정보 관련 연락처에는 대표이메일을 표시한다.
+
+- 공통 셸의 PC GNB 메뉴는 b3S 기본 크기(18px)를 따르고, PC 푸터 사업자명은 16px로 표시한다.

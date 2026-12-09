@@ -365,7 +365,7 @@ export const pdpStyles = {
       translate: '0 -0.5px',
       _mobile: { translate: '0 0.5px' },
     }),
-    apparelSubtitle: css({ '&&': { _mobile: { fontSize: '17px' } } }),
+    apparelSubtitle: css({ '&&': { _mobile: { fontSize: 'body.15' } } }),
     description: css(productInformationTrim, {
       wordBreak: 'keep-all',
       overflowWrap: 'anywhere',
@@ -437,7 +437,7 @@ export const pdpStyles = {
     resultPrice: css({ '&&': { lineHeight: '1.3' } }),
     resultTotalAmount: css({ '&&': { lineHeight: '20.8px' } }),
     resultTotal: css({ _web: { '& span': productInformationTrim } }),
-    resultQuantity: css({ _mobile: { '& input': { fontSize: '12.44px', lineHeight: '16.18px' } } }),
+    resultQuantity: css({ _mobile: { '& input': { fontSize: 'body.12', lineHeight: '16.18px' } } }),
     maxSheet: css({
       _mobile: { maxH: 'calc(100dvh - 92px)' },
     }),

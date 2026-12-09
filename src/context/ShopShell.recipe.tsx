@@ -231,7 +231,7 @@ export const FooterLocaleSelectorsStyles = {
 
 export const FooterLegalLinksStyles = {
   heading: css({
-    fontSize: '17px',
+    fontSize: 'body.16',
     fontWeight: 'black',
     lineHeight: '25.5px',
     _mobile: { fontSize: 'body.15', lineHeight: '22.5px' },
@@ -526,7 +526,6 @@ export const megaNavigationStyles = {
     },
   }),
   itemLabel: css({
-    fontSize: '17px',
     whiteSpace: 'nowrap',
   }),
 };

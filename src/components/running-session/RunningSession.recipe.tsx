@@ -139,7 +139,7 @@ export const runClubDetailStyles = {
   noteHeading: css({ m: '0' }),
   noteItem: css({ _before: { content: '"- "' } }),
   mobileOnlyFact: css({ display: 'none!', _mobile: { display: 'grid!' } }),
-  posterEyebrow: css({ fontSize: 'heading.44', _mobile: { fontSize: '26px' } }),
+  posterEyebrow: css({ fontSize: 'heading.24' }),
   posterTitle: css({ overflowWrap: 'anywhere' }),
   detailText: css({ display: 'block', mt: '4px' }),
   image: css({ w: '100%', h: 'auto', aspectRatio: '1', objectFit: 'cover', display: 'block' }),
