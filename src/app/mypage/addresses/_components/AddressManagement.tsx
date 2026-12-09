@@ -1,11 +1,8 @@
 'use client';
 
-import { usePlatform } from '@/context/platform';
-
 import { css } from 'styled-system/css';
 import { Box, Stack } from 'styled-system/jsx';
 
-import { Button } from '@/components/common/atoms/Button';
 import { Checkbox } from '@/components/common/atoms/Checkbox';
 import { Typography } from '@/components/common/atoms/Typography';
 
@@ -45,8 +42,6 @@ export function AddressEditor({
   addressOpen: boolean;
   onAddressOpenChange: (open: boolean) => void;
 }) {
-  const mobile = usePlatform() === 'mobile';
-
   return (
     <ContentSection
       gap="40px"
@@ -181,30 +176,16 @@ export function AddressEditor({
               />
             </Box>
           </Stack>
-          {editingId === 'new' ? (
-            <Box w="180px" mx="auto" _mobile={{ w: '100%' }}>
-              <Button
-                fullWidth
-                size="tall"
-                variant="primary"
-                type="submit"
-                className={css({ _mobile: { '--button-height': '44px' } })}
-              >
-                {mobile ? '저장' : '배송지 추가'}
-              </Button>
-            </Box>
-          ) : (
-            <FormActionGroup
-              onCancel={onCancel}
-              submitLabel="변경사항 저장"
-              size="tall"
-              w="368px"
-              maxW="100%"
-              mx="auto"
-              _mobile={{ w: '100%' }}
-              className={css({ _mobile: { '& button': { '--button-height': '44px!' } } })}
-            />
-          )}
+          <FormActionGroup
+            onCancel={onCancel}
+            submitLabel={editingId === 'new' ? '저장' : '변경사항 저장'}
+            size="tall"
+            w="368px"
+            maxW="100%"
+            mx="auto"
+            _mobile={{ w: '100%' }}
+            className={css({ _mobile: { '& button': { '--button-height': '44px!' } } })}
+          />
         </Stack>
       </form>
     </ContentSection>

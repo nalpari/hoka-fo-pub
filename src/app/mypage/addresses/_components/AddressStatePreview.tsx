@@ -1,4 +1,7 @@
 'use client';
+
+import { useRouter } from 'next/navigation';
+
 import { useState } from 'react';
 
 import { AddressList } from '@/components/common/organisms/Address/AddressList';
@@ -27,6 +30,7 @@ export function AddressStatePreview({
   items?: readonly Address[];
   state: 'list' | 'empty' | 'new' | 'edit' | 'error' | 'delete';
 }) {
+  const router = useRouter();
   const [editing, setEditing] = useState(
     state !== 'delete' && state !== 'empty' && state !== 'list',
   );
@@ -48,7 +52,14 @@ export function AddressStatePreview({
           draft={draft}
           fieldError={() => (state === 'error' ? '필수 항목을 입력해 주세요.' : undefined)}
           update={(key, value) => setDraft((previous) => ({ ...previous, [key]: value }))}
-          onCancel={() => setEditing(false)}
+          onCancel={() => {
+            if (state === 'new' || state === 'error') {
+              router.push('/mypage/addresses');
+              return;
+            }
+
+            setEditing(false);
+          }}
           addressOpen={addressOpen}
           onAddressOpenChange={setAddressOpen}
         />

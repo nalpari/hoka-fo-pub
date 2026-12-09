@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-08T07:30:55Z'
+updated: '2026-12-09T01:47:22Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -3669,3 +3669,11 @@ IA 237 회원 정보 입력의 `아이디 중복확인 성공`에서 `/signup/in
 현재 경로는 고정 퍼블리싱 예시다. 실제 연동 시 가입 화면 소유자가 현재 아이디로 중복확인을 요청하고 해당 아이디의 응답에 맞춰 안내를 갱신한다. 출처는 사용자 화면 캡처와 검수 코멘트, 회원가입 미리보기 및 IA 연결 작업 트리다.
 
 Codex는 PC 1440px·모바일 390px에서 두 안내문의 글꼴·굵기·줄높이·색상과 8px 간격을 대조하고, IA 검색에서 상태명·URL과 기본 화면 링크를 확인했다.
+
+## 배송지 추가 버튼과 기본 배송지 알럿 확인 (2026-12-09)
+
+`/mypage/addresses/preview-new`와 `/mypage/addresses/preview-error`는 `AddressEditor`의 공통 폼 액션으로 `취소`, `저장`을 순서대로 표시한다. 취소하면 `AddressStatePreview`가 `/mypage/addresses`로 이동한다. 목록에서 연 추가 폼은 취소 시 같은 화면의 목록으로 복귀한다. 저장 버튼은 퍼블리싱 화면에 표시되며 저장 서비스 연결은 연동 소유자가 담당한다.
+
+Codex는 PC 1440px·모바일 390px에서 추가 화면의 버튼 순서와 같은 너비, 저장 클릭 후 현재 화면 유지, 취소 후 목록 이동을 확인했다. 모바일 고정 오류 화면에서도 버튼과 필드 오류가 함께 표시됐다. 설계서에는 기본 배송지 체크 시 취소·확인 알럿이 명시되어 있다. 두 화면 폭의 `/mypage/addresses/preview-edit`에서 기본 배송지를 해제한 뒤 다시 체크하면 체크값만 바뀌고 알럿은 표시되지 않았다.
+
+출처는 사용자 검수 코멘트, `AddressManagement.tsx`와 `AddressStatePreview.tsx` 작업 트리, 등록 화면의 버튼과 기본 배송지 알럿을 명시한 [화면설계서](https://www.figma.com/design/4cJ1LkWUgme3lklyQ9U8qr/)다.
