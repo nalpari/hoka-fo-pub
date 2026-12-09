@@ -114,11 +114,11 @@ const genderMenu = (gender: 'men' | 'women', label: string): MegaMenu => ({
 });
 
 export const megaMenus: MegaMenu[] = [
-  genderMenu('men', 'Men'),
-  genderMenu('women', 'Women'),
+  genderMenu('men', '남성'),
+  genderMenu('women', '여성'),
   {
     id: 'shoes',
-    label: 'Shoes',
+    label: '신발',
     columns: [
       {
         title: 'ICONS',
@@ -143,7 +143,7 @@ export const megaMenus: MegaMenu[] = [
   },
   {
     id: 'explore',
-    label: 'Story',
+    label: '스토리',
     columns: [
       {
         title: 'Featured',
