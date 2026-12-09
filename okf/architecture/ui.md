@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-09T08:07:43Z'
+updated: '2026-12-09T08:13:52Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1056,6 +1056,12 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## PC 일반 상품 목록 필터 간격 (2026-12-09)
+
+일반 상품 목록의 PC 사이드바에서 필터 섹션 제목의 위아래 패딩과 펼친 옵션 영역의 하단 패딩을 각각 18px로 적용한다. 검색 결과의 PC 사이드바와 모바일 필터 시트는 공통 24px 패딩을 사용한다. [HKIT-3780 본문과 첨부 화면](https://hokakorea.atlassian.net/browse/HKIT-3780) · [plp.recipe.tsx 작업 트리](../../src/components/catalog/plp.recipe.tsx).
+
+로컬 Chromium에서 1408px 상품 목록의 성별 섹션 패딩 18px와 접기 동작, 1408px 검색 결과 및 375px 상품 목록 필터 시트의 성별 섹션 패딩 24px를 확인했다.
 
 ## PC 일반 상품 목록 제목 간격 (2026-12-09)
 

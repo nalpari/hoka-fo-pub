@@ -15,11 +15,11 @@ export const plpStyles = {
       bg: 'transparent',
       cursor: 'pointer',
       px: '0',
-      py: '6',
+      py: 'var(--plp-filter-section-spacing, var(--spacing-6))',
       textAlign: 'left',
     }),
     fieldset: css({
-      pb: '6',
+      pb: 'var(--plp-filter-section-spacing, var(--spacing-6))',
     }),
     content: css({
       w: '100%',
@@ -136,6 +136,7 @@ export const plpStyles = {
       mx: 'auto',
       pb: '28',
       _web: {
+        '--plp-filter-section-spacing': '18px',
         '& > div:first-child': { pb: '18px' },
         '& > div:first-child > header': {
           gap: '18px',
