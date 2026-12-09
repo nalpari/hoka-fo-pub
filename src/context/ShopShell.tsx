@@ -650,12 +650,10 @@ function FooterLocaleSelectors() {
         </Typography>
         <Icon
           name="chevron-right"
-          size={16}
+          size={12}
           color="black.10"
           className={shellStyles.FooterLocaleSelectorsStyles.arrow}
           alt=""
-          width={16}
-          height={16}
         />
       </HStack>
     </Link>
