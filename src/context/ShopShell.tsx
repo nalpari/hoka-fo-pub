@@ -564,7 +564,7 @@ function FooterBrandLogo() {
       alt="HOKA — Fly Human Fly"
       width={124}
       height={24}
-      sizes="(max-width: 1024px) 115px, 104px"
+      sizes="(max-width: 1024px) 115px, 144.455px"
     />
   );
 }

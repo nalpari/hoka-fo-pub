@@ -177,10 +177,10 @@ export const menuDrawerUtilityLink = css({
 export const FooterBrandLogoStyles = {
   logo: css({
     display: 'block',
-    w: '104px',
-    h: 'auto',
+    w: '144.455px',
+    h: '28px',
     objectFit: 'contain',
-    _mobile: { w: '115px' },
+    _mobile: { w: '115px', h: 'auto' },
   }),
 };
 
