@@ -759,7 +759,6 @@ function FooterLegalLinks() {
           </Link>
         </Flex>
         <Flex className={shellStyles.FooterLegalLinksStyles.row}>
-          <Typography as="span">개인정보보호책임자 : 김태위</Typography>
           <Typography as="span">
             대표이메일 :{' '}
             <Typography as="a" href="mailto:webmaster@hoka.com" variant="b8" tone="inverse">
