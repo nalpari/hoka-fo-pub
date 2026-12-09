@@ -177,10 +177,10 @@ export const menuDrawerUtilityLink = css({
 export const FooterBrandLogoStyles = {
   logo: css({
     display: 'block',
-    w: '104px',
-    h: 'auto',
+    w: '144.455px',
+    h: '28px',
     objectFit: 'contain',
-    _mobile: { w: '115px' },
+    _mobile: { w: '115px', h: 'auto' },
   }),
 };
 
@@ -232,9 +232,9 @@ export const FooterLocaleSelectorsStyles = {
 export const FooterLegalLinksStyles = {
   heading: css({
     fontSize: 'body.16',
-    fontWeight: 'black',
+    fontWeight: '700',
     lineHeight: '25.5px',
-    _mobile: { fontSize: 'body.15', lineHeight: '22.5px' },
+    _mobile: { fontSize: 'body.15', fontWeight: 'black', lineHeight: '22.5px' },
   }),
   meta: css({
     fontFamily: 'ko',
@@ -265,7 +265,7 @@ export const FooterNavigationLinksStyles = {
 
 export const FooterNavigationWebStyles = {
   title: css({
-    fontWeight: 'black',
+    fontWeight: '700',
     lineHeight: '26px',
     textBoxTrim: 'trim-both',
     textBoxEdge: 'cap alphabetic',

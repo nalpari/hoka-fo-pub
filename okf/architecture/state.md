@@ -958,3 +958,7 @@ ShopShell의 AppLayout은 /screen-index와 /screen-review에서 공통 쇼핑 �
 공통 푸터의 개인정보 관련 연락처에는 대표이메일을 표시한다.
 
 - 공통 셸의 PC GNB 메뉴는 b3S 기본 크기(18px)를 따르고, PC 푸터 사업자명은 16px로 표시한다.
+
+공통 셸의 PC 푸터는 HOKA Fly Human Fly 로고를 144.455 × 28px로 표시한다.
+
+PC 푸터의 네 메뉴 그룹 제목과 회사명은 굵기 700으로 표시한다.
