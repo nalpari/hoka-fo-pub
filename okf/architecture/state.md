@@ -4,7 +4,7 @@ title: '공통 상태와 데모 데이터'
 description: '로그인, 장바구니와 목 데이터의 수명 및 제약을 설명한다.'
 tags: [react, state, mock-data]
 status: draft
-updated: '2026-12-07T14:47:37+09:00'
+updated: '2026-12-09T15:41:41+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -249,6 +249,12 @@ sources:
     resource: https://github.com/nalpari/hoka-fo-pub/blob/b3f7243062b500eb4909961667ad142cc368ff91/src/app/cart/page.tsx
     title: 'src/app/cart/page.tsx'
 ---
+
+## PC GNB 카테고리 세로 간격 (2026-12-09)
+
+PC 메가메뉴에서 카테고리 제목과 첫 링크 사이, 각 하위 링크 사이의 세로 간격은 20px이다. `ShopShell.tsx`의 `MegaMenuList`에 Panda 간격 토큰 `5`를 적용한다. 출처는 [HKIT-3771 첨부 화면](https://hokakorea.atlassian.net/jira/browse/HKIT-3771)과 `src/context/ShopShell.tsx` 작업 트리다.
+
+Codex가 2026-12-09 Chromium 1440px에서 Men·Women·Shoes·Story의 두 세로 간격을 20px로 실측했다. 390px에서 모바일 전체메뉴가 열리고 PC 패널이 렌더링되지 않는 것도 확인했다.
 
 ## PC GNB 회원과 장바구니 아이콘 간격 (2026-12-08)
 
@@ -944,3 +950,17 @@ ShopShell의 AppLayout은 /screen-index와 /screen-review에서 공통 쇼핑 �
 헤더 알림 개수 라벨은 ShopShell 레시피에서 body.10 크기와 줄높이 1을 적용한다.
 
 공통 푸터의 통신판매 신고번호는 `src/context/ShopShell.tsx`에서 정적 사업자 정보로 표시한다. 표기값은 `2026-서울금천-2470`이다.
+
+공통 푸터의 개인정보 관련 연락처에는 대표이메일을 표시한다.
+
+- 공통 셸의 PC GNB 메뉴는 b3S 기본 크기(18px)를 따르고, PC 푸터 사업자명은 16px로 표시한다.
+
+공통 셸의 PC 푸터는 HOKA Fly Human Fly 로고를 144.455 × 28px로 표시한다.
+
+PC 푸터의 네 메뉴 그룹 제목과 회사명은 굵기 700으로 표시한다.
+
+PC 푸터의 고객센터 연락처·운영시간·휴무일은 서비스이용약관과 같은 14px 본문 서식을 사용하며 각 행 사이 간격은 PC 10px·모바일 12px이다.
+
+PC 회사명은 메뉴 제목과 같은 b3B 스타일과 20px 본문 간격을 사용한다.
+
+푸터 해외 사이트 링크의 화살표는 12×12px로 표시한다.

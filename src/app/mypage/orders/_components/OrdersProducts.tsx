@@ -16,7 +16,7 @@ import type { OrderClaim, OrderLine, OrderRecord } from '@/components/orders/ord
 import { formatProductOptions } from '@/lib/formatProductOptions';
 
 const styles = {
-  claimHistoryDate: css({ '&&': { fontSize: '20px' } }),
+  claimHistoryDate: css({ _mobile: { '&&': { fontSize: '20px' } } }),
   orderAction: css({ minW: '107px', _mobile: { minW: '0', '&&': { '--button-height': '44px' } } }),
 };
 

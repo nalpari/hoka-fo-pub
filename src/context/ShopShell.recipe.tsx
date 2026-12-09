@@ -177,10 +177,10 @@ export const menuDrawerUtilityLink = css({
 export const FooterBrandLogoStyles = {
   logo: css({
     display: 'block',
-    w: '104px',
-    h: 'auto',
+    w: '144.455px',
+    h: '28px',
     objectFit: 'contain',
-    _mobile: { w: '115px' },
+    _mobile: { w: '115px', h: 'auto' },
   }),
 };
 
@@ -231,19 +231,21 @@ export const FooterLocaleSelectorsStyles = {
 
 export const FooterLegalLinksStyles = {
   heading: css({
-    fontSize: '17px',
-    fontWeight: 'black',
+    fontSize: 'body.16',
+    fontWeight: '700',
     lineHeight: '25.5px',
-    _mobile: { fontSize: 'body.15', lineHeight: '22.5px' },
+    _mobile: { fontSize: 'body.15', fontWeight: 'black', lineHeight: '22.5px' },
   }),
   meta: css({
     fontFamily: 'ko',
     fontSize: 'body.14',
     lineHeight: 'body',
     letterSpacing: 'korean',
-    _mobile: { fontSize: 'body.12' },
+    _mobile: {
+      fontSize: 'body.12',
+      '& h3, & p, & span, & a, & div': { textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic' },
+    },
     '& span > span, & span > a, & p': { fontSize: 'inherit' },
-    '& h3, & p, & span, & a, & div': { textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic' },
   }),
   row: css({
     flexWrap: 'wrap',
@@ -265,7 +267,8 @@ export const FooterNavigationLinksStyles = {
 
 export const FooterNavigationWebStyles = {
   title: css({
-    fontWeight: 'black',
+    height: '26px',
+    fontWeight: '700',
     lineHeight: '26px',
     textBoxTrim: 'trim-both',
     textBoxEdge: 'cap alphabetic',
@@ -526,7 +529,6 @@ export const megaNavigationStyles = {
     },
   }),
   itemLabel: css({
-    fontSize: '17px',
     whiteSpace: 'nowrap',
   }),
 };
