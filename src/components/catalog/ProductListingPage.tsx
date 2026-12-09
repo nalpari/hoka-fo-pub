@@ -1229,16 +1229,10 @@ function ProductListingLayout({
     <Dropdown
       ariaLabel="상품 정렬"
       variant="sort"
+      sortAppearance="compact"
       onValueChange={onSortChange}
       value={sort}
-      options={productSortOptions.map(({ label, value }) => ({
-        label: (
-          <Typography variant="b6" language="ko">
-            {label}
-          </Typography>
-        ),
-        value,
-      }))}
+      options={productSortOptions}
     />
   );
   const content = (

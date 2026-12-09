@@ -69,6 +69,15 @@ const styles = {
       },
     },
   }),
+  sortLabel: cva({
+    variants: {
+      appearance: {
+        default: { '&&': { lineHeight: 'body' } },
+        compact: { '&&': { lineHeight: '1.3' } },
+      },
+    },
+    defaultVariants: { appearance: 'default' },
+  }),
   positioner: css({ zIndex: 10 }),
   popup: css.raw({
     w: 'var(--anchor-width)',
@@ -145,8 +154,6 @@ export type DropdownOption = {
 };
 
 export type DropdownProps = {
-  /** 기본 입력형이며 detailed는 보조값과 줄바꿈을 지원합니다. */
-  variant?: 'default' | 'sort' | 'detailed';
   mobileSheetHeading?: { title: string; intro?: ReactNode };
   popupAlign?: 'start' | 'end';
   layer?: 'default' | 'modal';
@@ -167,7 +174,6 @@ export type DropdownProps = {
   };
   defaultValue?: string;
   className?: string;
-  indicator?: ReactNode;
   indicatorSize?: string;
   indicatorWidth?: string;
   indicatorHeight?: string;
@@ -175,11 +181,26 @@ export type DropdownProps = {
   disabled?: boolean;
   onValueChange?: (value: string) => void;
   value?: string;
-};
+} & (
+  | {
+      /** 기본값은 default입니다. detailed는 보조값과 줄바꿈을 지원합니다. */
+      variant?: 'default' | 'sort' | 'detailed';
+      /** 기본값은 default이며 PC·모바일의 공통 정렬 표시를 사용합니다. */
+      sortAppearance?: 'default';
+      indicator?: ReactNode;
+    }
+  | {
+      variant: 'sort';
+      /** PC 트리거에 16px Medium 라벨과 작은 화살표를 사용합니다. 모바일은 기본 표시를 따릅니다. */
+      sortAppearance: 'compact';
+      indicator?: never;
+    }
+);
 
 /** 기본 선택 필드와 PC 정렬 메뉴·모바일 즉시 선택 시트를 제공합니다. (Provides select fields, desktop sort menus and mobile sheets with immediate selection.) */
 export function Dropdown({
   variant = 'default',
+  sortAppearance = 'default',
   popupAlign = variant === 'sort' ? 'end' : 'start',
   layer = 'default',
   ariaLabel,
@@ -205,8 +226,12 @@ export function Dropdown({
   value: controlledValue,
 }: DropdownProps) {
   const platform = usePlatform();
-  const resolvedIndicatorSize =
-    indicatorSize ?? (variant === 'sort' && platform === 'mobile' ? '14px' : '18px');
+  const compactSort = sortAppearance === 'compact' && platform === 'web';
+  const defaultIndicatorSize = variant === 'sort' && platform === 'mobile' ? '14px' : '18px';
+  const indicatorStyle = {
+    width: indicatorWidth ?? indicatorSize ?? (compactSort ? '11.5px' : defaultIndicatorSize),
+    height: indicatorHeight ?? indicatorSize ?? (compactSort ? '5.8px' : defaultIndicatorSize),
+  };
   const triggerRef = useRef<HTMLButtonElement>(null);
   const sheetOptionsRef = useRef<HTMLDivElement>(null);
   const [popupOpen, setPopupOpen] = useState(false);
@@ -373,10 +398,7 @@ export function Dropdown({
             <Icon
               name="chevron-down-regular"
               color={disabled ? 'var(--color-black-40)' : indicatorColor}
-              style={{
-                width: indicatorWidth ?? resolvedIndicatorSize,
-                height: indicatorHeight ?? resolvedIndicatorSize,
-              }}
+              style={indicatorStyle}
             />
           )}
         </Button>
@@ -498,10 +520,12 @@ export function Dropdown({
                 renderDetailedOption(selectedOption, true)
               ) : (
                 <Typography
-                  variant="b4"
+                  variant={compactSort ? 'b4M' : 'b4'}
                   className={[
                     styles.label({ disabled }),
-                    isSort ? css({ '&&': { lineHeight: 'body' } }) : '',
+                    isSort
+                      ? styles.sortLabel({ appearance: compactSort ? 'compact' : 'default' })
+                      : '',
                   ]
                     .filter(Boolean)
                     .join(' ')}
@@ -526,13 +550,16 @@ export function Dropdown({
             >
               {indicator ?? (
                 <Icon
-                  name={isSort || isDetailed ? 'chevron-down-regular' : 'sort-down-solid'}
+                  name={
+                    compactSort
+                      ? 'chevron-down-compact'
+                      : isSort || isDetailed
+                        ? 'chevron-down-regular'
+                        : 'sort-down-solid'
+                  }
                   color={disabled ? 'var(--color-black-40)' : indicatorColor}
                   className={styles.indicator}
-                  style={{
-                    width: indicatorWidth ?? resolvedIndicatorSize,
-                    height: indicatorHeight ?? resolvedIndicatorSize,
-                  }}
+                  style={indicatorStyle}
                 />
               )}
             </BaseSelect.Icon>

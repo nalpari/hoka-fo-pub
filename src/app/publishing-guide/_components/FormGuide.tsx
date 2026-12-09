@@ -67,6 +67,11 @@ const menuOptions = [
   { value: 'three', label: '드롭다운 메뉴 3' },
 ];
 
+const sortOptions = [
+  { value: 'latest', label: '최신순' },
+  { value: 'oldest', label: '과거순' },
+];
+
 const iconMenuOptions: readonly DropdownOption[] = menuOptions.map((option) => ({
   ...option,
   prefix: <Icon name="hoka-user-regular" size={16} />,
@@ -411,21 +416,34 @@ export function FormGuide() {
           <SectionTitle id="form-dropdown-selection-title" title="Dropdown Selection" />
           <FormExample
             title="Sort"
-            description="공통 정렬 선택 · 20px 표시 행과 최소 클릭 영역"
+            description="sortAppearance 기본값은 default · PC 16px, 모바일 14px"
             code={
-              '<Dropdown variant="sort" ariaLabel="정렬 기준" options={options} value={value} onValueChange={setValue} />'
+              '<Dropdown variant="sort" sortAppearance="default" ariaLabel="정렬 기준" options={options} value={value} onValueChange={setValue} />'
             }
             onCopy={copyCode}
           >
             <Dropdown
               variant="sort"
+              sortAppearance="default"
               ariaLabel="정렬 기준"
-              options={[
-                { value: 'latest', label: '최신순' },
-                { value: 'oldest', label: '과거순' },
-              ]}
+              options={sortOptions}
               value={sortValue}
               onValueChange={setSortValue}
+            />
+          </FormExample>
+          <FormExample
+            title="Sort Compact"
+            description="PC 트리거 16px Medium · 화살표 11.5 × 5.8px"
+            code={
+              '<Dropdown variant="sort" sortAppearance="compact" ariaLabel="정렬 기준" options={options} />'
+            }
+            onCopy={copyCode}
+          >
+            <Dropdown
+              variant="sort"
+              sortAppearance="compact"
+              ariaLabel="컴팩트 정렬 기준"
+              options={sortOptions}
             />
           </FormExample>
           <Typography variant="b8" tone="subtle">

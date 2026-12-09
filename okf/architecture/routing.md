@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-09T01:54:24Z'
+updated: '2026-12-09T08:41:17Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -458,6 +458,10 @@ sources:
     resource: https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design?node-id=2780-94996
     title: '장바구니 추가 완료'
 ---
+
+## 퍼블리싱 가이드 정렬 표시 옵션 (2026-12-09)
+
+기존 `/publishing-guide?tab=form`의 Dropdown Selection에서 기본과 Compact 예시를 조작하고 호출 예시를 복사할 수 있다. 기존 상품 목록과 검색의 URL 상태는 각 화면이 계속 소유한다. 작업 트리 출처는 `src/app/publishing-guide/_components/FormGuide.tsx`와 `src/components/catalog/ProductListingPage.tsx`다. [공통 정렬 표시 규격](ui.md#pc-상품-정렬-표시-옵션-2026-12-09).
 
 ## 상품 상세 모바일 상품 옵션 바텀시트 (2026-12-04)
 

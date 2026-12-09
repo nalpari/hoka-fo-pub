@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-09T08:13:52Z'
+updated: '2026-12-09T08:41:17Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -71,6 +71,7 @@ working_tree_sources:
   - src/app/support/inquiries/new/_components/InquiryFormContent.tsx
   - src/components/common/molecules/PreviousTermsPicker.tsx
   - src/components/common/atoms/Dropdown.tsx
+  - public/images/icon/chevron-down-compact.svg
   - src/app/wh/_components/work-history-animations.css
   - src/app/wh/_components/FileSummary.tsx
   - src/app/wh/loading.tsx
@@ -1056,6 +1057,14 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## PC 상품 정렬 표시 옵션 (2026-12-09)
+
+`Dropdown variant="sort"`의 `sortAppearance` 기본값은 `default`다. 기본 트리거는 PC 16px Regular와 18px 화살표, 모바일 14px Regular와 14px 화살표를 사용한다. `compact`는 PC 트리거에 16px Medium, 1.3 줄높이와 11.5 × 5.8px 화살표를 사용한다. 화살표는 1.36px 획과 8px 라벨 간격을 적용하고, 메뉴를 열면 회전한다. 모바일 트리거와 선택 항목은 기존 공통 표시를 사용한다. `compact`는 자체 화살표를 제공하므로 커스텀 `indicator`와 함께 지정하지 않는다. 화살표 크기·색상 override는 지원한다.
+
+PC 일반 상품 목록과 검색 결과가 공유하는 정렬에 `compact`를 지정한다. 검색 결과에도 같은 고객사 표시 규격을 적용한다는 이번 요청의 맥락을 따르며 별도의 검색 시안 수치는 확인하지 않았다. 모바일 상품 정렬은 기존 필터 시트의 Radio를 사용한다. 출처는 HKIT-3781, 사용자 요청, Dropdown·ProductListingPage·Icon 등록과 SVG 작업 트리다. [고객사 PLP 시안](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP) · [공통 정렬 디자인 시스템](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0).
+
+2026-12-09 Codex가 로컬 Chromium 1440px에서 상품 목록·검색·가이드의 Compact 실측과 마이페이지·가이드의 기본 표시를 확인했다. 상품 목록의 Enter 열기·화살표 회전·Escape 닫기와 포커스 복귀, 검색의 정렬 선택과 검색어 유지, 390px에서 가이드 두 옵션의 기본 모바일 표시와 상품 목록·검색 필터의 정렬 Radio를 확인했다.
 
 ## PC 일반 상품 목록 필터 간격 (2026-12-09)
 
