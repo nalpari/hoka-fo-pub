@@ -4,7 +4,7 @@ title: '프로젝트 개요'
 description: '서비스 목적, 기술 버전과 구현 범위를 설명한다.'
 tags: [hoka, frontend, overview]
 status: draft
-updated: '2026-12-04T10:32:31+09:00'
+updated: '2026-12-09T16:01:25+09:00'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -104,6 +104,10 @@ sources:
     title: 'src/data/screenRegistry.ts'
 ---
 
+## 공통 GNB 메뉴 한글 표기 (2026-12-09)
+
+HKIT-3760에서 PC GNB와 모바일 전체 메뉴의 상위 항목을 `남성`, `여성`, `신발`, `스토리` 순서로 표시한다. 두 화면은 `src/data/megaMenu.ts`의 메뉴 표시명을 공유하며 식별자 `men`, `women`, `shoes`, `explore`는 기존 하위 메뉴와 연결된다. 출처는 사용자가 첨부한 메뉴 이미지와 `src/data/megaMenu.ts` 작업 트리다. 2026-12-09 Codex가 상품 상세 미리보기의 PC 1280px 헤더와 홈의 모바일 390px 전체 메뉴에서 네 항목과 순서를 확인했다.
+
 ## 상품리뷰 팝업 범위 변경 (2026-12-01)
 
 사용자 요청에 따라 현재 IA에서 상품리뷰 등록·수정 행을 제외했다. 상품리뷰 목록은 퍼블리싱 표시 데이터로 제공하며 실제 작성·수정 연동은 리뷰 통합 소유자가 맡는다. FO 원본에는 기존 행의 출처를 보존한다.
@@ -136,7 +140,7 @@ PC 푸터와 모바일 Company 아코디언은 `src/data/footerData.ts`의 Our I
 
 ## GNB Story 표시 데이터 (2026-11-11)
 
-`src/data/megaMenu.ts`의 기존 `explore` 메뉴 표시명을 Story로 변경했다. PC GNB와 모바일 전체메뉴가 같은 데이터를 사용한다. 메뉴 식별자와 하위 링크는 기존 연결을 따르며 런칭캘린더는 `/launch-calendar`의 탐색 링크로 제공한다. 표시·키보드 동작은 [GNB 상태 문서](architecture/state.md#gnb-story와-런칭캘린더-2026-11-11)에 기록했다.
+`src/data/megaMenu.ts`의 기존 `explore` 메뉴 표시명을 당시 Story로 변경했다. 현재 표기는 [공통 GNB 메뉴 한글 표기](#공통-gnb-메뉴-한글-표기-2026-12-09)를 따른다. 런칭캘린더는 `/launch-calendar`의 탐색 링크로 제공하며 당시 표시·키보드 동작은 [GNB 상태 문서](architecture/state.md#gnb-story와-런칭캘린더-2026-11-11)에 기록했다.
 
 2026-11-09: 아이콘 가이드의 문의 첨부파일 사용 화면 링크와 카드 제목을 검토했다. PDF·이미지 카드가 첨부파일 미리보기 URL을 가리키고 한글 용도명으로 표시되도록 바꿨으며, 프로젝트 목적과 구현 범위 설명에는 영향이 없다. 출처: 작업 트리의 `src/app/publishing-guide/_components/IconGuide.tsx`.
 
