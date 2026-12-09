@@ -707,20 +707,18 @@ function FooterLegalLinks() {
             개인정보처리방침
           </Link>
         </Flex>
-        <Stack gap="2">
+        <Stack gap="inherit">
           {supportContacts.map((contact) => (
-            <Typography as="p" key={contact.headingId}>
+            <p key={contact.headingId}>
               고객센터 ({contact.title}) :{' '}
-              <Typography as="a" href={contact.phoneHref} variant="b8" tone="inverse">
-                {contact.phone}
-              </Typography>
-            </Typography>
+              <a href={contact.phoneHref}>{contact.phone}</a>
+            </p>
           ))}
-          <Typography as="p">
+          <p>
             {supportContactHours.operatingHoursTitle} {supportContactHours.operatingHours} (
             {supportContactHours.lunchBreak})
-          </Typography>
-          <Typography as="p">{supportContactHours.closedDays}</Typography>
+          </p>
+          <p>{supportContactHours.closedDays}</p>
         </Stack>
         <Flex className={shellStyles.FooterLegalLinksStyles.row}>
           <Typography as="span">

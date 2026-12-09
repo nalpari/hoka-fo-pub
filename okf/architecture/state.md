@@ -962,3 +962,5 @@ ShopShell의 AppLayout은 /screen-index와 /screen-review에서 공통 쇼핑 �
 공통 셸의 PC 푸터는 HOKA Fly Human Fly 로고를 144.455 × 28px로 표시한다.
 
 PC 푸터의 네 메뉴 그룹 제목과 회사명은 굵기 700으로 표시한다.
+
+PC 푸터의 고객센터 연락처·운영시간·휴무일은 서비스이용약관과 같은 14px 본문 서식을 사용하며 각 행 사이 간격은 PC 18px·모바일 12px이다.
