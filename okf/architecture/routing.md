@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-09T01:47:22Z'
+updated: '2026-12-09T01:54:24Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -214,6 +214,8 @@ working_tree_sources:
   - src/stories/features/mypage/MyPage.Profile.Binding.stories.tsx
   - src/app/mypage/addresses/_components/AddressManagement.tsx
   - src/app/mypage/addresses/_components/AddressStatePreview.tsx
+  - src/app/mypage/addresses/preview-default-address-confirm/page.tsx
+  - src/app/mypage/addresses/preview-edit-cancel-confirm/page.tsx
   - src/app/mypage/event-entries/_components/RunningSessionEntriesContent.tsx
   - src/app/mypage/rewards/_components/RewardsContent.tsx
   - src/app/mypage/rewards/rewardsPreviews.ts
@@ -3677,3 +3679,18 @@ Codex는 PC 1440px·모바일 390px에서 두 안내문의 글꼴·굵기·줄�
 Codex는 PC 1440px·모바일 390px에서 추가 화면의 버튼 순서와 같은 너비, 저장 클릭 후 현재 화면 유지, 취소 후 목록 이동을 확인했다. 모바일 고정 오류 화면에서도 버튼과 필드 오류가 함께 표시됐다. 설계서에는 기본 배송지 체크 시 취소·확인 알럿이 명시되어 있다. 두 화면 폭의 `/mypage/addresses/preview-edit`에서 기본 배송지를 해제한 뒤 다시 체크하면 체크값만 바뀌고 알럿은 표시되지 않았다.
 
 출처는 사용자 검수 코멘트, `AddressManagement.tsx`와 `AddressStatePreview.tsx` 작업 트리, 등록 화면의 버튼과 기본 배송지 알럿을 명시한 [화면설계서](https://www.figma.com/design/4cJ1LkWUgme3lklyQ9U8qr/)다.
+
+## 배송지 수정 알럿 미리보기와 IA 연결 (2026-12-09)
+
+IA 205 `배송지 수정`의 기존 기본 화면과 입력 오류 링크에 다음 두 상태를 추가한다. 각 주소는 기존 배송지 수정 폼 위에 공통 `ModalDialog`의 확인창을 바로 연다.
+
+| 상태 | 직접 확인 경로 |
+| --- | --- |
+| 기본 배송지 변경 알럿 | `/mypage/addresses/preview-default-address-confirm` |
+| 배송지 수정 취소 알럿 | `/mypage/addresses/preview-edit-cancel-confirm` |
+
+기본 배송지 변경을 취소하면 미리보기 체크가 풀리고, 확인하면 체크를 유지한 채 닫힌다. 배송지 수정 취소에서 취소하면 수정 폼에 남고, 확인하면 목록으로 돌아간다. `initialConfirmation`은 직접 진입용 표시 시드다. 기본 수정 화면의 알럿 호출과 실제 기본 배송지 지정·저장은 연동 범위에 남는다.
+
+출처는 배송지 수정 알럿 두 종의 [화면설계서](https://www.figma.com/design/4cJ1LkWUgme3lklyQ9U8qr/)와 두 preview 진입점, `AddressStatePreview.tsx`, `screenConnections.ts` 작업 트리다.
+
+Codex는 PC 1440px·모바일 390px에서 IA의 이름·URL 검색과 기존 수정 화면 링크, 두 확인창의 직접 진입·새로고침, 문구·버튼 순서, Escape 닫기·포커스 복귀와 확인 후 표시 상태를 확인했다.
