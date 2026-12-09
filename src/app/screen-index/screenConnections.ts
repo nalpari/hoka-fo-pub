@@ -99,10 +99,16 @@ const connections: Record<number, ScreenConnection> = {
   },
   '205': {
     route: '/mypage/addresses/preview-edit',
-    previewRoutes: [{ label: '입력 오류', href: '/mypage/addresses/preview-error' }],
+    previewRoutes: [
+      { label: '입력 오류', href: '/mypage/addresses/preview-error' },
+      { label: '기본 배송지 변경 알럿', href: '/mypage/addresses/preview-default-address-confirm' },
+      { label: '배송지 수정 취소 알럿', href: '/mypage/addresses/preview-edit-cancel-confirm' },
+    ],
     sourceFiles: [
       'src/app/mypage/addresses/preview-edit/page.tsx',
       'src/app/mypage/addresses/preview-error/page.tsx',
+      'src/app/mypage/addresses/preview-default-address-confirm/page.tsx',
+      'src/app/mypage/addresses/preview-edit-cancel-confirm/page.tsx',
     ],
   },
   '204': {
@@ -998,6 +1004,8 @@ const stateModalVariants: Readonly<Record<string, readonly ModalDialogVariant[]>
   '/mypage/coupons/preview-complete': ['alert'],
   '/mypage/event-entries/preview-cancel': ['confirm'],
   '/mypage/addresses/preview-delete': ['confirm'],
+  '/mypage/addresses/preview-default-address-confirm': ['confirm'],
+  '/mypage/addresses/preview-edit-cancel-confirm': ['confirm'],
   // ProfileContent and ProfileStatePreview select distinct variants for each step.
   '/mypage/profile/preview-code-mismatch': ['alert'],
   '/mypage/profile/preview-expired': ['alert'],
