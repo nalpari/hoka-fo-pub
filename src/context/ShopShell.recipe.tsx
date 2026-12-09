@@ -241,9 +241,11 @@ export const FooterLegalLinksStyles = {
     fontSize: 'body.14',
     lineHeight: 'body',
     letterSpacing: 'korean',
-    _mobile: { fontSize: 'body.12' },
+    _mobile: {
+      fontSize: 'body.12',
+      '& h3, & p, & span, & a, & div': { textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic' },
+    },
     '& span > span, & span > a, & p': { fontSize: 'inherit' },
-    '& h3, & p, & span, & a, & div': { textBoxTrim: 'trim-both', textBoxEdge: 'cap alphabetic' },
   }),
   row: css({
     flexWrap: 'wrap',
@@ -265,6 +267,7 @@ export const FooterNavigationLinksStyles = {
 
 export const FooterNavigationWebStyles = {
   title: css({
+    height: '26px',
     fontWeight: '700',
     lineHeight: '26px',
     textBoxTrim: 'trim-both',

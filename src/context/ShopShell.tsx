@@ -683,19 +683,23 @@ function FooterLegalLinks() {
       as="section"
       gridArea="legal"
       aria-label="사업자 정보"
-      gap={platform === 'mobile' ? '5' : '22px'}
+      gap={platform === 'mobile' ? '5' : '20px'}
     >
       <Typography
         as="h3"
-        web="b4B"
+        web="b3B"
         mo="b5B"
         tone="inverse"
-        className={shellStyles.FooterLegalLinksStyles.heading}
+        className={
+          platform === 'mobile'
+            ? shellStyles.FooterLegalLinksStyles.heading
+            : shellStyles.FooterNavigationWebStyles.title
+        }
       >
         ㈜ 이랜드글로벌스포츠
       </Typography>
       <Stack
-        gap={platform === 'mobile' ? '12px' : '18px'}
+        gap={platform === 'mobile' ? '12px' : '10px'}
         className={shellStyles.FooterLegalLinksStyles.meta}
       >
         <Flex className={shellStyles.FooterLegalLinksStyles.row}>
