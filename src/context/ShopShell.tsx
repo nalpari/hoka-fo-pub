@@ -2051,8 +2051,8 @@ function HeaderTools({
         error={searchError}
         open={searchOpen}
       />
-      <HStack data-search-panel-anchor gap="16px">
-        <HStack gap="4px" _mobile={{ gap: '6px' }}>
+      <HStack data-search-panel-anchor className={shellStyles.headerUtilityLinks} gap="16px">
+        <HStack gap={platform === 'mobile' ? '6px' : '4px'}>
           <HeaderAccount
             isLoggedIn={isLoggedIn}
             wishlistCount={wishlistCount}

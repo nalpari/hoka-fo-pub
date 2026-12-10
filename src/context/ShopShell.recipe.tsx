@@ -26,6 +26,13 @@ export const headerAuthLink = css({
   },
 });
 
+export const headerUtilityLinks = css({
+  '& > :first-child': {
+    columnGap: '4px',
+    _mobile: { columnGap: '6px' },
+  },
+});
+
 export const MenuDrawerHeaderStyles = {
   close: css({
     display: 'flex',
