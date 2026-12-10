@@ -286,7 +286,7 @@ export function ProductOptionList({
     </div>
   );
 
-  if (layout !== 'preview') return content;
+  if (layout !== 'preview' || options.length <= 6) return content;
 
   return (
     <Grid
