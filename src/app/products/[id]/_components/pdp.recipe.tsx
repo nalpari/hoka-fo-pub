@@ -413,6 +413,15 @@ export const pdpStyles = {
   },
 
   purchase: {
+    panelScrollbar: css({
+      _web: {
+        scrollbarWidth: 'none',
+        '&::-webkit-scrollbar': { display: 'none' },
+      },
+    }),
+    identity: css({
+      _web: { '& h1': { overflowWrap: 'anywhere' } },
+    }),
     resultsSheetContent: css({ '&&': { p: '24px 16px 0' } }),
     resultsSheetFooter: css({
       '&&': {
