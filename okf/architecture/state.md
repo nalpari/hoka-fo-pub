@@ -4,7 +4,7 @@ title: '공통 상태와 데모 데이터'
 description: '로그인, 장바구니와 목 데이터의 수명 및 제약을 설명한다.'
 tags: [react, state, mock-data]
 status: draft
-updated: '2026-12-09T15:41:41+09:00'
+updated: '2026-12-10T05:54:51Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -249,6 +249,12 @@ sources:
     resource: https://github.com/nalpari/hoka-fo-pub/blob/b3f7243062b500eb4909961667ad142cc368ff91/src/app/cart/page.tsx
     title: 'src/app/cart/page.tsx'
 ---
+
+## PC GNB 로그인·계정·장바구니 이동 후 포커스 (2026-12-10)
+
+PC 메가메뉴가 열린 상태에서 헤더의 로그인 텍스트 링크, 계정 아이콘 또는 장바구니 아이콘으로 같은 탭에서 이동하면 `SiteHeader`가 메뉴를 닫는다. `AppLayout`은 목적지 경로가 반영된 뒤 해당 화면의 `main`에 포커스를 준다. 이미 같은 경로라면 현재 본문에 포커스를 준다. `main`에 필요한 경우 설정하는 `tabIndex=-1`은 일반 Tab 순서에 본문 자체를 추가하지 않는다.
+
+출처는 사용자 제보와 `src/context/ShopShell.tsx` 작업 트리다. Codex가 2026-12-10 PC Chromium 1420px에서 로그인 상태의 마이페이지·장바구니, 비로그인 상태의 로그인 텍스트·계정 아이콘·장바구니, 현재 장바구니 링크의 재실행을 마우스와 키보드로 확인했다. 실행 후 펼쳐진 메뉴는 0개였고 각 화면의 `main`에 포커스가 잡혔다. 로그인 화면에서 이어서 누른 Tab은 아이디 입력란으로 이동했다.
 
 ## PC GNB 카테고리 세로 간격 (2026-12-09)
 
