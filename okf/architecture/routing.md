@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-10T01:30:23Z'
+updated: '2026-12-10T03:57:07Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -18,6 +18,7 @@ working_tree_sources:
   - src/app/our-story/_components/OurStoryContent.tsx
   - src/app/our-story/ourStory.data.ts
   - public/images/our-story/
+  - src/app/favicon.ico
   - src/app/support/terms/_components/TermsDocument.tsx
   - src/app/launch-calendar/_components/LaunchCalendar.recipe.tsx
   - src/app/_components/home.recipe.tsx
@@ -558,6 +559,12 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 브라우저 탭 파비콘
+
+`src/app/favicon.ico`는 Figma의 파비콘 시안에서 16×16, 32×32, 48×48px SVG를 각각 내보내 같은 크기의 투명 PNG로 변환해 묶은 ICO다. Next.js App Router가 `/favicon.ico`를 제공하고 각 페이지의 `<head>`에 파비콘 링크를 자동으로 추가한다. [HOKA 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
+
+로컬 개발 서버에서 PC·모바일 사용자 에이전트로 `/`와 `/screen-index`의 `rel="icon"`을 확인했다. 링크의 이미지 요청은 모두 HTTP 200으로 응답했으며 응답 바이트가 원본 ICO와 일치했다. ICO에 들어 있는 16·32·48px 이미지 세 장을 개별 디코딩해 확인했다. 적용 근거는 저장소에 설치된 Next.js의 `app-icons.md` 파일 규칙이다.
 
 ## 홈 카드 목록 바인딩 (2026-12-10)
 
@@ -3780,10 +3787,10 @@ Codex는 PC 1440px·모바일 390px에서 추가 화면의 버튼 순서와 같�
 
 IA 205 `배송지 수정`의 기존 기본 화면과 입력 오류 링크에 다음 두 상태를 추가한다. 각 주소는 기존 배송지 수정 폼 위에 공통 `ModalDialog`의 확인창을 바로 연다.
 
-| 상태 | 직접 확인 경로 |
-| --- | --- |
+| 상태                  | 직접 확인 경로                                      |
+| --------------------- | --------------------------------------------------- |
 | 기본 배송지 변경 알럿 | `/mypage/addresses/preview-default-address-confirm` |
-| 배송지 수정 취소 알럿 | `/mypage/addresses/preview-edit-cancel-confirm` |
+| 배송지 수정 취소 알럿 | `/mypage/addresses/preview-edit-cancel-confirm`     |
 
 기본 배송지 변경을 취소하면 미리보기 체크가 풀리고, 확인하면 체크를 유지한 채 닫힌다. 배송지 수정 취소에서 취소하면 수정 폼에 남고, 확인하면 목록으로 돌아간다. `initialConfirmation`은 직접 진입용 표시 시드다. 기본 수정 화면의 알럿 호출과 실제 기본 배송지 지정·저장은 연동 범위에 남는다.
 
