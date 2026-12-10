@@ -4,12 +4,13 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-10T01:30:23Z'
+updated: '2026-12-10T03:57:07Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/favicon.ico
   - src/app/support/terms/_components/TermsDocument.tsx
   - src/app/launch-calendar/_components/LaunchCalendar.recipe.tsx
   - src/app/_components/home.recipe.tsx
@@ -542,6 +543,12 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 브라우저 탭 파비콘
+
+`src/app/favicon.ico`는 Figma의 파비콘 시안에서 16×16, 32×32, 48×48px SVG를 각각 내보내 같은 크기의 투명 PNG로 변환해 묶은 ICO다. Next.js App Router가 `/favicon.ico`를 제공하고 각 페이지의 `<head>`에 파비콘 링크를 자동으로 추가한다. [HOKA 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
+
+로컬 개발 서버에서 PC·모바일 사용자 에이전트로 `/`와 `/screen-index`의 `rel="icon"`을 확인했다. 링크의 이미지 요청은 모두 HTTP 200으로 응답했으며 응답 바이트가 원본 ICO와 일치했다. ICO에 들어 있는 16·32·48px 이미지 세 장을 개별 디코딩해 확인했다. 적용 근거는 저장소에 설치된 Next.js의 `app-icons.md` 파일 규칙이다.
 
 ## 홈 카드 목록 바인딩 (2026-12-10)
 
