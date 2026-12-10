@@ -71,8 +71,13 @@ const categoryCard = css({
   slideClassName={css({ w: 'calc(83.2vw + var(--spacing-4))!', '& > *': { w: '100%' } })}
   className={css({ '--layout-web-content-inline-space': '0px', '--layout-mobile-content-inline-space': '0px' })}
 >
-  {items.map((category, index) => (
-    <MainContentCard key={index} {...category} className={categoryCard} />
+  {items.map(({ desktopImage, mobileImage, ...category }, index) => (
+    <MainContentCard
+      key={index}
+      {...category}
+      image={platform === 'web' ? desktopImage : mobileImage}
+      className={categoryCard}
+    />
   ))}
 </CarouselSection>`;
 
@@ -184,10 +189,11 @@ export function CarouselGuide() {
             className={frame}
             spacing="default"
           >
-            {categoryItems.map((category, index) => (
+            {categoryItems.map(({ desktopImage, mobileImage, ...category }, index) => (
               <MainContentCard
                 key={`${category.title}-${index}`}
                 {...category}
+                image={platform === 'web' ? desktopImage : mobileImage}
                 className={categoryCard}
               />
             ))}

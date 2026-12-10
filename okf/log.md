@@ -1,3 +1,7 @@
+## 2026-12-10 홈 카드의 플랫폼별 썸네일
+
+- Shop by category, Explore, Find my HOKA에 PC·모바일 이미지 경로를 연결했다. Find my HOKA는 `imagePill`을 사용한다. [이미지와 카드 모양](architecture/home-product-design.md#홈-카드의-플랫폼별-썸네일-2026-12-10) · [운영 표시 목록 연결](architecture/routing.md#홈-카드-목록-바인딩-2026-12-10).
+
 ## 2026-12-09 공통 GNB 메뉴 한글 표기
 
 - PC GNB와 모바일 전체 메뉴에서 공유하는 상위 항목을 남성·여성·신발·스토리로 바꿨다. [공통 GNB 메뉴 한글 표기](project.md#공통-gnb-메뉴-한글-표기-2026-12-09).

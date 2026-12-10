@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-09T01:54:24Z'
+updated: '2026-12-10T01:30:23Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -542,6 +542,10 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 홈 카드 목록 바인딩 (2026-12-10)
+
+홈 `/`와 홍보 팝업 미리보기는 `RouteContent`를 사용한다. 홈 통합 소유자는 BO 응답을 현재 `categories`, `explore`, `shoeFinder` 표시 목록으로 변환해 전달할 수 있다. 각 카드의 `desktopImage`와 `mobileImage`는 [플랫폼별 썸네일](home-product-design.md#홈-카드의-플랫폼별-썸네일-2026-12-10)에 연결된다. 전달한 빈 목록은 빈 목록으로 표시한다. 인자를 생략하면 퍼블리싱 예시를 사용하며 Find my HOKA의 12개 반복은 기본 예시에만 적용한다. 운영 요청, 오류·대기·재시도, 목록 갱신은 통합 소유자가 담당한다. 출처는 `HomeContent.tsx`와 `homeContent.ts` 작업 트리다.
 
 ## 루트 레이아웃의 폰트별 문자 범위 (2026-12-08)
 
