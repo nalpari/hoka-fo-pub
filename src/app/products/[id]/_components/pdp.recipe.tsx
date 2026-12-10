@@ -165,7 +165,7 @@ export const pdpStyles = {
     }),
     listDescription: css.raw({ m: '0', _mobile: { minW: '0' } }),
     controlAlignment: css.raw({ justifyContent: 'flex-start' }),
-    labelOffset: css({ transform: 'translateY(-1px)' }),
+    labelOffset: css({ transform: 'translateY(1px)' }),
   },
 
   editorial: {
