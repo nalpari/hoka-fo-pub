@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-08T07:30:55Z'
+updated: '2026-12-10T00:49:23Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -448,6 +448,10 @@ sources:
     resource: https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design?node-id=2780-94996
     title: '장바구니 추가 완료'
 ---
+
+## 퍼블리싱 가이드 정렬 표시 옵션 (2026-12-09)
+
+기존 `/publishing-guide?tab=form`의 Dropdown Selection에서 기본과 Compact 예시를 조작하고 호출 예시를 복사할 수 있다. 기존 상품 목록과 검색의 URL 상태는 각 화면이 계속 소유한다. 작업 트리 출처는 `src/app/publishing-guide/_components/FormGuide.tsx`와 `src/components/catalog/ProductListingPage.tsx`다. [공통 정렬 표시 규격](ui.md#pc-상품-정렬-표시-옵션-2026-12-09).
 
 ## 상품 상세 모바일 상품 옵션 바텀시트 (2026-12-04)
 
@@ -3508,6 +3512,16 @@ Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 주문 상세 날짜
 `/products/[id]` PC 구매 패널의 스크롤 경계 안쪽에 4px 공간을 확보해 장바구니 버튼의 활성·키보드 포커스 외곽선을 표시한다. 패널에 같은 크기의 음수 좌우 마진을 적용해 버튼 위치를 유지한다. 작업 트리 출처는 `src/app/products/[id]/_components/ProductDetailContent.tsx`다. [PDP 검수 보드](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
 
 Codex는 PC 1440px·1200px에서 키보드 포커스 외곽선 4px와 왼쪽 공간 4px을 확인했다. PC 1440px에서 패널에 가로 스크롤이 없었으며 두 PC 너비에서 문서 가로 넘침이 없었다. 모바일 390px에서는 패널 안쪽 여백 16px을 확인했다.
+
+## PC 상품 상세의 긴 상품명과 옵션 스크롤 (2026-12-10)
+
+PC 구매 패널의 상품명은 일반 줄바꿈을 적용하고, 공백 없이 이어진 문자열도 영역 끝에서 줄을 바꾼다. 구매 패널의 세로 자동 스크롤과 포커스 외곽선 공간을 유지하고 스크롤바만 숨긴다. 출처는 [HKIT-3785](https://hokakorea.atlassian.net/jira/browse/HKIT-3785)와 [구매 패널](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx), [Panda 스타일](../../src/app/products/%5Bid%5D/_components/pdp.recipe.tsx)의 작업 트리다.
+
+2026-12-10 KST에 Codex가 로컬 Chromium의 `/products/shoe-6`에서 제목에 공백 없는 영문을 포함한 116자 검증 문자열을 넣었다. 1440×900과 1200×450에서 제목이 각각 7줄과 8줄로 표시됐고 문서와 패널의 가로 넘침은 모두 0px였다. 1200×450에서는 긴 상품명을 유지한 상태로 휠을 내려 구매하기 버튼을 표시했고, Tab으로 장바구니와 구매하기에 도달했다. 모바일 390×844의 옵션 영역은 기존 페이지 스크롤과 제목 줄바꿈 설정을 유지했다.
+
+## 신발 상품 상세 스펙 툴팁 아이콘 정렬 (2026-12-10)
+
+PC·모바일 신발 상품 상세의 스펙 라벨 옆 툴팁 아이콘에 `translateY(1px)`을 적용한다. `pdp.recipe.tsx`의 `techSpecs.labelOffset`을 두 화면에서 공용으로 사용한다. 출처는 HKIT-3790 원본 커밋 `5313c586`이다.
 
 ## 상품 상세 사이즈 가이드 글자 크기 (2026-12-08)
 

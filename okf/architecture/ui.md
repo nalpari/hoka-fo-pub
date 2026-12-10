@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-08T07:30:55Z'
+updated: '2026-12-09T08:41:17Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -71,6 +71,7 @@ working_tree_sources:
   - src/app/support/inquiries/new/_components/InquiryFormContent.tsx
   - src/components/common/molecules/PreviousTermsPicker.tsx
   - src/components/common/atoms/Dropdown.tsx
+  - public/images/icon/chevron-down-compact.svg
   - src/app/wh/_components/work-history-animations.css
   - src/app/wh/_components/FileSummary.tsx
   - src/app/wh/loading.tsx
@@ -1056,6 +1057,26 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## PC 상품 정렬 표시 옵션 (2026-12-09)
+
+`Dropdown variant="sort"`의 `sortAppearance` 기본값은 `default`다. 기본 트리거는 PC 16px Regular와 18px 화살표, 모바일 14px Regular와 14px 화살표를 사용한다. `compact`는 PC 트리거에 16px Medium, 1.3 줄높이와 11.5 × 5.8px 화살표를 사용한다. 화살표는 1.36px 획과 8px 라벨 간격을 적용하고, 메뉴를 열면 회전한다. 모바일 트리거와 선택 항목은 기존 공통 표시를 사용한다. `compact`는 자체 화살표를 제공하므로 커스텀 `indicator`와 함께 지정하지 않는다. 화살표 크기·색상 override는 지원한다.
+
+PC 일반 상품 목록과 검색 결과가 공유하는 정렬에 `compact`를 지정한다. 검색 결과에도 같은 고객사 표시 규격을 적용한다는 이번 요청의 맥락을 따르며 별도의 검색 시안 수치는 확인하지 않았다. 모바일 상품 정렬은 기존 필터 시트의 Radio를 사용한다. 출처는 HKIT-3781, 사용자 요청, Dropdown·ProductListingPage·Icon 등록과 SVG 작업 트리다. [고객사 PLP 시안](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP) · [공통 정렬 디자인 시스템](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0).
+
+2026-12-09 Codex가 로컬 Chromium 1440px에서 상품 목록·검색·가이드의 Compact 실측과 마이페이지·가이드의 기본 표시를 확인했다. 상품 목록의 Enter 열기·화살표 회전·Escape 닫기와 포커스 복귀, 검색의 정렬 선택과 검색어 유지, 390px에서 가이드 두 옵션의 기본 모바일 표시와 상품 목록·검색 필터의 정렬 Radio를 확인했다.
+
+## PC 일반 상품 목록 필터 간격 (2026-12-09)
+
+일반 상품 목록의 PC 사이드바에서 필터 섹션 제목의 위아래 패딩과 펼친 옵션 영역의 하단 패딩을 각각 18px로 적용한다. 검색 결과의 PC 사이드바와 모바일 필터 시트는 공통 24px 패딩을 사용한다. [HKIT-3780 본문과 첨부 화면](https://hokakorea.atlassian.net/browse/HKIT-3780) · [plp.recipe.tsx 작업 트리](../../src/components/catalog/plp.recipe.tsx).
+
+로컬 Chromium에서 1408px 상품 목록의 성별 섹션 패딩 18px와 접기 동작, 1408px 검색 결과 및 375px 상품 목록 필터 시트의 성별 섹션 패딩 24px를 확인했다.
+
+## PC 일반 상품 목록 제목 간격 (2026-12-09)
+
+일반 상품 목록의 PC 탐색 경로 행과 제목 행 사이, 제목 행과 필터·상품 그리드 시작점 사이를 각각 18px로 맞춘다. [plp.recipe.tsx](../../src/components/catalog/plp.recipe.tsx)의 목록 전용 스타일에서 브레드크럼 외곽 높이를 콘텐츠에 맞춰 하단의 8px를 제거하고, 헤더 내부 간격과 고정 헤더 하단 패딩을 지정한다. 출처는 [HKIT-3778 본문과 첨부 화면](https://hokakorea.atlassian.net/browse/HKIT-3778), 사용자 브라우저 코멘트와 스타일 작업 트리다.
+
+2026-12-09 Codex가 로컬 Chromium의 남성 상품 목록에서 브레드크럼 외곽 하단 여백 때문에 탐색 경로 행에서 제목까지 26px였음을 확인했다. 보정 후 PC 1025px·1200px·1440px에서 탐색 경로 행에서 제목까지와 제목에서 상품 그리드까지를 각각 18px로 측정했다. 모바일 390px·1024px에서는 브레드크럼 외곽에서 제목 행까지 10px, 제목 행에서 상품 그리드까지 62px를 확인했다.
 
 ## 영문·숫자·한글의 유니코드 글꼴 지정 (2026-12-08)
 
@@ -6976,3 +6997,5 @@ LegalDocument는 푸터 약관 탭과 회원가입 약관 모달에서 문단·�
 사이즈 선택기는 입고 알림 대상인 품절 옵션에만 종 아이콘을 표시하며, 알림 미제공 품절 옵션은 비활성화한다.
 
 상품 목록과 홈, 회원 및 러닝세션의 화면별 글자 크기를 원래값으로 복원했다. 홈 Hero는 PC 84px·모바일 40px, 러닝세션 포스터 상단은 24px이며 기획전 제목은 PC 32px·모바일 24px이다.
+
+상품 카드의 색상 미리보기는 썸네일이 6개 이하이면 화살표를 숨기고, 7개 이상이면 좌우 화살표로 가로 스크롤을 제공한다.

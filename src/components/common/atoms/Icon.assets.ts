@@ -168,6 +168,10 @@ export const iconAssets = {
     src: '/images/icon/carousel-arrow.svg',
     mode: 'mask',
   },
+  'chevron-down-compact': {
+    src: '/images/icon/chevron-down-compact.svg',
+    mode: 'mask',
+  },
   'chevron-down-regular': {
     src: '/images/icon/chevron-down-regular.svg',
     mode: 'mask',

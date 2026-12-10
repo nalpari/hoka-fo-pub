@@ -165,7 +165,7 @@ export const pdpStyles = {
     }),
     listDescription: css.raw({ m: '0', _mobile: { minW: '0' } }),
     controlAlignment: css.raw({ justifyContent: 'flex-start' }),
-    labelOffset: css({ transform: 'translateY(-1px)' }),
+    labelOffset: css({ transform: 'translateY(1px)' }),
   },
 
   editorial: {
@@ -413,6 +413,15 @@ export const pdpStyles = {
   },
 
   purchase: {
+    panelScrollbar: css({
+      _web: {
+        scrollbarWidth: 'none',
+        '&::-webkit-scrollbar': { display: 'none' },
+      },
+    }),
+    identity: css({
+      _web: { '& h1': { overflowWrap: 'anywhere' } },
+    }),
     resultsSheetContent: css({ '&&': { p: '24px 16px 0' } }),
     resultsSheetFooter: css({
       '&&': {

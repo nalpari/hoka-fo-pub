@@ -15,11 +15,11 @@ export const plpStyles = {
       bg: 'transparent',
       cursor: 'pointer',
       px: '0',
-      py: '6',
+      py: 'var(--plp-filter-section-spacing, var(--spacing-6))',
       textAlign: 'left',
     }),
     fieldset: css({
-      pb: '6',
+      pb: 'var(--plp-filter-section-spacing, var(--spacing-6))',
     }),
     content: css({
       w: '100%',
@@ -135,11 +135,16 @@ export const plpStyles = {
       maxW: 'var(--layout-web-content-max-width)',
       mx: 'auto',
       pb: '28',
-      gap: '5',
-      '& > div:first-child': { pb: '10' },
+      _web: {
+        '--plp-filter-section-spacing': '18px',
+        '& > div:first-child': { pb: '18px' },
+        '& > div:first-child > header': {
+          gap: '18px',
+          '& > div:has(> nav)': { h: 'auto' },
+        },
+      },
       _mobile: {
         w: '100%',
-        gap: '0',
         px: '0',
         pt: '6',
         pb: '18',
