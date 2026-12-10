@@ -136,6 +136,8 @@
 
 - [Find my HOKA 제목](home-product-design.md#find-my-hoka-제목-2026-12-01) · [메인 Find my HOKA 카드](home-product-design.md#find-my-hoka-카드-2026-11-27) - PC 44px·모바일 30px 제목과 카드 규격.
 
+- [홈 카드의 플랫폼별 썸네일](home-product-design.md#홈-카드의-플랫폼별-썸네일-2026-12-10) · [홈 카드 목록 바인딩](routing.md#홈-카드-목록-바인딩-2026-12-10) - 카테고리, Explore, Find my HOKA의 PC·모바일 이미지와 표시 목록 연결.
+
 - [양말 상품 상세와 사이즈 가이드](routing.md#양말-상품-상세와-사이즈-가이드-2026-11-27) - PC 모달·모바일 바텀시트 규격, 고객센터 공용 차트와 IA 43·100 연결.
 
 - [공통 모달 오버레이](ui.md#공통-모달-오버레이-2026-11-27) - 공통 오버레이 30%, 포털 쌓임 순서와 모바일 alert·confirm 반경 8px.

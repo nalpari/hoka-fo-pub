@@ -4,7 +4,7 @@ title: '메인과 상품 상세 Figma 적용'
 description: '메인과 상품 상세의 PC·모바일 디자인 수치, 기존 데이터 경계와 실제 검증을 기록한다.'
 tags: [figma, home, product, responsive, panda-css]
 status: draft
-updated: '2026-12-01T07:21:04Z'
+updated: '2026-12-10T01:30:23Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T05:18:16Z'
@@ -15,6 +15,8 @@ working_tree_sources:
   - src/app/_components/HomePromotionDialog.tsx
   - public/images/temp/home-promotion.webp
   - src/app/homeContent.ts
+  - src/app/publishing-guide/_components/CarouselGuide.tsx
+  - src/types/component-contracts/app-page.d.ts
   - src/app/products/[id]/_components/ProductDetailContent.tsx
   - src/components/common/layouts/MainSection.tsx
   - src/components/common/molecules/HomeCarouselSection.tsx
@@ -31,6 +33,14 @@ sources:
 ---
 
 # 메인과 상품 상세 Figma 적용
+
+## 홈 카드의 플랫폼별 썸네일 (2026-12-10)
+
+Shop by category, Explore, Find my HOKA 카드가 `desktopImage`와 `mobileImage`를 받는다. 기존 플랫폼 상태에 따라 한 경로를 `MainContentCard`에 전달한다. 카테고리와 Find my HOKA 예시는 기존 이미지를 두 필드에 넣고, Explore는 이미 분리된 PC·모바일 파일을 사용한다. Find my HOKA는 `imagePill` 카드로 표시하고 모바일 Explore는 공통 `overlay`를 사용한다. 기존 프레임과 비율을 사용한다.
+
+운영 카드의 연결 위치와 기본 표시 데이터는 [홈 카드 목록 바인딩](routing.md#홈-카드-목록-바인딩-2026-12-10)을 따른다. 출처는 `homeContent.ts`, `HomeContent.tsx`와 캐러셀 퍼블리싱 가이드의 작업 트리다.
+
+검증 (Codex, 2026-12-10). Edge에서 홈을 1920px와 375px로 표시해 Explore 첫 카드의 PC·모바일 원본 경로 전환과 두 캐러셀의 첫 카드 이미지 및 기본 노출 수를 확인했다. 실제 BO 응답은 연결되지 않은 상태다.
 
 ## Find my HOKA 제목 (2026-12-01)
 
