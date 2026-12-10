@@ -1,3 +1,7 @@
+## 2026-12-10 브라우저 탭 파비콘 적용
+
+- Figma의 16·32·48px 시안을 `src/app/favicon.ico` 하나에 적용했다. [브라우저 탭 파비콘](architecture/routing.md#브라우저-탭-파비콘).
+
 ## 2026-12-10 홈 카드의 플랫폼별 썸네일
 
 - Shop by category, Explore, Find my HOKA에 PC·모바일 이미지 경로를 연결했다. Find my HOKA는 `imagePill`을 사용한다. [이미지와 카드 모양](architecture/home-product-design.md#홈-카드의-플랫폼별-썸네일-2026-12-10) · [운영 표시 목록 연결](architecture/routing.md#홈-카드-목록-바인딩-2026-12-10).
