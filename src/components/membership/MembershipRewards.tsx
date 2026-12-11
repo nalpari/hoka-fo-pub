@@ -16,7 +16,6 @@ import type { OverviewView } from '@/types/mypage-display';
 
 import {
   membershipBadge,
-  sideBadgeInitial,
   membershipStyles as styles,
 } from './MembershipRewards.recipe';
 import {
@@ -43,11 +42,7 @@ function TierBadge({
       data-placement={placement}
       aria-hidden="true"
     >
-      <Typography
-        web="h4B"
-        mo="h1B"
-        className={placement === 'side' ? sideBadgeInitial : undefined}
-      >
+      <Typography web="h4B" mo="h1B">
         {initial}
       </Typography>
     </Box>

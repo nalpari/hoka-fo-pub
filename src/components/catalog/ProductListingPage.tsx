@@ -1011,7 +1011,7 @@ function SearchListingLayout({
         “{query}”에 대한
       </Typography>
       <Typography web="h8B" mo="b4M" className={plpStyles.search.emptyTitle}>
-        <Typography web="h8B" mo="h8">
+        <Typography web="h8B" mo="b4B" language="en">
           {resultCount}
         </Typography>
         개의 검색 결과
@@ -1229,16 +1229,10 @@ function ProductListingLayout({
     <Dropdown
       ariaLabel="상품 정렬"
       variant="sort"
+      sortAppearance="compact"
       onValueChange={onSortChange}
       value={sort}
-      options={productSortOptions.map(({ label, value }) => ({
-        label: (
-          <Typography variant="b6" language="ko">
-            {label}
-          </Typography>
-        ),
-        value,
-      }))}
+      options={productSortOptions}
     />
   );
   const content = (

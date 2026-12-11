@@ -119,7 +119,7 @@ export const emptyStateRecipe = sva({
           _mobile: { h: 'auto', py: '96px', px: '0', borderBottom: '0' },
         },
       },
-      history: { root: productHistoryRoot },
+      history: { root: productHistoryRoot, text: { maxW: '320px', _mobile: { maxW: '320px' } } },
       wishlist: { root: productHistoryRoot },
       restock: { root: productHistoryRoot },
       address: {
@@ -211,7 +211,6 @@ export const emptyStateRecipe = sva({
           pb: '0',
           alignItems: 'center',
           justifyContent: 'center',
-          borderBottom: '1px solid #E9EAEB',
           _mobile: {
             h: 'auto',
             pt: '96px',
@@ -319,6 +318,14 @@ export const emptyStateRecipe = sva({
     },
     {
       variant: 'plain',
+      layout: 'claimHistory',
+      css: {
+        root: { _web: { pt: '240px', justifyContent: 'flex-start', borderBottom: '0' } },
+        title: { _web: { transform: 'none' } },
+      },
+    },
+    {
+      variant: 'plain',
       layout: 'notices',
       css: { root: { _mobile: { h: '200px', minH: '200px' } } },
     },
@@ -416,7 +423,7 @@ const emptyStateTypographyRecipe = sva({
         description: {
           ...bodyTitle,
           lineHeight: '1.5',
-          color: '#4D4D4D',
+          color: 'black.100',
         },
       },
       notices: { title: { ...bodyTitle, color: 'var(--color-text-subtle)' } },

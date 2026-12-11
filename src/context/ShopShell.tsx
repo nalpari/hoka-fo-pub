@@ -570,7 +570,7 @@ function FooterBrandLogo() {
       alt="HOKA — Fly Human Fly"
       width={124}
       height={24}
-      sizes="(max-width: 1024px) 115px, 104px"
+      sizes="(max-width: 1024px) 115px, 144.455px"
     />
   );
 }
@@ -656,12 +656,10 @@ function FooterLocaleSelectors() {
         </Typography>
         <Icon
           name="chevron-right"
-          size={16}
+          size={12}
           color="black.10"
           className={shellStyles.FooterLocaleSelectorsStyles.arrow}
           alt=""
-          width={16}
-          height={16}
         />
       </HStack>
     </Link>
@@ -689,19 +687,23 @@ function FooterLegalLinks() {
       as="section"
       gridArea="legal"
       aria-label="사업자 정보"
-      gap={platform === 'mobile' ? '5' : '22px'}
+      gap={platform === 'mobile' ? '5' : '20px'}
     >
       <Typography
         as="h3"
-        web="b4B"
+        web="b3B"
         mo="b5B"
         tone="inverse"
-        className={shellStyles.FooterLegalLinksStyles.heading}
+        className={
+          platform === 'mobile'
+            ? shellStyles.FooterLegalLinksStyles.heading
+            : shellStyles.FooterNavigationWebStyles.title
+        }
       >
         ㈜ 이랜드글로벌스포츠
       </Typography>
       <Stack
-        gap={platform === 'mobile' ? '12px' : '18px'}
+        gap={platform === 'mobile' ? '12px' : '10px'}
         className={shellStyles.FooterLegalLinksStyles.meta}
       >
         <Flex className={shellStyles.FooterLegalLinksStyles.row}>
@@ -713,20 +715,18 @@ function FooterLegalLinks() {
             개인정보처리방침
           </Link>
         </Flex>
-        <Stack gap="2">
+        <Stack gap="inherit">
           {supportContacts.map((contact) => (
-            <Typography as="p" key={contact.headingId}>
+            <p key={contact.headingId}>
               고객센터 ({contact.title}) :{' '}
-              <Typography as="a" href={contact.phoneHref} variant="b8" tone="inverse">
-                {contact.phone}
-              </Typography>
-            </Typography>
+              <a href={contact.phoneHref}>{contact.phone}</a>
+            </p>
           ))}
-          <Typography as="p">
+          <p>
             {supportContactHours.operatingHoursTitle} {supportContactHours.operatingHours} (
             {supportContactHours.lunchBreak})
-          </Typography>
-          <Typography as="p">{supportContactHours.closedDays}</Typography>
+          </p>
+          <p>{supportContactHours.closedDays}</p>
         </Stack>
         <Flex className={shellStyles.FooterLegalLinksStyles.row}>
           <Typography as="span">
@@ -765,7 +765,6 @@ function FooterLegalLinks() {
           </Link>
         </Flex>
         <Flex className={shellStyles.FooterLegalLinksStyles.row}>
-          <Typography as="span">개인정보보호책임자 : 김태위</Typography>
           <Typography as="span">
             대표이메일 :{' '}
             <Typography as="a" href="mailto:webmaster@hoka.com" variant="b8" tone="inverse">
@@ -1392,7 +1391,7 @@ function SearchOverlay({
                 <Button variant="plain" onClick={() => search(match)}>
                   <Typography variant="b4">
                     {match.slice(0, index)}
-                    <Box as="mark" bg="transparent" color="blue.100">
+                    <Box as="mark" bg="transparent" color="blue.100" fontWeight="700">
                       {match.slice(index, index + normalized.length)}
                     </Box>
                     {match.slice(index + normalized.length)}
@@ -1584,7 +1583,7 @@ function MegaMenuList({ columns, onClose }: MegaMenuListProps) {
   return (
     <Grid gridTemplateColumns="repeat(5, minmax(110px, 1fr))" gap="4">
       {columns.map((column) => (
-        <Flex minW={0} direction="column" gap="30px" key={column.title}>
+        <Flex minW={0} direction="column" gap="5" key={column.title}>
           <Typography
             as="h2"
             web={column.title === 'Featured' ? 'h9B' : 'h10B'}
@@ -1603,7 +1602,7 @@ function MegaMenuList({ columns, onClose }: MegaMenuListProps) {
             )}
           </Typography>
           {column.items.length > 0 && (
-            <Grid as="ul" m={0} p={0} listStyle="none" gap="30px">
+            <Grid as="ul" m={0} p={0} listStyle="none" gap="5">
               {column.items.map((item) => {
                 const [itemPath, itemQuery] = item.to.split('?');
                 const isCurrent = currentLocation === getMegaMenuLocationKey(itemPath, itemQuery);
@@ -2052,7 +2051,7 @@ function HeaderTools({
         error={searchError}
         open={searchOpen}
       />
-      <HStack data-search-panel-anchor gap="16px">
+      <HStack data-search-panel-anchor className={shellStyles.headerUtilityLinks} gap="16px">
         <HStack gap={platform === 'mobile' ? '6px' : '4px'}>
           <HeaderAccount
             isLoggedIn={isLoggedIn}

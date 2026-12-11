@@ -230,7 +230,7 @@ export function OrderDetail({ display, onList, ...actions }: OrderDetailProps) {
             borderBottom="1px solid var(--colors-black-20)"
           >
             <HStack justifyContent={{ base: 'flex-start', _mobile: 'space-between' }} gap="16px">
-              <Typography variant="b6M" tone={mobile ? 'tertiary' : 'error'}>
+              <Typography variant="b6M" tone="error">
                 {group.label}
               </Typography>
               <Button variant="link" size="md" onClick={() => actions.onClaimDetail(group.id)}>
@@ -278,8 +278,8 @@ export function OrderDetail({ display, onList, ...actions }: OrderDetailProps) {
             { term: '받는주소', description: display.recipient.address },
             { term: '배송요청사항', description: display.recipient.request },
           ]}
-          termProps={{ variant: 'b6', tone: 'tertiary' }}
-          descriptionProps={{ variant: 'b6M' }}
+          termProps={{ web: 'b4', mo: 'b6', tone: 'tertiary' }}
+          descriptionProps={{ web: 'b4M', mo: 'b6M' }}
           slotStyles={{
             root: css.raw({ display: 'block' }),
             row: css.raw({
@@ -296,13 +296,16 @@ export function OrderDetail({ display, onList, ...actions }: OrderDetailProps) {
         <DetailSectionTitle>결제 정보</DetailSectionTitle>
         <HStack
           py="16px"
-          justifyContent="space-between"
+          gap="8px"
+          justifyContent={{ base: 'flex-start', _mobile: 'space-between' }}
           borderBottom="1px solid var(--colors-black-20)"
         >
-          <Typography variant="b6" tone="tertiary">
+          <Typography web="b4" mo="b6" tone="tertiary" className={css({ _web: { w: '104px' } })}>
             결제수단
           </Typography>
-          <Typography variant="b6M">{display.paymentMethod}</Typography>
+          <Typography web="b4M" mo="b6M">
+            {display.paymentMethod}
+          </Typography>
         </HStack>
         <HStack
           alignItems="stretch"
@@ -461,18 +464,17 @@ function ClaimSection({ title, children }: { title: string; children: React.Reac
     <ContentSection
       title={title}
       gap="0"
-      mt={{ base: '56px', _mobile: '24px' }}
+      mt={{ base: '56px', _mobile: '40px' }}
       headerProps={{
         titleAs: 'h2',
         titleProps: {
           web: 'h8',
           mo: 'h8',
         },
-        css: css.raw({
-          pb: { base: '24px', _mobile: '16px' },
-          borderBottom: '2px solid var(--color-black-20)',
-          _mobile: { borderBottomWidth: '1px' },
-        }),
+        css: css.raw(
+          { pb: { base: '24px', _mobile: '16px' } },
+          dataListBoundaryRecipe.raw({ bottom: 'strong' }),
+        ),
       }}
     >
       {children}
@@ -543,7 +545,7 @@ export function OrderClaimDetail({
         pb="16px"
         gap="2px"
         justifyContent={{ base: 'space-between', _mobile: 'flex-start' }}
-        borderBottom="1px solid var(--color-black-20)"
+        className={dataListBoundaryRecipe({ bottom: 'strong' })}
       >
         <HStack gap={mobile ? '4px' : '8px'} flexShrink="0">
           {!mobile ? (
@@ -623,7 +625,7 @@ export function OrderClaimDetail({
               gridTemplateColumns={columns}
               gap="0"
               alignItems="center"
-              py="32px"
+              py="24px"
             >
               <Box role="cell" pe="24px">
                 <OrderProductSummary
@@ -698,7 +700,7 @@ export function OrderClaimDetail({
             <Stack
               gap="8px"
               py={{ base: '20px', _mobile: '16px' }}
-              borderBottom="1px solid var(--colors-black-20)"
+              className={dataListBoundaryRecipe({ bottom: 'subtleToStrong' })}
             >
               <Typography web="b4M" mo="b6M">
                 {reason}

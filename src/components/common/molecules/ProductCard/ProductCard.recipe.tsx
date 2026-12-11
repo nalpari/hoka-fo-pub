@@ -8,6 +8,73 @@ const mobileTilePrice = css.raw({
   '& [data-product-price] span > span': { fontWeight: 'normal' },
 });
 
+const orderName = css.raw({
+  fontFamily: 'en',
+  fontWeight: 'medium',
+  fontSize: 'body.16',
+  lineHeight: 'body',
+  _mobile: { fontSize: 'body.13' },
+});
+
+const orderPriceText = css.raw({
+  fontSize: 'body.16',
+  lineHeight: 'body',
+  _mobile: { fontSize: 'body.13' },
+});
+
+const cartPriceText = css.raw({ _web: { fontSize: 'body.14' } });
+
+const exhibitionBodyText = css.raw({
+  fontSize: 'body.16',
+  lineHeight: 'body',
+  _mobile: { fontSize: 'body.13' },
+});
+
+export const orderProductTypographyRecipe = sva({
+  slots: ['name', 'options', 'optionAction', 'originalPrice', 'sellingPrice', 'unit'],
+  base: {
+    name: orderName,
+    options: {
+      fontFamily: 'ko',
+      fontSize: 'body.14',
+      fontWeight: 'normal',
+      lineHeight: 'body',
+      letterSpacing: 'korean',
+      color: 'text.subtle',
+      _mobile: { fontSize: 'body.12' },
+    },
+    optionAction: {
+      fontFamily: 'ko',
+      fontSize: 'body.14',
+      fontWeight: 'medium',
+      letterSpacing: 'korean',
+      _mobile: { fontSize: 'body.13' },
+    },
+    originalPrice: {
+      '&&': { ...orderPriceText, fontWeight: 'normal', fontFamily: 'ko', letterSpacing: 'korean' },
+    },
+    sellingPrice: {
+      '&&': { ...orderPriceText, fontWeight: 'medium', fontFamily: 'en', letterSpacing: 'normal' },
+    },
+    unit: {
+      '&&': { ...orderPriceText, fontWeight: 'bold', fontFamily: 'ko', letterSpacing: 'korean' },
+    },
+  },
+  variants: {
+    variant: {
+      cart: {
+        name: cartPriceText,
+        originalPrice: { '&&': cartPriceText },
+        sellingPrice: { '&&': cartPriceText },
+        unit: { '&&': cartPriceText },
+      },
+      checkout: {},
+      coupon: { options: { _web: { color: 'text.primary' } } },
+    },
+  },
+  defaultVariants: { variant: 'checkout' },
+});
+
 export const productCardRecipe = cva({
   base: {
     minW: '0',
@@ -43,6 +110,44 @@ export const productCardRecipe = cva({
     },
     bodyPresentation: {
       default: {},
+      exhibition: {
+        gap: '2.5',
+        '&& :is([data-product-details], [data-product-identity], [data-product-options])': {
+          gap: '1.5',
+        },
+        '&& [data-product-identity-details]': { gap: '1' },
+        '&& [data-product-identity-labels]': { gap: '0', _mobile: { gap: '0.5' } },
+        '&& [data-product-promotion] > span:not([aria-hidden])': {
+          fontSize: 'body.14',
+          fontWeight: 'medium',
+          lineHeight: 'body',
+          _mobile: { fontSize: 'body.13' },
+        },
+        '&&& :is([data-product-gender], [data-product-name], [aria-label$=" 할인"], [data-product-selling-price])':
+          { ...exhibitionBodyText, fontFamily: 'en', fontWeight: 'medium' },
+        '&&& [data-product-selling-price] > span': {
+          ...exhibitionBodyText,
+          fontWeight: 'bold',
+        },
+        '&&& [data-product-price] :is(del, del > span)': {
+          ...exhibitionBodyText,
+          color: 'black.50',
+          fontWeight: 'normal',
+        },
+        '&&& [data-product-activity]': {
+          pt: '1.5',
+          pb: '0',
+          fontSize: 'body.14',
+          fontWeight: 'normal',
+          lineHeight: 'body',
+          _mobile: { pt: '0.5', fontSize: 'body.12' },
+        },
+        '&& [data-product-variant-summary]': {
+          fontSize: 'body.14',
+          fontWeight: 'normal',
+          lineHeight: 'body',
+        },
+      },
       recommendation: {
         _mobile: { gap: '3' },
         '&& [data-product-identity-labels]': { gap: '0', _mobile: { gap: '0.5' } },

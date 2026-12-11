@@ -256,9 +256,19 @@ PC 메가메뉴가 열린 상태에서 헤더의 로그인 텍스트 링크, 계
 
 출처는 사용자 제보와 `src/context/ShopShell.tsx` 작업 트리다. Codex가 2026-12-10 PC Chromium 1420px에서 로그인 상태의 마이페이지·장바구니, 비로그인 상태의 로그인 텍스트·계정 아이콘·장바구니, 현재 장바구니 링크의 재실행을 마우스와 키보드로 확인했다. 실행 후 펼쳐진 메뉴는 0개였고 각 화면의 `main`에 포커스가 잡혔다. 로그인 화면에서 이어서 누른 Tab은 아이디 입력란으로 이동했다.
 
+## PC GNB 카테고리 세로 간격 (2026-12-09)
+
+PC 메가메뉴에서 카테고리 제목과 첫 링크 사이, 각 하위 링크 사이의 세로 간격은 20px이다. `ShopShell.tsx`의 `MegaMenuList`에 Panda 간격 토큰 `5`를 적용한다. 출처는 [HKIT-3771 첨부 화면](https://hokakorea.atlassian.net/jira/browse/HKIT-3771)과 `src/context/ShopShell.tsx` 작업 트리다.
+
+Codex가 2026-12-09 Chromium 1440px에서 Men·Women·Shoes·Story의 두 세로 간격을 20px로 실측했다. 390px에서 모바일 전체메뉴가 열리고 PC 패널이 렌더링되지 않는 것도 확인했다.
+
 ## PC GNB 회원과 장바구니 아이콘 간격 (2026-12-08)
 
-`ShopShell.tsx`의 `HeaderTools`에서 회원과 장바구니 아이콘 사이의 간격은 PC 4px·모바일 6px다. PC 비로그인 상태의 장바구니와 로그인·회원가입 링크 사이는 16px다.
+`ShopShell.tsx`의 `HeaderTools`에서 회원과 장바구니 아이콘을 내부 `HStack`으로 묶는다. 바깥 그룹의 `headerUtilityLinks` 레시피는 첫 번째 자식인 아이콘 그룹에 가로 간격 4px과 모바일 6px을 적용한다. PC 비로그인 장바구니와 로그인·회원가입 링크 사이는 바깥 `HStack`의 16px 간격을 따른다. 메가메뉴를 연 상태에서 회원·장바구니 링크를 선택하면 기존 이동 콜백으로 메뉴를 닫고 목적지의 본문으로 포커스를 이동한다.
+
+2026-12-10 Chromium에서 1440px·1025px의 아이콘 간격 4px, 1024px·390px의 간격 6px을 확인했다. 바깥 그룹 간격은 네 화면 폭에서 모두 16px로 계산됐다.
+
+전달 브랜치의 충돌 해소 후 같은 네 화면 폭에서 간격을 재확인했다. PC 1440px에서 Men 메뉴를 열어 장바구니로 이동하면 메뉴가 닫히고 `/cart`의 `main`으로 포커스가 이동했다.
 
 출처는 [HKIT-3761 첨부 화면](https://hokakorea.atlassian.net/browse/HKIT-3761)과 `src/context/ShopShell.tsx` 작업 트리다. Codex가 2026-12-08 Chromium에서 PC 1440px의 로그인·비로그인 상태와 모바일 390px의 로그인 상태를 확인했다. 두 아이콘 링크의 클릭 영역은 34×36px이었다. 뷰포트 1025px와 1024px에서도 각각 4px와 6px를 확인했다.
 
@@ -295,6 +305,12 @@ Typography의 화면 전용 variant를 표준 heading/body scale로 바꾼 변�
 2026-11-13: `body3/body4`의 반복 Medium·Semibold 호출을 고정 variant로 치환했지만, conditional weight 다섯 곳과 화면별 상태 판정은 유지했다. `ShopShell`을 포함한 호출부의 메뉴·장바구니·주문 상태와 데이터 흐름은 변경하지 않는다. 출처: `src/components/common/atoms/Typography.tsx`, 관련 호출부 작업 트리, Codex.
 
 # 공통 상태와 데모 데이터
+
+## 공통 검색 패널의 입력 강조 (2026-12-07)
+
+`ShopShell`은 기존 검색어·자동완성·닫기 상태를 사용하며 자동완성의 일치 문자열을 굵게 표시한다. Chromium PC 1920px와 모바일 375px에서 `러닝`을 입력해 일치 글자의 계산 굵기 700을 확인했다. 출처는 `src/context/ShopShell.tsx`다.
+
+닫기 행의 하단선을 PC·모바일 모두 제거했다. 모바일 검색 입력에 포커스가 있을 때 테두리는 2px이며 포커스가 닫기 버튼으로 이동하면 1px이다. Chromium PC 1920px·모바일 375px에서 하단선 0px, 일치 문자열 700과 패널 닫기 동작을 확인했다. 출처는 `SearchHeader.tsx`, `ShopShell.recipe.tsx`와 Figma 검색 공통 피드백이다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)
 
 ## 배송지 수정·추가 팝업의 preview seed (2026-11-12)
 
@@ -944,3 +960,17 @@ ShopShell의 AppLayout은 /screen-index와 /screen-review에서 공통 쇼핑 �
 헤더 알림 개수 라벨은 ShopShell 레시피에서 body.10 크기와 줄높이 1을 적용한다.
 
 공통 푸터의 통신판매 신고번호는 `src/context/ShopShell.tsx`에서 정적 사업자 정보로 표시한다. 표기값은 `2026-서울금천-2470`이다.
+
+공통 푸터의 개인정보 관련 연락처에는 대표이메일을 표시한다.
+
+- 공통 셸의 PC GNB 메뉴는 b3S 기본 크기(18px)를 따르고, PC 푸터 사업자명은 16px로 표시한다.
+
+공통 셸의 PC 푸터는 HOKA Fly Human Fly 로고를 144.455 × 28px로 표시한다.
+
+PC 푸터의 네 메뉴 그룹 제목과 회사명은 굵기 700으로 표시한다.
+
+PC 푸터의 고객센터 연락처·운영시간·휴무일은 서비스이용약관과 같은 14px 본문 서식을 사용하며 각 행 사이 간격은 PC 10px·모바일 12px이다.
+
+PC 회사명은 메뉴 제목과 같은 b3B 스타일과 20px 본문 간격을 사용한다.
+
+푸터 해외 사이트 링크의 화살표는 12×12px로 표시한다.

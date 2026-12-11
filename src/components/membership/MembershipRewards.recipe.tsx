@@ -48,7 +48,6 @@ export const membershipBadge = cva({
   },
 });
 
-export const sideBadgeInitial = css({ _mobile: { '&&': { fontSize: '29.7px' } } });
 
 const benefitDivider = {
   content: '""',

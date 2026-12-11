@@ -35,7 +35,7 @@ const sizeGuideTable = css.raw({
   '& th, & td': { border: '1px solid #E9EAEB', h: '52px', px: '4px', fontWeight: '400' },
   '& thead th': { bg: '#F5F5F7', fontWeight: '600' },
   '& tbody tr:nth-child(even)': { bg: '#F5F5F7' },
-  _mobile: { fontSize: 'body.12', '& th, & td': { h: '46px', px: '2px' } },
+  _mobile: { fontSize: 'body.13', '& th, & td': { h: '46px', px: '2px' } },
 });
 
 const socksTableBorder = '1px solid #E9EAEB';
@@ -165,7 +165,7 @@ export const pdpStyles = {
     }),
     listDescription: css.raw({ m: '0', _mobile: { minW: '0' } }),
     controlAlignment: css.raw({ justifyContent: 'flex-start' }),
-    labelOffset: css({ transform: 'translateY(-1px)' }),
+    labelOffset: css({ transform: 'translateY(1px)' }),
   },
 
   editorial: {
@@ -316,6 +316,7 @@ export const pdpStyles = {
 
   sizeGuide: {
     compactPopup: css({ '--modal-size-guide-width': '640px' }),
+    unitSwitch: css({ '&& > button': { fontSize: 'body.14' } }),
     socksHeader: css.raw({
       minH: '69px',
       '& > h2': { alignSelf: 'start' },
@@ -343,7 +344,7 @@ export const pdpStyles = {
     apparelTable: css({
       '& th, & td': { fontSize: 'body.12' },
       '& tbody td:nth-child(-n+2)': { fontWeight: '600' },
-      _mobile: { '& th, & td': { fontSize: 'body.10' } },
+      _mobile: { '& th, & td': { fontSize: 'body.13' } },
     }),
     measurementImage: css({ w: '100%', h: 'auto', borderRadius: '4px' }),
   },
@@ -364,7 +365,7 @@ export const pdpStyles = {
       translate: '0 -0.5px',
       _mobile: { translate: '0 0.5px' },
     }),
-    apparelSubtitle: css({ '&&': { _mobile: { fontSize: '17px' } } }),
+    apparelSubtitle: css({ '&&': { _mobile: { fontSize: 'body.15' } } }),
     description: css(productInformationTrim, {
       wordBreak: 'keep-all',
       overflowWrap: 'anywhere',
@@ -412,6 +413,15 @@ export const pdpStyles = {
   },
 
   purchase: {
+    panelScrollbar: css({
+      _web: {
+        scrollbarWidth: 'none',
+        '&::-webkit-scrollbar': { display: 'none' },
+      },
+    }),
+    identity: css({
+      _web: { '& h1': { overflowWrap: 'anywhere' } },
+    }),
     resultsSheetContent: css({ '&&': { p: '24px 16px 0' } }),
     resultsSheetFooter: css({
       '&&': {
@@ -436,7 +446,7 @@ export const pdpStyles = {
     resultPrice: css({ '&&': { lineHeight: '1.3' } }),
     resultTotalAmount: css({ '&&': { lineHeight: '20.8px' } }),
     resultTotal: css({ _web: { '& span': productInformationTrim } }),
-    resultQuantity: css({ _mobile: { '& input': { fontSize: '12.44px', lineHeight: '16.18px' } } }),
+    resultQuantity: css({ _mobile: { '& input': { fontSize: 'body.12', lineHeight: '16.18px' } } }),
     maxSheet: css({
       _mobile: { maxH: 'calc(100dvh - 92px)' },
     }),

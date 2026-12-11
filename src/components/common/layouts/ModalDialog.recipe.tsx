@@ -274,7 +274,19 @@ export const modalProductSelectionContentRecipe = sva({
         },
         summary: { mt: '24px' },
         summaryBody: { px: '20px' },
-        summaryTotal: { px: '20px' },
+        summaryTotal: {
+          px: '20px',
+          '&& > span': { _web: { fontSize: 'body.16' } },
+          '&& > div > span:first-child': {
+            _web: {
+              fontFamily: 'en',
+              fontSize: 'body.20',
+              fontWeight: '700',
+              letterSpacing: 'normal',
+            },
+          },
+          '&& > div > span:last-child': { _web: { fontSize: 'body.20', fontWeight: '500' } },
+        },
       },
       claim: {
         sectionTitle: {
@@ -669,10 +681,7 @@ export const modalOrderLookupContentRecipe = sva({
       },
     },
     orders: dataListBoundaryRecipe.raw({ top: 'thinStrong' }),
-    order: {
-      borderBottom: '1px solid var(--color-black-20)',
-      _mobile: { borderBottomColor: 'black.100' },
-    },
+    order: { borderBottom: '1px solid var(--color-black-20)' },
     orderHeader: {
       alignItems: 'center',
       columnGap: '16px',
@@ -824,7 +833,7 @@ export const modalDialogRecipe = sva({
       flex: '1',
       fontFamily: 'ko',
       fontSize: 'heading.24',
-      fontWeight: '400',
+      fontWeight: '700',
       lineHeight: 'koreanHeading',
       letterSpacing: 'korean',
       _mobile: { fontSize: 'heading.20' },
@@ -883,13 +892,7 @@ export const modalDialogRecipe = sva({
           borderBottom: '0',
           _mobile: { pt: '24px', px: '16px', h: 'auto' },
         },
-        title: {
-          fontSize: 'heading.24',
-          fontWeight: '700',
-          lineHeight: 'koreanHeading',
-          fontStyle: 'normal',
-          _mobile: { fontSize: 'heading.20' },
-        },
+        title: { fontStyle: 'normal' },
         content: { ...contentModal.content, p: '24px 32px 0', _mobile: { p: '24px 16px 64px' } },
         footer: {
           ...contentModal.footer,
@@ -975,7 +978,6 @@ export const modalDialogRecipe = sva({
       },
       sizeGuide: {
         popup: { maxW: 'var(--modal-size-guide-width, 768px)' },
-        title: { fontWeight: '900', lineHeight: 'koreanHeading', _mobile: { fontWeight: '700' } },
         content: { p: '24px 32px 40px', overflowX: 'auto', _mobile: { p: '24px 16px 32px' } },
       },
     },

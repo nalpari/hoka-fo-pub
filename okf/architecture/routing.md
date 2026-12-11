@@ -452,6 +452,10 @@ sources:
     title: '장바구니 추가 완료'
 ---
 
+## 퍼블리싱 가이드 정렬 표시 옵션 (2026-12-09)
+
+기존 `/publishing-guide?tab=form`의 Dropdown Selection에서 기본과 Compact 예시를 조작하고 호출 예시를 복사할 수 있다. 기존 상품 목록과 검색의 URL 상태는 각 화면이 계속 소유한다. 작업 트리 출처는 `src/app/publishing-guide/_components/FormGuide.tsx`와 `src/components/catalog/ProductListingPage.tsx`다. [공통 정렬 표시 규격](ui.md#pc-상품-정렬-표시-옵션-2026-12-09).
+
 ## 상품 상세 모바일 상품 옵션 바텀시트 (2026-12-04)
 
 상품 상세에서 컬러·발볼·사이즈를 본문에서 선택한다. 모바일에서 구매 가능한 사이즈를 선택하면 선택 결과를 공통 바텀시트에 표시한다. 하단 장바구니·구매하기 버튼은 선택 결과가 있으면 같은 시트를 다시 열고, 선택 전에는 본문 사이즈 안내를 표시한다. 모바일 시트에는 선택 상품·수량·금액과 합계·구매 버튼만 있으며 PC는 선택 결과를 인라인에 표시한다. 품절 사이즈에는 기존 입고 알림 표시를 사용한다. 출처는 사용자 화면 코멘트와 [ProductDetailContent](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx), [Panda 레시피](../../src/app/products/%5Bid%5D/_components/pdp.recipe.tsx) 작업 트리다.
@@ -528,6 +532,10 @@ Chromium PC 1440×900·모바일 390×844의 기본 상세 전후 캡처는 양�
 
 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Launch Calendar Feed·기획전 프레임, 두 목록 컴포넌트와 전용 레시피 작업 트리다. Codex는 2026-11-30 KST에 PC·모바일 기본 목록을 실측하고 Feed 빈 상태와 Upcoming의 PC 격자·모바일 날짜별 목록을 확인했다. TypeScript와 Panda 생성, App Router·IA 링크·러닝 세션 이미지 관련 기존 검사 20개가 통과했다.
 
+## 기획전 상품 카드 표시 (2026-12-08)
+
+`/collection`의 `SpecialExhibitionContent`는 상품 격자에서 공통 `ProductCard`의 `bodyPresentation="exhibition"`을 선택한다. 카드 내부의 반응형 글자 스타일과 간격은 [공통 상품 카드 레시피](ui.md#기획전-상품-카드의-글자-스타일과-간격-2026-12-08)가 담당한다. Codex는 2026-12-08 KST에 이 경로를 PC·모바일 Chromium에서 확인했다. 작업 트리 출처는 `src/app/collection/_components/SpecialExhibitionContent.tsx`다.
+
 ## 기획전 상품 카드 품절 상태 (2026-12-08)
 
 IA 166의 `/collection` 기본 URL에서 트레일 러닝화 첫 카드가 품절이고 같은 줄의 다른 카드는 일반 상태다. 라우트가 준비한 `categories`를 `SpecialExhibitionContent`에 전달한다. 화면은 현재 상품 데이터의 `listingSoldOut`을 `ProductCard.soldOut`에 전달하고 `soldOutPresentation="tile"`을 사용한다. 상품 ID는 상세 링크에 사용한다. 실제 조회를 연결할 때는 기획전 통합 소유자가 API의 품절 값을 매핑하고 조회 중·실패·재시도·이전 응답 폐기를 처리한다.
@@ -553,6 +561,14 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 ## 홈 카드 목록 바인딩 (2026-12-10)
 
 홈 `/`와 홍보 팝업 미리보기는 `RouteContent`를 사용한다. 홈 통합 소유자는 BO 응답을 현재 `categories`, `explore`, `shoeFinder` 표시 목록으로 변환해 전달할 수 있다. 각 카드의 `desktopImage`와 `mobileImage`는 [플랫폼별 썸네일](home-product-design.md#홈-카드의-플랫폼별-썸네일-2026-12-10)에 연결된다. 전달한 빈 목록은 빈 목록으로 표시한다. 인자를 생략하면 퍼블리싱 예시를 사용하며 Find my HOKA의 12개 반복은 기본 예시에만 적용한다. 운영 요청, 오류·대기·재시도, 목록 갱신은 통합 소유자가 담당한다. 출처는 `HomeContent.tsx`와 `homeContent.ts` 작업 트리다.
+
+## UI 피드백 확인 경로 (2026-12-07)
+
+- 최근 본 상품 빈 화면의 제목과 설명은 `/mypage/recent/preview-empty`에서 확인한다. [안내 문구 규격](ui.md#최근-본-상품-빈-화면의-안내-문구-2026-12-07).
+- `/mypage/orders`의 PC 상품 정보와 장바구니 담기 사이 간격은 [주문 목록의 장바구니 담기 간격](ui.md#주문-목록의-장바구니-담기-간격-2026-12-07)을 따른다.
+- 재입고 알림 상품 행은 `/mypage/restock-alerts`에서 확인한다.
+- 주문 목록과 상세는 `/mypage/orders`, `/mypage/orders/preview-detail`, `/mypage/orders/preview-cancel-detail`, `/mypage/orders/preview-return-detail`, `/mypage/orders/preview-tracking`에서 확인한다.
+- 취소·반품내역 빈 화면은 `/mypage/returns/preview-empty`에서 PC 상단 여백과 구분선을 확인한다. [PC 빈 화면 규격](ui.md#취소반품내역-pc-빈-화면-2026-12-07).
 
 ## 루트 레이아웃의 폰트별 문자 범위 (2026-12-08)
 
@@ -3314,6 +3330,14 @@ Codex는 PC 1424px와 모바일 375px에서 두 목록의 링크 243개, 트리 
 
 고객센터의 카테고리·성별 버튼을 중앙에 정렬하고 ‘측정 방법 안내’ 제목도 700으로 통일했다. [선택 버튼과 안내 제목 검증](size-guide.md#고객센터-선택-버튼-정렬과-측정-안내-제목-2026-11-27).
 
+## 문의 첨부파일 삭제 버튼 (2026-12-08)
+
+`/support/inquiries/new/preview-order-selected`와 `/mypage/inquiries/new/preview-order-selected`는 파일명 옆에 삭제 버튼을 표시하는 공통 문의 작성 목록을 사용한다. [디자인과 검증](support-design.md#문의-첨부파일-삭제-버튼-2026-12-08).
+
+## 고객센터 PC 글자 크기 (2026-12-08)
+
+`/support` 메인 바로가기 제목은 PC에서 20px로 표시한다. `/support/faq`를 비롯해 공통 고객센터 레이아웃을 사용하는 경로에서는 PC 사이드바 제목 규격을 공유한다. [상세 규격과 검증](support-design.md#고객센터-pc-글자-크기-2026-12-08).
+
 ## 고객센터 메인 전화 링크 2026-11-27
 
 `/support`의 연락처 카드는 기존 플랫폼 상태를 읽어 PC에 전화번호 텍스트를, 모바일에 통화 링크를 표시한다. [표시와 검증](support-design.md#고객센터-메인-전화-링크-2026-11-27).
@@ -3487,6 +3511,44 @@ FAQ 질문 행의 Q는 영문 Bold(700)로 표시하며, 줄바꿈되는 질문�
 출처는 [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)의 주문·배송 검수 보드와 PC·모바일 주문 상세 프레임 및 주문 화면 작업 트리다.
 
 Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 주문 상세 날짜의 계산 스타일과 하단선, 주문 목록 시작선과 주문 카드 구분선을 확인했다. 모바일 취소·반품 목록의 하단선도 검정 1px로 확인했다. 주문 상세 미리보기의 주문일은 준비된 PC ‘2026.07.25’, 모바일 ‘2026.12.22’를 사용한다.
+
+## 장바구니·주문 결제 상품 목록 글자 규격 (2026-12-08)
+
+`/cart`, `/checkout`, `/checkout/preview-coupons`의 상품 정보와 가격에 공통 글자 규격을 적용했다. [글자 규격 및 검증](ui.md#장바구니주문-결제-상품-목록-글자-규격-2026-12-08).
+
+## 장바구니·주문 결제 상품 행 상하 여백 (2026-12-08)
+
+`/cart`와 `/checkout`의 상품 행은 PC 상하 각 24px, 모바일 상하 각 16px이다. 2026-12-08 Codex는 PC 1440px 및 모바일 390px에서 상하 패딩의 계산값을 확인했다. [장바구니·주문 결제 검수 보드](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
+
+## 상품 상세 구매 버튼 외곽선 (2026-12-08)
+
+`/products/[id]` PC 구매 패널의 스크롤 경계 안쪽에 4px 공간을 확보해 장바구니 버튼의 활성·키보드 포커스 외곽선을 표시한다. 패널에 같은 크기의 음수 좌우 마진을 적용해 버튼 위치를 유지한다. 작업 트리 출처는 `src/app/products/[id]/_components/ProductDetailContent.tsx`다. [PDP 검수 보드](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
+
+Codex는 PC 1440px·1200px에서 키보드 포커스 외곽선 4px와 왼쪽 공간 4px을 확인했다. PC 1440px에서 패널에 가로 스크롤이 없었으며 두 PC 너비에서 문서 가로 넘침이 없었다. 모바일 390px에서는 패널 안쪽 여백 16px을 확인했다.
+
+## PC 상품 상세의 긴 상품명과 옵션 스크롤 (2026-12-10)
+
+PC 구매 패널의 상품명은 일반 줄바꿈을 적용하고, 공백 없이 이어진 문자열도 영역 끝에서 줄을 바꾼다. 구매 패널의 세로 자동 스크롤과 포커스 외곽선 공간을 유지하고 스크롤바만 숨긴다. 출처는 [HKIT-3785](https://hokakorea.atlassian.net/jira/browse/HKIT-3785)와 [구매 패널](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx), [Panda 스타일](../../src/app/products/%5Bid%5D/_components/pdp.recipe.tsx)의 작업 트리다.
+
+2026-12-10 KST에 Codex가 로컬 Chromium의 `/products/shoe-6`에서 제목에 공백 없는 영문을 포함한 116자 검증 문자열을 넣었다. 1440×900과 1200×450에서 제목이 각각 7줄과 8줄로 표시됐고 문서와 패널의 가로 넘침은 모두 0px였다. 1200×450에서는 긴 상품명을 유지한 상태로 휠을 내려 구매하기 버튼을 표시했고, Tab으로 장바구니와 구매하기에 도달했다. 모바일 390×844의 옵션 영역은 기존 페이지 스크롤과 제목 줄바꿈 설정을 유지했다.
+
+## 신발 상품 상세 스펙 툴팁 아이콘 정렬 (2026-12-10)
+
+PC·모바일 신발 상품 상세의 스펙 라벨 옆 툴팁 아이콘에 `translateY(1px)`을 적용한다. `pdp.recipe.tsx`의 `techSpecs.labelOffset`을 두 화면에서 공용으로 사용한다. 출처는 HKIT-3790 원본 커밋 `5313c586`이다.
+
+## 상품 상세 사이즈 가이드 글자 크기 (2026-12-08)
+
+`/products/[id]`에서 여는 사이즈 가이드의 표 제목, 단위 스위치와 모바일 표에 상품 상세 공통 글자 크기를 적용한다. [크기와 검증](size-guide.md#상품-상세-사이즈-가이드-글자-크기-2026-12-08).
+
+## PC 보유 쿠폰 조회 금액 요약 (2026-12-08)
+
+`/checkout/preview-coupons`과 주문 결제의 쿠폰 조회 버튼은 공통 보유 쿠폰 조회 팝업을 사용한다. PC 금액 요약의 주문금액·할인금액은 16px, 상품할인·장바구니는 14px, 총 결제금액은 라벨 16px과 금액 20px로 표시한다. [HOKA 주문·결제 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
+
+## 주문 결제 안내 글자 스타일 (2026-12-08)
+
+`/checkout`의 상품 수량 변경 안내, 쿠폰 적용 안내, 결제수단 안내는 PC 14px·모바일 13px, Regular(400), `#777777`을 사용한다. 상품 안내와 결제수단 안내에 기존 쿠폰 안내와 같은 Typography 옵션을 적용했다. [HOKA 주문·결제 검수 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
+
+작업 트리 출처는 `src/app/checkout/_components/CheckoutSummary.tsx`와 `src/app/checkout/_components/CheckoutPayment.tsx`다. 2026-12-08 Codex는 카카오페이 선택 상태에서 PC 1440px·모바일 390px의 상품 안내 한 문구, 쿠폰 안내 두 문구, 카카오페이 안내 두 문구의 계산 스타일을 확인했다.
 
 ## 주문 결제 배송지와 쿠폰 팝업 검수 (2026-11-30)
 
@@ -3682,6 +3744,8 @@ IA 237 회원 정보 입력의 `아이디 중복확인 성공`에서 `/signup/in
 현재 경로는 고정 퍼블리싱 예시다. 실제 연동 시 가입 화면 소유자가 현재 아이디로 중복확인을 요청하고 해당 아이디의 응답에 맞춰 안내를 갱신한다. 출처는 사용자 화면 캡처와 검수 코멘트, 회원가입 미리보기 및 IA 연결 작업 트리다.
 
 Codex는 PC 1440px·모바일 390px에서 두 안내문의 글꼴·굵기·줄높이·색상과 8px 간격을 대조하고, IA 검색에서 상태명·URL과 기본 화면 링크를 확인했다.
+
+- 러닝세션 상세의 포스터 상단 문구는 PC·모바일 모두 24px이며, 홈 Hero 제목은 PC 84px·모바일 40px이다.
 
 ## 배송지 추가 버튼과 기본 배송지 알럿 확인 (2026-12-09)
 

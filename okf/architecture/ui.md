@@ -72,6 +72,7 @@ working_tree_sources:
   - src/app/support/inquiries/new/_components/InquiryFormContent.tsx
   - src/components/common/molecules/PreviousTermsPicker.tsx
   - src/components/common/atoms/Dropdown.tsx
+  - public/images/icon/chevron-down-compact.svg
   - src/app/wh/_components/work-history-animations.css
   - src/app/wh/_components/FileSummary.tsx
   - src/app/wh/loading.tsx
@@ -1060,6 +1061,26 @@ sources:
 
 홈 카드 섹션의 타입 계약은 `src/types/component-contracts/app-page.d.ts`에서 각 섹션의 표시 목록과 플랫폼을 받는다. `MainContentCard`에는 섹션이 선택한 단일 이미지 경로를 전달한다. [홈 카드의 플랫폼별 썸네일](home-product-design.md#홈-카드의-플랫폼별-썸네일-2026-12-10).
 
+## PC 상품 정렬 표시 옵션 (2026-12-09)
+
+`Dropdown variant="sort"`의 `sortAppearance` 기본값은 `default`다. 기본 트리거는 PC 16px Regular와 18px 화살표, 모바일 14px Regular와 14px 화살표를 사용한다. `compact`는 PC 트리거에 16px Medium, 1.3 줄높이와 11.5 × 5.8px 화살표를 사용한다. 화살표는 1.36px 획과 8px 라벨 간격을 적용하고, 메뉴를 열면 회전한다. 모바일 트리거와 선택 항목은 기존 공통 표시를 사용한다. `compact`는 자체 화살표를 제공하므로 커스텀 `indicator`와 함께 지정하지 않는다. 화살표 크기·색상 override는 지원한다.
+
+PC 일반 상품 목록과 검색 결과가 공유하는 정렬에 `compact`를 지정한다. 검색 결과에도 같은 고객사 표시 규격을 적용한다는 이번 요청의 맥락을 따르며 별도의 검색 시안 수치는 확인하지 않았다. 모바일 상품 정렬은 기존 필터 시트의 Radio를 사용한다. 출처는 HKIT-3781, 사용자 요청, Dropdown·ProductListingPage·Icon 등록과 SVG 작업 트리다. [고객사 PLP 시안](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP) · [공통 정렬 디자인 시스템](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0).
+
+2026-12-09 Codex가 로컬 Chromium 1440px에서 상품 목록·검색·가이드의 Compact 실측과 마이페이지·가이드의 기본 표시를 확인했다. 상품 목록의 Enter 열기·화살표 회전·Escape 닫기와 포커스 복귀, 검색의 정렬 선택과 검색어 유지, 390px에서 가이드 두 옵션의 기본 모바일 표시와 상품 목록·검색 필터의 정렬 Radio를 확인했다.
+
+## PC 일반 상품 목록 필터 간격 (2026-12-09)
+
+일반 상품 목록의 PC 사이드바에서 필터 섹션 제목의 위아래 패딩과 펼친 옵션 영역의 하단 패딩을 각각 18px로 적용한다. 검색 결과의 PC 사이드바와 모바일 필터 시트는 공통 24px 패딩을 사용한다. [HKIT-3780 본문과 첨부 화면](https://hokakorea.atlassian.net/browse/HKIT-3780) · [plp.recipe.tsx 작업 트리](../../src/components/catalog/plp.recipe.tsx).
+
+로컬 Chromium에서 1408px 상품 목록의 성별 섹션 패딩 18px와 접기 동작, 1408px 검색 결과 및 375px 상품 목록 필터 시트의 성별 섹션 패딩 24px를 확인했다.
+
+## PC 일반 상품 목록 제목 간격 (2026-12-09)
+
+일반 상품 목록의 PC 탐색 경로 행과 제목 행 사이, 제목 행과 필터·상품 그리드 시작점 사이를 각각 18px로 맞춘다. [plp.recipe.tsx](../../src/components/catalog/plp.recipe.tsx)의 목록 전용 스타일에서 브레드크럼 외곽 높이를 콘텐츠에 맞춰 하단의 8px를 제거하고, 헤더 내부 간격과 고정 헤더 하단 패딩을 지정한다. 출처는 [HKIT-3778 본문과 첨부 화면](https://hokakorea.atlassian.net/browse/HKIT-3778), 사용자 브라우저 코멘트와 스타일 작업 트리다.
+
+2026-12-09 Codex가 로컬 Chromium의 남성 상품 목록에서 브레드크럼 외곽 하단 여백 때문에 탐색 경로 행에서 제목까지 26px였음을 확인했다. 보정 후 PC 1025px·1200px·1440px에서 탐색 경로 행에서 제목까지와 제목에서 상품 그리드까지를 각각 18px로 측정했다. 모바일 390px·1024px에서는 브레드크럼 외곽에서 제목 행까지 10px, 제목 행에서 상품 그리드까지 62px를 확인했다.
+
 ## 영문·숫자·한글의 유니코드 글꼴 지정 (2026-12-08)
 
 HKIT-3759의 혼합 상품명과 가격을 위해 `--font-family-korean`도 공통 폰트 스택을 사용한다. RootLayout의 문자 범위에 따라 ‘W 마하 PRO’의 영문과 ‘219,000원’의 숫자·쉼표는 The Future HOKA로, ‘마하’와 ‘원’은 Pretendard로 표시한다. 두 폰트가 다루지 않는 문자는 Arial 및 시스템 폴백을 사용한다. Panda `ko` 토큰과 CSS 변수 직접 사용처에 같은 스택이 적용된다. `Typography.language`의 기존 크기·행간·자간·굵기 선택 규칙은 유지한다. 작업 트리 출처는 `src/styles/global.scss`와 `src/components/common/atoms/Typography.tsx`다. [루트 폰트 등록](routing.md#루트-레이아웃의-폰트별-문자-범위-2026-12-08).
@@ -1079,6 +1100,59 @@ PC·모바일 결과의 옵션명은 14px/400, 행 금액 숫자와 원 단위�
 ## 주문 상품 조회 모달 제목 굵기 (2026-12-04)
 
 사용자 화면 코멘트에 따라 [ModalDialog 레시피](../../src/components/common/layouts/ModalDialog.recipe.tsx)의 `orderLookup` 제목은 PC 24px·모바일 20px에서 굵기 700을 사용한다. 고객센터 `/support/inquiries/new/order-products` PC 1199px·모바일 375px와 마이페이지 `/mypage/inquiries/new/order-products` PC 1440px에서 계산값과 모달의 접근성 제목 연결을 확인했다.
+
+## 장바구니·주문 결제 상품 목록 글자 규격 (2026-12-08)
+
+모바일 상품명·성별·옵션 변경은 Medium 13px, 상품 옵션은 Regular 12px이다. PC의 주문 결제·보유 쿠폰 조회 상품 가격은 16px, PC 장바구니 상품 가격은 14px, 모바일 상품 가격은 13px이다. 정상가는 Regular, 할인율·판매가 숫자는 Medium, 판매가의 원 단위는 Bold다. 상품명·옵션·가격의 행간은 150%이며 옵션 변경 버튼은 공통 버튼 기본 행간을 사용한다. 모바일 장바구니 하단 총 결제금액 라벨과 숫자는 Medium, 원 단위는 Bold다. [HOKA 장바구니·주문 화면 검수 보드](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
+
+`ProductCard.recipe.tsx`의 `orderProductTypographyRecipe`에서 세 화면의 상품명·옵션·가격 스타일을 관리한다. `ProductPrice`는 장바구니·주문 결제 가격 표시를 공유한다. 작업 트리 출처는 해당 레시피와 `ProductCard.tsx`, `CartProductSection.tsx`, `CartOrderActions.tsx`, `CheckoutSummary.tsx`, `CheckoutCouponDialog.tsx`다.
+
+2026-12-08 Codex는 브라우저에서 장바구니·주문 결제·보유 쿠폰 조회의 PC 1440px 및 모바일 390px 글자 크기·굵기·행간을 확인했다.
+
+## PC 보유 쿠폰 조회 금액 요약 (2026-12-08)
+
+`CheckoutCouponDialog`의 주문금액·할인금액에는 `styles.primarySummaryRow`, 상품할인·장바구니에는 `styles.discountSummaryRow`를 적용한다. 공통 `AmountRow`가 제공하는 라벨·금액·숫자 속성을 사용해 PC 라벨을 Regular로, 세부 할인 라벨과 금액을 `#4D4D4D`로 표시한다. PC 금액은 Medium이다. 총 결제금액은 모달 레시피의 쿠폰 스타일에서 라벨 Medium, 금액 숫자 Bold, 통화 단위 Medium을 적용한다. [화면과 시안](routing.md#pc-보유-쿠폰-조회-금액-요약-2026-12-08).
+
+작업 트리 출처는 `src/app/checkout/_components/CheckoutCouponDialog.tsx`, `src/components/common/layouts/ModalDialog.recipe.tsx`, `src/components/common/molecules/AmountRow.tsx`다.
+
+2026-12-08 Codex는 로컬 미리보기의 PC 1440px에서 해당 크기·굵기·색상을 확인했다. 모바일 390px은 시안과 주문금액·할인금액 14px, 상품할인·장바구니 라벨 12px, 총 결제금액 라벨 14px 및 숫자·통화 단위 16px가 일치했다. 모바일 세부 할인 통화 단위는 구현 14px·시안 12px이고, 총 결제금액 통화 단위는 구현 Regular·시안 Medium이다.
+
+## 모바일 주문 상품 조회 구분선 (2026-12-08)
+
+`modalOrderLookupContentRecipe`의 `order` 슬롯은 PC와 모바일의 주문 사이 구분선에 같은 `black.20` 색상을 사용한다. `orders` 슬롯의 목록 시작선은 기존 `thinStrong`을 사용한다. [시안과 검증](support-design.md#모바일-주문-상품-조회-구분선-2026-12-08).
+
+## 문의 첨부파일 삭제 버튼 (2026-12-08)
+
+문의 작성의 파일명 옆 삭제 버튼은 공통 `Button`의 `icon` 옵션을 사용한다. `Icon`의 `hoka-attachment-closed`는 배경과 테두리를 포함한 디자인 원본 SVG를 표시한다. [디자인과 검증](support-design.md#문의-첨부파일-삭제-버튼-2026-12-08).
+
+## 고객센터 PC 글자 크기 (2026-12-08)
+
+`SidebarNavigationLayout`의 고객센터 모드는 사이드바 제목에 PC 22px Bold를 사용한다. 메인 바로가기 제목은 `SupportQuickLinks`에서 PC 20px Bold로 지정한다. [모바일 표시와 검증](support-design.md#고객센터-pc-글자-크기-2026-12-08).
+
+## 공통 모달 제목 굵기 (2026-12-07)
+
+고객센터 Figma의 모달 공통 수정 주석에 따라 `ModalDialog.recipe.tsx`의 제목 기본 굵기를 PC·모바일 Bold(700)로 지정했다. 주문 상품 조회와 사이즈 가이드도 공통 굵기를 사용한다. Chromium 1920px·375px에서 주문 상품 조회, 사이즈 가이드, 필수 입력 안내, 로그아웃 확인, 배송조회, 보유 쿠폰 조회 제목의 굵기 700과 크기 24px·20px를 확인했다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)
+
+## 주문 목록의 장바구니 담기 간격 (2026-12-07)
+
+`OrdersProducts.tsx`의 PC 주문 목록 상품 행에 `OrderProductSummary.cartAction="compact"`를 적용해 상품 정보와 장바구니 담기 사이 간격을 32px에서 8px로 줄였다. 간격 수치는 Figma의 축소 요청에 맞춰 선택한 구현값이다. Chromium에서 PC 1920px 주문 목록 8px과 주문 상세 32px, 모바일 375px 주문 목록 12px을 확인했다. 출처는 장바구니/주문하기 피드백과 `OrdersProducts.tsx`, `OrderProductSummary.tsx` 작업 트리다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)
+
+## 최근 본 상품 빈 화면의 안내 문구 (2026-12-07)
+
+`MyPageProductHistory.tsx`의 빈 화면 제목·설명에서 강제 줄바꿈을 제거했다. 최대 320px의 기존 내용 영역에서 문구가 공간에 맞춰 표시된다. Chromium PC 1920px(내용 영역 320px)·모바일 375px(304px)에서 제목과 설명이 각각 한 줄로 표시됨을 확인했다. 출처는 사용자 확인 요청과 [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)의 최근 본 상품 빈 화면 주석이다.
+
+## 마이페이지·검색 UI 피드백 (2026-12-07)
+
+- 검색 패널 닫기 행의 하단선을 양쪽 플랫폼에서 제거하고 모바일 검색 입력 포커스 선을 2px로 표시한다. [입력과 닫기 검증](state.md#공통-검색-패널의-입력-강조-2026-12-07).
+
+- 재입고 알림 상품 행 상하 패딩은 PC 24px, 모바일 16px이다. 최근 본 상품의 빈 안내는 최대 320px 영역을 사용한다. 출처는 `MyPageProductHistory.tsx`와 `EmptyState.recipe.tsx`다.
+- 모바일 빈 검색 결과의 숫자는 16px이며 PC·모바일 빈 안내 설명은 검정이다. 공통 검색 자동완성의 일치 글자는 700이다. 출처는 `ProductListingPage.tsx`, `EmptyState.recipe.tsx`, `ShopShell.tsx`다.
+- 모바일 주문 목록은 날짜 아래에 검정 선을, 주문 끝에 연한 선을 사용한다. 주문 상세의 받는사람 정보와 결제수단 행은 PC 16px이며 결제수단 값은 라벨 옆에 왼쪽 정렬한다. 취소·반품 상세는 검정 1px 시작선과 모바일 섹션 사이 40px을 적용한다. 배송조회 상품추적 표 시작선은 검정 1px이다. 출처는 `OrdersProducts.tsx`, `OrderDetails.tsx`, `OrderTrackingDialog.tsx`다.
+- 주문 조회 PC 빈 화면의 안내 영역 하단선을 제거했다. 출처는 `EmptyState.recipe.tsx`다.
+
+### 취소·반품내역 PC 빈 화면 (2026-12-07)
+
+첨부 시안과 브라우저 코멘트에 따라 `/mypage/returns/preview-empty`의 빈 영역 시작점과 안내 문구 사이를 240px로 지정하고 위아래 구분선을 제거했다. `OrdersList.tsx`의 빈 분기가 공통 `EmptyState`를 표시하고 PC 간격은 `EmptyState.recipe.tsx`의 `plain`과 `claimHistory` 조합에서 관리한다. Chromium PC 1920px에서 안내문까지 240px과 상하 구분선 0px, 모바일 375px에서 기존 빈 영역 120px, PC 항목이 있는 상태에서 3개 주문 행을 확인했다.
 
 ## 취소·반품내역 PC·모바일 시안 (2026-12-04)
 
@@ -6823,6 +6897,14 @@ FAQ와 1:1 문의의 답변 배경은 Panda 의미 토큰 `surface.answer`를 �
 
 Codex가 생성 CSS를 개별 선택자로 펼쳐 선언 5,030개가 일치함을 확인했다. Chromium PC 1440×900과 모바일 390×844에서 홈 Explore와 퍼블리싱 가이드 캐러셀을 이동 전후 비교했다. 모바일은 두 쌍의 모든 픽셀이 일치했고 PC는 각각 공통 헤더의 2픽셀과 6픽셀에 차이가 있었다. [사용 경로](routing.md#메인-콘텐츠-카드-사용-경로-2026-12-01).
 
+## 기획전 상품 카드의 글자 스타일과 간격 (2026-12-08)
+
+[ProductCard.recipe.tsx](../../src/components/common/molecules/ProductCard/ProductCard.recipe.tsx)의 `bodyPresentation="exhibition"`은 기획전 카드에서 배지를 PC 14px·모바일 13px Medium(500), 성별·상품명·판매가 숫자를 PC 16px·모바일 13px Medium으로 표시한다. 판매가 원 단위는 같은 크기의 Bold(700)이며 활동 태그는 PC 14px·모바일 12px Regular(400), PC 옵션 요약은 14px Regular다. 행간은 150%다. 할인 상품의 정상가와 할인율도 PC 16px·모바일 13px이며 정상가는 Regular, 할인율은 Medium이다.
+
+썸네일과 본문 사이는 10px, 본문 그룹과 배지 아래는 6px, 상품명에서 가격까지는 4px다. 성별과 상품명 사이는 PC 0px·모바일 2px, 활동 태그 위 패딩은 PC 6px·모바일 2px이다. 모바일 본문 좌우 패딩은 기존 10px을 사용한다.
+
+Codex는 2026-12-08T17:01:57+09:00에 Chromium의 1440×900 및 390×900 뷰포트에서 일반·할인 카드의 크기, 굵기, 행간과 간격을 확인했다. 출처는 공통 카드와 레시피의 작업 트리 및 [HOKA Design 파일의 기획전 PC·모바일 카드 수정 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)이다.
+
 ## 기획전 상품 카드 품절 오버레이 (2026-12-08)
 
 `ProductCard`는 `soldOut`이 참일 때 PC·모바일 모두 썸네일 전체에 검정 30% 딤을 표시한다. 딤은 링크에 대한 포인터 이벤트를 막지 않는다. `soldOutPresentation="tile"`은 기획전 썸네일 가운데 흰색 The Future HOKA 24px Bold 700 `Sold Out`을 표시한다. `soldOutPresentation`을 생략하거나 `undefined` 또는 `"default"`를 전달하면 기본 PC·모바일별 라벨을 사용한다.
@@ -6916,3 +6998,7 @@ LegalDocument는 푸터 약관 탭과 회원가입 약관 모달에서 문단·�
 - GNB Men과 Women의 Featured에는 Best, New, Triple Black 순서로 표시한다.
 
 사이즈 선택기는 입고 알림 대상인 품절 옵션에만 종 아이콘을 표시하며, 알림 미제공 품절 옵션은 비활성화한다.
+
+상품 목록과 홈, 회원 및 러닝세션의 화면별 글자 크기를 원래값으로 복원했다. 홈 Hero는 PC 84px·모바일 40px, 러닝세션 포스터 상단은 24px이며 기획전 제목은 PC 32px·모바일 24px이다.
+
+상품 카드의 색상 미리보기는 썸네일이 6개 이하이면 화살표를 숨기고, 7개 이상이면 좌우 화살표로 가로 스크롤을 제공한다.

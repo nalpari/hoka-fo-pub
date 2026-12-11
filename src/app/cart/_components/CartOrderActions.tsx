@@ -27,7 +27,7 @@ export function CartOrderActions({ selectedPreview = false }: { selectedPreview?
               selectedPreview ? cartPreviewAmounts.selectedTotal : cartPreviewAmounts.mobileTotal
             }
             amountMo="b4"
-            amountWeight="regular"
+            amountUnitWeight="bold"
             emphasizeLabel
           />
           <Button variant="primary" fullWidth>

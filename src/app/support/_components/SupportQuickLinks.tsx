@@ -40,10 +40,10 @@ export function SupportQuickLinks() {
             gap: '2',
             titleAs: 'h2',
             titleProps: {
-              web: 'h10',
+              web: 'b2B',
               mo: 'h8',
               language: 'ko',
-              className: css({ _mobile: { fontWeight: 'bold' } }),
+              className: css({ _web: { lineHeight: 'koreanHeading' } }),
             },
             description: item.text,
             descriptionProps: { variant: 'b6M', tone: 'subtle' },

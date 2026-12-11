@@ -1600,9 +1600,8 @@ function ProductSizeGuideChart({
           <Typography
             id={headingId}
             as="h3"
-            variant={socks ? undefined : 'b4B'}
-            web={socks ? 'b2B' : undefined}
-            mo={socks ? 'b3B' : undefined}
+            web="b2B"
+            mo="b3B"
             className={socks ? pdpStyles.sizeGuide.socksTitle : undefined}
           >
             {title}
@@ -1611,6 +1610,7 @@ function ProductSizeGuideChart({
             <SegmentedControl
               ariaLabel={apparel ? '치수 단위' : '발길이 단위'}
               variant="compactPill"
+              className={pdpStyles.sizeGuide.unitSwitch}
               onValueChange={onUnitChange}
               options={shoeGuideUnitOptions}
               value={unit}
@@ -2404,7 +2404,10 @@ function ProductDetailHeader({
       as="header"
       alignItems="start"
       gap="5"
-      className={product.productKind === 'apparel' ? pdpStyles.purchase.apparelIdentity : undefined}
+      className={cx(
+        pdpStyles.purchase.identity,
+        product.productKind === 'apparel' && pdpStyles.purchase.apparelIdentity,
+      )}
       _mobile={{ gap: '6' }}
     >
       <ProductIdentity
@@ -2801,8 +2804,9 @@ function ProductDetailPanel({
       maxH="calc(100dvh - var(--layout-site-header-height) - 48px)"
       overflowY="auto"
       overscrollBehavior="contain"
-      scrollbarWidth="thin"
-      px="0"
+      className={pdpStyles.purchase.panelScrollbar}
+      mx={{ base: '-4px', _mobile: '0' }}
+      px="4px"
       _mobile={{ position: 'static', maxH: 'none', overflowY: 'visible', px: '4', pt: '3' }}
     >
       <Stack

@@ -9,7 +9,7 @@ import { ContentSection } from '@/components/common/layouts/ContentSection';
 
 const styles = {
   phoneAction: css({
-    _mobile: { minH: '44px', '& > span > span': { fontSize: '15px' } },
+    _mobile: { minH: '44px' },
   }),
 };
 

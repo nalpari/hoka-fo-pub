@@ -8,7 +8,6 @@ export const homeStyles = {
       '--home-title-20': 'clamp(1.25rem, calc(0.65362595rem + 2.54452926vw), 1.875rem)',
       '--home-title-24': 'clamp(1.5rem, calc(0.78435115rem + 3.05343511vw), 2.25rem)',
       '--home-title-30': 'clamp(1.875rem, calc(0.98043893rem + 3.81679389vw), 2.8125rem)',
-      '--home-title-40': 'clamp(2.5rem, calc(1.30725191rem + 5.08905852vw), 3.75rem)',
       '--home-body-12': 'clamp(0.75rem, calc(0.57108779rem + 0.76335878vw), 0.9375rem)',
       '--home-body-13': 'clamp(0.8125rem, calc(0.61867844rem + 0.82697201vw), 1.015625rem)',
       '--home-body-16': 'clamp(1rem, calc(0.76145038rem + 1.0178117vw), 1.25rem)',
@@ -121,13 +120,13 @@ export const homeStyles = {
     '--hero-title-leading': '76.8px',
     m: '0',
     '&&': {
-      fontSize: '80px',
+      fontSize: '84px',
       lineHeight: 'var(--hero-title-leading)',
       transform: 'translateY(-5.5px)',
     },
     _mobile: {
       '--hero-title-leading': '0.96',
-      '&&': { fontSize: 'var(--home-title-40, 40px)', transform: 'translateY(-2.5px)' },
+      '&&': { fontSize: '40px', transform: 'translateY(-2.5px)' },
     },
   }),
 
