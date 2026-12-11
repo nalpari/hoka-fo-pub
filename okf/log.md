@@ -1,3 +1,7 @@
+## 2026-12-11 러닝세션 PC 세션 안내 정보 행 패딩
+
+PC 세션 안내 정보 표의 행 위아래 패딩을 24px에서 18px로 조정했다. [규격과 실측](architecture/running-session-design.md#pc-세션-안내-정보-행-패딩-2026-12-11)
+
 ## 2026-12-11 러닝세션 PC 세션 안내 보조 제목
 
 왼쪽 포스터의 `Hoka Run Club` 글자 크기를 44px로 키우고 아래 제목과의 간격을 20px로 조정했다. [구현과 실측](architecture/running-session-design.md#pc-세션-안내-포스터-보조-제목-2026-12-11)

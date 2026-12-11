@@ -117,7 +117,7 @@ export const runClubSessionFactSlots = (variant: 'hero' | 'guide') => ({
     display: 'grid',
     gridTemplateColumns: variant === 'hero' ? '58px minmax(0, 1fr)' : '60px minmax(0, 1fr)',
     gap: '16px',
-    py: variant === 'hero' ? '0' : '24px',
+    py: variant === 'hero' ? '0' : '18px',
     borderTop: variant === 'guide' ? '1px solid var(--color-border-default)' : undefined,
     _last:
       variant === 'guide' ? { borderBottom: '1px solid var(--color-border-default)' } : undefined,
