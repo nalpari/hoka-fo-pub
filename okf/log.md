@@ -1,3 +1,35 @@
+## 2026-12-11 러닝세션 세션 안내 하단 주의 사항
+
+주의 사항 제목의 정보 문자를 제거하고 본문 줄높이를 1.75로 맞췄다. [구현과 실측](architecture/running-session-design.md#세션-안내-하단-주의-사항-2026-12-11)
+
+## 2026-12-11 러닝세션 PC 세션 안내 정보 행 패딩
+
+PC 세션 안내 정보 표의 행 위아래 패딩을 24px에서 18px로 조정했다. [규격과 실측](architecture/running-session-design.md#pc-세션-안내-정보-행-패딩-2026-12-11)
+
+## 2026-12-11 반품 사유 초기 선택 해제
+
+반품 신청 사유를 미선택으로 열고 안내 문구를 표시한다. [반품 신청 진입과 검증](architecture/routing.md#주문-반품-사유의-초기-선택-2026-12-11)
+
+## 2026-12-11 러닝세션 PC 세션 안내 보조 제목
+
+왼쪽 포스터의 `Hoka Run Club` 글자 크기를 44px로 키우고 아래 제목과의 간격을 20px로 조정했다. [구현과 실측](architecture/running-session-design.md#pc-세션-안내-포스터-보조-제목-2026-12-11)
+
+## 2026-12-11 러닝세션 상세 안내 사항 본문 행간
+
+PC·모바일 상세의 안내 사항 본문 줄높이를 1.75로 조정했다. [변경 범위와 검증](architecture/running-session-design.md#상세-안내-사항-본문-행간-2026-12-11)
+
+## 2026-12-11 러닝세션 상세 안내 사항 제목
+
+PC·모바일 상세의 안내 사항 제목 옆 정보 문자를 제거했다. [변경 범위](architecture/running-session-design.md#상세-안내-사항의-정보-문자-제거-2026-12-11)
+
+## 2026-12-11 러닝세션 PC 상세 정보 간격
+
+PC 상세 상단 정보 목록의 행·열 간격을 16px로 지정했다. [간격 실측](architecture/running-session-design.md#pc-상세-상단-정보-간격-2026-12-11)
+
+## 2026-12-11 러닝세션 PC 상세 배지 높이
+
+상세의 Road·Trail 배지에 목록과 같은 PC 27px 스타일을 적용했다. [규격과 검증](architecture/running-session-design.md#pc-상세-카테고리-배지-높이-2026-12-11)
+
 ## 2026-12-11 러닝세션 PC 목록 배지 높이
 
 PC 목록의 Road·Trail 배지 배경을 37px에서 27px로 줄였다. [규격과 검증](architecture/running-session-design.md#pc-목록-카테고리-배지-높이-2026-12-11)

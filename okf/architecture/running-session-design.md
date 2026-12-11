@@ -46,11 +46,53 @@ sources:
 
 # 러닝세션 목록·상세 Figma 적용
 
+## 세션 안내 하단 주의 사항 (2026-12-11)
+
+PC·모바일 세션 안내 하단의 `주의 사항` 제목에는 정보 문자를 표시하지 않는다. 본문은 상단 안내 사항과 `noteItem`을 공유해 줄높이 1.75를 적용한다. 출처는 이슈와 `RunningSessionSessionContent.tsx`, `RunningSession.recipe.tsx` 작업 트리다. [HKIT-3815](https://hokakorea.atlassian.net/browse/HKIT-3815)
+
+Chromium의 여의도 상세에서 주의 사항 6개와 상단 안내 사항 3개 모두 PC 1464px에서 24.5px, 모바일 390px에서 22.75px로 표시됨을 확인했다.
+
+## PC 세션 안내 정보 행 패딩 (2026-12-11)
+
+세션 안내 정보 표의 각 행에 PC 위아래 패딩 18px을 적용한다. 모바일의 해당 행은 24px이며, 상단 신청 정보 표는 자체 규격을 사용한다. 출처는 이슈와 `RunningSession.recipe.tsx` 작업 트리다. [HKIT-3814](https://hokakorea.atlassian.net/browse/HKIT-3814)
+
+Chromium의 여의도 상세에서 항목 8개의 위아래 패딩을 PC 1464px·1025px에서 18px, 모바일 1024px·390px에서 24px로 실측했다.
+
+## PC 세션 안내 포스터 보조 제목 (2026-12-11)
+
+PC 세션 안내 왼쪽의 `Hoka Run Club`에는 영문 H1(44px·700)을 적용한다. 아래 세션 제목과의 간격은 20px이다. 모바일은 영문 B1B(24px·700)와 20px 간격을 사용한다. 출처는 이슈와 `RunningSessionSessionContent.tsx`, `RunningSession.recipe.tsx` 작업 트리다. [HKIT-3813](https://hokakorea.atlassian.net/browse/HKIT-3813)
+
+Chromium의 여의도 Road와 북악산 Trail 상세에서 PC 1464px·1025px, 모바일 390px 모두 해당 글자 크기·굵기와 간격을 실측했다.
+
+## 상세 안내 사항 본문 행간 (2026-12-11)
+
+러닝세션 상세의 `안내 사항` 본문은 PC·모바일 모두 `line-height: 1.75`를 사용한다. `RunningSessionSessionContent.tsx`에서 안내 사항에만 `RunningSession.recipe.tsx`의 줄높이 스타일을 적용한다. 출처는 이슈와 두 파일의 작업 트리다. [HKIT-3812](https://hokakorea.atlassian.net/jira/browse/HKIT-3812)
+
+Chromium의 여의도 상세에서 안내 사항 3개 모두 PC 1464px에서 24.5px, 모바일 390px에서 22.75px을 실측했다. 모바일 첫 문구는 두 줄로 표시됐다. 별도 주의 사항은 각 플랫폼에서 21px과 19.5px이었다.
+
+## 상세 안내 사항의 정보 문자 제거 (2026-12-11)
+
+러닝세션 상세의 PC·모바일 `안내 사항` 제목은 텍스트만 표시한다. 정보 문자를 제거해 툴팁으로 오인될 수 있는 표시를 없앴다. 출처는 이슈와 `RunningSessionSessionContent.tsx` 작업 트리다. [HKIT-3811](https://hokakorea.atlassian.net/jira/browse/HKIT-3811)
+
+Chromium 1464px·390px의 여의도 상세에서 제목과 안내 문구 3개를 확인했다. 별도 `주의 사항`의 표시는 기존과 같다.
+
+## PC 상세 상단 정보 간격 (2026-12-11)
+
+상세 상단의 PC 정보 목록에 `rowGap`과 `columnGap`을 16px로 지정한다. 항목명과 값의 가로 거리는 행의 기존 16px을 따르며, 모바일 행 사이는 12px이다. 출처는 이슈, 사용자 브라우저 코멘트와 `RunningSession.recipe.tsx` 작업 트리다. [HKIT-3810](https://hokakorea.atlassian.net/jira/browse/HKIT-3810)
+
+Chromium의 여의도 상세에서 목록의 행 간격은 PC 1464px·1025px에서 16px, 모바일 1024px·390px에서 12px이었다. 모든 폭에서 이름과 값 사이 16px을 실측했다.
+
+## PC 상세 카테고리 배지 높이 (2026-12-11)
+
+상세의 Road·Trail 배지는 목록과 같은 `runClubCategoryBadge`를 사용한다. PC 배경 높이는 27px이고 위아래 패딩은 3px이다. 출처는 이슈의 목록과 동일한 높이 요청과 `RunningSession.recipe.tsx`, `RunningSessionPage.tsx`, `RunningSessionSessionContent.tsx` 작업 트리다. [HKIT-3809](https://hokakorea.atlassian.net/jira/browse/HKIT-3809)
+
+Chromium에서 목록 8개와 여의도 Road·우먼스 Trail 상세 배지를 실측했다. PC 1440px·1025px에서는 모두 27px, 모바일 1024px·390px에서는 모두 31px이었고 글자 굵기는 700이었다.
+
 ## PC 목록 카테고리 배지 높이 (2026-12-11)
 
 러닝세션 목록의 PC Road·Trail 배지 배경 높이는 27px이다. 목록 레시피의 최소 높이 27px과 위아래 패딩 3px을 기존 배지에 적용한다. 글자는 14px Bold(700), 줄높이는 21px이며 좌우 패딩은 8px이다. 수치 출처는 이슈에 첨부된 시안이다. [HKIT-3807](https://hokakorea.atlassian.net/jira/browse/HKIT-3807) · [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)
 
-Chromium에서 PC 1440px·1025px의 목록 배지 8개를 27px로 실측했다. 목록은 PC 1440px에서 변경 전 37px이었고, 모바일 1024px·390px에서는 31px로 표시됐다. 여의도 상세 배지는 PC 37px·모바일 31px이었다. 구현 출처는 `RunningSessionPage.tsx`와 `RunningSession.recipe.tsx` 작업 트리다.
+Chromium에서 PC 1440px·1025px의 목록 배지 8개를 27px로 실측했다. 목록은 PC 1440px에서 변경 전 37px이었고, 모바일 1024px·390px에서는 31px로 표시됐다. HKIT-3807 검수 당시 여의도 상세 배지는 PC 37px·모바일 31px이었다. 구현 출처는 `RunningSessionPage.tsx`와 `RunningSession.recipe.tsx` 작업 트리다.
 
 ## 분류 배지와 상세 정보 UI (2026-12-01)
 

@@ -159,6 +159,8 @@ export type DropdownProps = {
   layer?: 'default' | 'modal';
   ariaLabel: string;
   label?: ReactNode;
+  /** 선택값이 비어 있을 때 트리거에 표시하는 안내 문구입니다. */
+  placeholder?: ReactNode;
   required?: boolean;
   hint?: ReactNode;
   error?: ReactNode;
@@ -205,6 +207,7 @@ export function Dropdown({
   layer = 'default',
   ariaLabel,
   label,
+  placeholder,
   required: requiredProp,
   hint,
   error,
@@ -392,7 +395,7 @@ export function Dropdown({
         >
           {selectedOption?.prefix}
           <Typography variant="b6" className={css({ '&&': { lineHeight: 'body' } })}>
-            {selectedLabel ?? '정렬'}
+            {selectedLabel ?? placeholder ?? '정렬'}
           </Typography>
           {indicator ?? (
             <Icon
@@ -530,7 +533,7 @@ export function Dropdown({
                     .filter(Boolean)
                     .join(' ')}
                 >
-                  {selectedLabel ?? (isSort ? '정렬' : null)}
+                  {selectedLabel ?? placeholder ?? (isSort ? '정렬' : null)}
                 </Typography>
               )}
             </Flex>

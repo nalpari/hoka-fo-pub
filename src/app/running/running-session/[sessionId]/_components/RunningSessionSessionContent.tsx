@@ -39,6 +39,7 @@ import {
 } from '@/components/running-session/runningSession.data';
 import {
   runClubApplicationNoticeStyles as applicationNoticeStyles,
+  runClubCategoryBadge,
   runClubSessionFactSlots,
   runClubDetailStyles as styles,
 } from '@/components/running-session/RunningSession.recipe';
@@ -87,7 +88,7 @@ function RunningSessionSessionNotes({ precautions = false }: { precautions?: boo
       aria-label={precautions ? '주의 사항' : '안내 사항'}
     >
       <Typography as="p" variant="b6B" language="ko" className={styles.noteHeading}>
-        {precautions ? '주의 사항' : '안내 사항'} ⓘ
+        {precautions ? '주의 사항' : '안내 사항'}
       </Typography>
       <Box as="ul" listStyle="none" p="0" m="0">
         {(precautions ? sessionPrecautions : sessionNotices).map((notice) => (
@@ -203,7 +204,10 @@ export function RunningSessionSessionHero({
       <Stack gap="32px" _mobile={{ px: '4', pt: '4', pb: '72px' }}>
         <Stack gap="12px" _mobile={{ gap: '18px' }}>
           <HStack>
-            <Badge {...runningSessionCategoryBadgeProps[session.category]}>
+            <Badge
+              {...runningSessionCategoryBadgeProps[session.category]}
+              className={runClubCategoryBadge}
+            >
               {session.category}
             </Badge>
           </HStack>
@@ -270,10 +274,9 @@ function RunningSessionSessionPoster({ session }: Props) {
         </>
       }
       headerProps={{
-        gap: '40px',
-        _mobile: { gap: '20px' },
+        gap: '20px',
         eyebrow: <>Hoka Run Club</>,
-        eyebrowProps: { variant: 'b1E', language: 'en', className: styles.posterEyebrow },
+        eyebrowProps: { web: 'h1', mo: 'b1B', language: 'en' },
         titleAs: 'h2',
         titleProps: {
           web: 'd1',

@@ -25,7 +25,7 @@ const classes = modalProductSelectionContentRecipe();
 
 const styles = modalProductSelectionContentRecipe.raw();
 
-/** [ 개발팀 바인딩 ] order는 현재 선택한 주문 표시 데이터다. 선택 상품 key·수량·사유·상세내용은 로컬 초안이며 금액은 고정 시안 값이다. 실제 취소·반품 API와 계산은 미연결이다. 연결 소유자는 order.id와 선택 상품 payload를 제출하고 pending/실패/재시도·성공 후 목록 갱신을 구현해야 한다. 신청 버튼은 요청이나 완료 이동을 실행하지 않는다. */
+/** [ 개발팀 바인딩 ] order는 현재 선택한 주문 표시 데이터다. 선택 상품 key·수량·사유·상세내용은 로컬 초안이며 반품 사유는 미선택 상태에서 시작한다. 금액은 고정 시안 값이다. 실제 취소·반품 API와 계산은 미연결이다. 연결 소유자는 order.id와 선택 상품 payload를 제출하고 pending/실패/재시도·성공 후 목록 갱신을 구현해야 한다. 신청 버튼은 요청이나 완료 이동을 실행하지 않는다. */
 /** 선택한 주문의 취소·반품 신청 초안을 표시합니다. (Displays a markup-only cancellation or return request for the selected order.) */
 export function OrderClaimRequest({
   order,
@@ -42,7 +42,7 @@ export function OrderClaimRequest({
   const name = returning ? '반품' : '취소';
   const [selected, setSelected] = useState<string[]>([]);
   const [quantities, setQuantities] = useState<Record<string, number>>({});
-  const [reason, setReason] = useState(returning ? 'damage' : 'mind');
+  const [reason, setReason] = useState(returning ? '' : 'mind');
   const [details, setDetails] = useState(
     returning ? '스크래치가 있어서 반품하고 환불 신청합니다.' : '',
   );
@@ -116,6 +116,8 @@ export function OrderClaimRequest({
           name={`${kind}Reason`}
           label="사유"
           required
+          defaultValue={returning ? '' : undefined}
+          placeholder={returning ? '사유를 선택해주세요' : undefined}
           value={reason}
           onValueChange={setReason}
           options={[

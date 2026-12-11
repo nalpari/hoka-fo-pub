@@ -17,6 +17,8 @@ const headerControls = css.raw({
   },
 });
 
+export const runClubCategoryBadge = css({ _web: { minH: '27px', py: '3px' } });
+
 export const runClubStyles = {
   layout: css.raw(layout, { gap: '4', pb: '96px', _mobile: { pb: '72px' } }),
   emptyLayout: css.raw(layout, { gap: '4', pb: '160px', _mobile: { pb: '0' } }),
@@ -81,7 +83,6 @@ export const runClubStyles = {
   cardContent: css.raw({ gap: '24px', _mobile: { p: '16px' } }),
   cardHeader: css.raw({ gap: '14px', _mobile: { gap: '16px' } }),
   badgeLine: css.raw({ justifyContent: 'flex-start' }),
-  categoryBadge: css({ _web: { minH: '27px', py: '3px' } }),
   cardTitleFont: { fontFamily: 'var(--font-family-korean)' },
   cardAction: css({ w: '140px', '& > span': { w: '100%' }, _mobile: { display: 'none' } }),
 };
@@ -110,12 +111,13 @@ export const runClubSessionFactSlots = (variant: 'hero' | 'guide') => ({
     display: variant === 'hero' ? 'grid' : 'block',
     gridTemplateColumns: 'none',
     gap: variant === 'hero' ? '12px normal' : 'normal',
+    _web: variant === 'hero' ? { rowGap: '16px', columnGap: '16px' } : undefined,
   }),
   row: css.raw({
     display: 'grid',
     gridTemplateColumns: variant === 'hero' ? '58px minmax(0, 1fr)' : '60px minmax(0, 1fr)',
     gap: '16px',
-    py: variant === 'hero' ? '0' : '24px',
+    py: variant === 'hero' ? '0' : '18px',
     borderTop: variant === 'guide' ? '1px solid var(--color-border-default)' : undefined,
     _last:
       variant === 'guide' ? { borderBottom: '1px solid var(--color-border-default)' } : undefined,
@@ -138,9 +140,11 @@ export const runClubDetailStyles = {
     },
   }),
   noteHeading: css({ m: '0' }),
-  noteItem: css({ _before: { content: '"- "' } }),
+  noteItem: css({
+    '&&': { lineHeight: '1.75' },
+    _before: { content: '"- "' },
+  }),
   mobileOnlyFact: css({ display: 'none!', _mobile: { display: 'grid!' } }),
-  posterEyebrow: css({ fontSize: 'heading.24' }),
   posterTitle: css({ overflowWrap: 'anywhere' }),
   detailText: css({ display: 'block', mt: '4px' }),
   image: css({ w: '100%', h: 'auto', aspectRatio: '1', objectFit: 'cover', display: 'block' }),
