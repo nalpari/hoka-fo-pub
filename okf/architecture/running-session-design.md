@@ -46,6 +46,12 @@ sources:
 
 # 러닝세션 목록·상세 Figma 적용
 
+## PC 세션 안내 정보 행 패딩 (2026-12-11)
+
+세션 안내 정보 표의 각 행에 PC 위아래 패딩 18px을 적용한다. 모바일의 해당 행은 24px이며, 상단 신청 정보 표는 자체 규격을 사용한다. 출처는 이슈와 `RunningSession.recipe.tsx` 작업 트리다. [HKIT-3814](https://hokakorea.atlassian.net/browse/HKIT-3814)
+
+Chromium의 여의도 상세에서 항목 8개의 위아래 패딩을 PC 1464px·1025px에서 18px, 모바일 1024px·390px에서 24px로 실측했다.
+
 ## PC 세션 안내 포스터 보조 제목 (2026-12-11)
 
 PC 세션 안내 왼쪽의 `Hoka Run Club`에는 영문 H1(44px·700)을 적용한다. 아래 세션 제목과의 간격은 20px이다. 모바일은 영문 B1B(24px·700)와 20px 간격을 사용한다. 출처는 이슈와 `RunningSessionSessionContent.tsx`, `RunningSession.recipe.tsx` 작업 트리다. [HKIT-3813](https://hokakorea.atlassian.net/browse/HKIT-3813)
