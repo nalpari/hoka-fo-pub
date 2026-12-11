@@ -46,6 +46,12 @@ sources:
 
 # 러닝세션 목록·상세 Figma 적용
 
+## 상세 안내 사항 본문 행간 (2026-12-11)
+
+러닝세션 상세의 `안내 사항` 본문은 PC·모바일 모두 `line-height: 1.75`를 사용한다. `RunningSessionSessionContent.tsx`에서 안내 사항에만 `RunningSession.recipe.tsx`의 줄높이 스타일을 적용한다. 출처는 이슈와 두 파일의 작업 트리다. [HKIT-3812](https://hokakorea.atlassian.net/jira/browse/HKIT-3812)
+
+Chromium의 여의도 상세에서 안내 사항 3개 모두 PC 1464px에서 24.5px, 모바일 390px에서 22.75px을 실측했다. 모바일 첫 문구는 두 줄로 표시됐다. 별도 주의 사항은 각 플랫폼에서 21px과 19.5px이었다.
+
 ## 상세 안내 사항의 정보 문자 제거 (2026-12-11)
 
 러닝세션 상세의 PC·모바일 `안내 사항` 제목은 텍스트만 표시한다. 정보 문자를 제거해 툴팁으로 오인될 수 있는 표시를 없앴다. 출처는 이슈와 `RunningSessionSessionContent.tsx` 작업 트리다. [HKIT-3811](https://hokakorea.atlassian.net/jira/browse/HKIT-3811)

@@ -8,6 +8,7 @@ import { type ReactNode } from 'react';
 import { type Platform, usePlatform } from '@/context/platform';
 import { RunningSessionSessionContext } from '@/context/RunningSessionSessionContext';
 
+import { cx } from 'styled-system/css';
 import { Box, Center, Grid, HStack, Stack } from 'styled-system/jsx';
 
 import { Badge } from '@/components/common/atoms/Badge';
@@ -98,7 +99,7 @@ function RunningSessionSessionNotes({ precautions = false }: { precautions?: boo
             mo="b7"
             language="ko"
             key={notice}
-            className={styles.noteItem}
+            className={cx(styles.noteItem, !precautions && styles.noticeLineHeight)}
           >
             {notice}
           </Typography>
