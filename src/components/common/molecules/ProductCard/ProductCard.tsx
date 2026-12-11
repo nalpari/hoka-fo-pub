@@ -287,7 +287,7 @@ export function ProductIdentity({
                 index % 2 ? (
                   <Typography
                     key={index}
-                    web="h8B"
+                    web="h6B"
                     mo="h5B"
                     className={productDetailIdentityStyles.koreanTitle}
                   >

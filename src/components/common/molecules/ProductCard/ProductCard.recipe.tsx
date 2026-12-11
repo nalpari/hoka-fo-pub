@@ -347,7 +347,7 @@ export const productDetailIdentityStyles = {
     '& > span[aria-hidden]': { h: '13px', _mobile: { h: '11px' } },
   }),
   title: css({ '&&': { m: '0', lineHeight: '30.72px' } }),
-  koreanTitle: css({ _mobile: { '&&': { lineHeight: '30.72px' } } }),
+  koreanTitle: css({ '&&': { lineHeight: 'inherit' } }),
   discount: css({
     fontSize: 'body.18',
     lineHeight: 'body',
