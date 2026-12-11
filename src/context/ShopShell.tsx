@@ -1595,10 +1595,7 @@ function MegaMenuList({ columns, onClose }: MegaMenuListProps) {
             as="h2"
             web={column.title === 'Featured' ? 'h9B' : 'h10B'}
             mo="h8"
-            className={cx(
-              shellStyles.MegaMenuListStyles.title,
-              column.title === 'Featured' && shellStyles.MegaMenuListStyles.featuredTitle,
-            )}
+            className={shellStyles.MegaMenuListStyles.title}
           >
             {column.to ? (
               <Link href={column.to} onClick={onClose}>
@@ -1613,7 +1610,7 @@ function MegaMenuList({ columns, onClose }: MegaMenuListProps) {
               {column.items.map((item) => {
                 if (!item.to) {
                   return (
-                    <li key={item.label}>
+                    <li key={item.label} className={shellStyles.MegaMenuListStyles.item}>
                       <Typography variant="b4" className={shellStyles.megaMenuItemLabel}>
                         {item.label}
                       </Typography>
@@ -1623,7 +1620,7 @@ function MegaMenuList({ columns, onClose }: MegaMenuListProps) {
                 const [itemPath, itemQuery] = item.to.split('?');
                 const isCurrent = currentLocation === getMegaMenuLocationKey(itemPath, itemQuery);
                 return (
-                  <li key={item.label}>
+                  <li key={item.label} className={shellStyles.MegaMenuListStyles.item}>
                     <Link
                       href={item.to}
                       onClick={onClose}
