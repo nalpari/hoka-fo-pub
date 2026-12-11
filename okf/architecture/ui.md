@@ -1059,6 +1059,10 @@ sources:
 
 # 컴포넌트와 스타일
 
+## Collaborations 섹션 탐색 스크롤 (2026-12-11)
+
+`global.scss`의 루트 스크롤 규칙은 Collaborations 본문이 렌더링되고 브라우저의 동작 줄이기 설정이 꺼진 경우에 적용한다. [탐색 동작과 확인 범위](routing.md#hoka-x-collaborations-2026-12-11)
+
 홈 카드 섹션의 타입 계약은 `src/types/component-contracts/app-page.d.ts`에서 각 섹션의 표시 목록과 플랫폼을 받는다. `MainContentCard`에는 섹션이 선택한 단일 이미지 경로를 전달한다. [홈 카드의 플랫폼별 썸네일](home-product-design.md#홈-카드의-플랫폼별-썸네일-2026-12-10).
 
 ## PC 상품 정렬 표시 옵션 (2026-12-09)

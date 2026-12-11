@@ -14,7 +14,7 @@ export type CollaborationCampaign = {
   descriptionWidth: number;
   photos: readonly [CollaborationImage, CollaborationImage];
   products: readonly CollaborationProduct[];
-  collectionHref?: string;
+  collectionHref: string;
 };
 
 export type CollaborationArchive = CollaborationImage & {
@@ -41,6 +41,7 @@ function campaign(
     partner,
     description,
     descriptionWidth,
+    collectionHref: '/collection',
     photos: [
       imagePair(`${id}-campaign-1`, `${id}-mobile-campaign-1`),
       imagePair(`${id}-campaign-2`, `${id}-mobile-campaign-2`),

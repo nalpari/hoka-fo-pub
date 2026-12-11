@@ -103,6 +103,10 @@ const styles = {
     fontFamily: 'en',
     letterSpacing: '0',
   }),
+  collectionLink: css({
+    display: 'grid',
+    _focusVisible: { outline: '2px solid currentColor', outlineOffset: '3px' },
+  }),
   collection: css({
     textDecoration: 'underline',
     textUnderlineOffset: '2px',
@@ -299,12 +303,6 @@ function CampaignSection({
   const [firstPhoto, secondPhoto] = photos;
   const photoSizes = mobile ? '100vw' : campaignPhotoSizes;
   const headingId = `${id}-title`;
-  const collectionLabel = (
-    <Typography className={styles.collection} web="b4M" mo="b6M">
-      컬렉션 보러가기
-    </Typography>
-  );
-
   return (
     <section aria-labelledby={headingId} className={styles.campaign} id={id}>
       <div className={styles.campaignInfo}>
@@ -332,8 +330,13 @@ function CampaignSection({
             )}
           </Typography>
         </div>
-        {showCollectionButton &&
-          (collectionHref ? <Link href={collectionHref}>{collectionLabel}</Link> : collectionLabel)}
+        {showCollectionButton && (
+          <Link className={styles.collectionLink} href={collectionHref}>
+            <Typography className={styles.collection} web="b4M" mo="b6M">
+              컬렉션 보러가기
+            </Typography>
+          </Link>
+        )}
       </div>
       <Image
         alt=""
@@ -385,7 +388,7 @@ function CollaborationArchiveList({ archives }: { archives: readonly Collaborati
                 sizes={isMobile ? '253px' : campaignPhotoSizes}
                 src={isMobile ? mobileImage : desktopImage}
               />
-              <Typography as="figcaption" web="h10B" mo="h8B" language="en">
+              <Typography as="figcaption" web="b3" mo="b6" language="en">
                 {name}
               </Typography>
             </figure>
@@ -409,7 +412,7 @@ type CollaborationsContentProps = {
  * [ 개발팀 바인딩 ] 라우트가 고정 캠페인·제품·아카이브 표시 데이터를 전달합니다.
  * 운영 연결 시 라우트에서 캠페인 ID, 제품, collectionHref와 사진·상품·Archive 항목별
  * desktopImage, mobileImage를 준비합니다. 화면은 현재 플랫폼의 이미지 경로를 선택합니다.
- * 목적지가 제공되면 CTA는 해당 URL로 이동하며, 현 시안의 고정 CTA는 표시만 합니다.
+ * CTA가 보이는 상태에서는 collectionHref로 이동합니다. 확인용 fixture는 공통 기획전 목록을 엽니다.
  */
 export function CollaborationsContent({
   campaigns,
@@ -417,7 +420,7 @@ export function CollaborationsContent({
   showCollectionButton = true,
 }: CollaborationsContentProps) {
   return (
-    <main className={styles.main}>
+    <main className={styles.main} data-collaborations-page>
       <div className={`${styles.inner} ${styles.title}`}>
         <Typography as="h1" web="h1B" mo="h5B" language="en">
           Collaborations

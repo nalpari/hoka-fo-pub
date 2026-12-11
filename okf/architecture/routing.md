@@ -559,7 +559,9 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 ## HOKA x Collaborations (2026-12-11)
 
-IA 268의 기본 화면은 `/explore/partnerships/collaborations`다. `/explore/partnerships/collaborations/preview-without-collection-button`은 같은 화면에 `showCollectionButton={false}`를 전달한다. GNB는 기본 화면으로 이동한다. 두 URL이 WTAPS·MARNI·BEAMS와 Archive의 데이터를 공유한다. 캠페인 링크 목적지가 제공되면 `collectionHref`에 연결할 수 있고 현재 표시 데이터는 CTA 문구만 제공한다.
+IA 268의 기본 화면은 `/explore/partnerships/collaborations`다. `/explore/partnerships/collaborations/preview-without-collection-button`은 같은 화면에 `showCollectionButton={false}`를 전달한다. GNB는 기본 화면으로 이동한다. 두 URL이 WTAPS·MARNI·BEAMS와 Archive의 데이터를 공유한다. ‘컬렉션 보러가기’는 캠페인의 `collectionHref`를 여는 링크다. 확인용 데이터는 공통 기획전 목록 `/collection`에 연결하며, 운영 연결 시 캠페인별 목적지를 전달한다. PC 1309px과 모바일 375px에서 세 캠페인의 링크, MARNI 링크의 키보드 진입과 링크 없음 화면을 확인했다.
+
+WTAPS·MARNI·BEAMS·Archive 탐색 링크는 기본 해시 이동을 사용한다. Collaborations 화면에서 동작 줄이기 설정이 꺼져 있으면 섹션까지 부드럽게 스크롤한다. 선택 표시는 기존 해시 값을 따른다. PC 1309px 클릭과 모바일 375px 키보드 진입의 스크롤 진행, 뒤로 가기, 동작 줄이기 설정의 즉시 이동을 확인했다.
 
 메인 카드와 동일하게 캠페인 사진, 상품 및 Archive의 각 이미지 항목은 `desktopImage`와 `mobileImage`를 받는다. 라우트가 두 경로를 준비하면 화면이 현재 플랫폼의 필드를 사용한다. 캠페인 사진 fixture는 PC·모바일 전용 에셋을, 상품·Archive fixture는 두 필드에 공통 에셋을 지정한다. 두 버튼 상태에서 PC 1920px과 모바일 375px의 실제 캠페인 이미지 경로 및 대표 상품·Archive 이미지 로딩을 확인했다.
 
@@ -572,7 +574,10 @@ CTA 유무별 PC 1920px·모바일 375px 프레임을 확인했다. PC의 콘텐
 | 캠페인 설명 | PC·모바일 16px/400/150%, 한글 Pretendard와 영문 The Future HOKA | 한영 B4 16px/400/24px |
 | 캠페인 탐색 탭 | PC Regular 모드와 숫자 500, 16px/130%. 모바일 12px/130%, 선택 700·미선택 400 | 영문 B4 16px/400/24px. 모바일 B8B·B8 12px/700·400/18px |
 | 컬렉션 보러가기 | PC 16px, 모바일 14px, Medium 모드와 숫자 600, 행간 130% | 한글 B4M 16px/500/24px, B6M 14px/500/21px |
-| 상품 및 Archive 이름 | PC 18px, 모바일 14px, Heading Weights Black 모드. 상품의 숫자 500과 Archive의 숫자 400 | 가장 가까운 영문 Heading Black인 Wide H10B 22px/900/22px, Compact H8B 20px/900/20px |
+| 캠페인 상품 이름 | PC 18px, 모바일 14px, Heading Weights Black 모드와 숫자 500 | 영문 Wide H10B 22px/900/22px, Compact H8B 20px/900/20px |
+| Archive 카드 상품명 | The Future HOKA Regular 400. PC 18px, 모바일 14px. 카드 캡션의 Body 스타일을 기준으로 판정 | 영문 B3 18px/400/27px, B6 14px/400/21px |
+
+Archive 카드 상품명은 PC 1309px에서 16개, 모바일 375px에서 15개 모두 표의 크기·굵기·줄높이로 렌더링됐고 HOKA Regular 폰트가 로드되었다.
 
 1920px·375px 브라우저에서 CTA 3개·0개, IA 상태명·URL 검색과 두 링크, PC·모바일 GNB 진입, 모바일 섹션 이동과 PC 상품·Archive 캐러셀 동작을 확인했다. PC 이미지 31개와 모바일 이미지 30개가 모두 디코딩되었다. 글리프 확인에서 한글 본문은 Pretendard Regular, 한글 CTA는 Pretendard Medium으로 렌더링되었다. 요청된 HOKA Regular·Bold·Black 자산을 저장소 원본과 대조했고, 계산 스타일에서 표의 PC·모바일 글자 크기·굵기·줄높이를 확인했다.
 

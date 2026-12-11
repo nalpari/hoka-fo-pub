@@ -1,3 +1,15 @@
+## 2026-12-11 Collaborations Archive 상품명 폰트 수정
+
+Archive 카드 상품명을 Figma의 영문 Body Regular 스타일에 맞춰 PC B3와 모바일 B6로 적용했다. [타이포그래피 매핑](architecture/routing.md#hoka-x-collaborations-2026-12-11)
+
+## 2026-12-11 Collaborations 컬렉션 링크 연결
+
+컬렉션 CTA를 `collectionHref`에 연결하고 확인용 캠페인 데이터에 기획전 목록 링크를 지정했다. [라우팅과 섹션 탐색](architecture/routing.md#hoka-x-collaborations-2026-12-11)
+
+## 2026-12-11 Collaborations 섹션 탐색 스크롤
+
+Collaborations 탭으로 이동할 때 화면 범위에서만 부드러운 스크롤을 적용했다. 브라우저 동작 줄이기 설정에서는 즉시 이동한다. [라우팅과 섹션 탐색](architecture/routing.md#hoka-x-collaborations-2026-12-11)
+
 ## 2026-12-11 Collaborations 플랫폼별 이미지 필드 통일
 
 캠페인 사진·상품·Archive 이미지 입력을 메인 화면과 같은 `desktopImage`, `mobileImage`로 통일했다. 버튼 표시별 라우트가 같은 이미지 계약을 공유한다. [라우팅과 이미지 바인딩](architecture/routing.md#hoka-x-collaborations-2026-12-11)
