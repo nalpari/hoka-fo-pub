@@ -140,8 +140,10 @@ export const runClubDetailStyles = {
     },
   }),
   noteHeading: css({ m: '0' }),
-  noteItem: css({ _before: { content: '"- "' } }),
-  noticeLineHeight: css({ '&&': { lineHeight: '1.75' } }),
+  noteItem: css({
+    '&&': { lineHeight: '1.75' },
+    _before: { content: '"- "' },
+  }),
   mobileOnlyFact: css({ display: 'none!', _mobile: { display: 'grid!' } }),
   posterTitle: css({ overflowWrap: 'anywhere' }),
   detailText: css({ display: 'block', mt: '4px' }),
