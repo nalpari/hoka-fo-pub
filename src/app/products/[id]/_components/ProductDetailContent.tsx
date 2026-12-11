@@ -1500,7 +1500,7 @@ function ProductColorSelector({
       onValueChange={onValueChange}
       selectedLabelProps={
         apparelMobile
-          ? { language: 'ko', className: pdpStyles.options.apparelColorLabel }
+          ? { className: pdpStyles.options.apparelColorLabel }
           : undefined
       }
     />

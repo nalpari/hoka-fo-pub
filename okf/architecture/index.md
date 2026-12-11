@@ -1,5 +1,7 @@
 # 아키텍처
 
+- [PDP 옵션 컬러명 굵기](routing.md#pdp-옵션-컬러명-굵기-2026-12-11) - PC·모바일 HOKA 14px Medium(500).
+
 - [러닝세션 세션 안내 하단 주의 사항](running-session-design.md#세션-안내-하단-주의-사항-2026-12-11) - 제목과 본문 175% 줄높이.
 
 - [러닝세션 PC 세션 안내 정보 행 패딩](running-session-design.md#pc-세션-안내-정보-행-패딩-2026-12-11) - 위아래 18px.

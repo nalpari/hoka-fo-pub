@@ -116,7 +116,7 @@ export function ProductColorSelector({
             </Typography>
           </>
         ) : (
-          <Typography variant="b6" {...selectedLabelProps}>
+          <Typography variant="b6M" language="en" {...selectedLabelProps}>
             {getPrimaryProductColor(value)}
           </Typography>
         )
