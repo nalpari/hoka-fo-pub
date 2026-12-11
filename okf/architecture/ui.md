@@ -1085,6 +1085,12 @@ PC 일반 상품 목록과 검색 결과가 공유하는 정렬에 `compact`를 
 
 2026-12-09 Codex가 로컬 Chromium의 남성 상품 목록에서 브레드크럼 외곽 하단 여백 때문에 탐색 경로 행에서 제목까지 26px였음을 확인했다. 보정 후 PC 1025px·1200px·1440px에서 탐색 경로 행에서 제목까지와 제목에서 상품 그리드까지를 각각 18px로 측정했다. 모바일 390px·1024px에서는 브레드크럼 외곽에서 제목 행까지 10px, 제목 행에서 상품 그리드까지 62px를 확인했다.
 
+## PDP 상품명 위아래 간격 (2026-12-11)
+
+`ProductIdentity` 상세 제목의 배지–상품명과 상품명–가격 공통 간격은 16px이다. 의류 PDP의 모바일 전용 간격은 각각 8px과 10px이다. 출처는 사용자 첨부 화면과 `ProductCard.tsx` 작업 트리다. [HKIT-3804](https://hokakorea.atlassian.net/jira/browse/HKIT-3804)
+
+Chromium 1440px·390px에서 신발과 의류 PDP의 간격을 실측했다. 퍼블리싱 가이드의 두 고정 플랫폼 예시에서도 16px 간격을 확인했다.
+
 ## 추천 상품 카드 할인율 굵기 (2026-12-11)
 
 `ProductCard.recipe.tsx`의 `recommendation` 본문에서 할인율에 PC·모바일 모두 Medium(500)을 적용한다. 이 레시피는 상품 상세와 다른 추천 레일에서 공유한다. Chromium 1440px·390px의 `/products/shoe-1`에서 추천 카드의 `20%` 굵기가 500으로 계산됨을 확인했다. 출처는 사용자 브라우저 코멘트와 해당 레시피 작업 트리다. [HKIT-3789](https://hokakorea.atlassian.net/jira/browse/HKIT-3789)

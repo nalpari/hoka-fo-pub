@@ -1,5 +1,6 @@
 # 아키텍처
 
+- [PDP 상품명 위아래 간격](ui.md#pdp-상품명-위아래-간격-2026-12-11) - 배지·제목·가격 사이 16px.
 - [추천 상품 카드 할인율 굵기](ui.md#추천-상품-카드-할인율-굵기-2026-12-11) - PC·모바일 Medium(500).
 
 - [HOKA x Collaborations와 IA 268](routing.md#hoka-x-collaborations-2026-12-11) - PC·모바일 레이아웃, 버튼 표시별 직접 URL과 타이포그래피 매핑.
