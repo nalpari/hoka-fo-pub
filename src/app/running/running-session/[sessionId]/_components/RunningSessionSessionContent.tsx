@@ -88,7 +88,7 @@ function RunningSessionSessionNotes({ precautions = false }: { precautions?: boo
       aria-label={precautions ? '주의 사항' : '안내 사항'}
     >
       <Typography as="p" variant="b6B" language="ko" className={styles.noteHeading}>
-        {precautions ? '주의 사항' : '안내 사항'} ⓘ
+        {precautions ? '주의 사항 ⓘ' : '안내 사항'}
       </Typography>
       <Box as="ul" listStyle="none" p="0" m="0">
         {(precautions ? sessionPrecautions : sessionNotices).map((notice) => (

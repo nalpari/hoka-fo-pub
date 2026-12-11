@@ -46,6 +46,12 @@ sources:
 
 # 러닝세션 목록·상세 Figma 적용
 
+## 상세 안내 사항의 정보 문자 제거 (2026-12-11)
+
+러닝세션 상세의 PC·모바일 `안내 사항` 제목은 텍스트만 표시한다. 정보 문자를 제거해 툴팁으로 오인될 수 있는 표시를 없앴다. 출처는 이슈와 `RunningSessionSessionContent.tsx` 작업 트리다. [HKIT-3811](https://hokakorea.atlassian.net/jira/browse/HKIT-3811)
+
+Chromium 1464px·390px의 여의도 상세에서 제목과 안내 문구 3개를 확인했다. 별도 `주의 사항`의 표시는 기존과 같다.
+
 ## PC 상세 상단 정보 간격 (2026-12-11)
 
 상세 상단의 PC 정보 목록에 `rowGap`과 `columnGap`을 16px로 지정한다. 항목명과 값의 가로 거리는 행의 기존 16px을 따르며, 모바일 행 사이는 12px이다. 출처는 이슈, 사용자 브라우저 코멘트와 `RunningSession.recipe.tsx` 작업 트리다. [HKIT-3810](https://hokakorea.atlassian.net/jira/browse/HKIT-3810)
