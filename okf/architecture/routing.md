@@ -18,6 +18,8 @@ working_tree_sources:
   - src/app/our-story/_components/OurStoryContent.tsx
   - src/app/our-story/ourStory.data.ts
   - public/images/our-story/
+  - src/app/explore/partnerships/utmb/
+  - public/images/utmb/
   - src/app/explore/partnerships/collaborations/
   - public/images/collaborations/
   - src/app/favicon.ico
@@ -406,6 +408,12 @@ working_tree_sources:
   - src/stories/features/Mockup/signup/SignupSteps.stories.tsx
   - src/app/locales/page.tsx
 sources:
+  - id: figma-story-utmb
+    resource: https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh
+    title: '컨텐츠 디자인 · Story / UTMB'
+  - id: hoka-utmb-official-video-section
+    resource: https://hoka.com.my/pages/utmb
+    title: 'HOKA UTMB · Come Run the World'
   - id: figma-story-collaborations
     resource: https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh
     title: '컨텐츠 디자인 · Story / Collaborations'
@@ -568,6 +576,18 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## HOKA x UTMB (2026-12-11)
+
+`/explore/partnerships/utmb`는 스토리의 Partnerships 메뉴와 IA 158에서 연다. 상단과 마지막 배너는 시안에서 추출한 PC·모바일 `desktopImage`와 `mobileImage`를 공통 플랫폼 값에 맞춰 사용한다. 소개, 영상, UTMB®·CCC®·OCC 코스, 러닝 스톤과 UTMB 인덱스, 마무리 문구는 동일한 페이지에 배치한다. 코스 가이드는 PC에서 네 열, 모바일에서 두 열을 사용하고 탭 전환은 이미 전달받은 표시 데이터를 바꾼다. 출처는 작업 트리와 [컨텐츠 디자인의 Story / UTMB](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)다. 기록은 Codex에서 2026-12-11에 작성했다.
+
+페이지 제목은 PC 50px·Black(900)·130%, 모바일 25px·Black(900)·150%를 사용한다. ‘Come run the world’는 PC 36px, 모바일 30px에 Black(900)·120%를 적용한다. 2026-12-11 사용자 확인에 따라 UTMB 코스 탭의 선택 상태는 Figma 숫자 값인 The Future HOKA Medium(500), 미선택은 Regular(400)를 쓰며 PC 16px, 모바일 14px에 공통 행간 130%를 적용한다. 단일 흰 캡슐 안에서 투명한 각 탭의 선택 여부는 파란 하단선으로, 키보드 포커스는 텍스트 주변 윤곽선으로 표시한다.
+
+코스 보조 수치는 PC 20px, 모바일 16px, 행간 130%다. `106마일`, `8,420피트`, `1.1배`처럼 혼합된 표기에서 숫자 묶음은 소수점과 자릿수 구분 기호를 포함해 The Future HOKA Medium(500), 한글은 Pretendard SemiBold(600)를 사용한다. 데이터 문자열과 탭은 기존 코스 가이드가 관리한다. Chromium 1920px·375px·320px에서 UTMB·CCC·OCC를 각각 선택하여 굵기, 글자 크기와 캡슐 안의 탭 배치를 확인했다.
+
+UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_components/utmb.recipe.tsx`에서 관리한다. 각 컴포넌트는 담당하는 스타일 묶음을 가져와 기존 마크업에 적용한다.
+
+영상은 HOKA 공식 UTMB 페이지의 ‘Come Run the World’ 섹션에서 확인한 HOKA TV 영상으로 연결한다. YouTube 개인정보 보호 모드 임베드를 사용한다. 공식 페이지의 iframe ID와 YouTube 임베드 메타데이터를 대조했고 로컬 브라우저에서 영상 제목과 플레이어 표시를 확인했다. [HOKA UTMB](https://hoka.com.my/pages/utmb) · [HOKA x UTMB 영상](https://www.youtube.com/watch?v=DEm5Boi4lN8)
 
 ## HOKA x Collaborations (2026-12-11)
 

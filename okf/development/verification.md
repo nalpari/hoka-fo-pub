@@ -4,7 +4,7 @@ title: '변경 검증'
 description: '변경 범위에 맞는 정적 검사, 빌드와 수동 검증을 안내한다.'
 tags: [verification, testing, build]
 status: draft
-updated: '2026-12-01T06:32:55Z'
+updated: '2026-12-11'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -162,6 +162,12 @@ sources:
 ---
 
 # 변경 검증
+
+## UTMB 메뉴·IA와 코스 탭 검증 (2026-12-11)
+
+`tests/preview-links.test.mjs`는 기존 IA 158의 Partnerships 계층, 새 UTMB 경로와 페이지 소스를 확인하며 Featured의 러닝 세션 계층과 링크 검사도 유지한다. preview 링크·진행 상태·소스 그래프 검사 31개, TypeScript와 프로덕션 빌드가 통과했다. 빌드는 UTMB 경로를 정적으로 생성했다. PC·모바일 Chromium에서 GNB 링크로 진입했고 IA 구조도의 연결 경로와 페이지 소스를 확인했다.
+
+1920px·375px에서 배너 자산 선택과 세 코스 패널을 클릭·키보드로 확인했다. 1309px·375px·320px에서 캡슐 안에 세 탭이 들어가는지, 탭 배경이 투명한지, 선택 탭 밑줄이 파란색인지 확인했다. 320px 전체 문서의 가로 넘침은 기존 공통 푸터 사업자정보확인 링크에서도 같은 값으로 발생하며 Collaborations에서도 재현된다. 검증 출처는 Codex 브라우저와 코드 실행 결과다.
 
 ## 파일 요약 테스트의 Node API 참조 (2026-12-01)
 

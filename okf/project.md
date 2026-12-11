@@ -136,7 +136,11 @@ PC 푸터와 모바일 Company 아코디언은 `src/data/footerData.ts`의 Our I
 
 ## 스토리 협업 화면 (2026-12-11)
 
-IA 268은 프로젝트에 추가한 `EXPLORE > Partnerships > HOKA x Collaborations` 화면이다. 원본 FO에 없는 프로젝트 행이므로 외부 화면번호를 지정하지 않았다. 같은 IA 행에서 컬렉션 버튼 있음·없음 상태를 각각 열 수 있다. GNB의 `스토리 > Partnerships`는 기본 화면으로 연결하고 UTMB 메뉴 이름을 함께 표시한다. [라우팅과 타이포그래피](architecture/routing.md#hoka-x-collaborations-2026-12-11)
+IA 268은 프로젝트에 추가한 `EXPLORE > Partnerships > HOKA x Collaborations` 화면이다. 원본 FO에 없는 프로젝트 행이므로 외부 화면번호를 지정하지 않았다. 같은 IA 행에서 컬렉션 버튼 있음·없음 상태를 각각 열 수 있다. GNB의 `스토리 > Partnerships > HOKA x Collaborations`는 버튼이 있는 기본 화면으로 연결한다. [라우팅과 타이포그래피](architecture/routing.md#hoka-x-collaborations-2026-12-11)
+
+## UTMB 메뉴와 기존 IA 연결 (2026-12-11)
+
+IA 158의 `EXPLORE > Partnerships > UTMB`와 GNB의 `스토리 > Partnerships > UTMB`에서 `/explore/partnerships/utmb`를 열 수 있다. 원본 FO 코드 `eland_hex_06`과 로그인 분류를 보존하고 PC·모바일 시안 수급 및 퍼블리싱 완료를 표시한다. 화면 경로와 소스는 `screenConnections.ts`에서, 수급과 진행 상태는 `screenProgress.ts`에서 관리한다. [라우팅과 플랫폼](architecture/routing.md#hoka-x-utmb-2026-12-11)
 
 ## 주문서와 마이페이지의 배송지 예시 공유 (2026-11-12)
 
@@ -291,7 +295,7 @@ src/mocks/products.ts의 Promotions 타입 출처를 통합된 src/components/co
 
 ## 러닝 세션 명칭과 IA 연결 정정 (2026-10-30)
 
-러닝 세션 목록·상세·Empty의 현재 URL은 `/running/running-session` 아래이며 관련 RunClub 심볼·폴더를 RunningSession으로 변경했다. `/mypage/event-entries`는 유지한다. GNB Featured > Running Session과 IA 155가 목록을 연결한다. IA 158은 원본 Partnerships > UTMB의 메뉴만 유지하며 페이지·스토리·파일 연결 없이 디자인 미수급·퍼블리싱 대기다. IA 258·259는 기존 상태 확인 행으로 유지한다. 이전 run-club URL의 redirect는 추가하지 않는다. 앞선 IA 158 러닝 세션 연결 설명은 이 결정으로 대체하며 원본 계보·과거 검증 기록은 보존한다. 현재 출처는 src/data/megaMenu.ts, src/data/screenRegistry.ts, src/app/screen-index/screenConnections.ts 및 running-session 구현·Context다.
+러닝 세션 목록·상세·Empty의 현재 URL은 `/running/running-session` 아래이며 관련 RunClub 심볼·폴더를 RunningSession으로 변경했다. `/mypage/event-entries`는 유지한다. GNB Featured > Running Session과 IA 155가 목록을 연결한다. IA 258·259는 기존 상태 확인 행으로 유지한다. 이전 run-club URL의 redirect는 추가하지 않는다. 원본 Partnerships > UTMB인 IA 158은 러닝 세션 연결을 제거한 뒤 별도 UTMB 화면에 연결했다. [UTMB 메뉴와 기존 IA 연결](#utmb-메뉴와-기존-ia-연결-2026-12-11)
 
 출처: 사용자 확정 결정과 현재 작업 트리. 생성 시점은 frontmatter를 따른다.
 

@@ -1,3 +1,15 @@
+## 2026-12-11 UTMB 페이지 스타일 분리
+
+UTMB 본문, 코스 안내, 배너의 Panda 선언을 라우트 전용 `utmb.recipe.tsx`로 옮겼다. [UTMB 라우팅과 타이포그래피](architecture/routing.md#hoka-x-utmb-2026-12-11)
+
+## 2026-12-11 UTMB 코스 안내의 탭과 보조 수치 굵기
+
+사용자 확인에 따라 선택 탭은 500, 미선택 탭은 400을 사용한다. 보조 수치의 숫자는 The Future HOKA 500, 한글은 Pretendard 600을 적용했다. [코스 안내 타이포그래피](architecture/routing.md#hoka-x-utmb-2026-12-11)
+
+## 2026-12-11 UTMB 신규 페이지와 코스 탭
+
+스토리 메뉴와 기존 IA 158에 반응형 UTMB 화면을 연결했다. PC·모바일 배너, 공식 영상과 코스 탭을 구현했고, 브라우저 의견에 따라 탭의 기본 버튼 스타일을 제거해 흰 캡슐이 이어지도록 수정했다. [라우팅과 타이포그래피](architecture/routing.md#hoka-x-utmb-2026-12-11) · [메뉴·IA와 코스 탭 검증](development/verification.md#utmb-메뉴ia와-코스-탭-검증-2026-12-11)
+
 ## 2026-12-11 PC PLP 상품 카드 본문 간격
 
 PC 일반 상품 목록 카드의 본문 간격을 Product Tiles 정의에 맞췄다. [간격과 실측](architecture/ui.md#pc-plp-상품-카드-본문-간격-2026-12-11)

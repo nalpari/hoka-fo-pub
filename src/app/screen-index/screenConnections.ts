@@ -32,6 +32,10 @@ const connections: Record<number, ScreenConnection> = {
     route: '/our-impact',
     sourceFiles: ['src/app/our-impact/page.tsx'],
   },
+  158: {
+    route: '/explore/partnerships/utmb',
+    sourceFiles: ['src/app/explore/partnerships/utmb/page.tsx'],
+  },
   268: {
     route: '/explore/partnerships/collaborations',
     routeLabel: '컬렉션 보러가기 버튼 있음',
