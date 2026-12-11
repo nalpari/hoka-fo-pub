@@ -4,12 +4,13 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-09T08:41:17Z'
+updated: '2026-12-10T01:30:23Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/types/component-contracts/app-page.d.ts
   - src/components/common/molecules/LegalDocument.tsx
   - src/components/common/molecules/Breadcrumb.tsx
   - src/components/support/CustomerCenterLayout.tsx
@@ -1057,6 +1058,8 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+홈 카드 섹션의 타입 계약은 `src/types/component-contracts/app-page.d.ts`에서 각 섹션의 표시 목록과 플랫폼을 받는다. `MainContentCard`에는 섹션이 선택한 단일 이미지 경로를 전달한다. [홈 카드의 플랫폼별 썸네일](home-product-design.md#홈-카드의-플랫폼별-썸네일-2026-12-10).
 
 ## PC 상품 정렬 표시 옵션 (2026-12-09)
 

@@ -2,7 +2,7 @@
 import { type ReactNode } from 'react';
 import { type Platform } from '@/context/platform';
 
-import { type HomeShoeFinderCardVariant } from '@/app/homeContent';
+import { type HomeCategory, type HomeExplore, type HomeShoeFinder } from '@/app/homeContent';
 /** 홈 콘텐츠의 공통 폭과 모바일 전용 타이포그래피 변수를 제공합니다. (Provides shared home content width and mobile type scale variables.) */
 declare function HomeLayout({
   platform,
@@ -13,12 +13,21 @@ declare function HomeLayout({
 }): import('react').JSX.Element;
 declare function HomeBestSellerSection(): import('react').JSX.Element;
 type HomeCategorySectionProps = {
+  items: readonly HomeCategory[];
   platform: Platform;
 };
 declare function HomeCategorySection({
+  items,
   platform,
 }: HomeCategorySectionProps): import('react').JSX.Element;
-declare function HomeExploreSection(): import('react').JSX.Element;
+type HomeExploreSectionProps = {
+  items: readonly HomeExplore[];
+  platform: Platform;
+};
+declare function HomeExploreSection({
+  items,
+  platform,
+}: HomeExploreSectionProps): import('react').JSX.Element;
 type HeroCopyContent = {
   title: string;
   description: ReactNode;
@@ -80,12 +89,12 @@ type HomeHeroSectionProps = {
 };
 declare function HomeHeroSection({ platform }: HomeHeroSectionProps): import('react').JSX.Element;
 type HomeShoeFinderSectionProps = {
+  items: readonly HomeShoeFinder[];
   platform: Platform;
-  variant?: HomeShoeFinderCardVariant;
 };
 declare function HomeShoeFinderSection({
+  items,
   platform,
-  variant,
 }: HomeShoeFinderSectionProps): import('react').JSX.Element;
 /** 홈의 주요 프로모션과 상품 영역을 구성합니다. (Composes the home promotions and product sections.) */
 export default function Page(): import('react').JSX.Element;

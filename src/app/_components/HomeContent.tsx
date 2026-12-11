@@ -29,8 +29,10 @@ import {
   bestSellerTabs,
   getHomeTrailPreviewProducts,
   homeCategories,
+  type HomeCategory,
+  type HomeExplore,
   homeExplores,
-  type HomeShoeFinderCardVariant,
+  type HomeShoeFinder,
   shoeFinderItems,
 } from '@/app/homeContent';
 import { products } from '@/mocks/products';
@@ -39,8 +41,11 @@ import { homeStyles } from './home.recipe';
 import { HomePromotionDialog, type HomePromotionDialogProps } from './HomePromotionDialog';
 
 type HomeContentProps = {
+  categories?: readonly HomeCategory[];
+  explore?: readonly HomeExplore[];
   promotion?: HomePromotionDialogProps;
   previewPromotion?: boolean;
+  shoeFinder?: readonly HomeShoeFinder[];
 };
 
 const previewPromotionSlides: HomePromotionDialogProps['slides'] = [
@@ -158,17 +163,18 @@ function HomeBestSellerSection() {
 }
 
 type HomeCategorySectionProps = {
+  items: readonly HomeCategory[];
   platform: Platform;
 };
 
-function HomeCategorySection({ platform }: HomeCategorySectionProps) {
+function HomeCategorySection({ items, platform }: HomeCategorySectionProps) {
   const isWeb = platform === 'web';
   return (
     <CarouselSection
       className={homeStyles.categorySection}
       desktopCenteredItemCount={4}
       desktopItemGutter={8}
-      itemCount={homeCategories.length}
+      itemCount={items.length}
       mobileItemGutter={8}
       platform={platform}
       mobileRail="bleed"
@@ -177,15 +183,24 @@ function HomeCategorySection({ platform }: HomeCategorySectionProps) {
       titleVariant="h1B"
       mobileTitleVariant="h4B"
     >
-      {homeCategories.map((category) => (
-        <MainContentCard className={homeStyles.categoryCard} key={category.title} {...category} />
+      {items.map(({ desktopImage, mobileImage, ...category }) => (
+        <MainContentCard
+          className={homeStyles.categoryCard}
+          key={category.title}
+          {...category}
+          image={isWeb ? desktopImage : mobileImage}
+        />
       ))}
     </CarouselSection>
   );
 }
 
-function HomeExploreSection() {
-  const platform = usePlatform();
+type HomeExploreSectionProps = {
+  items: readonly HomeExplore[];
+  platform: Platform;
+};
+
+function HomeExploreSection({ items, platform }: HomeExploreSectionProps) {
   const isMobile = platform === 'mobile';
   return (
     <MainSection
@@ -199,12 +214,12 @@ function HomeExploreSection() {
         gap="4"
         _mobile={{ gap: '2', gridTemplateColumns: 'repeat(1, 1fr)' }}
       >
-        {homeExplores.map(({ mobileImage, mobileDescription, ...explore }) => (
+        {items.map(({ desktopImage, mobileImage, mobileDescription, ...explore }) => (
           <MainContentCard
             className={homeStyles.exploreCard}
             key={explore.title}
             {...explore}
-            image={isMobile ? mobileImage : explore.image}
+            image={isMobile ? mobileImage : desktopImage}
             description={
               isMobile && mobileDescription ? (
                 <span className={homeStyles.exploreMobileCopy}>{mobileDescription}</span>
@@ -636,20 +651,21 @@ function HomeHeroSection({ platform }: HomeHeroSectionProps) {
     />
   );
 }
-const previewItems = createHomeCarouselPreviewItems(shoeFinderItems);
+
+const shoeFinderPreviewItems = createHomeCarouselPreviewItems(shoeFinderItems);
 
 type HomeShoeFinderSectionProps = {
+  items: readonly HomeShoeFinder[];
   platform: Platform;
-  variant?: HomeShoeFinderCardVariant;
 };
 
-function HomeShoeFinderSection({ platform, variant = 'imagePill' }: HomeShoeFinderSectionProps) {
+function HomeShoeFinderSection({ items, platform }: HomeShoeFinderSectionProps) {
   const isWeb = platform === 'web';
   return (
     <CarouselSection
       desktopCenteredItemCount={4}
       desktopItemGutter={8}
-      itemCount={previewItems.length}
+      itemCount={items.length}
       mobileItemGutter={8}
       platform={platform}
       mobileRail="bleed"
@@ -658,28 +674,40 @@ function HomeShoeFinderSection({ platform, variant = 'imagePill' }: HomeShoeFind
       titleVariant="h1B"
       mobileTitleVariant="h4B"
     >
-      {previewItems.map(({ images, description, mobileDescription, ...item }, index) => (
-        <MainContentCard
-          className={variant === 'imagePill' ? homeStyles.shoeFinderCard : undefined}
-          description={isWeb ? description : (mobileDescription ?? description)}
-          key={`${item.title}-${index}`}
-          {...item}
-          image={images[variant]}
-          variant={variant}
-        />
-      ))}
+      {items.map(
+        ({ desktopImage, mobileImage, description, mobileDescription, ...item }, index) => (
+          <MainContentCard
+            className={homeStyles.shoeFinderCard}
+            description={isWeb ? description : (mobileDescription ?? description)}
+            key={`${item.title}-${index}`}
+            {...item}
+            image={isWeb ? desktopImage : mobileImage}
+            variant="imagePill"
+          />
+        ),
+      )}
     </CarouselSection>
   );
 }
+
 /**
  * 홈의 주요 프로모션과 상품 영역을 구성합니다. (Composes the home promotions and product sections.)
  *
  * [ 개발팀 바인딩 ]
+ * 홈 통합 소유자는 BO 응답에서 준비한 현재 카드 목록을 categories, explore, shoeFinder에 전달합니다.
+ * 각 카드는 desktopImage, mobileImage, 제목과 링크를 받습니다. Explore와 Find my HOKA는 플랫폼별 설명도 지정할 수 있습니다.
+ * 생략한 목록에만 퍼블리싱 예시를 사용합니다. BO 요청, 대기·실패·재시도 처리와 목록 갱신은 통합 소유자가 담당합니다.
  * 메인 통합 소유자는 노출 조건이 확정되면 promotion.open과 현재 배너 id, image, alt를 전달합니다.
  * promotion.onDismiss는 일반 닫기와 오늘 하루 숨김을 구분합니다. 통합 소유자가 노출 상태와 당일 숨김 저장을 처리합니다.
  * previewPromotion은 IA 확인용 고정 배너이며 두 닫기 동작 모두 현재 화면에서만 닫습니다.
  */
-export function RouteContent({ promotion, previewPromotion = false }: HomeContentProps) {
+export function RouteContent({
+  categories = homeCategories,
+  explore = homeExplores,
+  promotion,
+  previewPromotion = false,
+  shoeFinder = shoeFinderPreviewItems,
+}: HomeContentProps) {
   const platform = usePlatform();
   const [previewDismissed, setPreviewDismissed] = useState(false);
   const currentPromotion = previewPromotion
@@ -693,9 +721,9 @@ export function RouteContent({ promotion, previewPromotion = false }: HomeConten
   return (
     <HomeLayout platform={platform}>
       <HomeHeroSection platform={platform} />
-      <HomeCategorySection platform={platform} />
-      <HomeShoeFinderSection platform={platform} />
-      <HomeExploreSection />
+      <HomeCategorySection items={categories} platform={platform} />
+      <HomeShoeFinderSection items={shoeFinder} platform={platform} />
+      <HomeExploreSection items={explore} platform={platform} />
       <HomeBestSellerSection />
       {currentPromotion && <HomePromotionDialog {...currentPromotion} />}
     </HomeLayout>
