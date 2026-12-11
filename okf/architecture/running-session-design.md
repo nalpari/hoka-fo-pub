@@ -46,6 +46,12 @@ sources:
 
 # 러닝세션 목록·상세 Figma 적용
 
+## 세션 안내 하단 주의 사항 (2026-12-11)
+
+PC·모바일 세션 안내 하단의 `주의 사항` 제목에는 정보 문자를 표시하지 않는다. 본문은 상단 안내 사항과 `noteItem`을 공유해 줄높이 1.75를 적용한다. 출처는 이슈와 `RunningSessionSessionContent.tsx`, `RunningSession.recipe.tsx` 작업 트리다. [HKIT-3815](https://hokakorea.atlassian.net/browse/HKIT-3815)
+
+Chromium의 여의도 상세에서 주의 사항 6개와 상단 안내 사항 3개 모두 PC 1464px에서 24.5px, 모바일 390px에서 22.75px로 표시됨을 확인했다.
+
 ## PC 세션 안내 정보 행 패딩 (2026-12-11)
 
 세션 안내 정보 표의 각 행에 PC 위아래 패딩 18px을 적용한다. 모바일의 해당 행은 24px이며, 상단 신청 정보 표는 자체 규격을 사용한다. 출처는 이슈와 `RunningSession.recipe.tsx` 작업 트리다. [HKIT-3814](https://hokakorea.atlassian.net/browse/HKIT-3814)
