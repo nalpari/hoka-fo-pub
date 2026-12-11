@@ -275,10 +275,9 @@ function RunningSessionSessionPoster({ session }: Props) {
         </>
       }
       headerProps={{
-        gap: '40px',
-        _mobile: { gap: '20px' },
+        gap: '20px',
         eyebrow: <>Hoka Run Club</>,
-        eyebrowProps: { variant: 'b1E', language: 'en', className: styles.posterEyebrow },
+        eyebrowProps: { web: 'h1', mo: 'b1B', language: 'en' },
         titleAs: 'h2',
         titleProps: {
           web: 'd1',

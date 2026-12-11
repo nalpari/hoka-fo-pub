@@ -46,6 +46,12 @@ sources:
 
 # 러닝세션 목록·상세 Figma 적용
 
+## PC 세션 안내 포스터 보조 제목 (2026-12-11)
+
+PC 세션 안내 왼쪽의 `Hoka Run Club`에는 영문 H1(44px·700)을 적용한다. 아래 세션 제목과의 간격은 20px이다. 모바일은 영문 B1B(24px·700)와 20px 간격을 사용한다. 출처는 이슈와 `RunningSessionSessionContent.tsx`, `RunningSession.recipe.tsx` 작업 트리다. [HKIT-3813](https://hokakorea.atlassian.net/browse/HKIT-3813)
+
+Chromium의 여의도 Road와 북악산 Trail 상세에서 PC 1464px·1025px, 모바일 390px 모두 해당 글자 크기·굵기와 간격을 실측했다.
+
 ## 상세 안내 사항 본문 행간 (2026-12-11)
 
 러닝세션 상세의 `안내 사항` 본문은 PC·모바일 모두 `line-height: 1.75`를 사용한다. `RunningSessionSessionContent.tsx`에서 안내 사항에만 `RunningSession.recipe.tsx`의 줄높이 스타일을 적용한다. 출처는 이슈와 두 파일의 작업 트리다. [HKIT-3812](https://hokakorea.atlassian.net/jira/browse/HKIT-3812)

@@ -143,7 +143,6 @@ export const runClubDetailStyles = {
   noteItem: css({ _before: { content: '"- "' } }),
   noticeLineHeight: css({ '&&': { lineHeight: '1.75' } }),
   mobileOnlyFact: css({ display: 'none!', _mobile: { display: 'grid!' } }),
-  posterEyebrow: css({ fontSize: 'heading.24' }),
   posterTitle: css({ overflowWrap: 'anywhere' }),
   detailText: css({ display: 'block', mt: '4px' }),
   image: css({ w: '100%', h: 'auto', aspectRatio: '1', objectFit: 'cover', display: 'block' }),
