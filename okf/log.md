@@ -1,3 +1,7 @@
+## 2026-12-11 추천 상품 카드 할인율 굵기
+
+추천 상품 카드의 할인율에 Medium(500)을 적용했다. [추천 카드 할인율](architecture/ui.md#추천-상품-카드-할인율-굵기-2026-12-11)
+
 ## 2026-12-11 Collaborations Archive 상품명 폰트 수정
 
 Archive 카드 상품명을 Figma의 영문 Body Regular 스타일에 맞춰 PC B3와 모바일 B6로 적용했다. [타이포그래피 매핑](architecture/routing.md#hoka-x-collaborations-2026-12-11)
