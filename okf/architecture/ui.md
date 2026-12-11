@@ -1086,6 +1086,16 @@ PC 일반 상품 목록과 검색 결과가 공유하는 정렬에 `compact`를 
 
 2026-12-09 Codex가 로컬 Chromium의 남성 상품 목록에서 브레드크럼 외곽 하단 여백 때문에 탐색 경로 행에서 제목까지 26px였음을 확인했다. 보정 후 PC 1025px·1200px·1440px에서 탐색 경로 행에서 제목까지와 제목에서 상품 그리드까지를 각각 18px로 측정했다. 모바일 390px·1024px에서는 브레드크럼 외곽에서 제목 행까지 10px, 제목 행에서 상품 그리드까지 62px를 확인했다.
 
+## PC PLP 상품 카드 본문 간격 (2026-12-11)
+
+PC 일반 상품 목록의 `plp` 카드 본문은 배지–성별 6px, 성별–상품명 0px, 상품명–가격 8px, 가격–추천 활동 12px, 추천 활동–옵션 수 6px을 적용한다. 상품명–가격은 그룹 간격 4px과 가격 상단 패딩 4px, 가격–추천 활동은 그룹 간격 6px과 활동 상단 패딩 6px으로 구성한다. 배지 가로 간격은 6px이다. 출처는 이슈, Product Tiles의 PC-Product Details 정의와 `ProductCard.recipe.tsx` 작업 트리다. [HKIT-3777](https://hokakorea.atlassian.net/jira/browse/HKIT-3777) · [HOKA Design](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)
+
+Chromium 1440px·1025px의 남성 목록에서 위 간격과 카드 사이 열 간격 16px을 확인했다. 1024px·390px에서 모바일 본문 간격과 카드 열 간격 8px을 확인했으며, PC 검색 목록은 기존 상품 식별 영역의 12px 간격을 사용했다.
+
+## 상품 상세 옵션 컬러명 Medium (2026-12-11)
+
+`ProductColorSelector`의 상세 모드에서 선택한 첫 컬러명을 HOKA 14px Medium(500)으로 표시한다. 장바구니용 컬러명은 별도 표시 분기를 사용한다. [상품 상세 적용 경로와 검증](routing.md#pdp-옵션-컬러명-굵기-2026-12-11)
+
 ## 러닝세션 상세 안내 문구 공통 줄높이 (2026-12-11)
 
 러닝세션 상세의 안내 사항과 주의 사항은 같은 목록 스타일로 PC·모바일 줄높이 1.75를 적용한다. [구현과 실측](running-session-design.md#세션-안내-하단-주의-사항-2026-12-11)
