@@ -1,3 +1,7 @@
+## 2026-12-11 PC PLP 상품 카드 본문 간격
+
+PC 일반 상품 목록 카드의 본문 간격을 Product Tiles 정의에 맞췄다. [간격과 실측](architecture/ui.md#pc-plp-상품-카드-본문-간격-2026-12-11)
+
 ## 2026-12-11 PDP 옵션 컬러명 굵기
 
 PC·모바일 상품 상세의 옵션 컬러명을 HOKA Medium(500)으로 변경했다. [적용 경로와 검증](architecture/routing.md#pdp-옵션-컬러명-굵기-2026-12-11)

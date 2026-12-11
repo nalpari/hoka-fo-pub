@@ -194,6 +194,16 @@ export const productCardRecipe = cva({
           lineHeight: '20.8px',
           _mobile: { fontSize: 'body.13', lineHeight: '18.2px' },
         },
+        _web: {
+          '& :is([data-product-details], [data-product-identity], [data-product-options])': {
+            rowGap: '1.5',
+          },
+          '& [data-product-promotion]': { columnGap: '1.5' },
+          '& [data-product-identity-details]': { rowGap: '1' },
+          '& [data-product-identity-labels]': { rowGap: '0' },
+          '& [data-product-price]': { pt: '1' },
+          '& [data-product-activity]': { pt: '1.5' },
+        },
         // The PLP size takes precedence over the listing gender label's mobile size.
         _mobile: { '&&& [data-product-gender]': { fontSize: 'body.13' } },
       },
