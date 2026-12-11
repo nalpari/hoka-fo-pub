@@ -1,3 +1,15 @@
+## 2026-12-11 Collaborations 등록용 HTML에서 스크립트 분리
+
+백오피스의 스크립트 태그 제한에 맞춰 등록용 HTML에서 동작 코드를 제거했다. 사이트 페이지가 고정된 HTML 구조에 섹션 활성 표시와 캐러셀 조작을 연결한다. [등록 계약](architecture/routing.md#백오피스-본문-html-등록-테스트)
+
+## 2026-12-11 Collaborations 등록용 HTML의 Panda 스타일 연결
+
+등록용 HTML에서 `<style>` 블록을 제거하고 사이트 `panda.css`에서 본문 레이아웃과 공통 타이포그래피를 적용했다. [HTML 적용 범위](architecture/routing.md#백오피스-본문-html-등록-테스트)
+
+## 2026-12-11 Collaborations 백오피스 HTML 등록 테스트
+
+전용 브랜치에서 기존 사이트 레이아웃을 유지하고 Collaborations 본문을 등록용 HTML로 교체했다. 캠페인 사진·상품·Archive에서 백오피스 CDN 테스트 이미지를 사용한다. [HTML 소스와 적용 범위](architecture/routing.md#백오피스-본문-html-등록-테스트)
+
 ## 2026-12-11 Collaborations Archive 상품명 폰트 수정
 
 Archive 카드 상품명을 Figma의 영문 Body Regular 스타일에 맞춰 PC B3와 모바일 B6로 적용했다. [타이포그래피 매핑](architecture/routing.md#hoka-x-collaborations-2026-12-11)

@@ -10,6 +10,7 @@ generated:
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - public/bo-html/collaborations.html
   - src/app/explore/partnerships/collaborations/
   - public/images/collaborations/
   - src/app/favicon.ico
@@ -558,6 +559,14 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 # 라우팅과 플랫폼
 
 ## HOKA x Collaborations (2026-12-11)
+
+### 백오피스 본문 HTML 등록 테스트
+
+`codex/collaborations-html-test` 브랜치의 두 Collaborations URL은 사이트 레이아웃과 `<head>`를 유지하며 본문에 [등록용 HTML](../../public/bo-html/collaborations.html)을 렌더링한다. 기존 React 화면과 표시 데이터는 비교용으로 보존한다. HTML 본문은 공통 폰트·색상·헤더 높이 변수와 같은 사이트 경로를 사용한다. 캠페인 사진·상품·Archive 첫 카드에 각각 제공된 CDN URL을 사용한다.
+
+백오피스 등록용 원본에는 HTML 본문만 담는다. 레이아웃과 타이포그래피는 사이트가 로드한 `panda.css`의 Collaborations 범위 규칙을 사용한다. 페이지의 `CollaborationsHtmlInteractions`가 본문의 `.bo-nav a`, `[data-bo-carousel]`, `.bo-rail`, `.bo-controls`, `[data-bo-prev]`, `[data-bo-next]`에 섹션 활성 표시와 캐러셀 조작을 연결한다. 본문 교체와 페이지 이탈 시 이벤트와 크기 감시를 정리한다. 등록 환경은 이 구조의 클래스·ID·데이터 속성과 자산 경로를 유지해야 한다. 테스트 라우트는 저장소의 고정 HTML 파일만 읽는다.
+
+PC 1309px과 모바일 375px에서 등록용 원본에 `<style>`과 `<script>`가 없고 사이트 스타일시트가 Collaborations 규칙을 제공하는 것을 확인했다. 기존 폰트 스택, PC 3열·모바일 1열 배치, CDN 이미지 세 장, 링크 표시별 URL, 섹션 해시 이동, PC 상품·Archive 캐러셀을 확인했다. 이전 인라인 스타일 검증에서는 모바일 캠페인 사진이 375 × 420px 전폭으로 표시되었다.
 
 IA 268의 기본 화면은 `/explore/partnerships/collaborations`다. `/explore/partnerships/collaborations/preview-without-collection-button`은 같은 화면에 `showCollectionButton={false}`를 전달한다. GNB는 기본 화면으로 이동한다. 두 URL이 WTAPS·MARNI·BEAMS와 Archive의 데이터를 공유한다. ‘컬렉션 보러가기’는 캠페인의 `collectionHref`를 여는 링크다. 확인용 데이터는 공통 기획전 목록 `/collection`에 연결하며, 운영 연결 시 캠페인별 목적지를 전달한다. PC 1309px과 모바일 375px에서 세 캠페인의 링크, MARNI 링크의 키보드 진입과 링크 없음 화면을 확인했다.
 

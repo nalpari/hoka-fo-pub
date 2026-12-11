@@ -1,11 +1,13 @@
 import { defineConfig } from '@pandacss/dev';
 
+import { collaborationsHtmlStyles } from './src/styles/collaborationsHtml';
 import { typographyTextStyles, typographyTokens } from './src/styles/typography';
 
 export default defineConfig({
   // The existing global stylesheet already owns the project reset.
   preflight: false,
   include: ['./src/**/*.{ts,tsx,js,jsx}'],
+  globalCss: collaborationsHtmlStyles,
   staticCss: { css: [{ properties: { textStyle: Object.keys(typographyTextStyles) } }] },
   patterns: {
     extend: {

@@ -1063,6 +1063,8 @@ sources:
 
 `global.scss`의 루트 스크롤 규칙은 Collaborations 본문이 렌더링되고 브라우저의 동작 줄이기 설정이 꺼진 경우에 적용한다. [탐색 동작과 확인 범위](routing.md#hoka-x-collaborations-2026-12-11)
 
+백오피스 HTML 테스트에서는 `src/styles/collaborationsHtml.ts`를 Panda 전역 스타일에 포함한다. 규칙은 `.hoka-bo-collaborations`에 한정하며 기존 영문·한글 텍스트 스타일과 사이트 폰트·색상 토큰을 사용한다. 등록용 HTML은 이 스타일시트를 로드하는 사이트에서 표시한다. [HTML 등록 테스트](routing.md#백오피스-본문-html-등록-테스트)
+
 홈 카드 섹션의 타입 계약은 `src/types/component-contracts/app-page.d.ts`에서 각 섹션의 표시 목록과 플랫폼을 받는다. `MainContentCard`에는 섹션이 선택한 단일 이미지 경로를 전달한다. [홈 카드의 플랫폼별 썸네일](home-product-design.md#홈-카드의-플랫폼별-썸네일-2026-12-10).
 
 ## PC 상품 정렬 표시 옵션 (2026-12-09)
