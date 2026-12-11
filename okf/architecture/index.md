@@ -1,6 +1,6 @@
 # 아키텍처
 
-- [러닝세션 PC 목록 카테고리 배지](running-session-design.md#pc-목록-카테고리-배지-높이-2026-12-11) - Road·Trail 배경 높이 27px.
+- 러닝세션 PC Road·Trail 배경 높이 27px · [목록](running-session-design.md#pc-목록-카테고리-배지-높이-2026-12-11) · [상세](running-session-design.md#pc-상세-카테고리-배지-높이-2026-12-11).
 
 - [PDP 혼합 상품명 글자 크기](ui.md#pdp-혼합-상품명-글자-크기-2026-12-11) · [퍼블리싱 가이드 예시](routing.md#퍼블리싱-가이드의-혼합-상품명-예시-2026-12-11).
 - [PDP 상품명 위아래 간격](ui.md#pdp-상품명-위아래-간격-2026-12-11) - 배지·제목·가격 사이 16px.

@@ -39,6 +39,7 @@ import {
 } from '@/components/running-session/runningSession.data';
 import {
   runClubApplicationNoticeStyles as applicationNoticeStyles,
+  runClubCategoryBadge,
   runClubSessionFactSlots,
   runClubDetailStyles as styles,
 } from '@/components/running-session/RunningSession.recipe';
@@ -203,7 +204,10 @@ export function RunningSessionSessionHero({
       <Stack gap="32px" _mobile={{ px: '4', pt: '4', pb: '72px' }}>
         <Stack gap="12px" _mobile={{ gap: '18px' }}>
           <HStack>
-            <Badge {...runningSessionCategoryBadgeProps[session.category]}>
+            <Badge
+              {...runningSessionCategoryBadgeProps[session.category]}
+              className={runClubCategoryBadge}
+            >
               {session.category}
             </Badge>
           </HStack>

@@ -1087,7 +1087,7 @@ PC 일반 상품 목록과 검색 결과가 공유하는 정렬에 `compact`를 
 
 ## 러닝세션 PC 목록 배지 높이 (2026-12-11)
 
-러닝세션 목록의 PC Road·Trail 배지는 공통 `Badge`에 목록 전용 Panda 스타일을 전달해 배경 높이를 27px로 맞춘다. [시안과 브라우저 실측](running-session-design.md#pc-목록-카테고리-배지-높이-2026-12-11)
+러닝세션 목록과 상세의 PC Road·Trail 배지는 공통 `Badge`에 `runClubCategoryBadge`를 전달해 배경 높이를 27px로 맞춘다. [목록 실측](running-session-design.md#pc-목록-카테고리-배지-높이-2026-12-11) · [상세 실측](running-session-design.md#pc-상세-카테고리-배지-높이-2026-12-11)
 
 ## PDP 혼합 상품명 글자 크기 (2026-12-11)
 

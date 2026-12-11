@@ -17,6 +17,8 @@ const headerControls = css.raw({
   },
 });
 
+export const runClubCategoryBadge = css({ _web: { minH: '27px', py: '3px' } });
+
 export const runClubStyles = {
   layout: css.raw(layout, { gap: '4', pb: '96px', _mobile: { pb: '72px' } }),
   emptyLayout: css.raw(layout, { gap: '4', pb: '160px', _mobile: { pb: '0' } }),
@@ -81,7 +83,6 @@ export const runClubStyles = {
   cardContent: css.raw({ gap: '24px', _mobile: { p: '16px' } }),
   cardHeader: css.raw({ gap: '14px', _mobile: { gap: '16px' } }),
   badgeLine: css.raw({ justifyContent: 'flex-start' }),
-  categoryBadge: css({ _web: { minH: '27px', py: '3px' } }),
   cardTitleFont: { fontFamily: 'var(--font-family-korean)' },
   cardAction: css({ w: '140px', '& > span': { w: '100%' }, _mobile: { display: 'none' } }),
 };

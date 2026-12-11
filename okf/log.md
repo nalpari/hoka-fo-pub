@@ -1,3 +1,7 @@
+## 2026-12-11 러닝세션 PC 상세 배지 높이
+
+상세의 Road·Trail 배지에 목록과 같은 PC 27px 스타일을 적용했다. [규격과 검증](architecture/running-session-design.md#pc-상세-카테고리-배지-높이-2026-12-11)
+
 ## 2026-12-11 러닝세션 PC 목록 배지 높이
 
 PC 목록의 Road·Trail 배지 배경을 37px에서 27px로 줄였다. [규격과 검증](architecture/running-session-design.md#pc-목록-카테고리-배지-높이-2026-12-11)

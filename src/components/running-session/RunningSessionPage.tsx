@@ -27,7 +27,7 @@ import {
   runningSessionSessions,
 } from '@/components/running-session/runningSession.data';
 
-import { runClubStyles } from './RunningSession.recipe';
+import { runClubCategoryBadge, runClubStyles } from './RunningSession.recipe';
 
 function RunningSessionHistoryLink({ compact = false }: { compact?: boolean }) {
   return (
@@ -187,7 +187,7 @@ function RunningSessionSessionCardContent({ session }: { session: RunningSession
           <Flex css={runClubStyles.badgeLine}>
             <Badge
               {...runningSessionCategoryBadgeProps[session.category]}
-              className={runClubStyles.categoryBadge}
+              className={runClubCategoryBadge}
             >
               {session.category}
             </Badge>
