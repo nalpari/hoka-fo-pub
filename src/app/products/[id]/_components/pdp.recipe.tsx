@@ -406,7 +406,12 @@ export const pdpStyles = {
       _mobile: { '--product-information-label-width': '76px' },
     }),
     specificationSlots: {
-      root: css.raw({ columnGap: '3', rowGap: '6', alignItems: 'center' }),
+      root: css.raw({
+        columnGap: '3',
+        rowGap: '6',
+        alignItems: 'center',
+        '&:empty': { display: 'none' },
+      }),
       term: css.raw(productInformationTrim, { '&&': { lineHeight: '1.3' } }),
       description: productInformationTrim,
     },

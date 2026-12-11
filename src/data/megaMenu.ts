@@ -8,7 +8,7 @@ import { featuredProductHref } from '@/lib/featuredProductRoutes';
 
 export type MegaMenuItem = {
   label: string;
-  to: string;
+  to?: string;
   badge?: string;
 };
 
@@ -154,13 +154,19 @@ export const megaMenus: MegaMenu[] = [
         ],
       },
       {
+        title: 'Partnerships',
+        items: [
+          { label: 'UTMB' },
+          { label: 'HOKA x Collaborations', to: '/explore/partnerships/collaborations' },
+        ],
+      },
+      {
         title: 'Technology',
         items: [
           { label: '고어텍스', to: '/explore/technology/gore-tex' },
           { label: '비브람', to: '/explore/technology/vibram' },
         ],
       },
-      { title: 'UTMB', items: [] },
     ],
     promo: {
       to: '/running/running-session',

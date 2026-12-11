@@ -54,6 +54,7 @@ const confirmedDesignReceipts: Partial<
   162: { pcDesign: 'revision-planned', moDesign: 'missing' },
   // 2026-10-30 사용자 확인: 국가선택은 디자인 미해당입니다.
   267: { pcDesign: 'not-applicable', moDesign: 'not-applicable' },
+  268: { pcDesign: 'received', moDesign: 'received' },
   // [HOKA]Design > 로그인/ID찾기/비밀번호 찾기: Desktop/Mobile Login 및 계정 흐름.
   // https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design?node-id=1-18
   223: { pcDesign: 'received', moDesign: 'received' },
@@ -183,6 +184,7 @@ export const confirmedPublishingProgress: Readonly<
   162: { pcPublishing: 'revision', moPublishing: 'revision' },
   // 2026-10-30 사용자 확인: 국가선택 PC/MO 퍼블리싱 완료.
   267: { pcPublishing: 'ready', moPublishing: 'ready' },
+  268: { pcPublishing: 'ready', moPublishing: 'ready' },
   170: { pcPublishing: 'revision', moPublishing: 'ready' },
   171: { pcPublishing: 'revision', moPublishing: 'ready' },
   172: { pcPublishing: 'ready', moPublishing: 'ready' },

@@ -457,7 +457,9 @@ export function IaStructurePage({ reviewOnly = false }: { reviewOnly?: boolean }
 
         const connection = getScreenConnection(screen);
         const defaultLabel =
-          screen.screenCode === 'eland_hca_01' ? connection.defaultStateLabel : undefined;
+          screen.screenCode === 'eland_hca_01'
+            ? connection.defaultStateLabel
+            : connection.routeLabel;
         const reviewTerms = [
           ...screen.depths,
           screen.category,
@@ -912,7 +914,9 @@ function GroupRows({
           const deleted = row.screen ? isScreenDeleted(row.screen) : false;
 
           const connection = row.screen ? getScreenConnection(row.screen) : undefined;
-          const statePreviews = deleted ? [] : getScreenStatePreviews(connection);
+          const statePreviews = deleted
+            ? []
+            : getScreenStatePreviews(connection, connection?.routeLabel);
           const groupFiles = siblingFiles?.get(row.path) ?? [];
           const inheritedFiles = reviewOnly
             ? []

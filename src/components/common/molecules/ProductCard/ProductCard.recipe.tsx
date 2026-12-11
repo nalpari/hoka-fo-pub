@@ -155,10 +155,11 @@ export const productCardRecipe = cva({
         '&& [data-product-price]': { pt: '1', _mobile: { pt: '0.5' } },
         '&&& :is([data-product-gender], [data-product-name], [data-product-selling-price], [data-product-selling-price] > span)':
           { fontSize: 'body.16', lineHeight: 'body', _mobile: { fontSize: 'body.13' } },
-        '&& :is([data-product-gender], [data-product-name], [data-product-selling-price])': {
-          fontFamily: 'en',
-          fontWeight: 'medium',
-        },
+        '&& :is([data-product-gender], [data-product-name], [aria-label$=" 할인"], [data-product-selling-price])':
+          {
+            fontFamily: 'en',
+            fontWeight: 'medium',
+          },
         '&&& [data-product-selling-price] > span': { fontWeight: 'bold' },
       },
       featured: {
@@ -346,7 +347,7 @@ export const productDetailIdentityStyles = {
     '& > span[aria-hidden]': { h: '13px', _mobile: { h: '11px' } },
   }),
   title: css({ '&&': { m: '0', lineHeight: '30.72px' } }),
-  koreanTitle: css({ _mobile: { '&&': { lineHeight: '30.72px' } } }),
+  koreanTitle: css({ '&&': { lineHeight: 'inherit' } }),
   discount: css({
     fontSize: 'body.18',
     lineHeight: 'body',

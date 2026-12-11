@@ -4,7 +4,7 @@ title: '공통 상태와 데모 데이터'
 description: '로그인, 장바구니와 목 데이터의 수명 및 제약을 설명한다.'
 tags: [react, state, mock-data]
 status: draft
-updated: '2026-12-10T05:54:51Z'
+updated: '2026-12-11'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -256,6 +256,14 @@ PC 메가메뉴가 열린 상태에서 헤더의 로그인 텍스트 링크, 계
 
 출처는 사용자 제보와 `src/context/ShopShell.tsx` 작업 트리다. Codex가 2026-12-10 PC Chromium 1420px에서 로그인 상태의 마이페이지·장바구니, 비로그인 상태의 로그인 텍스트·계정 아이콘·장바구니, 현재 장바구니 링크의 재실행을 마우스와 키보드로 확인했다. 실행 후 펼쳐진 메뉴는 0개였고 각 화면의 `main`에 포커스가 잡혔다. 로그인 화면에서 이어서 누른 Tab은 아이디 입력란으로 이동했다.
 
+## PC GNB 카테고리 행 정렬 (2026-12-11)
+
+PC 메가메뉴의 카테고리 제목과 하위 항목에 각각 최소 높이 24px을 적용하고 행 안에서 내용을 수직 중앙에 정렬한다. 제목의 글꼴·크기·굵기를 유지하고 줄높이를 24px로 통일해 하위 목록의 시작을 맞춘다. 제목 아래와 하위 항목 사이는 기존 20px 간격을 사용한다. 줄바꿈되는 하위 항목은 내용에 맞춰 늘어난다.
+
+출처는 사용자 브라우저 코멘트와 첨부 화면, `src/context/ShopShell.tsx` 및 `src/context/ShopShell.recipe.tsx` 작업 트리다.
+
+Chromium 1440px에서 남성·여성·신발·스토리의 제목 높이와 첫 하위 항목의 시작선을 확인했다. 남성·여성·신발의 한 줄 항목은 모두 24px이고, 스토리의 두 줄 항목은 48px로 표시됐다. 390px에서 모바일 메뉴가 열리고 PC 패널이 렌더링되지 않음을 확인했다.
+
 ## PC GNB 카테고리 세로 간격 (2026-12-09)
 
 PC 메가메뉴에서 카테고리 제목과 첫 링크 사이, 각 하위 링크 사이의 세로 간격은 20px이다. `ShopShell.tsx`의 `MegaMenuList`에 Panda 간격 토큰 `5`를 적용한다. 출처는 [HKIT-3771 첨부 화면](https://hokakorea.atlassian.net/jira/browse/HKIT-3771)과 `src/context/ShopShell.tsx` 작업 트리다.
@@ -311,6 +319,10 @@ Typography의 화면 전용 variant를 표준 heading/body scale로 바꾼 변�
 2026-11-13: `body3/body4`의 반복 Medium·Semibold 호출을 고정 variant로 치환했지만, conditional weight 다섯 곳과 화면별 상태 판정은 유지했다. `ShopShell`을 포함한 호출부의 메뉴·장바구니·주문 상태와 데이터 흐름은 변경하지 않는다. 출처: `src/components/common/atoms/Typography.tsx`, 관련 호출부 작업 트리, Codex.
 
 # 공통 상태와 데모 데이터
+
+## 스토리 Partnerships 메뉴 (2026-12-11)
+
+GNB의 PC 메가메뉴와 모바일 드로어는 `src/data/megaMenu.ts`의 항목을 공유한다. `to`가 있는 HOKA x Collaborations는 기본 라우트를 열고, 목적지가 없는 UTMB 항목은 메뉴 안에 이름을 표시한다. 캠페인 탭은 섹션 해시를 따르며 상품·Archive 이동은 공통 Carousel의 화면 상태로 처리한다. [라우팅과 IA 상태](routing.md#hoka-x-collaborations-2026-12-11)
 
 ## 공통 검색 패널의 입력 강조 (2026-12-07)
 

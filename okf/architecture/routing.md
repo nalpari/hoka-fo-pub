@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-10T03:57:07Z'
+updated: '2026-12-11'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -18,6 +18,8 @@ working_tree_sources:
   - src/app/our-story/_components/OurStoryContent.tsx
   - src/app/our-story/ourStory.data.ts
   - public/images/our-story/
+  - src/app/explore/partnerships/collaborations/
+  - public/images/collaborations/
   - src/app/favicon.ico
   - src/app/support/terms/_components/TermsDocument.tsx
   - src/app/launch-calendar/_components/LaunchCalendar.recipe.tsx
@@ -404,6 +406,9 @@ working_tree_sources:
   - src/stories/features/Mockup/signup/SignupSteps.stories.tsx
   - src/app/locales/page.tsx
 sources:
+  - id: figma-story-collaborations
+    resource: https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh
+    title: '컨텐츠 디자인 · Story / Collaborations'
   - id: mypage-membership-barcode-design
     resource: https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql
     title: 모바일 마이페이지 요약과 멤버십 바코드
@@ -563,6 +568,30 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## HOKA x Collaborations (2026-12-11)
+
+IA 268의 기본 화면은 `/explore/partnerships/collaborations`다. `/explore/partnerships/collaborations/preview-without-collection-button`은 같은 화면에 `showCollectionButton={false}`를 전달한다. GNB는 기본 화면으로 이동한다. 두 URL이 WTAPS·MARNI·BEAMS와 Archive의 데이터를 공유한다. ‘컬렉션 보러가기’는 캠페인의 `collectionHref`를 여는 링크다. 확인용 데이터는 공통 기획전 목록 `/collection`에 연결하며, 운영 연결 시 캠페인별 목적지를 전달한다. PC 1309px과 모바일 375px에서 세 캠페인의 링크, MARNI 링크의 키보드 진입과 링크 없음 화면을 확인했다.
+
+WTAPS·MARNI·BEAMS·Archive 탐색 링크는 기본 해시 이동을 사용한다. Collaborations 화면에서 동작 줄이기 설정이 꺼져 있으면 섹션까지 부드럽게 스크롤한다. 선택 표시는 기존 해시 값을 따른다. PC 1309px 클릭과 모바일 375px 키보드 진입의 스크롤 진행, 뒤로 가기, 동작 줄이기 설정의 즉시 이동을 확인했다.
+
+메인 카드와 동일하게 캠페인 사진, 상품 및 Archive의 각 이미지 항목은 `desktopImage`와 `mobileImage`를 받는다. 라우트가 두 경로를 준비하면 화면이 현재 플랫폼의 필드를 사용한다. 캠페인 사진 fixture는 PC·모바일 전용 에셋을, 상품·Archive fixture는 두 필드에 공통 에셋을 지정한다. 두 버튼 상태에서 PC 1920px과 모바일 375px의 실제 캠페인 이미지 경로 및 대표 상품·Archive 이미지 로딩을 확인했다.
+
+CTA 유무별 PC 1920px·모바일 375px 프레임을 확인했다. PC의 콘텐츠 최대 너비는 1532px, 캠페인 사진·상품 프레임은 500 × 560px 3열이며 간격은 16px이다. 모바일의 캠페인 사진은 375 × 420px 전폭으로 두 장씩 배치하고, 그 뒤에 설명과 253px 가로 상품 목록을 표시한다. Archive는 PC 16개·모바일 15개이며 모바일 시안에는 Kawana Mid Studio Proba가 빠져 있다. [컨텐츠 디자인의 Story / Collaborations](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)
+
+| 텍스트 | Figma에서 확인한 값 | 프로젝트 Typography 적용값 |
+| --- | --- | --- |
+| 화면 제목 | PC 44px/900/130%, 모바일 28px/900/120% | 영문 Wide H1B 44px/900/44px, Compact H5B 28px/900/28px |
+| 캠페인 제목 · Archive 제목 | PC 44px/900, 모바일 22px/900 | 영문 Wide H1B 44px/900/44px, Compact H7B 22px/900/22px |
+| 캠페인 설명 | PC·모바일 16px/400/150%, 한글 Pretendard와 영문 The Future HOKA | 한영 B4 16px/400/24px |
+| 캠페인 탐색 탭 | PC Regular 모드와 숫자 500, 16px/130%. 모바일 12px/130%, 선택 700·미선택 400 | 영문 B4 16px/400/24px. 모바일 B8B·B8 12px/700·400/18px |
+| 컬렉션 보러가기 | PC 16px, 모바일 14px, Medium 모드와 숫자 600, 행간 130% | 한글 B4M 16px/500/24px, B6M 14px/500/21px |
+| 캠페인 상품 이름 | PC 18px, 모바일 14px, Heading Weights Black 모드와 숫자 500 | 영문 Wide H10B 22px/900/22px, Compact H8B 20px/900/20px |
+| Archive 카드 상품명 | The Future HOKA Regular 400. PC 18px, 모바일 14px. 카드 캡션의 Body 스타일을 기준으로 판정 | 영문 B3 18px/400/27px, B6 14px/400/21px |
+
+Archive 카드 상품명은 PC 1309px에서 16개, 모바일 375px에서 15개 모두 표의 크기·굵기·줄높이로 렌더링됐고 HOKA Regular 폰트가 로드되었다.
+
+1920px·375px 브라우저에서 CTA 3개·0개, IA 상태명·URL 검색과 두 링크, PC·모바일 GNB 진입, 모바일 섹션 이동과 PC 상품·Archive 캐러셀 동작을 확인했다. PC 이미지 31개와 모바일 이미지 30개가 모두 디코딩되었다. 글리프 확인에서 한글 본문은 Pretendard Regular, 한글 CTA는 Pretendard Medium으로 렌더링되었다. 요청된 HOKA Regular·Bold·Black 자산을 저장소 원본과 대조했고, 계산 스타일에서 표의 PC·모바일 글자 크기·굵기·줄높이를 확인했다.
 
 ## 브라우저 탭 파비콘
 
@@ -3570,11 +3599,15 @@ PC 구매 패널의 상품명은 일반 줄바꿈을 적용하고, 공백 없이
 
 2026-12-10 KST에 Codex가 로컬 Chromium의 `/products/shoe-6`에서 제목에 공백 없는 영문을 포함한 116자 검증 문자열을 넣었다. 1440×900과 1200×450에서 제목이 각각 7줄과 8줄로 표시됐고 문서와 패널의 가로 넘침은 모두 0px였다. 1200×450에서는 긴 상품명을 유지한 상태로 휠을 내려 구매하기 버튼을 표시했고, Tab으로 장바구니와 구매하기에 도달했다. 모바일 390×844의 옵션 영역은 기존 페이지 스크롤과 제목 줄바꿈 설정을 유지했다.
 
-## PC 상품 상세의 긴 상품명과 옵션 스크롤 (2026-12-10)
+## 퍼블리싱 가이드의 혼합 상품명 예시 (2026-12-11)
 
-PC 구매 패널의 상품명은 일반 줄바꿈을 적용하고, 공백 없이 이어진 문자열도 영역 끝에서 줄을 바꾼다. 구매 패널의 세로 자동 스크롤과 포커스 외곽선 공간을 유지하고 스크롤바만 숨긴다. 출처는 [HKIT-3785](https://hokakorea.atlassian.net/jira/browse/HKIT-3785)와 [구매 패널](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx), [Panda 스타일](../../src/app/products/%5Bid%5D/_components/pdp.recipe.tsx)의 작업 트리다.
+`/publishing-guide?tab=product-tiles#tile-details-only`에서 `W 시엘로 70 DIESEL`의 PC·모바일 표시와 복사 코드를 확인할 수 있다. 가이드의 표시용 상품 데이터를 실제 상세와 같은 `ProductIdentity variant="detail"`에 전달한다. 출처는 사용자 첨부 화면과 `ProductCardGuide.tsx` 작업 트리다. [글꼴과 크기](ui.md#pdp-혼합-상품명-글자-크기-2026-12-11)
 
-2026-12-10 KST에 Codex가 로컬 Chromium의 `/products/shoe-6`에서 제목에 공백 없는 영문을 포함한 116자 검증 문자열을 넣었다. 1440×900과 1200×450에서 제목이 각각 7줄과 8줄로 표시됐고 문서와 패널의 가로 넘침은 모두 0px였다. 1200×450에서는 긴 상품명을 유지한 상태로 휠을 내려 구매하기 버튼을 표시했고, Tab으로 장바구니와 구매하기에 도달했다. 모바일 390×844의 옵션 영역은 기존 페이지 스크롤과 제목 줄바꿈 설정을 유지했다.
+## 상품 상세의 빈 상품정보 목록 여백 (2026-12-11)
+
+`pdp.recipe.tsx`의 상품정보 스펙 슬롯에서 빈 `dl`에 `:empty { display: none }`을 적용한다. 빈 목록을 부모 flex 레이아웃에서 제외해 설명 아래에 목록과의 40px 간격이 생기지 않도록 한다. 항목이 있는 목록은 grid로 표시한다.
+
+출처는 사용자 브라우저 코멘트와 `pdp.recipe.tsx` 작업 트리다. Chromium 1440px·390px의 `/products/shoe-1`에서 스펙 3개와 목록 안의 12px 열 간격을 확인했다. 같은 DOM의 `dl`을 비워 재현하니 레이아웃 박스가 사라졌고, 빈 박스를 표시한 경우보다 부모 높이가 40px 줄었다. [HKIT-3806](https://hokakorea.atlassian.net/jira/browse/HKIT-3806)
 
 ## 신발 상품 상세 스펙 툴팁 아이콘 정렬 (2026-12-10)
 

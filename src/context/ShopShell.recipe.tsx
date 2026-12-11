@@ -381,13 +381,21 @@ export const headerPromotionBanner = css.raw({ '&&': { color: 'var(--hoka-white)
 
 export const MegaMenuListStyles = {
   title: css({
+    display: 'flex',
+    alignItems: 'center',
+    minH: '24px',
     m: 0,
     '&&': {
       color: 'black',
+      lineHeight: '24px',
       textTransform: 'capitalize',
     },
   }),
-  featuredTitle: css({ lineHeight: '23.04px' }),
+  item: css({
+    display: 'flex',
+    alignItems: 'center',
+    minH: '24px',
+  }),
   featuredItem: css({ lineHeight: '20.8px' }),
 };
 

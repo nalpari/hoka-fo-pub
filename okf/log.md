@@ -1,3 +1,47 @@
+## 2026-12-11 러닝세션 PC 목록 배지 높이
+
+PC 목록의 Road·Trail 배지 배경을 37px에서 27px로 줄였다. [규격과 검증](architecture/running-session-design.md#pc-목록-카테고리-배지-높이-2026-12-11)
+
+## 2026-12-11 PDP 혼합 상품명 글자 크기
+
+한글과 영문 제목을 PC H6B·모바일 H5B로 맞추고 가이드에 혼합 상품명 예시를 넣었다. [상품명 스타일](architecture/ui.md#pdp-혼합-상품명-글자-크기-2026-12-11) · [가이드 예시](architecture/routing.md#퍼블리싱-가이드의-혼합-상품명-예시-2026-12-11)
+
+## 2026-12-11 PDP 상품명 위아래 간격
+
+배지–상품명과 상품명–가격 사이의 공통 간격을 각각 16px로 조정했다. [간격과 검증](architecture/ui.md#pdp-상품명-위아래-간격-2026-12-11)
+
+## 2026-12-11 추천 상품 카드 할인율 굵기
+
+추천 상품 카드의 할인율에 Medium(500)을 적용했다. [추천 카드 할인율](architecture/ui.md#추천-상품-카드-할인율-굵기-2026-12-11)
+
+## 2026-12-11 상품 상세의 빈 상품정보 목록 여백
+
+상품정보 스펙 목록이 비어 있을 때 레이아웃에서 숨겨 설명 아래에 생기던 40px 간격을 제거했다. [상품 상세의 빈 상품정보 목록 여백](architecture/routing.md#상품-상세의-빈-상품정보-목록-여백-2026-12-11)
+
+## 2026-12-11 PC GNB 카테고리 행 정렬
+
+카테고리 제목과 하위 항목을 최소 24px 행의 수직 중앙에 배치했다. [PC GNB 카테고리 행 정렬](architecture/state.md#pc-gnb-카테고리-행-정렬-2026-12-11)
+
+## 2026-12-11 Collaborations Archive 상품명 폰트 수정
+
+Archive 카드 상품명을 Figma의 영문 Body Regular 스타일에 맞춰 PC B3와 모바일 B6로 적용했다. [타이포그래피 매핑](architecture/routing.md#hoka-x-collaborations-2026-12-11)
+
+## 2026-12-11 Collaborations 컬렉션 링크 연결
+
+컬렉션 CTA를 `collectionHref`에 연결하고 확인용 캠페인 데이터에 기획전 목록 링크를 지정했다. [라우팅과 섹션 탐색](architecture/routing.md#hoka-x-collaborations-2026-12-11)
+
+## 2026-12-11 Collaborations 섹션 탐색 스크롤
+
+Collaborations 탭으로 이동할 때 화면 범위에서만 부드러운 스크롤을 적용했다. 브라우저 동작 줄이기 설정에서는 즉시 이동한다. [라우팅과 섹션 탐색](architecture/routing.md#hoka-x-collaborations-2026-12-11)
+
+## 2026-12-11 Collaborations 플랫폼별 이미지 필드 통일
+
+캠페인 사진·상품·Archive 이미지 입력을 메인 화면과 같은 `desktopImage`, `mobileImage`로 통일했다. 버튼 표시별 라우트가 같은 이미지 계약을 공유한다. [라우팅과 이미지 바인딩](architecture/routing.md#hoka-x-collaborations-2026-12-11)
+
+## 2026-12-11 HOKA x Collaborations 화면과 IA 연결
+
+스토리 메뉴의 Partnerships에 HOKA x Collaborations를 연결했다. IA 268의 두 직접 URL은 동일한 캠페인·아카이브 표시 데이터를 공유하고 컬렉션 CTA 표시 여부를 고정한다. Figma의 타이포그래피 관측값과 등록 스타일 적용값은 [라우팅과 플랫폼](architecture/routing.md#hoka-x-collaborations-2026-12-11)에 기록했다.
+
 ## 2026-12-10 PC GNB에서 이동한 화면의 본문 포커스
 
 - 메가메뉴가 열린 상태에서 헤더 로그인 링크, 계정·장바구니 아이콘으로 이동할 때 메뉴를 닫고 목적지 본문에 포커스를 준다. [동작과 Chromium 검증](architecture/state.md#pc-gnb-로그인계정장바구니-이동-후-포커스-2026-12-10).

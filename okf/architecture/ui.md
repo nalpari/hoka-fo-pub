@@ -1060,6 +1060,10 @@ sources:
 
 # 컴포넌트와 스타일
 
+## Collaborations 섹션 탐색 스크롤 (2026-12-11)
+
+`global.scss`의 루트 스크롤 규칙은 Collaborations 본문이 렌더링되고 브라우저의 동작 줄이기 설정이 꺼진 경우에 적용한다. [탐색 동작과 확인 범위](routing.md#hoka-x-collaborations-2026-12-11)
+
 홈 카드 섹션의 타입 계약은 `src/types/component-contracts/app-page.d.ts`에서 각 섹션의 표시 목록과 플랫폼을 받는다. `MainContentCard`에는 섹션이 선택한 단일 이미지 경로를 전달한다. [홈 카드의 플랫폼별 썸네일](home-product-design.md#홈-카드의-플랫폼별-썸네일-2026-12-10).
 
 ## PC 상품 정렬 표시 옵션 (2026-12-09)
@@ -1081,6 +1085,26 @@ PC 일반 상품 목록과 검색 결과가 공유하는 정렬에 `compact`를 
 일반 상품 목록의 PC 탐색 경로 행과 제목 행 사이, 제목 행과 필터·상품 그리드 시작점 사이를 각각 18px로 맞춘다. [plp.recipe.tsx](../../src/components/catalog/plp.recipe.tsx)의 목록 전용 스타일에서 브레드크럼 외곽 높이를 콘텐츠에 맞춰 하단의 8px를 제거하고, 헤더 내부 간격과 고정 헤더 하단 패딩을 지정한다. 출처는 [HKIT-3778 본문과 첨부 화면](https://hokakorea.atlassian.net/browse/HKIT-3778), 사용자 브라우저 코멘트와 스타일 작업 트리다.
 
 2026-12-09 Codex가 로컬 Chromium의 남성 상품 목록에서 브레드크럼 외곽 하단 여백 때문에 탐색 경로 행에서 제목까지 26px였음을 확인했다. 보정 후 PC 1025px·1200px·1440px에서 탐색 경로 행에서 제목까지와 제목에서 상품 그리드까지를 각각 18px로 측정했다. 모바일 390px·1024px에서는 브레드크럼 외곽에서 제목 행까지 10px, 제목 행에서 상품 그리드까지 62px를 확인했다.
+
+## 러닝세션 PC 목록 배지 높이 (2026-12-11)
+
+러닝세션 목록의 PC Road·Trail 배지는 공통 `Badge`에 목록 전용 Panda 스타일을 전달해 배경 높이를 27px로 맞춘다. [시안과 브라우저 실측](running-session-design.md#pc-목록-카테고리-배지-높이-2026-12-11)
+
+## PDP 혼합 상품명 글자 크기 (2026-12-11)
+
+`ProductIdentity`의 상세 제목은 한글에 Pretendard, 영문에 The Future HOKA를 사용한다. 두 구간에 PC H6B 32px과 모바일 H5B 28px을 각각 적용한다. 두 글꼴의 굵기는 900이고 한글 구간은 제목의 줄높이 30.72px을 상속한다. 출처는 사용자 첨부 화면과 `ProductCard.tsx`, `ProductCard.recipe.tsx` 작업 트리다. [HKIT-3805](https://hokakorea.atlassian.net/jira/browse/HKIT-3805)
+
+Chromium 1440px·390px에서 신발과 의류 PDP의 글자 크기, 굵기, 줄높이를 실측했다. 퍼블리싱 가이드의 두 고정 플랫폼 예시에서도 한글·영문 규격을 확인했다.
+
+## PDP 상품명 위아래 간격 (2026-12-11)
+
+`ProductIdentity` 상세 제목의 배지–상품명과 상품명–가격 공통 간격은 16px이다. 의류 PDP의 모바일 전용 간격은 각각 8px과 10px이다. 출처는 사용자 첨부 화면과 `ProductCard.tsx` 작업 트리다. [HKIT-3804](https://hokakorea.atlassian.net/jira/browse/HKIT-3804)
+
+Chromium 1440px·390px에서 신발과 의류 PDP의 간격을 실측했다. 퍼블리싱 가이드의 두 고정 플랫폼 예시에서도 16px 간격을 확인했다.
+
+## 추천 상품 카드 할인율 굵기 (2026-12-11)
+
+`ProductCard.recipe.tsx`의 `recommendation` 본문에서 할인율에 PC·모바일 모두 Medium(500)을 적용한다. 이 레시피는 상품 상세와 다른 추천 레일에서 공유한다. Chromium 1440px·390px의 `/products/shoe-1`에서 추천 카드의 `20%` 굵기가 500으로 계산됨을 확인했다. 출처는 사용자 브라우저 코멘트와 해당 레시피 작업 트리다. [HKIT-3789](https://hokakorea.atlassian.net/jira/browse/HKIT-3789)
 
 ## 영문·숫자·한글의 유니코드 글꼴 지정 (2026-12-08)
 

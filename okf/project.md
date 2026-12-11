@@ -4,7 +4,7 @@ title: '프로젝트 개요'
 description: '서비스 목적, 기술 버전과 구현 범위를 설명한다.'
 tags: [hoka, frontend, overview]
 status: draft
-updated: '2026-12-09T16:01:25+09:00'
+updated: '2026-12-11'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -133,6 +133,10 @@ PC 푸터와 모바일 Company 아코디언은 `src/data/footerData.ts`의 Our I
 ## Company 메뉴의 Our Story (2026-12-03)
 
 `src/data/footerData.ts`의 Company → Our Story는 홈이 아닌 `/our-story`로 이동한다. PC 푸터와 모바일 Company 아코디언은 같은 링크 데이터를 사용한다. 다른 Company 링크와 별도 GNB Story는 변경하지 않았다. [페이지 구성과 출처](architecture/routing.md#푸터-our-story-2026-12-03).
+
+## 스토리 협업 화면 (2026-12-11)
+
+IA 268은 프로젝트에 추가한 `EXPLORE > Partnerships > HOKA x Collaborations` 화면이다. 원본 FO에 없는 프로젝트 행이므로 외부 화면번호를 지정하지 않았다. 같은 IA 행에서 컬렉션 버튼 있음·없음 상태를 각각 열 수 있다. GNB의 `스토리 > Partnerships`는 기본 화면으로 연결하고 UTMB 메뉴 이름을 함께 표시한다. [라우팅과 타이포그래피](architecture/routing.md#hoka-x-collaborations-2026-12-11)
 
 ## 주문서와 마이페이지의 배송지 예시 공유 (2026-11-12)
 

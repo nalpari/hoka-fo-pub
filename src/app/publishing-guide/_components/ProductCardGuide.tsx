@@ -141,9 +141,18 @@ const verticalExamples: readonly VerticalExample[] = [
 
 const detailExample = {
   id: 'tile-details-only',
-  title: '상품 상세 · 정보만',
-  description: '썸네일 없이 배지·성별·활동·상품명·가격 표시',
+  title: '상품 상세 · 한영 혼합 상품명',
+  description: '상품명은 한글과 영문 모두 PC H6B, 모바일 H5B를 사용합니다.',
+  name: 'W 시엘로 70 DIESEL',
+  price: 199000,
 };
+
+const detailExampleCode = `<ProductIdentity
+  variant="detail"
+  promotion={['New']}
+  name="${detailExample.name}"
+  price={${detailExample.price}}
+/>`;
 
 const fullDetailsExample = {
   id: 'tile-full-details',
@@ -746,8 +755,7 @@ export function ProductCardGuide() {
             {detailExample.title}
           </Typography>
           <Typography as="p" variant="b8" tone="subtle">
-            상품 상세에서 사용하는 공통 정보 영역입니다. 이미지·옵션 선택·공유·관심상품 액션은 상세
-            화면이 소유합니다.
+            {detailExample.description}
           </Typography>
           <Grid columns={{ base: 2, _mobile: 1 }} gap="3">
             {(['web', 'mobile'] as const).map((platform) => (
@@ -757,17 +765,13 @@ export function ProductCardGuide() {
                 platform={platform}
                 width={platform === 'web' ? '371px' : '343px'}
                 onCopy={copyCode}
-                code={
-                  '<ProductIdentity\n  variant="detail"\n  promotion={product.promotion}\n  gender={product.gender}\n  activities={["데일리 러닝", "워킹"]}\n  name={product.name}\n  price={product.price}\n/>'
-                }
+                code={detailExampleCode}
               >
                 <ProductIdentity
                   variant="detail"
-                  promotion={product.promotion}
-                  gender={product.gender}
-                  activities={['데일리 러닝', '워킹']}
-                  name={product.name}
-                  price={product.price}
+                  promotion={['New']}
+                  name={detailExample.name}
+                  price={detailExample.price}
                 />
               </GuideExampleFrame>
             ))}

@@ -205,19 +205,26 @@ function MenuDrawerGroups({ columns, onNavigate }: MenuDrawerGroupsProps) {
           content: (
             <Stack as="ul" gap="24px" listStyleType="none" p="0" m="0">
               {column.items.map((item) => (
-                <li key={item.to + item.label}>
-                  <Link
-                    className={cx(
-                      shellStyles.MenuDrawerGroupsStyles.subLink,
-                      item.label === 'Sale' && shellStyles.MenuDrawerGroupsStyles.sale,
-                    )}
-                    href={item.to}
-                    onClick={onNavigate}
-                  >
-                    <Typography variant="b4" weight={item.label === 'Sale' ? 'medium' : undefined}>
-                      {item.label}
-                    </Typography>
-                  </Link>
+                <li key={item.label}>
+                  {item.to ? (
+                    <Link
+                      className={cx(
+                        shellStyles.MenuDrawerGroupsStyles.subLink,
+                        item.label === 'Sale' && shellStyles.MenuDrawerGroupsStyles.sale,
+                      )}
+                      href={item.to}
+                      onClick={onNavigate}
+                    >
+                      <Typography
+                        variant="b4"
+                        weight={item.label === 'Sale' ? 'medium' : undefined}
+                      >
+                        {item.label}
+                      </Typography>
+                    </Link>
+                  ) : (
+                    <Typography variant="b4">{item.label}</Typography>
+                  )}
                 </li>
               ))}
             </Stack>
@@ -1588,10 +1595,7 @@ function MegaMenuList({ columns, onClose }: MegaMenuListProps) {
             as="h2"
             web={column.title === 'Featured' ? 'h9B' : 'h10B'}
             mo="h8"
-            className={cx(
-              shellStyles.MegaMenuListStyles.title,
-              column.title === 'Featured' && shellStyles.MegaMenuListStyles.featuredTitle,
-            )}
+            className={shellStyles.MegaMenuListStyles.title}
           >
             {column.to ? (
               <Link href={column.to} onClick={onClose}>
@@ -1604,10 +1608,19 @@ function MegaMenuList({ columns, onClose }: MegaMenuListProps) {
           {column.items.length > 0 && (
             <Grid as="ul" m={0} p={0} listStyle="none" gap="5">
               {column.items.map((item) => {
+                if (!item.to) {
+                  return (
+                    <li key={item.label} className={shellStyles.MegaMenuListStyles.item}>
+                      <Typography variant="b4" className={shellStyles.megaMenuItemLabel}>
+                        {item.label}
+                      </Typography>
+                    </li>
+                  );
+                }
                 const [itemPath, itemQuery] = item.to.split('?');
                 const isCurrent = currentLocation === getMegaMenuLocationKey(itemPath, itemQuery);
                 return (
-                  <li key={item.label}>
+                  <li key={item.label} className={shellStyles.MegaMenuListStyles.item}>
                     <Link
                       href={item.to}
                       onClick={onClose}
@@ -2125,11 +2138,12 @@ function HeaderMegaMenuNavigation({
   onMenuToggle,
 }: HeaderMegaMenuNavigationProps) {
   const pathname = usePathname();
-  const currentMenu = pathname.startsWith('/products/featured/')
-    ? megaMenus.find((menu) =>
-        menu.columns.some((column) => column.items.some((item) => item.to === pathname)),
-      )?.id
-    : undefined;
+  const currentMenu =
+    pathname.startsWith('/products/featured/') || pathname.startsWith('/explore/partnerships/')
+      ? megaMenus.find((menu) =>
+          menu.columns.some((column) => column.items.some((item) => item.to === pathname)),
+        )?.id
+      : undefined;
 
   return (
     <HStack
