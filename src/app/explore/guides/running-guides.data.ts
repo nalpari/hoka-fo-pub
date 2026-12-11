@@ -1,0 +1,261 @@
+export const guideFactLabels = ['신발 유형', 'BEST FOR', '특징', '추천 고객'] as const;
+
+type GuideProduct = {
+  name: string;
+  image: string;
+  description: string;
+  facts: readonly [type: string, bestFor: string, feature: string, runner: string];
+  unisex?: boolean;
+  comingSoon?: boolean;
+};
+
+type GuideGroup = {
+  id: string;
+  title: string;
+  shoeType: string;
+  summary: string;
+  description: string;
+  mobileTypeRegular?: boolean;
+  products: readonly GuideProduct[];
+};
+
+export type RunningGuide = {
+  activity: 'road-running' | 'trail-running';
+  label: string;
+  title: string;
+  introduction: string;
+  typesTitle: string;
+  desktopImage: string;
+  mobileImage: string;
+  heroAlt: string;
+  purposes: readonly { label: string; groups: readonly string[] }[];
+  groups: readonly GuideGroup[];
+};
+
+export const roadRunningGuide = {
+  activity: 'road-running',
+  label: '로드 러닝화 가이드',
+  title: 'Built for the Road',
+  introduction:
+    '일상의 러닝부터 새로운 기록에 도전하는 레이스까지.\n당신의 러닝 목적에 맞는 최적의 러닝화를 만나보세요.',
+  typesTitle: '호카 로드 러닝화 유형 가이드',
+  desktopImage: '/images/running-guides/road-hero-desktop.webp',
+  mobileImage: '/images/running-guides/road-hero-mobile.webp',
+  heroAlt: '도로 위를 나란히 달리는 두 러너',
+  purposes: [
+    { label: '데일리 러닝', groups: ['stability', 'cushion'] },
+    { label: '스피드 훈련', groups: ['speed'] },
+    { label: '기록 도전', groups: ['race'] },
+  ],
+  groups: [
+    {
+      id: 'stability',
+      title: 'Feel the support',
+      shoeType: '안정화',
+      summary: '흔들림 없이 안정적으로\n즐기는 워킹&러닝',
+      description: '흔들림을 잡아주는 안정적인 러닝을 위한',
+      products: [
+        {
+          name: 'Arahi 9',
+          image: 'arahi-9',
+          description: '안정적인 지지력과 동시에\n부드러운 쿠셔닝의 안정화',
+          facts: [
+            '안정화',
+            '로드 러닝 / 워킹',
+            '탄탄한 쿠셔닝과 높은 안정성',
+            '가볍고 편안하게 매일 신는 안정화를 찾는 러너',
+          ],
+        },
+        {
+          name: 'Gaviota 6',
+          image: 'gaviota-6',
+          description: '더욱 부드러운 쿠셔닝과\n안정적인 지지력의 안정화',
+          facts: [
+            '안정화',
+            '로드 러닝 / 워킹',
+            '부드러운 쿠셔닝과 높은 안정성',
+            '장시간 워킹과 러닝에서 푹신함과 안정감을 모두 원하는 러너',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'cushion',
+      title: 'Soften every landing',
+      shoeType: '쿠션화',
+      summary: '부드러운 쿠셔닝이 편하게\n받쳐주는 워킹&러닝',
+      description: '부드러운 쿠셔닝으로 즐기는 데일리 러닝을 위한',
+      products: [
+        {
+          name: 'Bondi 10',
+          image: 'bondi-10',
+          description: '더욱 부드러워진 프리미엄 쿠셔닝\n편안함 속에서도 흔들림 없는 안정감',
+          facts: [
+            '쿠션화',
+            '로드 러닝 / 워킹 / 라이프스타일',
+            '프리미엄 쿠셔닝과 안정적인 착화감',
+            '워킹부터 일상, 러닝까지 푹신한 편안함을 찾는 러너',
+          ],
+          comingSoon: true,
+        },
+        {
+          name: 'Clifton 11',
+          image: 'clifton-11',
+          description: '일상의 러닝부터 워킹까지\n모든 순간을 책임지는 올라운드 러닝화',
+          facts: [
+            '쿠션화',
+            '로드 러닝 / 워킹 / 라이프스타일',
+            '가벼운 쿠셔닝과 편안함을 두루 갖춘 올라운더',
+            '균형 잡힌 쿠셔닝으로 편안한 러닝을 원하는 데일리 러너',
+          ],
+        },
+        {
+          name: 'Clifton PRO',
+          image: 'clifton-pro',
+          description: '편안함과 안정성은 그대로 더욱 즐겁고\n역동적인 쿠셔닝의 데일리 러닝화',
+          facts: [
+            '쿠션화',
+            '로드 러닝',
+            '클리프톤의 안정성에 경쾌한 반발력을 더한 러닝화',
+            '편안함은 그대로, 더욱 역동적인 러닝을 원하는 러너',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'speed',
+      title: 'Push the pace',
+      shoeType: '스피드화',
+      summary: '더 빠른 페이스를 위한\n스피드 훈련',
+      description: '더 빠른 페이스에 도전하는',
+      products: [
+        {
+          name: 'Mach 7',
+          image: 'mach-7',
+          description: '경쾌하고 통통 튀는 호카의\n데일리 스피드 트레이너',
+          facts: [
+            '스피드화',
+            '로드 러닝',
+            '가볍고 경쾌한 반발력의 데일리 스피드 러닝화',
+            '템포런, 빌드업 훈련 등 더 빠른 스피드를 원하는 러너',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'race',
+      title: 'Fly on race day',
+      shoeType: '레이스화',
+      summary: 'PB를 향한 레이스 데이\n전용 퍼포먼스',
+      description: '최고의 퍼포먼스를 위한',
+      products: [
+        {
+          name: 'Rocket X3',
+          image: 'rocket-x3',
+          description: '안정감과 추진력을 두루 갖춘 레이싱화',
+          facts: [
+            '레이스화',
+            '로드 레이스',
+            '안정감과 강력한 추진력을 두루 갖춘 카본화',
+            '풀코스 레이스 끝까지 안정적인 주행을 유지하고 싶은 러너',
+          ],
+          unisex: true,
+        },
+        {
+          name: 'Cielo X1 3.0',
+          image: 'cielo-x1-30',
+          description: '최고의 속도를 위한 폭발적인 주행감',
+          facts: [
+            '레이스화',
+            '로드 레이스',
+            '초경량을 바탕으로 강력한 추진력이 느껴지는 카본화',
+            '가볍고 빠른 주행감으로 최고의 기록에 도전하는 러너',
+          ],
+          unisex: true,
+        },
+      ],
+    },
+  ],
+} as const satisfies RunningGuide;
+
+export const trailRunningGuide = {
+  activity: 'trail-running',
+  label: '트레일 러닝화 가이드',
+  title: 'Built for the Trail',
+  introduction:
+    '트레일 러닝이란, 거친 산과 언덕 지형을 달리는 러닝입니다.\n무한한 자연과 나만의 리듬을 즐겨보세요.',
+  typesTitle: '호카 트레일 러닝화 유형 가이드',
+  desktopImage: '/images/running-guides/trail-hero-desktop.webp',
+  mobileImage: '/images/running-guides/trail-hero-mobile.webp',
+  heroAlt: '바위가 있는 산길을 달리는 러너',
+  purposes: [
+    { label: '하이킹&트레일 러닝', groups: ['daily-trail'] },
+    { label: '기록 도전', groups: ['race'] },
+  ],
+  groups: [
+    {
+      id: 'daily-trail',
+      title: 'Hit the trail',
+      shoeType: '데일리 트레일화',
+      summary: '편안하게 잡아주는\n트레일 올라운더',
+      description: '균형잡힌 쿠션과 안정적인 그립의',
+      products: [
+        {
+          name: 'Speedgoat 7',
+          image: 'speedgoat-7',
+          description: '강력한 접지력과 민첩한 반응성을\n제공하는 올라운드 트레일 러닝화',
+          facts: [
+            '쿠션화',
+            '트레일 러닝/하이킹',
+            '뛰어난 접지력과 민첩성',
+            '가벼운 러닝 ~ 대회까지 한 켤레로 해결하고 싶은 러너',
+          ],
+        },
+        {
+          name: 'Challenger 9',
+          image: 'challenger-9',
+          description: '산악과 로드를 넘나드는\n편안한 쿠셔닝',
+          facts: [
+            '쿠션화',
+            '로드 러닝/ 트레일 러닝/하이킹',
+            '로드와 트레일에 모두 적합한 균형 잡힌 쿠셔닝 및 아웃솔 러그',
+            '로드&트레일을 함께 달리는 러너',
+          ],
+        },
+        {
+          name: 'Mafate 5',
+          image: 'mafate-5',
+          description: '험준한 지형을 위한\n부드러운 쿠셔닝',
+          facts: [
+            '쿠션화',
+            '트레일 러닝/하이킹',
+            '편안한 쿠셔닝과 안정감',
+            '맥스 쿠션으로 험준한 코스에서의 충격을 줄이고 싶은 러너',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'race',
+      title: 'Lead the pack',
+      shoeType: '레이스화',
+      summary: '최고의 기록에 도전하는\n트레일 레이스 퍼포먼스',
+      description: '지형별 맞춤 대응으로,\n어디에서나 최고의 기록을 내는',
+      mobileTypeRegular: true,
+      products: [
+        {
+          name: 'Tecton X4',
+          image: 'tecton-x4',
+          description: '거친 지형에서도 포디움을 노리는\n강력한 추진력',
+          facts: [
+            '스피드화',
+            '트레일 러닝/ 레이스',
+            '카본의 강력한 추진력과 거친 지형에 대응하는 접지력',
+            '완만한 코스는 물론, 험준한 지형에서의 레이스를 준비하는 러너',
+          ],
+          unisex: true,
+        },
+      ],
+    },
+  ],
+} as const satisfies RunningGuide;

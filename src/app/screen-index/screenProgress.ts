@@ -155,6 +155,8 @@ const confirmedDesignReceipts: Partial<
   250: { pcDesign: 'received', moDesign: 'received' },
   // 2026-10-30 사용자 직접 확인: Featured Running Session PC/MO 디자인 수급. UTMB는 메뉴만 유지.
   155: { pcDesign: 'received', moDesign: 'received' },
+  153: { pcDesign: 'received', moDesign: 'received' },
+  154: { pcDesign: 'received', moDesign: 'received' },
   158: { pcDesign: 'received', moDesign: 'received' },
   // 2026-10-30 사용자 확인: 기획전 상세는 현재 목업이며 디자인 미수급.
   167: { pcDesign: 'missing', moDesign: 'missing' },
@@ -185,6 +187,8 @@ export const confirmedPublishingProgress: Readonly<
   // 2026-10-30 사용자 확인: 국가선택 PC/MO 퍼블리싱 완료.
   267: { pcPublishing: 'ready', moPublishing: 'ready' },
   158: { pcPublishing: 'ready', moPublishing: 'ready' },
+  153: { pcPublishing: 'ready', moPublishing: 'ready' },
+  154: { pcPublishing: 'ready', moPublishing: 'ready' },
   268: { pcPublishing: 'ready', moPublishing: 'ready' },
   170: { pcPublishing: 'revision', moPublishing: 'ready' },
   171: { pcPublishing: 'revision', moPublishing: 'ready' },

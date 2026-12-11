@@ -403,6 +403,21 @@ test('Featured owns Running Session while Partnerships links to UTMB', () => {
   assert.equal(screens[featuredIndex + 2].iaNumber, 259);
 });
 
+test('Featured running guides link from their original IA rows to separate pages', () => {
+  for (const [number, label, slug] of [
+    [153, '로드 러닝 가이드', 'road-running'],
+    [154, '트레일 러닝 가이드', 'trail-running'],
+  ]) {
+    const screen = screens.find(({ iaNumber }) => iaNumber === number);
+    const connection = getScreenConnection(screen);
+    const route = `/explore/guides/${slug}`;
+
+    assert.deepEqual(screen.depths.slice(0, 3), ['EXPLORE', 'Featured', label]);
+    assert.equal(connection.route, route);
+    assert.ok(connection.sourceFiles.includes(`src/app${route}/page.tsx`));
+  }
+});
+
 function files(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const file = path.join(directory, entry.name);

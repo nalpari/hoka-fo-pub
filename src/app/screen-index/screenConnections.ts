@@ -24,6 +24,14 @@ export type ScreenConnection = {
   sourceFiles: string[];
 };
 const connections: Record<number, ScreenConnection> = {
+  153: {
+    route: '/explore/guides/road-running',
+    sourceFiles: ['src/app/explore/guides/road-running/page.tsx'],
+  },
+  154: {
+    route: '/explore/guides/trail-running',
+    sourceFiles: ['src/app/explore/guides/trail-running/page.tsx'],
+  },
   243: {
     route: '/our-story',
     sourceFiles: ['src/app/our-story/page.tsx'],

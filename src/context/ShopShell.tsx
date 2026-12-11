@@ -2139,7 +2139,9 @@ function HeaderMegaMenuNavigation({
 }: HeaderMegaMenuNavigationProps) {
   const pathname = usePathname();
   const currentMenu =
-    pathname.startsWith('/products/featured/') || pathname.startsWith('/explore/partnerships/')
+    pathname.startsWith('/products/featured/') ||
+    pathname.startsWith('/explore/partnerships/') ||
+    pathname.startsWith('/explore/guides/')
       ? megaMenus.find((menu) =>
           menu.columns.some((column) => column.items.some((item) => item.to === pathname)),
         )?.id
