@@ -4,7 +4,7 @@ title: '공통 상태와 데모 데이터'
 description: '로그인, 장바구니와 목 데이터의 수명 및 제약을 설명한다.'
 tags: [react, state, mock-data]
 status: draft
-updated: '2026-12-10T05:54:51Z'
+updated: '2026-12-11'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -305,6 +305,10 @@ Typography의 화면 전용 variant를 표준 heading/body scale로 바꾼 변�
 2026-11-13: `body3/body4`의 반복 Medium·Semibold 호출을 고정 variant로 치환했지만, conditional weight 다섯 곳과 화면별 상태 판정은 유지했다. `ShopShell`을 포함한 호출부의 메뉴·장바구니·주문 상태와 데이터 흐름은 변경하지 않는다. 출처: `src/components/common/atoms/Typography.tsx`, 관련 호출부 작업 트리, Codex.
 
 # 공통 상태와 데모 데이터
+
+## 스토리 Partnerships 메뉴 (2026-12-11)
+
+GNB의 PC 메가메뉴와 모바일 드로어는 `src/data/megaMenu.ts`의 항목을 공유한다. `to`가 있는 HOKA x Collaborations는 기본 라우트를 열고, 목적지가 없는 UTMB 항목은 메뉴 안에 이름을 표시한다. 캠페인 탭은 섹션 해시를 따르며 상품·Archive 이동은 공통 Carousel의 화면 상태로 처리한다. [라우팅과 IA 상태](routing.md#hoka-x-collaborations-2026-12-11)
 
 ## 공통 검색 패널의 입력 강조 (2026-12-07)
 

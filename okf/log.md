@@ -1,3 +1,11 @@
+## 2026-12-11 Collaborations 플랫폼별 이미지 필드 통일
+
+캠페인 사진·상품·Archive 이미지 입력을 메인 화면과 같은 `desktopImage`, `mobileImage`로 통일했다. 버튼 표시별 라우트가 같은 이미지 계약을 공유한다. [라우팅과 이미지 바인딩](architecture/routing.md#hoka-x-collaborations-2026-12-11)
+
+## 2026-12-11 HOKA x Collaborations 화면과 IA 연결
+
+스토리 메뉴의 Partnerships에 HOKA x Collaborations를 연결했다. IA 268의 두 직접 URL은 동일한 캠페인·아카이브 표시 데이터를 공유하고 컬렉션 CTA 표시 여부를 고정한다. Figma의 타이포그래피 관측값과 등록 스타일 적용값은 [라우팅과 플랫폼](architecture/routing.md#hoka-x-collaborations-2026-12-11)에 기록했다.
+
 ## 2026-12-10 PC GNB에서 이동한 화면의 본문 포커스
 
 - 메가메뉴가 열린 상태에서 헤더 로그인 링크, 계정·장바구니 아이콘으로 이동할 때 메뉴를 닫고 목적지 본문에 포커스를 준다. [동작과 Chromium 검증](architecture/state.md#pc-gnb-로그인계정장바구니-이동-후-포커스-2026-12-10).

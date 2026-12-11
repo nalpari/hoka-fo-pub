@@ -234,6 +234,7 @@ const rawScreens: RawScreenDefinition[] = [
     'eland_hex_06',
     '메뉴만 유지. 페이지·디자인 미수급.',
   ],
+  [268, ['', '', 'HOKA x Collaborations', '', ''], 'page', '1', false, '', ''],
   [159, ['런칭 캘린더', '', '', '', ''], 'page', '1', false, 'eland_hla_01', ''],
   [160, ['', 'Feed', '목록', '', ''], 'page', '1', false, 'eland_hla_02', ''],
   [161, ['', 'Coming', '목록', '', ''], 'page', '1', false, 'eland_hla_03', ''],

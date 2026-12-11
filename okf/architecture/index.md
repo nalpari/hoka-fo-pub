@@ -1,5 +1,7 @@
 # 아키텍처
 
+- [HOKA x Collaborations와 IA 268](routing.md#hoka-x-collaborations-2026-12-11) - PC·모바일 레이아웃, 버튼 표시별 직접 URL과 타이포그래피 매핑.
+
 - [PC GNB 로그인·계정·장바구니 이동 후 포커스](state.md#pc-gnb-로그인계정장바구니-이동-후-포커스-2026-12-10) - 열린 메가메뉴를 닫고 목적지 본문에 포커스를 전달한다.
 
 - [브라우저 탭 파비콘](routing.md#브라우저-탭-파비콘) - 채택한 Figma 시안, 적용 경로와 응답 검증.

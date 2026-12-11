@@ -4,12 +4,14 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-10T03:57:07Z'
+updated: '2026-12-11'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/explore/partnerships/collaborations/
+  - public/images/collaborations/
   - src/app/favicon.ico
   - src/app/support/terms/_components/TermsDocument.tsx
   - src/app/launch-calendar/_components/LaunchCalendar.recipe.tsx
@@ -396,6 +398,9 @@ working_tree_sources:
   - src/stories/features/Mockup/signup/SignupSteps.stories.tsx
   - src/app/locales/page.tsx
 sources:
+  - id: figma-story-collaborations
+    resource: https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh
+    title: '컨텐츠 디자인 · Story / Collaborations'
   - id: mypage-membership-barcode-design
     resource: https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql
     title: 모바일 마이페이지 요약과 멤버십 바코드
@@ -551,6 +556,25 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## HOKA x Collaborations (2026-12-11)
+
+IA 268의 기본 화면은 `/explore/partnerships/collaborations`다. `/explore/partnerships/collaborations/preview-without-collection-button`은 같은 화면에 `showCollectionButton={false}`를 전달한다. GNB는 기본 화면으로 이동한다. 두 URL이 WTAPS·MARNI·BEAMS와 Archive의 데이터를 공유한다. 캠페인 링크 목적지가 제공되면 `collectionHref`에 연결할 수 있고 현재 표시 데이터는 CTA 문구만 제공한다.
+
+메인 카드와 동일하게 캠페인 사진, 상품 및 Archive의 각 이미지 항목은 `desktopImage`와 `mobileImage`를 받는다. 라우트가 두 경로를 준비하면 화면이 현재 플랫폼의 필드를 사용한다. 캠페인 사진 fixture는 PC·모바일 전용 에셋을, 상품·Archive fixture는 두 필드에 공통 에셋을 지정한다. 두 버튼 상태에서 PC 1920px과 모바일 375px의 실제 캠페인 이미지 경로 및 대표 상품·Archive 이미지 로딩을 확인했다.
+
+CTA 유무별 PC 1920px·모바일 375px 프레임을 확인했다. PC의 콘텐츠 최대 너비는 1532px, 캠페인 사진·상품 프레임은 500 × 560px 3열이며 간격은 16px이다. 모바일의 캠페인 사진은 375 × 420px 전폭으로 두 장씩 배치하고, 그 뒤에 설명과 253px 가로 상품 목록을 표시한다. Archive는 PC 16개·모바일 15개이며 모바일 시안에는 Kawana Mid Studio Proba가 빠져 있다. [컨텐츠 디자인의 Story / Collaborations](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)
+
+| 텍스트 | Figma에서 확인한 값 | 프로젝트 Typography 적용값 |
+| --- | --- | --- |
+| 화면 제목 | PC 44px/900/130%, 모바일 28px/900/120% | 영문 Wide H1B 44px/900/44px, Compact H5B 28px/900/28px |
+| 캠페인 제목 · Archive 제목 | PC 44px/900, 모바일 22px/900 | 영문 Wide H1B 44px/900/44px, Compact H7B 22px/900/22px |
+| 캠페인 설명 | PC·모바일 16px/400/150%, 한글 Pretendard와 영문 The Future HOKA | 한영 B4 16px/400/24px |
+| 캠페인 탐색 탭 | PC Regular 모드와 숫자 500, 16px/130%. 모바일 12px/130%, 선택 700·미선택 400 | 영문 B4 16px/400/24px. 모바일 B8B·B8 12px/700·400/18px |
+| 컬렉션 보러가기 | PC 16px, 모바일 14px, Medium 모드와 숫자 600, 행간 130% | 한글 B4M 16px/500/24px, B6M 14px/500/21px |
+| 상품 및 Archive 이름 | PC 18px, 모바일 14px, Heading Weights Black 모드. 상품의 숫자 500과 Archive의 숫자 400 | 가장 가까운 영문 Heading Black인 Wide H10B 22px/900/22px, Compact H8B 20px/900/20px |
+
+1920px·375px 브라우저에서 CTA 3개·0개, IA 상태명·URL 검색과 두 링크, PC·모바일 GNB 진입, 모바일 섹션 이동과 PC 상품·Archive 캐러셀 동작을 확인했다. PC 이미지 31개와 모바일 이미지 30개가 모두 디코딩되었다. 글리프 확인에서 한글 본문은 Pretendard Regular, 한글 CTA는 Pretendard Medium으로 렌더링되었다. 요청된 HOKA Regular·Bold·Black 자산을 저장소 원본과 대조했고, 계산 스타일에서 표의 PC·모바일 글자 크기·굵기·줄높이를 확인했다.
 
 ## 브라우저 탭 파비콘
 

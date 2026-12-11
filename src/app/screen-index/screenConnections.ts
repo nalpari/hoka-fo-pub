@@ -24,6 +24,20 @@ export type ScreenConnection = {
   sourceFiles: string[];
 };
 const connections: Record<number, ScreenConnection> = {
+  268: {
+    route: '/explore/partnerships/collaborations',
+    routeLabel: '컬렉션 보러가기 버튼 있음',
+    previewRoutes: [
+      {
+        label: '컬렉션 보러가기 버튼 없음',
+        href: '/explore/partnerships/collaborations/preview-without-collection-button',
+      },
+    ],
+    sourceFiles: [
+      'src/app/explore/partnerships/collaborations/page.tsx',
+      'src/app/explore/partnerships/collaborations/preview-without-collection-button/page.tsx',
+    ],
+  },
   166: {
     route: '/collection',
     sourceFiles: ['src/app/collection/page.tsx'],
