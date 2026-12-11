@@ -102,12 +102,18 @@ function MenuDrawerFrame({ children, close, popupRef, initialFocusRef }: MenuDra
 }
 
 type HeaderAuthLinkProps = {
+  onLoginNavigate?: () => void;
   onNavigate?: () => void;
 };
-function HeaderAuthLink({ onNavigate }: HeaderAuthLinkProps) {
+function HeaderAuthLink({ onLoginNavigate, onNavigate }: HeaderAuthLinkProps) {
   return (
     <HStack gap="1.5" alignItems="center">
-      <Link href="/login" className={shellStyles.headerAuthLink} onClick={onNavigate}>
+      <Link
+        href="/login"
+        className={shellStyles.headerAuthLink}
+        onClick={onNavigate}
+        onNavigate={onLoginNavigate}
+      >
         <Typography variant="b4">로그인</Typography>
       </Link>
       <Divider orientation="vertical" length="4" color="var(--hoka-black)" />
@@ -1730,6 +1736,7 @@ type HeaderIconLinkProps = {
   ariaLabel: string;
   className?: string;
   children?: ReactNode;
+  onNavigate?: (to: string) => void;
 } & (
   | {
       icon: HeaderIconProps;
@@ -1757,10 +1764,12 @@ function HeaderIconLink({
   icon,
   iconSlot,
   children,
+  onNavigate,
 }: HeaderIconLinkProps) {
   return (
     <Link
       href={to}
+      onNavigate={onNavigate && (() => onNavigate(to))}
       aria-label={ariaLabel}
       className={[shellStyles.headerIconLink, className].filter(Boolean).join(' ')}
     >
@@ -1863,8 +1872,9 @@ function NotificationIcon({
 type HeaderAccountProps = {
   isLoggedIn: boolean;
   wishlistCount: number;
+  onNavigate?: HeaderIconLinkProps['onNavigate'];
 };
-function HeaderAccount({ isLoggedIn }: HeaderAccountProps) {
+function HeaderAccount({ isLoggedIn, onNavigate }: HeaderAccountProps) {
   if (!isLoggedIn) {
     return (
       <HeaderIconLink
@@ -1872,6 +1882,7 @@ function HeaderAccount({ isLoggedIn }: HeaderAccountProps) {
         ariaLabel="로그인"
         className={shellStyles.headerLoginLink}
         iconSlot={<NotificationIcon variant="user" />}
+        onNavigate={onNavigate}
       />
     );
   }
@@ -1881,18 +1892,21 @@ function HeaderAccount({ isLoggedIn }: HeaderAccountProps) {
         to="/mypage"
         ariaLabel="마이페이지"
         iconSlot={<NotificationIcon variant="user" />}
+        onNavigate={onNavigate}
       />
     </>
   );
 }
 type HeaderCartLinkProps = {
   cart: number;
+  onNavigate?: HeaderIconLinkProps['onNavigate'];
 };
-function HeaderCartLink({ cart }: HeaderCartLinkProps) {
+function HeaderCartLink({ cart, onNavigate }: HeaderCartLinkProps) {
   return (
     <HeaderIconLink
       to="/cart"
       ariaLabel={`장바구니 ${cart}개`}
+      onNavigate={onNavigate}
       iconSlot={
         <NotificationIcon variant="bag" count={cart} color="var(--color-black-100)" size="22px" />
       }
@@ -1995,6 +2009,7 @@ type HeaderToolsProps = {
   isLoggedIn: boolean;
   wishlistCount: number;
   onEnterPreviousMenu?: () => void;
+  onUtilityNavigate?: HeaderIconLinkProps['onNavigate'];
   onSearch: () => void;
   searchQuery?: string;
   onSearchQueryChange?: (query: string) => void;
@@ -2006,6 +2021,7 @@ function HeaderTools({
   isLoggedIn,
   wishlistCount,
   onEnterPreviousMenu,
+  onUtilityNavigate,
   onSearch,
   searchQuery,
   onSearchQueryChange,
@@ -2035,12 +2051,18 @@ function HeaderTools({
         error={searchError}
         open={searchOpen}
       />
-      <HStack data-search-panel-anchor gap="16px">
+      <HStack data-search-panel-anchor className={shellStyles.headerUtilityLinks} gap="16px">
         <HStack gap={platform === 'mobile' ? '6px' : '4px'}>
-          <HeaderAccount isLoggedIn={isLoggedIn} wishlistCount={wishlistCount} />
-          <HeaderCartLink cart={cart} />
+          <HeaderAccount
+            isLoggedIn={isLoggedIn}
+            wishlistCount={wishlistCount}
+            onNavigate={onUtilityNavigate}
+          />
+          <HeaderCartLink cart={cart} onNavigate={onUtilityNavigate} />
         </HStack>
-        {platform === 'web' && !isLoggedIn ? <HeaderAuthLink /> : null}
+        {platform === 'web' && !isLoggedIn ? (
+          <HeaderAuthLink onLoginNavigate={() => onUtilityNavigate?.('/login')} />
+        ) : null}
       </HStack>
     </Flex>
   );
@@ -2186,6 +2208,7 @@ type SiteHeaderContainerProps = {
   onEnterMenu: (menuId: MegaMenu['id']) => void;
   onEnterPreviousMenu: (menuId: MegaMenu['id']) => void;
   onHeaderToolsEnterPreviousMenu: () => void;
+  onUtilityNavigate?: HeaderIconLinkProps['onNavigate'];
   onLogoClick: () => void;
   onMenu: () => void;
   onMenuOpen: (menuId: MegaMenu['id']) => void;
@@ -2205,6 +2228,7 @@ function SiteHeaderContainer({
   onEnterMenu,
   onEnterPreviousMenu,
   onHeaderToolsEnterPreviousMenu,
+  onUtilityNavigate,
   onLogoClick,
   onMenu,
   onMenuOpen,
@@ -2240,6 +2264,7 @@ function SiteHeaderContainer({
             isLoggedIn={isLoggedIn}
             wishlistCount={wishlistCount}
             onEnterPreviousMenu={platform === 'web' ? onHeaderToolsEnterPreviousMenu : undefined}
+            onUtilityNavigate={onUtilityNavigate}
             searchQuery={searchQuery}
             onSearchQueryChange={onSearchQueryChange}
             searchOpen={searchOpen}
@@ -2295,6 +2320,7 @@ type SiteHeaderProps = {
   scrollMode?: SiteHeaderScrollMode;
   cart: number;
   onMenu: () => void;
+  onFocusDestination: (pathname: string) => void;
   isLoggedIn?: boolean;
   wishlistCount?: number;
   recentCount?: number;
@@ -2305,6 +2331,7 @@ function SiteHeader({
   scrollMode = 'sticky',
   cart,
   onMenu,
+  onFocusDestination,
   isLoggedIn = false,
   wishlistCount = 0,
 }: SiteHeaderProps) {
@@ -2349,6 +2376,10 @@ function SiteHeader({
     return () => removeEventListener('keydown', closeOnEscape);
   }, [activeMenu]);
   const closeMegaMenu = () => setActiveMenu(null);
+  const navigateFromMegaMenu = (destination: string) => {
+    closeMegaMenu();
+    onFocusDestination(destination);
+  };
   const openMegaMenu = (menuId: MegaMenu['id']) => {
     setSearch(false);
     setActiveMenu(menuId);
@@ -2417,6 +2448,9 @@ function SiteHeader({
           onEnterMenu={enterMegaMenu}
           onEnterPreviousMenu={enterPreviousMegaMenu}
           onHeaderToolsEnterPreviousMenu={focusLastMegaMenu}
+          onUtilityNavigate={
+            platform === 'web' && activeMegaMenu ? navigateFromMegaMenu : undefined
+          }
           onLogoClick={closeMegaMenu}
           onMenu={onMenu}
           onMenuOpen={openMegaMenu}
@@ -2452,6 +2486,13 @@ function SiteHeader({
     </>
   );
 }
+function focusPageMain(shell: HTMLDivElement | null) {
+  const main = shell?.querySelector<HTMLElement>('main');
+  if (!main) return;
+  if (!main.hasAttribute('tabindex')) main.tabIndex = -1;
+  main.focus({ preventScroll: true });
+}
+
 /** 경로와 플랫폼에 맞는 사이트 프레임을 구성합니다. (Composes the site frame for the current route and platform.) */
 function AppLayout({
   cart,
@@ -2469,6 +2510,20 @@ function AppLayout({
   const [menuOpen, setMenuOpen] = useState(false);
   const platform = usePlatform();
   const pathname = usePathname();
+  const contentRef = useRef<HTMLDivElement>(null);
+  const focusDestinationRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const destination = focusDestinationRef.current;
+    focusDestinationRef.current = null;
+    if (destination === pathname) focusPageMain(contentRef.current);
+  }, [pathname]);
+
+  const focusDestination = (destination: string) => {
+    focusDestinationRef.current = destination === pathname ? null : destination;
+    if (destination === pathname) focusPageMain(contentRef.current);
+  };
+
   const searchPage =
     platform === 'mobile' && (pathname === '/search' || pathname === '/search/preview-no-results');
   const headerScrollMode =
@@ -2483,11 +2538,12 @@ function AppLayout({
   if (pathname === '/screen-index' || pathname === '/screen-review') return <>{children}</>;
   return (
     <>
-      <div className={shellStyles.shopShellContent}>
+      <div ref={contentRef} className={shellStyles.shopShellContent}>
         <SiteHeader
           scrollMode={headerScrollMode}
           cart={cart}
           onMenu={() => setMenuOpen(true)}
+          onFocusDestination={focusDestination}
           isLoggedIn={isLoggedIn}
           wishlistCount={wishlistCount}
           recentCount={recentCount}

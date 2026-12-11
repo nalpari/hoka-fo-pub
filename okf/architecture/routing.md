@@ -464,6 +464,10 @@ sources:
 
 기존 `/publishing-guide?tab=form`의 Dropdown Selection에서 기본과 Compact 예시를 조작하고 호출 예시를 복사할 수 있다. 기존 상품 목록과 검색의 URL 상태는 각 화면이 계속 소유한다. 작업 트리 출처는 `src/app/publishing-guide/_components/FormGuide.tsx`와 `src/components/catalog/ProductListingPage.tsx`다. [공통 정렬 표시 규격](ui.md#pc-상품-정렬-표시-옵션-2026-12-09).
 
+## 퍼블리싱 가이드 정렬 표시 옵션 (2026-12-09)
+
+기존 `/publishing-guide?tab=form`의 Dropdown Selection에서 기본과 Compact 예시를 조작하고 호출 예시를 복사할 수 있다. 기존 상품 목록과 검색의 URL 상태는 각 화면이 계속 소유한다. 작업 트리 출처는 `src/app/publishing-guide/_components/FormGuide.tsx`와 `src/components/catalog/ProductListingPage.tsx`다. [공통 정렬 표시 규격](ui.md#pc-상품-정렬-표시-옵션-2026-12-09).
+
 ## 상품 상세 모바일 상품 옵션 바텀시트 (2026-12-04)
 
 상품 상세에서 컬러·발볼·사이즈를 본문에서 선택한다. 모바일에서 구매 가능한 사이즈를 선택하면 선택 결과를 공통 바텀시트에 표시한다. 하단 장바구니·구매하기 버튼은 선택 결과가 있으면 같은 시트를 다시 열고, 선택 전에는 본문 사이즈 안내를 표시한다. 모바일 시트에는 선택 상품·수량·금액과 합계·구매 버튼만 있으며 PC는 선택 결과를 인라인에 표시한다. 품절 사이즈에는 기존 입고 알림 표시를 사용한다. 출처는 사용자 화면 코멘트와 [ProductDetailContent](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx), [Panda 레시피](../../src/app/products/%5Bid%5D/_components/pdp.recipe.tsx) 작업 트리다.
@@ -3566,6 +3570,16 @@ PC 구매 패널의 상품명은 일반 줄바꿈을 적용하고, 공백 없이
 
 2026-12-10 KST에 Codex가 로컬 Chromium의 `/products/shoe-6`에서 제목에 공백 없는 영문을 포함한 116자 검증 문자열을 넣었다. 1440×900과 1200×450에서 제목이 각각 7줄과 8줄로 표시됐고 문서와 패널의 가로 넘침은 모두 0px였다. 1200×450에서는 긴 상품명을 유지한 상태로 휠을 내려 구매하기 버튼을 표시했고, Tab으로 장바구니와 구매하기에 도달했다. 모바일 390×844의 옵션 영역은 기존 페이지 스크롤과 제목 줄바꿈 설정을 유지했다.
 
+## PC 상품 상세의 긴 상품명과 옵션 스크롤 (2026-12-10)
+
+PC 구매 패널의 상품명은 일반 줄바꿈을 적용하고, 공백 없이 이어진 문자열도 영역 끝에서 줄을 바꾼다. 구매 패널의 세로 자동 스크롤과 포커스 외곽선 공간을 유지하고 스크롤바만 숨긴다. 출처는 [HKIT-3785](https://hokakorea.atlassian.net/jira/browse/HKIT-3785)와 [구매 패널](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx), [Panda 스타일](../../src/app/products/%5Bid%5D/_components/pdp.recipe.tsx)의 작업 트리다.
+
+2026-12-10 KST에 Codex가 로컬 Chromium의 `/products/shoe-6`에서 제목에 공백 없는 영문을 포함한 116자 검증 문자열을 넣었다. 1440×900과 1200×450에서 제목이 각각 7줄과 8줄로 표시됐고 문서와 패널의 가로 넘침은 모두 0px였다. 1200×450에서는 긴 상품명을 유지한 상태로 휠을 내려 구매하기 버튼을 표시했고, Tab으로 장바구니와 구매하기에 도달했다. 모바일 390×844의 옵션 영역은 기존 페이지 스크롤과 제목 줄바꿈 설정을 유지했다.
+
+## 신발 상품 상세 스펙 툴팁 아이콘 정렬 (2026-12-10)
+
+PC·모바일 신발 상품 상세의 스펙 라벨 옆 툴팁 아이콘에 `translateY(1px)`을 적용한다. `pdp.recipe.tsx`의 `techSpecs.labelOffset`을 두 화면에서 공용으로 사용한다. 출처는 HKIT-3790 원본 커밋 `5313c586`이다.
+
 ## 상품 상세 사이즈 가이드 글자 크기 (2026-12-08)
 
 `/products/[id]`에서 여는 사이즈 가이드의 표 제목, 단위 스위치와 모바일 표에 상품 상세 공통 글자 크기를 적용한다. [크기와 검증](size-guide.md#상품-상세-사이즈-가이드-글자-크기-2026-12-08).
@@ -3774,6 +3788,8 @@ IA 237 회원 정보 입력의 `아이디 중복확인 성공`에서 `/signup/in
 현재 경로는 고정 퍼블리싱 예시다. 실제 연동 시 가입 화면 소유자가 현재 아이디로 중복확인을 요청하고 해당 아이디의 응답에 맞춰 안내를 갱신한다. 출처는 사용자 화면 캡처와 검수 코멘트, 회원가입 미리보기 및 IA 연결 작업 트리다.
 
 Codex는 PC 1440px·모바일 390px에서 두 안내문의 글꼴·굵기·줄높이·색상과 8px 간격을 대조하고, IA 검색에서 상태명·URL과 기본 화면 링크를 확인했다.
+
+- 러닝세션 상세의 포스터 상단 문구는 PC·모바일 모두 24px이며, 홈 Hero 제목은 PC 84px·모바일 40px이다.
 
 ## 배송지 추가 버튼과 기본 배송지 알럿 확인 (2026-12-09)
 

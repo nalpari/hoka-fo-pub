@@ -4,7 +4,7 @@ title: '공통 상태와 데모 데이터'
 description: '로그인, 장바구니와 목 데이터의 수명 및 제약을 설명한다.'
 tags: [react, state, mock-data]
 status: draft
-updated: '2026-12-09T15:41:41+09:00'
+updated: '2026-12-10T05:54:51Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -250,6 +250,18 @@ sources:
     title: 'src/app/cart/page.tsx'
 ---
 
+## PC GNB 로그인·계정·장바구니 이동 후 포커스 (2026-12-10)
+
+PC 메가메뉴가 열린 상태에서 헤더의 로그인 텍스트 링크, 계정 아이콘 또는 장바구니 아이콘으로 같은 탭에서 이동하면 `SiteHeader`가 메뉴를 닫는다. `AppLayout`은 목적지 경로가 반영된 뒤 해당 화면의 `main`에 포커스를 준다. 이미 같은 경로라면 현재 본문에 포커스를 준다. `main`에 필요한 경우 설정하는 `tabIndex=-1`은 일반 Tab 순서에 본문 자체를 추가하지 않는다.
+
+출처는 사용자 제보와 `src/context/ShopShell.tsx` 작업 트리다. Codex가 2026-12-10 PC Chromium 1420px에서 로그인 상태의 마이페이지·장바구니, 비로그인 상태의 로그인 텍스트·계정 아이콘·장바구니, 현재 장바구니 링크의 재실행을 마우스와 키보드로 확인했다. 실행 후 펼쳐진 메뉴는 0개였고 각 화면의 `main`에 포커스가 잡혔다. 로그인 화면에서 이어서 누른 Tab은 아이디 입력란으로 이동했다.
+
+## PC GNB 카테고리 세로 간격 (2026-12-09)
+
+PC 메가메뉴에서 카테고리 제목과 첫 링크 사이, 각 하위 링크 사이의 세로 간격은 20px이다. `ShopShell.tsx`의 `MegaMenuList`에 Panda 간격 토큰 `5`를 적용한다. 출처는 [HKIT-3771 첨부 화면](https://hokakorea.atlassian.net/jira/browse/HKIT-3771)과 `src/context/ShopShell.tsx` 작업 트리다.
+
+Codex가 2026-12-09 Chromium 1440px에서 Men·Women·Shoes·Story의 두 세로 간격을 20px로 실측했다. 390px에서 모바일 전체메뉴가 열리고 PC 패널이 렌더링되지 않는 것도 확인했다.
+
 ## PC GNB 카테고리 세로 간격 (2026-12-09)
 
 PC 메가메뉴에서 카테고리 제목과 첫 링크 사이, 각 하위 링크 사이의 세로 간격은 20px이다. `ShopShell.tsx`의 `MegaMenuList`에 Panda 간격 토큰 `5`를 적용한다. 출처는 [HKIT-3771 첨부 화면](https://hokakorea.atlassian.net/jira/browse/HKIT-3771)과 `src/context/ShopShell.tsx` 작업 트리다.
@@ -258,7 +270,11 @@ Codex가 2026-12-09 Chromium 1440px에서 Men·Women·Shoes·Story의 두 세로
 
 ## PC GNB 회원과 장바구니 아이콘 간격 (2026-12-08)
 
-`ShopShell.tsx`의 `HeaderTools`에서 회원과 장바구니 아이콘 사이의 간격은 PC 4px·모바일 6px다. PC 비로그인 상태의 장바구니와 로그인·회원가입 링크 사이는 16px다.
+`ShopShell.tsx`의 `HeaderTools`에서 회원과 장바구니 아이콘을 내부 `HStack`으로 묶는다. 바깥 그룹의 `headerUtilityLinks` 레시피는 첫 번째 자식인 아이콘 그룹에 가로 간격 4px과 모바일 6px을 적용한다. PC 비로그인 장바구니와 로그인·회원가입 링크 사이는 바깥 `HStack`의 16px 간격을 따른다. 메가메뉴를 연 상태에서 회원·장바구니 링크를 선택하면 기존 이동 콜백으로 메뉴를 닫고 목적지의 본문으로 포커스를 이동한다.
+
+2026-12-10 Chromium에서 1440px·1025px의 아이콘 간격 4px, 1024px·390px의 간격 6px을 확인했다. 바깥 그룹 간격은 네 화면 폭에서 모두 16px로 계산됐다.
+
+전달 브랜치의 충돌 해소 후 같은 네 화면 폭에서 간격을 재확인했다. PC 1440px에서 Men 메뉴를 열어 장바구니로 이동하면 메뉴가 닫히고 `/cart`의 `main`으로 포커스가 이동했다.
 
 출처는 [HKIT-3761 첨부 화면](https://hokakorea.atlassian.net/browse/HKIT-3761)과 `src/context/ShopShell.tsx` 작업 트리다. Codex가 2026-12-08 Chromium에서 PC 1440px의 로그인·비로그인 상태와 모바일 390px의 로그인 상태를 확인했다. 두 아이콘 링크의 클릭 영역은 34×36px이었다. 뷰포트 1025px와 1024px에서도 각각 4px와 6px를 확인했다.
 
@@ -905,7 +921,6 @@ ShopShell의 스테이징 변경은 푸터 개인정보처리방침·사업자�
 - 작업 트리 출처: `src/context/ShopShell.tsx`. PC 주요 메뉴와 모바일 쇼핑 메뉴에서 런칭캘린더 진입 항목을 제거했다. 기존 런칭캘린더 페이지와 별도 화면 안내 링크는 유지한다.
 - 마지막 메가메뉴의 Tab 경계는 헤더 도구의 첫 포커스 대상으로, 헤더 도구의 Shift+Tab은 마지막 메가메뉴의 마지막 항목으로 연결한다.
 - 검증: 대상 ESLint와 전체 TypeScript 검사를 통과했다. 브라우저 실행 검증은 수행하지 않았다.
-
 
 ## 모바일 검색결과 헤더와 검색 초안 (2026-11-20)
 
