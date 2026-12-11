@@ -1,5 +1,7 @@
 # 아키텍처
 
+- [러닝세션 상세 PC 상단 정보 간격](running-session-design.md#pc-상세-상단-정보-간격-2026-12-11).
+
 - 러닝세션 PC Road·Trail 배경 높이 27px · [목록](running-session-design.md#pc-목록-카테고리-배지-높이-2026-12-11) · [상세](running-session-design.md#pc-상세-카테고리-배지-높이-2026-12-11).
 
 - [PDP 혼합 상품명 글자 크기](ui.md#pdp-혼합-상품명-글자-크기-2026-12-11) · [퍼블리싱 가이드 예시](routing.md#퍼블리싱-가이드의-혼합-상품명-예시-2026-12-11).

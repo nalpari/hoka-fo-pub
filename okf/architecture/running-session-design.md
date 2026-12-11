@@ -46,6 +46,12 @@ sources:
 
 # 러닝세션 목록·상세 Figma 적용
 
+## PC 상세 상단 정보 간격 (2026-12-11)
+
+상세 상단의 PC 정보 목록에 `rowGap`과 `columnGap`을 16px로 지정한다. 항목명과 값의 가로 거리는 행의 기존 16px을 따르며, 모바일 행 사이는 12px이다. 출처는 이슈, 사용자 브라우저 코멘트와 `RunningSession.recipe.tsx` 작업 트리다. [HKIT-3810](https://hokakorea.atlassian.net/jira/browse/HKIT-3810)
+
+Chromium의 여의도 상세에서 목록의 행 간격은 PC 1464px·1025px에서 16px, 모바일 1024px·390px에서 12px이었다. 모든 폭에서 이름과 값 사이 16px을 실측했다.
+
 ## PC 상세 카테고리 배지 높이 (2026-12-11)
 
 상세의 Road·Trail 배지는 목록과 같은 `runClubCategoryBadge`를 사용한다. PC 배경 높이는 27px이고 위아래 패딩은 3px이다. 출처는 이슈의 목록과 동일한 높이 요청과 `RunningSession.recipe.tsx`, `RunningSessionPage.tsx`, `RunningSessionSessionContent.tsx` 작업 트리다. [HKIT-3809](https://hokakorea.atlassian.net/jira/browse/HKIT-3809)

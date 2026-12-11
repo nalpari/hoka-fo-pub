@@ -111,6 +111,7 @@ export const runClubSessionFactSlots = (variant: 'hero' | 'guide') => ({
     display: variant === 'hero' ? 'grid' : 'block',
     gridTemplateColumns: 'none',
     gap: variant === 'hero' ? '12px normal' : 'normal',
+    _web: variant === 'hero' ? { rowGap: '16px', columnGap: '16px' } : undefined,
   }),
   row: css.raw({
     display: 'grid',
