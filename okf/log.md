@@ -10,6 +10,10 @@
 
 추천 상품 카드의 할인율에 Medium(500)을 적용했다. [추천 카드 할인율](architecture/ui.md#추천-상품-카드-할인율-굵기-2026-12-11)
 
+## 2026-12-11 상품 상세의 빈 상품정보 목록 여백
+
+상품정보 스펙 목록이 비어 있을 때 레이아웃에서 숨겨 설명 아래에 생기던 40px 간격을 제거했다. [상품 상세의 빈 상품정보 목록 여백](architecture/routing.md#상품-상세의-빈-상품정보-목록-여백-2026-12-11)
+
 ## 2026-12-11 Collaborations Archive 상품명 폰트 수정
 
 Archive 카드 상품명을 Figma의 영문 Body Regular 스타일에 맞춰 PC B3와 모바일 B6로 적용했다. [타이포그래피 매핑](architecture/routing.md#hoka-x-collaborations-2026-12-11)

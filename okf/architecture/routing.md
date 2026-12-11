@@ -3565,6 +3565,12 @@ PC 구매 패널의 상품명은 일반 줄바꿈을 적용하고, 공백 없이
 
 `/publishing-guide?tab=product-tiles#tile-details-only`에서 `W 시엘로 70 DIESEL`의 PC·모바일 표시와 복사 코드를 확인할 수 있다. 가이드의 표시용 상품 데이터를 실제 상세와 같은 `ProductIdentity variant="detail"`에 전달한다. 출처는 사용자 첨부 화면과 `ProductCardGuide.tsx` 작업 트리다. [글꼴과 크기](ui.md#pdp-혼합-상품명-글자-크기-2026-12-11)
 
+## 상품 상세의 빈 상품정보 목록 여백 (2026-12-11)
+
+`pdp.recipe.tsx`의 상품정보 스펙 슬롯에서 빈 `dl`에 `:empty { display: none }`을 적용한다. 빈 목록을 부모 flex 레이아웃에서 제외해 설명 아래에 목록과의 40px 간격이 생기지 않도록 한다. 항목이 있는 목록은 grid로 표시한다.
+
+출처는 사용자 브라우저 코멘트와 `pdp.recipe.tsx` 작업 트리다. Chromium 1440px·390px의 `/products/shoe-1`에서 스펙 3개와 목록 안의 12px 열 간격을 확인했다. 같은 DOM의 `dl`을 비워 재현하니 레이아웃 박스가 사라졌고, 빈 박스를 표시한 경우보다 부모 높이가 40px 줄었다. [HKIT-3806](https://hokakorea.atlassian.net/jira/browse/HKIT-3806)
+
 ## 신발 상품 상세 스펙 툴팁 아이콘 정렬 (2026-12-10)
 
 PC·모바일 신발 상품 상세의 스펙 라벨 옆 툴팁 아이콘에 `translateY(1px)`을 적용한다. `pdp.recipe.tsx`의 `techSpecs.labelOffset`을 두 화면에서 공용으로 사용한다. 출처는 HKIT-3790 원본 커밋 `5313c586`이다.
