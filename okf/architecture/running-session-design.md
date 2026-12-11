@@ -46,6 +46,12 @@ sources:
 
 # 러닝세션 목록·상세 Figma 적용
 
+## PC 목록 카테고리 배지 높이 (2026-12-11)
+
+러닝세션 목록의 PC Road·Trail 배지 배경 높이는 27px이다. 목록 레시피의 최소 높이 27px과 위아래 패딩 3px을 기존 배지에 적용한다. 글자는 14px Bold(700), 줄높이는 21px이며 좌우 패딩은 8px이다. 수치 출처는 이슈에 첨부된 시안이다. [HKIT-3807](https://hokakorea.atlassian.net/jira/browse/HKIT-3807) · [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)
+
+Chromium에서 PC 1440px·1025px의 목록 배지 8개를 27px로 실측했다. 목록은 PC 1440px에서 변경 전 37px이었고, 모바일 1024px·390px에서는 31px로 표시됐다. 여의도 상세 배지는 PC 37px·모바일 31px이었다. 구현 출처는 `RunningSessionPage.tsx`와 `RunningSession.recipe.tsx` 작업 트리다.
+
 ## 분류 배지와 상세 정보 UI (2026-12-01)
 
 - 목록과 상세의 Road·Trail 배지는 `runningSessionCategoryBadgeProps`를 공유한다. PC 14px·모바일 10px에 모두 Bold(700)를 사용한다.

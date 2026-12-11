@@ -1085,6 +1085,10 @@ PC 일반 상품 목록과 검색 결과가 공유하는 정렬에 `compact`를 
 
 2026-12-09 Codex가 로컬 Chromium의 남성 상품 목록에서 브레드크럼 외곽 하단 여백 때문에 탐색 경로 행에서 제목까지 26px였음을 확인했다. 보정 후 PC 1025px·1200px·1440px에서 탐색 경로 행에서 제목까지와 제목에서 상품 그리드까지를 각각 18px로 측정했다. 모바일 390px·1024px에서는 브레드크럼 외곽에서 제목 행까지 10px, 제목 행에서 상품 그리드까지 62px를 확인했다.
 
+## 러닝세션 PC 목록 배지 높이 (2026-12-11)
+
+러닝세션 목록의 PC Road·Trail 배지는 공통 `Badge`에 목록 전용 Panda 스타일을 전달해 배경 높이를 27px로 맞춘다. [시안과 브라우저 실측](running-session-design.md#pc-목록-카테고리-배지-높이-2026-12-11)
+
 ## PDP 혼합 상품명 글자 크기 (2026-12-11)
 
 `ProductIdentity`의 상세 제목은 한글에 Pretendard, 영문에 The Future HOKA를 사용한다. 두 구간에 PC H6B 32px과 모바일 H5B 28px을 각각 적용한다. 두 글꼴의 굵기는 900이고 한글 구간은 제목의 줄높이 30.72px을 상속한다. 출처는 사용자 첨부 화면과 `ProductCard.tsx`, `ProductCard.recipe.tsx` 작업 트리다. [HKIT-3805](https://hokakorea.atlassian.net/jira/browse/HKIT-3805)

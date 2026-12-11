@@ -1,3 +1,7 @@
+## 2026-12-11 러닝세션 PC 목록 배지 높이
+
+PC 목록의 Road·Trail 배지 배경을 37px에서 27px로 줄였다. [규격과 검증](architecture/running-session-design.md#pc-목록-카테고리-배지-높이-2026-12-11)
+
 ## 2026-12-11 PDP 혼합 상품명 글자 크기
 
 한글과 영문 제목을 PC H6B·모바일 H5B로 맞추고 가이드에 혼합 상품명 예시를 넣었다. [상품명 스타일](architecture/ui.md#pdp-혼합-상품명-글자-크기-2026-12-11) · [가이드 예시](architecture/routing.md#퍼블리싱-가이드의-혼합-상품명-예시-2026-12-11)

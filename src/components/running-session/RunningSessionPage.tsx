@@ -185,7 +185,10 @@ function RunningSessionSessionCardContent({ session }: { session: RunningSession
       header={
         <Stack css={runClubStyles.cardHeader}>
           <Flex css={runClubStyles.badgeLine}>
-            <Badge {...runningSessionCategoryBadgeProps[session.category]}>
+            <Badge
+              {...runningSessionCategoryBadgeProps[session.category]}
+              className={runClubStyles.categoryBadge}
+            >
               {session.category}
             </Badge>
           </Flex>

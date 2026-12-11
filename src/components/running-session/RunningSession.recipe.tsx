@@ -81,6 +81,7 @@ export const runClubStyles = {
   cardContent: css.raw({ gap: '24px', _mobile: { p: '16px' } }),
   cardHeader: css.raw({ gap: '14px', _mobile: { gap: '16px' } }),
   badgeLine: css.raw({ justifyContent: 'flex-start' }),
+  categoryBadge: css({ _web: { minH: '27px', py: '3px' } }),
   cardTitleFont: { fontFamily: 'var(--font-family-korean)' },
   cardAction: css({ w: '140px', '& > span': { w: '100%' }, _mobile: { display: 'none' } }),
 };
