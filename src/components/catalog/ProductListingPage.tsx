@@ -1132,6 +1132,9 @@ type ProductActivityNavigationProps = {
   onActivityChange: (activity: string) => void;
   onOpenFilters: () => void;
 };
+
+const activityNavigationHeight = '46px';
+
 /** Keep the activity rail and filter action together below the mobile GNB. */
 function ProductActivityNavigation({
   activity,
@@ -1140,7 +1143,7 @@ function ProductActivityNavigation({
 }: ProductActivityNavigationProps) {
   const { markerRef, pinned } = useScrollPin();
   return (
-    <Box h="54px">
+    <Box h={activityNavigationHeight}>
       <Box ref={markerRef} h="1px" mb="-1px" scrollMarginTop="var(--layout-site-header-height)" />
       <HStack
         as="nav"
@@ -1149,7 +1152,7 @@ function ProductActivityNavigation({
         top={pinned ? 'var(--layout-site-header-height)' : undefined}
         insetInline={pinned ? '0' : undefined}
         zIndex="10"
-        h="54px"
+        h={activityNavigationHeight}
         px="4"
         gap={pinned ? '3' : '0'}
         bg="var(--hoka-white)"
