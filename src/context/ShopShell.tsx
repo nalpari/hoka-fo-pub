@@ -799,7 +799,10 @@ function FooterNavigationLinks({ links, platform }: FooterNavigationLinksProps) 
     <VStack
       as="ul"
       alignItems="flex-start"
-      gap={platform === 'mobile' ? '2' : '10px'}
+      className={
+        platform === 'mobile' ? shellStyles.FooterNavigationLinksStyles.mobileList : undefined
+      }
+      gap={platform === 'web' ? '10px' : undefined}
       m={0}
       p={0}
       listStyle="none"
@@ -810,11 +813,12 @@ function FooterNavigationLinks({ links, platform }: FooterNavigationLinksProps) 
             <Typography
               variant="b6"
               tone="inverse"
-              className={
-                platform === 'web' && !/\p{Script=Hangul}/u.test(link.label)
-                  ? shellStyles.FooterNavigationLinksStyles.webEnglishLabel
-                  : undefined
-              }
+              className={cx(
+                platform === 'mobile' && shellStyles.FooterNavigationLinksStyles.mobileLabel,
+                platform === 'web' &&
+                  !/\p{Script=Hangul}/u.test(link.label) &&
+                  shellStyles.FooterNavigationLinksStyles.webEnglishLabel,
+              )}
             >
               {link.label}
             </Typography>
@@ -856,7 +860,7 @@ function FooterAccordionNavigation() {
   const items: AccordionEntry[] = footerGroups.map((group) => ({
     value: group.title,
     title: (
-      <HStack py="5">
+      <HStack>
         <Typography
           variant="b4B"
           tone="inverse"
@@ -869,14 +873,12 @@ function FooterAccordionNavigation() {
     content: <FooterNavigationLinks links={group.links} platform="mobile" />,
   }));
   return (
-    <Box
-      borderTop="1px solid var(--color-border-tertiary)"
-      borderBottom="1px solid var(--color-border-tertiary)"
-    >
+    <Box boxShadow="inset 0 1px var(--color-border-tertiary), inset 0 -1px var(--color-border-tertiary)">
       <Accordion
         items={items}
         indicatorColor="var(--color-black-10)"
         panelClassName={shellStyles.footerAccordionStyles.panel}
+        triggerClassName={shellStyles.footerAccordionStyles.trigger}
         multiple
       />
     </Box>

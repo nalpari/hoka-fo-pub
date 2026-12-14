@@ -1010,3 +1010,13 @@ Codex가 Chromium 320px과 375px에서 1차 메뉴 49px, 상세 메뉴 아코디
 HKIT-3835의 모바일 상세 메뉴에서 펼친 하위 카테고리 항목 사이는 16px이다. `src/context/ShopShell.tsx`의 `MenuDrawerGroups`가 목록의 세로 간격을 관리한다. 출처는 이슈에 첨부된 16px 규격과 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Mobile / Men Category다.
 
 Codex가 Chromium 320px·375px에서 남성·여성 상세 메뉴의 액티비티를 열고 항목 사이 간격 16px과 뒤로 가기를 확인했다.
+
+## 모바일 푸터 하위 링크 정렬 (2026-12-14)
+
+HKIT-3828에 따라 모바일 푸터 하위 링크를 상위 제목과 같은 왼쪽 선에 정렬한다. `src/context/ShopShell.recipe.tsx`의 아코디언 패널에서 왼쪽 28px 패딩을 제거했고, `SiteFooter`의 공통 좌우 16px을 사용한다. 출처는 이슈에 첨부된 비교 스크린샷과 작업 트리다.
+
+Codex가 Chromium 320px·375px에서 Customer Care를 열어 제목과 Membership 시작점이 각각 왼쪽 16px이고 푸터 좌우 패딩이 16px임을 측정했다. 닫기 동작과 1440px PC 푸터 탐색 표시도 확인했다.
+
+[Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Footer - Mobile과 Mobile / Footer / Active를 대조했다. 두 상태에서 모바일 카테고리 제목은 16px Bold(700), 제목 행은 56px이다. 링크에는 14px Regular(400), 세로 트림과 22px 세로 간격을 적용한다. 세로 트림을 지원하지 않는 브라우저는 일반 줄 상자가 커지는 만큼 11px 간격을 사용한다. 펼친 목록의 가로 간격은 0이고 제목과 화살표는 행 양 끝에 정렬한다.
+
+375px에서 접힌 메뉴는 224px, 열린 목록은 약 189.4px로 측정됐다. 320px에서도 같은 높이와 좌우 여백을 확인했고, PC 1440px 제목은 18px Bold(700)였다.
