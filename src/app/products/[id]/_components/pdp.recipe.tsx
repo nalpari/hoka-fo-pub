@@ -425,7 +425,8 @@ export const pdpStyles = {
       },
     }),
     identity: css({
-      _web: { '& h1': { overflowWrap: 'anywhere' } },
+      minW: '0',
+      '& h1': { overflowWrap: 'anywhere' },
     }),
     resultsSheetContent: css({ '&&': { p: '24px 16px 0' } }),
     resultsSheetFooter: css({
