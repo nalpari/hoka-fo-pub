@@ -3683,6 +3683,12 @@ Codex가 Chromium PC 1440px·모바일 390px에서 `/support/faq/preview-expande
 
 홈 `/`의 카테고리·Explore·신발 찾기와 `/publishing-guide?tab=carousel`의 카테고리 예제가 `MainContentCard`를 사용한다. `ProductListingPage`의 홍보 카드는 1차 개발 범위에서 주석 처리되어 있다. 홈과 가이드 모두 `home.recipe.tsx`에 둔 [카드 스타일](ui.md#메인-콘텐츠-카드-홈-레시피-통합-2026-12-01)을 참조한다.
 
+## 모바일 홈 카테고리 카드 간격 (2026-12-14)
+
+홈 `/`의 Shop by category 카드에는 모바일에서 이미지와 제목 사이 16px, 제목과 버튼 영역 사이 12px을 적용한다. `home.recipe.tsx`의 `homeStyles.categoryCard`에서 공통 카드의 모바일 18px 간격을 덮어써 여백이 겹치지 않게 한다. 출처는 HKIT-3824의 비교 스크린샷과 `src/app/_components/home.recipe.tsx` 작업 트리다.
+
+Codex가 Chromium에서 홈을 열고 플랫폼 적용 후 카드 영역을 측정했다. 모바일 375px에서 이미지와 제목 사이 34px → 16px, 제목과 버튼 영역 사이 30.5px → 12px을 확인했다. PC 1440px에서는 각각 17px과 18px이었다.
+
 ## 홈 베스트셀러와 공통 카드 레시피 연결 2026-12-01
 
 홈 `/`의 `HomeContent`는 베스트셀러 카드에 `bodyPresentation="bestSeller"`를 전달한다. 홈의 제목·탭·캐러셀 폭은 `home.recipe.tsx`, 카드 내부 간격과 타이포는 [공통 레시피](ui.md#productcard-스타일-레시피-통합-2026-12-01)가 담당한다. 출처는 `HomeContent.tsx`, `home.recipe.tsx`와 PC·MO 전후 캡처다.

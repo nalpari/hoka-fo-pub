@@ -76,8 +76,9 @@ export const homeStyles = {
     '& .card__action a > span > span': { textStyle: 'ko-common-b4S', lineHeight: '1.3' },
     _mobile: {
       '& h3': { textStyle: 'en-compact-h6B', lineHeight: '23.04px' },
+      '&&': { gap: '0' },
       '& .card__header': { mt: '16px' },
-      '& .card__footer': { mt: '12.5px' },
+      '& .card__footer': { mt: '12px' },
       '& .card__action a > span > span': { textStyle: 'ko-common-b6S', lineHeight: '1.3' },
     },
   }),
