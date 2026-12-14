@@ -146,11 +146,16 @@ export const plpStyles = {
       _mobile: {
         w: '100%',
         px: '0',
-        pt: '6',
         pb: '18',
-        '& > div:first-child': { px: '4', pb: '2' },
+        '& > div:first-child': {
+          px: '4',
+          pb: '2',
+          '& > header > div:has(> nav)': { pb: '0' },
+          '& > header > header': { alignItems: 'center' },
+        },
       },
     }),
+    activityFilter: css({ marginRight: '-9px' }),
     activityTabs: css({
       flex: '1',
       '& > [role="group"]': { h: '18px', mb: '0', gap: '4' },

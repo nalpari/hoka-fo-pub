@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-11'
+updated: '2026-12-14'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -22,6 +22,7 @@ working_tree_sources:
   - public/images/our-story/
   - src/app/explore/partnerships/utmb/
   - public/images/utmb/
+  - src/context/platform-config.ts
   - src/app/explore/partnerships/collaborations/
   - public/images/collaborations/
   - src/app/favicon.ico
@@ -1125,9 +1126,9 @@ src/app/explore/shoe-finder/page.tsx는 src/shared/Mockup/shoe-finder/ShoeFinder
 
 `/signup`은 가입 방법만 표시한다. 이메일 가입은 `/signup/verify`로 이동하고, 카카오·네이버 가입은 연결되지 않았다는 안내를 표시한다. 이전 카카오 약관 동의·정보 입력·가입 완료 화면은 운영 가입 흐름에서 분리해 `src/shared/Mockup/signup` 및 `Mockup/Signup` Storybook에 보존한다. 별도 앱 URL은 추가하지 않았다.
 
-`src/app/layout.tsx`는 User-Agent를 읽지 않는다. `<body className="platform-web">`로 시작하고, `src/context/platform.tsx`의 `PlatformProvider`가 화면 폭(`matchMedia('(max-width: 1024px)')`)으로 1024px 이하는 `mobile`, 초과는 `web`을 선택해 `<body>`의 `platform-*` 클래스를 바꾼다. `.app`의 클래스는 `ShopShell`의 `ShopFrame`이 같은 값으로 설정한다. 서버와 최초 hydration은 `web`이며 명시한 preview `platform`은 화면 폭보다 우선한다. 2026-10-28 [화면 폭 기반 플랫폼으로 전환](#화면-폭-기반-플랫폼으로-전환-2026-10-28)에서 UA 판별과 `src/lib/device.ts`를 제거했다.
+루트 레이아웃은 브라우저가 직전에 기록한 화면 모드의 세션 쿠키를 읽어 서버 HTML의 `body`와 `ShopShell.initialPlatform`에 같은 값을 사용한다. `mobile` 쿠키가 있으면 첫 서버 렌더와 첫 hydration을 모바일로 시작하며, 값이 없거나 유효하지 않으면 `web`으로 시작한다. [플랫폼 상태와 판별](state.md#shopshell)을 참고한다.
 
-루트 레이아웃은 공통 `ShopShell`에 페이지를 전달한다. `Suspense`는 화면 로딩 대체 콘텐츠를 제공하고, PC(`.app.platform-web`)에는 `--layout-web-min-width`가 적용된다.
+Next.js는 루트 레이아웃의 `cookies()` 사용에 따라 요청마다 페이지를 렌더링한다. 공통 셸은 루트 로딩 대체 화면을 거치지 않고 서버 HTML에 전달되며, 페이지가 소유한 로딩과 Suspense 경계는 각 화면에서 관리한다. PC 캔버스에는 `--layout-web-min-width`가 적용된다.
 
 ## 파일 기반 경로
 
@@ -2980,6 +2981,16 @@ LoginContent 제목의 들여쓰기와 약관 페이지 tabs 객체 줄바꿈만
 
 변경 파일 ESLint·Prettier, 전체 TypeScript·Panda 생성 및 Next.js 프로덕션 빌드를 통과했다. OKF 작업 트리 매핑 검사에서 누락이 없었다. 전체 lint는 범위 밖 `tests/wh-file-summary.test.mjs`의 URL/Request/Response 전역에 대한 기존 no-undef8건으로 실패했다. 후속 탭 굵기 수정 후1920px PC·375px MO에서 리뷰 앵커를 선택해 미선택400·선택600을 계산 스타일로 확인했고 대상 ESLint와 전체 TypeScript도 통과했다. 명시적 고정 플랫폼 검증은 개발서버 reload/HMR 타임아웃으로 완료하지 못했으며 임시 Provider 변경은 원복했다. 서비스 요청·인증·저장·재시도는 이번 표시 배치 변경의 검증 범위가 아니다.
 
+## 모바일 PDP 고정 탭 높이 (2026-12-14)
+
+HKIT-3850 첨부 시안에 따라 신발과 의류의 모바일 상세 고정 탭에 44px 최소 높이를 적용한다. 탭 링크의 모바일 상하 패딩을 제거하고, 하단 구분선은 높이에 포함되지 않는 내부 그림자로 표시한다. 기존 스크롤 추적은 실제 탭 높이를 측정해 앵커 위치에 반영한다. 출처는 [HKIT-3850](https://hokakorea.atlassian.net/jira/browse/HKIT-3850) 첨부 시안과 `src/app/products/[id]/_components/pdp.recipe.tsx` 작업 트리다.
+
+Edge에서 신발 상세 320·375px과 의류 미리보기 375px의 고정 탭 및 각 링크가 44px임을 확인했다. 375px 신발 상세에서 세 앵커 이동과 선택 상태를 확인했다. PC 1440px의 탭 높이는 67px이었다.
+
+## 모바일 PDP 리뷰·상품문의 건수 (2026-12-14)
+
+HKIT-3851의 모바일 리뷰·상품문의 제목 옆 건수는 HOKA Medium(500) 20px(`b2M`)을 적용한다. PDP 호출부가 모바일 변형을 선택하며 PC에서는 `b1M` 24px을 사용한다. Edge의 375px 신발 상세와 문의 없음 예시에서 제목과 건수의 실제 크기가 모두 20px이었고, 건수 0도 표시되었다. 1440px PC에서는 건수 24px을 확인했다. 출처는 [HKIT-3851](https://hokakorea.atlassian.net/jira/browse/HKIT-3851) 첨부 시안과 `src/app/products/[id]/_components/ProductDetailContent.tsx` 작업 트리다.
+
 ## 상품정보 표시 데이터와 5줄 더보기 (2026-11-20)
 
 현재 스타일과 본문 접힘 기준은 [상품 정보 PC·모바일 타이포와 간격](#상품-정보-pc모바일-타이포와-간격-2026-11-27)을 따른다.
@@ -3018,7 +3029,7 @@ PC 신발의 Tech Specs와 특징 섹션 영문 제목은 28px/900/30.72px이다
 
 `ProductInformation`은 모바일 의류에서 본문을 최대 5줄, 나머지 PDP에서는 최대 4줄로 접는다. 현재 플랫폼과 상품 유형의 줄 수를 기준으로 본문이 넘칠 때 더 보기/닫기로 전환한다. 클리프턴에는 펼친 상태의 새로운 특징과 러닝 용도 행을 표시한다. PC 접힌 시안의 라벨은 ‘러닝 유형’, 그 외 상태는 ‘러닝 용도’이며 값은 현재 상품의 `runningType`을 사용한다.
 
-모바일 의류 미리보기는 초기 컬러명을 표시하고 사이즈 선택 없이 시작한다. PC 의류 미리보기의 M은 플랫폼별 표시 기본값이다. 사용자가 선택하거나 컬러 변경으로 선택이 초기화되면 해당 상태를 사용한다. 모바일 의류의 상품 상세 내비게이션은 화면 폭을 채우고 높이 49px이다. 375px에서 상품 정보 박스 아래부터 탭 끝까지 83px, 탭 아래부터 특징 섹션까지 40px이다. 출처는 위 Figma 모바일 의류 캡처, 사용자 첨부와 `ProductDetailContent.tsx`·`pdp.recipe.tsx` 작업 트리다. [옵션과 추천 활동 규격](ui.md#모바일-의류-pdp-간격-2026-11-30).
+모바일 의류 미리보기는 초기 컬러명을 표시하고 사이즈 선택 없이 시작한다. PC 의류 미리보기의 M은 플랫폼별 표시 기본값이다. 사용자가 선택하거나 컬러 변경으로 선택이 초기화되면 해당 상태를 사용한다. 당시 모바일 의류의 상품 상세 내비게이션은 화면 폭을 채우고 높이가 49px이었다. 현재 높이는 [모바일 PDP 고정 탭 높이](#모바일-pdp-고정-탭-높이-2026-12-14)를 따른다. 375px에서 상품 정보 박스 아래부터 탭 끝까지 83px, 탭 아래부터 특징 섹션까지 40px이다. 출처는 위 Figma 모바일 의류 캡처, 사용자 첨부와 `ProductDetailContent.tsx`·`pdp.recipe.tsx` 작업 트리다. [옵션과 추천 활동 규격](ui.md#모바일-의류-pdp-간격-2026-11-30).
 
 섹션 제목은 PC 22px/MO 20px Black(900), 소제목은 PC 16px/MO 15px Bold(700)와 130% 행간, 본문은 PC 16px/24px, MO 15px/23px Regular(400)다. 모바일 Figma 스타일의 명목 행간은 22.5px이며 내보낸 텍스트의 줄 간 실제 간격은 23px다. 소제목·본문·버튼 라벨·규격 행은 텍스트 상하 여백을 줄인다. 자간은 한글 Pretendard의 기존 −0.02em과 영문 `11 GTX`의 The Future HOKA 15px Regular 자간 0을 사용한다.
 
@@ -3783,6 +3794,20 @@ Codex가 Chromium PC 1440px·모바일 390px에서 `/support/faq/preview-expande
 
 홈 `/`의 카테고리·Explore·신발 찾기와 `/publishing-guide?tab=carousel`의 카테고리 예제가 `MainContentCard`를 사용한다. `ProductListingPage`의 홍보 카드는 1차 개발 범위에서 주석 처리되어 있다. 홈과 가이드 모두 `home.recipe.tsx`에 둔 [카드 스타일](ui.md#메인-콘텐츠-카드-홈-레시피-통합-2026-12-01)을 참조한다.
 
+홈의 Find my HOKA는 섹션에서 모바일 이미지 영역을 정사각형으로 지정한다. [여백과 실측](home-product-design.md#모바일-find-my-hoka-이미지-여백-2026-12-14).
+
+## 모바일 홈 카테고리 카드 간격 (2026-12-14)
+
+홈 `/`의 Shop by category 카드에는 모바일에서 이미지와 제목 사이 16px, 제목과 버튼 영역 사이 12px을 적용한다. `home.recipe.tsx`의 `homeStyles.categoryCard`에서 공통 카드의 모바일 18px 간격을 덮어써 여백이 겹치지 않게 한다. 출처는 HKIT-3824의 비교 스크린샷과 `src/app/_components/home.recipe.tsx` 작업 트리다.
+
+Codex가 Chromium에서 홈을 열고 플랫폼 적용 후 카드 영역을 측정했다. 모바일 375px에서 이미지와 제목 사이 34px → 16px, 제목과 버튼 영역 사이 30.5px → 12px을 확인했다. PC 1440px에서는 각각 17px과 18px이었다.
+
+## 모바일 홈 Best sellers 카테고리 탭 (2026-12-14)
+
+HKIT-3826에 따라 홈 Best sellers 카테고리 탭의 모바일 스크롤 영역을 화면 오른쪽 끝까지 확장한다. `HomeContent.tsx`에서 `FilterTabs`의 뷰포트에 `home.recipe.tsx`의 화면 전용 스타일을 전달한다. 왼쪽 16px은 뷰포트 바깥에 두고, 오른쪽 16px은 스크롤되는 탭 목록 끝에 둔다. 공통 탭 스타일의 너비와 선택 처리에는 영향이 없다. 출처는 이슈 스크린샷과 두 소스 파일의 작업 트리다.
+
+Codex가 Chromium에서 모바일 320·375·391·406·768px의 뷰포트 우측 경계와 PC 1440px의 기존 경계를 확인했다. 가로 스크롤이 필요한 모바일 320·375·391·406px에서 끝까지 이동하면 마지막 탭 뒤에 약 16px이 남았고, 마지막 탭 선택과 상품 목록 갱신이 동작했다. 320px에서 문서 너비가 322px인 기존 상태도 변경 전후 동일했다.
+
 ## 홈 베스트셀러와 공통 카드 레시피 연결 2026-12-01
 
 홈 `/`의 `HomeContent`는 베스트셀러 카드에 `bodyPresentation="bestSeller"`를 전달한다. 홈의 제목·탭·캐러셀 폭은 `home.recipe.tsx`, 카드 내부 간격과 타이포는 [공통 레시피](ui.md#productcard-스타일-레시피-통합-2026-12-01)가 담당한다. 출처는 `HomeContent.tsx`, `home.recipe.tsx`와 PC·MO 전후 캡처다.
@@ -3946,3 +3971,7 @@ Codex는 PC 1440px·모바일 390px에서 IA의 이름·URL 검색과 기존 수
 러닝 가이드 PC 상품 유형 제목과 설명 사이 간격은 24px이다.
 
 러닝 가이드 모바일 비교표의 특징과 추천 고객 행만 최소 높이 60px을 적용한다.
+
+상품 상세 제목은 PC·모바일에서 공백 없는 긴 상품명도 영역 안에서 줄바꿈한다.
+
+상품 상세 모바일 컬러 썸네일 영역과 컬러명 사이의 별도 4px 간격을 제거한다.

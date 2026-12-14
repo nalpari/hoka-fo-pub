@@ -1080,11 +1080,41 @@ PC 일반 상품 목록과 검색 결과가 공유하는 정렬에 `compact`를 
 
 로컬 Chromium에서 1408px 상품 목록의 성별 섹션 패딩 18px와 접기 동작, 1408px 검색 결과 및 375px 상품 목록 필터 시트의 성별 섹션 패딩 24px를 확인했다.
 
+## 모바일 상태 화면과 띠배너 높이 (2026-12-14)
+
+`SystemStatusPage`는 모바일 본문 최소 높이를 계산할 때 헤더 높이와 공통 띠배너 변수를 사용한다. Chromium 375×900의 `/preview-not-found`에서 본문 최소 높이 804px을 확인했다. 출처는 `SystemStatusPage.tsx`와 `global.scss` 작업 트리다. [공통 띠배너 규격과 실측](state.md#모바일-공통-상단-띠배너-높이-2026-12-14)
+
+## 남성·여성·키즈 상품 목록 브레드크럼 (2026-12-14)
+
+`productListingMetadata.ts`에서 첫 브레드크럼은 `genderBreadcrumbs`의 `남성`·`여성`·`키즈`를 사용하고, 일반 목록 제목은 별도의 `genderTitleLabels`를 사용한다. 첫 브레드크럼 링크는 `/products?gender=men`, `/products?gender=women`, `/products?gender=kids`를 사용한다. 출처는 사용자 브라우저 코멘트와 작업 트리다.
+
+일반 목록에서 Featured 제목을 조합할 때는 별도의 `genderFeaturedTitleLabels`에 정의된 `남성`·`여성`·`키즈` 접두어를 사용한다.
+
+로컬 개발 서버의 HTML에서 남성·여성·키즈 신발 목록과 남성·여성 Featured Best의 첫 브레드크럼에 한글 레이블과 기존 링크가 표시되는 것을 확인했다.
+
 ## PC 일반 상품 목록 제목 간격 (2026-12-09)
 
 일반 상품 목록의 PC 탐색 경로 행과 제목 행 사이, 제목 행과 필터·상품 그리드 시작점 사이를 각각 18px로 맞춘다. [plp.recipe.tsx](../../src/components/catalog/plp.recipe.tsx)의 목록 전용 스타일에서 브레드크럼 외곽 높이를 콘텐츠에 맞춰 하단의 8px를 제거하고, 헤더 내부 간격과 고정 헤더 하단 패딩을 지정한다. 출처는 [HKIT-3778 본문과 첨부 화면](https://hokakorea.atlassian.net/browse/HKIT-3778), 사용자 브라우저 코멘트와 스타일 작업 트리다.
 
 2026-12-09 Codex가 로컬 Chromium의 남성 상품 목록에서 브레드크럼 외곽 하단 여백 때문에 탐색 경로 행에서 제목까지 26px였음을 확인했다. 보정 후 PC 1025px·1200px·1440px에서 탐색 경로 행에서 제목까지와 제목에서 상품 그리드까지를 각각 18px로 측정했다. 모바일 390px·1024px에서는 브레드크럼 외곽에서 제목 행까지 10px, 제목 행에서 상품 그리드까지 62px를 확인했다.
+
+## 모바일 PLP 카테고리 탭 높이 (2026-12-14)
+
+HKIT-3841에 따라 모바일 일반 상품 목록의 카테고리 탭 영역을 46px로 표시한다. `ProductListingPage.tsx`에서 탐색 행과 스크롤 고정 시 레이아웃을 지키는 자리의 높이에 같은 값을 사용한다. 탭 라벨은 기존 14px을 사용한다. 출처는 이슈에 첨부된 규격과 코드 작업 트리다.
+
+Codex가 Chromium에서 신발 375px과 의류 320px의 탭 높이 46px과 글자 크기 14px, 선택 후 URL 반영을 확인했다. 신발 목록에서 스크롤 고정 상태의 높이 46px과 필터 열기도 확인했다.
+
+## 모바일 PLP 브레드크럼 글자 크기 (2026-12-14)
+
+HKIT-3839의 모바일 일반 상품 목록은 브레드크럼 링크와 현재 위치를 13px Medium(500)으로 표시한다. `ProductListingPage.tsx`가 `ContentLayout`에 `catalog` 표현을 전달하고 `Breadcrumb.tsx`는 기존 일반 표현의 간격을 사용한다. 출처는 이슈에 첨부된 13px 규격과 세 파일의 작업 트리다.
+
+Codex가 Chromium에서 신발 375px과 의류 320px의 링크·현재 위치를 13px로 측정했다. 브레드크럼 행 24px, 제목 행과의 간격 10px, 제목 행 32px도 확인했다. 일반 상품 목록 PC 1440px과 Featured 모바일 375px은 14px이었다.
+
+## 모바일 PLP 브레드크럼과 제목 간격 (2026-12-14)
+
+HKIT-3837의 모바일 일반 상품 목록에서 GNB 하단과 브레드크럼 행 사이 24px, 브레드크럼 행과 제목·필터 행 사이 10px, 제목·필터 행 높이 32px, 제목 행 아래 8px을 적용한다. 제목 행 높이는 후속 사용자 요청을 반영했다. `plp.recipe.tsx`의 상품 목록 레이아웃에서 중복 상단 패딩과 브레드크럼 하단 패딩을 제거하고, `ProductListingPage.tsx`의 모바일 상품 목록 필터 버튼에서 기존 높이 변수를 재정의한다. 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 모바일 신발·의류 시안과 작업 트리다.
+
+Codex가 Chromium 320px·375px에서 신발 및 의류 목록의 헤더를 측정했다. 간격은 24px·10px·8px, 제목·필터 행 높이는 32px이었다. 필터 열기와 Escape 닫기를 확인했다. 391px 트레일 러닝과 375px 의류에서 제목·상품 수 묶음과 필터 버튼을 수직 가운데 정렬하고 두 요소의 중심 좌표 차이가 0.01px 미만임을 측정했다. 의류는 로컬 예시 상품 0건 상태에서 확인했다.
 
 ## PC PLP 상품 카드 본문 간격 (2026-12-11)
 
@@ -7031,7 +7061,7 @@ Chromium에서 PC 1920·1431px과 모바일 375px로 기획전 카드의 초기 
 
 [ProductCard.recipe.tsx](../../src/components/common/molecules/ProductCard/ProductCard.recipe.tsx)가 `listing`·`showcase`·`history`의 루트, 본문 타이포·간격, 관심상품 위치와 품절·장바구니 외형을 관리한다. 같은 모듈에 상품상세에서 사용하는 `ProductIdentity`·`ProductPrice` 스타일을 둔다. `ProductCard`는 표시 데이터와 옵션, 색상 미리보기 및 관심상품 동작을 조합한다.
 
-`variant`의 기본값은 `listing`, `bodyPresentation`의 기본값은 `default`다. 생략과 `undefined`는 같은 기본값을 사용한다. `plp`는 일반 상품 목록과 주문 흐름 추천 본문에 적용하고 `bestSeller`는 홈 베스트셀러 카드의 간격과 타이포에 적용한다. 홈 베스트셀러 모바일 판매가는 기존 13px와 행간 19.5px를 사용한다. 썸네일 비율은 `ProductThumbnail`이 관리한다. 상품상세와 러닝세션 추천의 `showcase`는 [러닝세션 기준 공통 추천](#러닝세션-기준-추천상품-공통-레시피-2026-12-01)을 따른다.
+`variant`의 기본값은 `listing`, `bodyPresentation`의 기본값은 `default`다. 생략과 `undefined`는 같은 기본값을 사용한다. `plp`는 일반 상품 목록과 주문 흐름 추천 본문에 적용하고 `bestSeller`는 홈 베스트셀러 카드의 간격과 타이포에 적용한다. 홈 베스트셀러의 모바일 글자 크기는 [모바일 추천 상품 카드 글자 크기](#모바일-추천-상품-카드-글자-크기-2026-12-14)를 따른다. 썸네일 비율은 `ProductThumbnail`이 관리한다. 상품상세와 러닝세션 추천의 `showcase`는 [러닝세션 기준 공통 추천](#러닝세션-기준-추천상품-공통-레시피-2026-12-01)을 따른다.
 
 Codex가 커밋 `c103222b`의 소스와 레시피 적용 작업 트리를 Chromium PC 1440×900과 MO 390×844에서 대조했다. 카드·판매가 영역 전후 29쌍의 크기와 타이포 실측이 일치했고, 28쌍의 픽셀이 일치했다. 퍼블리싱 가이드 PC 한 쌍은 상품 이미지 영역에서 픽셀 차이가 있었다. Featured MEN Best에서 PC·MO의 색상 선택에 따른 대표 이미지 변경과 관심상품 토글, PC 호버 미리보기의 Escape 닫기를 확인했다. 출처는 이번 작업의 `ProductCard.tsx`, `ProductCard.recipe.tsx`, `HomeContent.tsx`, `home.recipe.tsx`와 전후 브라우저 캡처다.
 
@@ -7065,9 +7095,15 @@ Codex가 PC 1440×900과 MO 390×844에서 세 영역의 전후 스크린샷을 
 
 두 추천상품 캐러셀은 `recommendationListRecipe`와 `ProductCard.bodyPresentation="recommendation"`으로 상품 목록을 공유한다. 장바구니·빈 장바구니·주문완료 제목은 PC 32px Bold 700, 상품상세·러닝세션 추천 제목은 PC 36px Black 900이며 두 그룹의 MO 제목은 20px Bold 700이다. 의류 상품상세의 함께 본 상품은 MO에 표시한다.
 
-Figma 추천상품 프레임의 카드 사이 간격은 PC 16px·MO 10px다. 성별·상품명·판매가 숫자는 PC 16px·MO 13px Medium 500, 원 단위는 같은 크기에 Bold 700이다. 텍스트 행간은 150%로 PC 24px·MO 19.5px다. 성별과 상품명 사이 간격은 PC 0px·MO 2px, 상품명과 가격 사이 간격은 PC 8px·MO 6px다. Figma의 영문 Body Medium 스타일과 원 단위 Pretendard Bold를 기존 폰트 매핑에 연결한다. 썸네일은 기존 `showcase` 비율을 사용한다.
+Figma 추천상품 프레임의 카드 사이 간격은 PC 16px·MO 10px다. 당시 성별·상품명·판매가 숫자는 PC 16px·MO 13px Medium 500, 원 단위는 같은 크기에 Bold 700이었다. 텍스트 행간은 150%로 PC 24px·MO 19.5px였다. 현재 모바일 글자 크기는 [후속 규격](#모바일-추천-상품-카드-글자-크기-2026-12-14)을 따른다. 성별과 상품명 사이 간격은 PC 0px·MO 2px, 상품명과 가격 사이 간격은 PC 8px·MO 6px다. Figma의 영문 Body Medium 스타일과 원 단위 Pretendard Bold를 기존 폰트 매핑에 연결한다. 썸네일은 기존 `showcase` 비율을 사용한다.
 
 Codex가 PC 1920×1080과 MO 375×844에서 11개 추천 영역의 제목·카드 간격·타이포를 실측하고 시안 캡처와 대조했다. PC 시안의 썸네일은 342×456px, 브라우저 장바구니는 약 339×425px다. 출처는 [HOKA Design](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)의 PC·MO 추천상품 프레임과 `ProductCard.recipe.tsx`, `ProductRecommendations.recipe.tsx`, `OrderRecommendations.recipe.tsx` 작업 트리다.
+
+## 모바일 추천 상품 카드 글자 크기 (2026-12-14)
+
+HKIT-3827의 2.5개 노출 추천 캐러셀은 모바일에서 성별·상품명·가격을 14px로 표시한다. 판매가·정상가·할인율과 원 단위에 적용한다. 공통 크기는 홈 `bestSeller`와 상품상세·러닝세션·주문 흐름의 `recommendation` 본문에서 사용한다. 모바일 Best sellers 원본에서 성별·상품명·판매가 숫자는 The Future HOKA Medium(500), 원 단위는 Pretendard Bold(700)이고, 가로 간격은 카드 사이 10px·가격 행 8px이다. 출처는 이슈에 첨부된 규격, Figma의 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP) 모바일 Best sellers 속성 패널과 `ProductCard.recipe.tsx` 작업 트리다.
+
+Codex가 Chromium에서 홈·상품상세·러닝세션·빈 장바구니·주문완료의 카드 글자 크기를 측정했다. 375px에서 14px, 1440px에서 16px이었다. 상품상세·러닝세션은 할인 상품의 정상가·할인율·원 단위까지 확인했다. 후속 대조에서 홈 판매가 원 단위를 400에서 700으로 맞추고, 375px의 홈·상품상세에서 500·700 굵기와 10px·8px 가로 간격을 실측했다.
 
 ## 문의 내용 접기와 답변 상시 표시 (2026-12-01)
 
@@ -7120,3 +7156,5 @@ LegalDocument는 푸터 약관 탭과 회원가입 약관 모달에서 문단·�
 상품 목록과 홈, 회원 및 러닝세션의 화면별 글자 크기를 원래값으로 복원했다. 홈 Hero는 PC 84px·모바일 40px, 러닝세션 포스터 상단은 24px이며 기획전 제목은 PC 32px·모바일 24px이다.
 
 상품 카드의 색상 미리보기는 썸네일이 6개 이하이면 화살표를 숨기고, 7개 이상이면 좌우 화살표로 가로 스크롤을 제공한다.
+
+모바일 상품 목록 고정 카테고리 바의 필터 아이콘 오른쪽 끝은 헤더 메뉴 아이콘 오른쪽 끝과 맞춘다.

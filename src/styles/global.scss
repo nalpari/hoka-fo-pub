@@ -51,6 +51,7 @@ $soft: #f2f2f2;
     --layout-web-category-card-max-width: 304px;
     --layout-web-category-four-card-gap: 30px;
     --layout-site-header-height: 88px;
+    --layout-promotion-banner-height: 50px;
     --layout-mobile-inline-gutter: var(--spacing-4);
     --layout-mobile-content-inline-space: calc(
       var(--layout-mobile-inline-gutter) + var(--layout-mobile-inline-gutter)
@@ -140,6 +141,7 @@ $soft: #f2f2f2;
 
   .platform-mobile {
     --layout-site-header-height: 52px;
+    --layout-promotion-banner-height: 44px;
   }
 
   .platform-web {

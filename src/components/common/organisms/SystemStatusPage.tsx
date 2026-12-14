@@ -58,8 +58,10 @@ export function SystemStatusPage({ status, maintenance }: SystemStatusPageProps)
       px={notFound ? '4' : '3'}
       textAlign="center"
       color="black.100"
-      // The existing promotion banner occupies 50px above the site header.
-      _mobile={{ minH: 'calc(100svh - var(--layout-site-header-height) - 50px)', py: '8' }}
+      _mobile={{
+        minH: 'calc(100svh - var(--layout-site-header-height) - var(--layout-promotion-banner-height))',
+        py: '8',
+      }}
       header={
         <Stack alignItems="center" gap={notFound ? { base: '6', _mobile: '8' } : '8'} w="100%">
           <Icon name="triangle-exclamation-solid" size={48} color="black.100" />

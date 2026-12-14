@@ -59,29 +59,12 @@ export const MenuDrawerGroupsStyles = {
   }),
   sale: css({ color: '#ff0000' }),
   indicator: css({
-    position: 'relative',
-    display: 'block',
-    w: '16px',
-    h: '16px',
-    _before: {
-      content: '""',
-      position: 'absolute',
-      left: '2px',
-      top: '7px',
-      w: '13px',
-      h: '1.5px',
-      bg: 'currentColor',
+    display: 'flex',
+    '& > :nth-child(2)': { display: 'none' },
+    'button[aria-expanded="true"] &': {
+      '& > :nth-child(1)': { display: 'none' },
+      '& > :nth-child(2)': { display: 'inline-block' },
     },
-    _after: {
-      content: '""',
-      position: 'absolute',
-      left: '8px',
-      top: '1px',
-      w: '1.5px',
-      h: '13px',
-      bg: 'currentColor',
-    },
-    'button[aria-expanded="true"] &': { _after: { display: 'none' } },
   }),
 };
 
@@ -99,7 +82,8 @@ export const menuDrawerShoppingRow = cva({
     alignItems: 'center',
     justifyContent: 'space-between',
     w: '100%',
-    py: '4',
+    minH: '49px',
+    py: '3',
     color: 'inherit',
     textDecoration: 'none',
     textAlign: 'left',
@@ -165,7 +149,6 @@ export const MenuDrawerBackButtonStyles = {
     cursor: 'pointer',
     _focusVisible: { outline: '2px solid currentColor!', outlineOffset: '3px!' },
   }),
-  backIcon: css({ transform: 'rotate(180deg)' }),
 };
 
 export const menuDrawerUtilityLabel = css({ lineHeight: '18.2px' });
@@ -268,6 +251,16 @@ export const FooterLegalLinksStyles = {
 };
 
 export const FooterNavigationLinksStyles = {
+  mobileList: css({
+    columnGap: '0',
+    rowGap: '11px',
+    '@supports (text-box-trim: trim-both)': { rowGap: '22px' },
+  }),
+  mobileLabel: css({
+    display: 'block',
+    textBoxTrim: 'trim-both',
+    textBoxEdge: 'cap alphabetic',
+  }),
   link: css({ color: 'var(--color-black-10)' }),
   webEnglishLabel: css({ lineHeight: '18.2px' }),
 };
@@ -290,13 +283,13 @@ export const footerNavigationColumn = css.raw({
 });
 
 export const footerAccordionStyles = {
+  trigger: css({ minH: '56px' }),
   title: css({
-    fontWeight: 'black',
     lineHeight: '20.8px',
-    textBoxTrim: 'none',
+    textBoxTrim: 'trim-both',
     textBoxEdge: 'cap alphabetic',
   }),
-  panel: css({ pt: '0', pl: '7', pb: '4' }),
+  panel: css({ pt: '0', pb: '4' }),
 };
 
 // Search dialog

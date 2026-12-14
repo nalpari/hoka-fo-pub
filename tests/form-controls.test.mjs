@@ -255,10 +255,18 @@ test('automatic platform renders web on the server without browser globals', () 
   );
 });
 
+test('automatic platform renders the request viewport on the server', () => {
+  assert.equal(
+    renderToStaticMarkup(h(PlatformProvider, { initialPlatform: 'mobile' }, h(PlatformProbe))),
+    '<output>mobile</output>',
+  );
+});
+
 for (const platform of ['web', 'mobile']) {
   test(`explicit ${platform} platform remains available during server rendering`, () => {
+    const initialPlatform = platform === 'web' ? 'mobile' : 'web';
     assert.equal(
-      renderToStaticMarkup(h(PlatformProvider, { platform }, h(PlatformProbe))),
+      renderToStaticMarkup(h(PlatformProvider, { platform, initialPlatform }, h(PlatformProbe))),
       `<output>${platform}</output>`,
     );
   });

@@ -336,7 +336,7 @@ function InquiryBoardHeader({
         titleAs="h3"
         title={variant === 'product' ? title : `${title}(${count})`}
         count={variant === 'product' ? count : undefined}
-        countProps={{ variant: 'b1M' }}
+        countProps={{ web: 'b1M', mo: 'b2M' }}
         variant={variant === 'product' ? 'productSection' : 'standard'}
         titleProps={{
           id: headingId,
@@ -1087,7 +1087,7 @@ function ProductDetailReviews({ count, id, className, children }: ProductDetailR
       headerProps={{
         titleAs: 'h2',
         count,
-        countProps: { variant: 'b1M' },
+        countProps: { web: 'b1M', mo: 'b2M' },
         variant: 'productSection',
         titleProps: { web: 'h10B', mo: 'h8' },
       }}

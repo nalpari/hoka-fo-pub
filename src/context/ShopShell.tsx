@@ -25,7 +25,7 @@ import { ShopPreviewContext } from '@/context/ShopPreviewContext';
 import { useRecentSearches } from '@/hooks/useRecentSearches';
 import { useScrollPin } from '@/lib/useScrollPin';
 
-import { cx } from 'styled-system/css';
+import { css, cx } from 'styled-system/css';
 import {
   Box,
   Circle,
@@ -72,6 +72,16 @@ import {
 import { supportContactHours, supportContacts } from '@/data/supportContacts';
 
 import * as shellStyles from './ShopShell.recipe';
+
+// Hide an automatic server snapshot only when it disagrees with the actual viewport.
+const mismatchedFrameStyles = {
+  web: css({
+    '@media (max-width: 1024px) and (scripting: enabled)': { visibility: 'hidden' },
+  }),
+  mobile: css({
+    '@media (width > 1024px) and (scripting: enabled)': { visibility: 'hidden' },
+  }),
+};
 
 type MenuDrawerFrameProps = {
   children: ReactNode;
@@ -191,7 +201,12 @@ function MenuDrawerGroups({ columns, onNavigate }: MenuDrawerGroupsProps) {
         triggerClassName={shellStyles.MenuDrawerGroupsStyles.group}
         panelClassName={shellStyles.MenuDrawerGroupsStyles.panel}
         defaultValue={groups[0] ? [groups[0].title] : []}
-        indicator={<span className={shellStyles.MenuDrawerGroupsStyles.indicator} />}
+        indicator={
+          <span className={shellStyles.MenuDrawerGroupsStyles.indicator}>
+            <Icon name="plus-regular" size={18} />
+            <Icon name="minus-regular" size={18} />
+          </span>
+        }
         items={groups.map((column) => ({
           value: column.title,
           title: (
@@ -203,7 +218,7 @@ function MenuDrawerGroups({ columns, onNavigate }: MenuDrawerGroupsProps) {
             </Typography>
           ),
           content: (
-            <Stack as="ul" gap="24px" listStyleType="none" p="0" m="0">
+            <Stack as="ul" gap="4" listStyleType="none" p="0" m="0">
               {column.items.map((item) => (
                 <li key={item.label}>
                   {item.to ? (
@@ -302,7 +317,7 @@ function MenuDrawerShoppingLinks({
                 {item.label}
               </Typography>
               {item.type === 'category' || item.showChevron ? (
-                <Icon name="chevron-right-solid" size="14px" aria-hidden="true" />
+                <Icon name="chevron-right" size={18} aria-hidden="true" />
               ) : null}
             </>
           );
@@ -434,9 +449,8 @@ function MenuDrawerBackButton({ label, onBack, buttonRef }: MenuDrawerBackButton
     >
       <Flex alignItems="center" justifyContent="flex-start" gap="4px">
         <Icon
-          name="chevron-right-solid"
+          name="hoka-nav-chevron-left-regular"
           size="24px"
-          className={shellStyles.MenuDrawerBackButtonStyles.backIcon}
           aria-hidden="true"
         />
         <Typography web="h2B" mo="h7B">
@@ -799,7 +813,10 @@ function FooterNavigationLinks({ links, platform }: FooterNavigationLinksProps) 
     <VStack
       as="ul"
       alignItems="flex-start"
-      gap={platform === 'mobile' ? '2' : '10px'}
+      className={
+        platform === 'mobile' ? shellStyles.FooterNavigationLinksStyles.mobileList : undefined
+      }
+      gap={platform === 'web' ? '10px' : undefined}
       m={0}
       p={0}
       listStyle="none"
@@ -810,11 +827,12 @@ function FooterNavigationLinks({ links, platform }: FooterNavigationLinksProps) 
             <Typography
               variant="b6"
               tone="inverse"
-              className={
-                platform === 'web' && !/\p{Script=Hangul}/u.test(link.label)
-                  ? shellStyles.FooterNavigationLinksStyles.webEnglishLabel
-                  : undefined
-              }
+              className={cx(
+                platform === 'mobile' && shellStyles.FooterNavigationLinksStyles.mobileLabel,
+                platform === 'web' &&
+                  !/\p{Script=Hangul}/u.test(link.label) &&
+                  shellStyles.FooterNavigationLinksStyles.webEnglishLabel,
+              )}
             >
               {link.label}
             </Typography>
@@ -856,7 +874,7 @@ function FooterAccordionNavigation() {
   const items: AccordionEntry[] = footerGroups.map((group) => ({
     value: group.title,
     title: (
-      <HStack py="5">
+      <HStack>
         <Typography
           variant="b4B"
           tone="inverse"
@@ -869,14 +887,12 @@ function FooterAccordionNavigation() {
     content: <FooterNavigationLinks links={group.links} platform="mobile" />,
   }));
   return (
-    <Box
-      borderTop="1px solid var(--color-border-tertiary)"
-      borderBottom="1px solid var(--color-border-tertiary)"
-    >
+    <Box boxShadow="inset 0 1px var(--color-border-tertiary), inset 0 -1px var(--color-border-tertiary)">
       <Accordion
         items={items}
         indicatorColor="var(--color-black-10)"
         panelClassName={shellStyles.footerAccordionStyles.panel}
+        triggerClassName={shellStyles.footerAccordionStyles.trigger}
         multiple
       />
     </Box>
@@ -1562,7 +1578,7 @@ function HeaderPromotionBanner({ buttonType }: { buttonType?: HeaderPromotionBut
       aria-label="홍보 배너"
       justifyContent="center"
       containerType="inline-size"
-      h="50px"
+      h="var(--layout-promotion-banner-height)"
       gap="10px"
       bg="var(--hoka-black)"
       css={shellStyles.headerPromotionBanner}
@@ -2583,10 +2599,12 @@ export type ShopState = {
 };
 /** 쇼핑 상태와 플랫폼 컨텍스트를 제공하고 공통 레이아웃을 구성합니다. (Provides shopping state and platform context within the common layout.) */
 export function ShopShell({
+  initialPlatform,
   platform,
   children,
   state,
 }: {
+  readonly initialPlatform?: Platform;
   readonly state?: ShopState;
   readonly platform?: Platform;
   readonly children: ReactNode;
@@ -2601,8 +2619,8 @@ export function ShopShell({
 
   return (
     <ShopPreviewContext.Provider value={{ isLoggedIn, logout: () => setPreviewLoggedOut(true) }}>
-      <PlatformProvider platform={platform}>
-        <ShopFrame>
+      <PlatformProvider platform={platform} initialPlatform={initialPlatform}>
+        <ShopFrame automatic={platform === undefined}>
           <AppLayout
             cart={state?.cartCount ?? 12}
             isLoggedIn={isLoggedIn}
@@ -2617,10 +2635,21 @@ export function ShopShell({
     </ShopPreviewContext.Provider>
   );
 }
-function ShopFrame({ children }: { children: ReactNode }) {
+function ShopFrame({ automatic, children }: { automatic: boolean; children: ReactNode }) {
   const platform = usePlatform();
-  return <div className={`app platform-${platform}`}>{children}</div>;
+  return (
+    <div
+      className={cx(
+        'app',
+        `platform-${platform}`,
+        automatic && mismatchedFrameStyles[platform],
+      )}
+    >
+      {children}
+    </div>
+  );
 }
+
 export {
   MegaMenuAD,
   MenuDrawer,

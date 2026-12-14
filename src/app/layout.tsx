@@ -1,8 +1,9 @@
 /** [ 개발팀 바인딩 ] 현재는 준비된 표시 데이터와 고정 상태의 마크업입니다. 입력·선택·열람·열기/닫기만 로컬로 처리하며 인증·조회·저장·삭제·결제·완료 전환은 실행하지 않습니다. 실제 콘텐츠 연결 소유자가 표시 모델과 식별자·입력/선택 payload, 요청 중/실패/성공/재시도 및 응답 갱신을 별도로 구현해야 합니다. */
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import { cookies } from 'next/headers';
 
-import { Suspense } from 'react';
+import { viewportPlatformCookie } from '@/context/platform-config';
 import { ShopShell } from '@/context/ShopShell';
 import '@/styles/global.scss';
 import 'simplebar-react/dist/simplebar.min.css';
@@ -58,17 +59,20 @@ export const metadata: Metadata = {
 };
 
 /** 공통 쇼핑 프레임을 서버 문서에 배치합니다. (Places the shared shopping frame in the server document.) */
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const viewport = (await cookies()).get(viewportPlatformCookie)?.value;
+  const initialPlatform = viewport === 'mobile' ? 'mobile' : 'web';
+
   return (
     <html lang="ko" className={`${hoka.variable} ${pretendard.variable}`}>
-      <body className="platform-web">
-        <Suspense fallback={<main className="loading">화면을 불러오는 중입니다.</main>}>
-          <ShopShell state={{ isLoggedIn: true }}>{children}</ShopShell>
-        </Suspense>
+      <body className={`platform-${initialPlatform}`}>
+        <ShopShell initialPlatform={initialPlatform} state={{ isLoggedIn: true }}>
+          {children}
+        </ShopShell>
       </body>
     </html>
   );
