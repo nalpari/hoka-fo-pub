@@ -59,29 +59,12 @@ export const MenuDrawerGroupsStyles = {
   }),
   sale: css({ color: '#ff0000' }),
   indicator: css({
-    position: 'relative',
-    display: 'block',
-    w: '16px',
-    h: '16px',
-    _before: {
-      content: '""',
-      position: 'absolute',
-      left: '2px',
-      top: '7px',
-      w: '13px',
-      h: '1.5px',
-      bg: 'currentColor',
+    display: 'flex',
+    '& > :nth-child(2)': { display: 'none' },
+    'button[aria-expanded="true"] &': {
+      '& > :nth-child(1)': { display: 'none' },
+      '& > :nth-child(2)': { display: 'inline-block' },
     },
-    _after: {
-      content: '""',
-      position: 'absolute',
-      left: '8px',
-      top: '1px',
-      w: '1.5px',
-      h: '13px',
-      bg: 'currentColor',
-    },
-    'button[aria-expanded="true"] &': { _after: { display: 'none' } },
   }),
 };
 

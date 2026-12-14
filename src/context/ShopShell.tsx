@@ -191,7 +191,12 @@ function MenuDrawerGroups({ columns, onNavigate }: MenuDrawerGroupsProps) {
         triggerClassName={shellStyles.MenuDrawerGroupsStyles.group}
         panelClassName={shellStyles.MenuDrawerGroupsStyles.panel}
         defaultValue={groups[0] ? [groups[0].title] : []}
-        indicator={<span className={shellStyles.MenuDrawerGroupsStyles.indicator} />}
+        indicator={
+          <span className={shellStyles.MenuDrawerGroupsStyles.indicator}>
+            <Icon name="plus-regular" size={18} />
+            <Icon name="minus-regular" size={18} />
+          </span>
+        }
         items={groups.map((column) => ({
           value: column.title,
           title: (
@@ -302,7 +307,7 @@ function MenuDrawerShoppingLinks({
                 {item.label}
               </Typography>
               {item.type === 'category' || item.showChevron ? (
-                <Icon name="chevron-right-solid" size="14px" aria-hidden="true" />
+                <Icon name="chevron-right" size={18} aria-hidden="true" />
               ) : null}
             </>
           );
