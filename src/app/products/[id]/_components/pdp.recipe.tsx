@@ -461,7 +461,7 @@ export const pdpStyles = {
       borderRadius: '52px',
       bg: 'var(--color-white-000)',
     }),
-    panelOptions: css.raw({ '& > section': { flexDirection: 'column-reverse', gap: '4px' } }),
+    panelOptions: css.raw({ '& > section': { flexDirection: 'column-reverse', gap: '0' } }),
     apparelPanel: css({ _mobile: { gap: '34px' } }),
     apparelSummary: css({ _mobile: { gap: '5' } }),
     apparelIdentity: css({
