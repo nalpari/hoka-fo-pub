@@ -190,7 +190,7 @@ export const pdpStyles = {
 
   navigation: {
     apparel: css({
-      _mobile: { mx: '-16px', '& > a': { py: '12.5px' } },
+      _mobile: { '& > a': { py: '12.5px' } },
     }),
     root: css({
       pos: 'sticky',
@@ -200,6 +200,7 @@ export const pdpStyles = {
       gridTemplateColumns: 'repeat(3, 1fr)',
       borderBottom: '1px solid var(--color-black-20)',
       bg: 'var(--hoka-white)',
+      _mobile: { mx: '-16px' },
     }),
     link: css({
       display: 'flex',
