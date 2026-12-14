@@ -1,3 +1,7 @@
+## 2026-12-14 모바일 Find my HOKA 이미지 여백
+
+HKIT-3825의 모바일 카드 이미지 영역을 정사각형으로 조정했다. [구현과 실측](architecture/home-product-design.md#모바일-find-my-hoka-이미지-여백-2026-12-14)
+
 ## 2026-12-14 모바일 홈 카테고리 카드 간격
 
 HKIT-3824의 Shop by category 이미지·제목·버튼 간격을 조정했다. [구현과 실측](architecture/routing.md#모바일-홈-카테고리-카드-간격-2026-12-14)

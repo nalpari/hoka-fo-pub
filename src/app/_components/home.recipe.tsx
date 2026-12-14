@@ -226,6 +226,7 @@ export const homeStyles = {
       '--shoe-finder-text-inset': '16px',
       aspectRatio: '253 / 336.88',
       borderRadius: '8px',
+      '& .card__content': { aspectRatio: '1 / 1' },
       '& .card__header': { mt: '-10.39%', pt: '0', pr: '14px' },
       '& h3': { textStyle: 'en-compact-h6B', lineHeight: '23.04px' },
       '& .card__action': { pt: '10px' },
