@@ -7,7 +7,11 @@ import { Box, Stack } from 'styled-system/jsx';
 
 import { Typography } from '@/components/common/atoms/Typography';
 
-import { Breadcrumb, type BreadcrumbItem } from '@/components/common/molecules/Breadcrumb';
+import {
+  Breadcrumb,
+  type BreadcrumbItem,
+  type BreadcrumbProps,
+} from '@/components/common/molecules/Breadcrumb';
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
 
 const stickyHeaderStyle = css({
@@ -33,6 +37,7 @@ type ContentLayoutProps = {
   children: ReactNode;
   className?: string;
   breadcrumbItems?: BreadcrumbItem[];
+  breadcrumbVariant?: BreadcrumbProps['variant'];
   title?: ReactNode;
   description?: ReactNode;
   eyebrow?: ReactNode;
@@ -47,6 +52,7 @@ export function ContentLayout({
   children,
   className,
   breadcrumbItems,
+  breadcrumbVariant,
   title,
   description,
   eyebrow,
@@ -92,7 +98,9 @@ export function ContentLayout({
       >
         {hasIntro ? (
           <Stack as="header" gap={{ base: '24px', _mobile: '10px' }}>
-            {breadcrumbItems?.length ? <Breadcrumb items={breadcrumbItems} /> : null}
+            {breadcrumbItems?.length ? (
+              <Breadcrumb items={breadcrumbItems} variant={breadcrumbVariant} />
+            ) : null}
             {title ? (
               <ContentHeader
                 as="header"
