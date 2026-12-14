@@ -4,12 +4,13 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-11'
+updated: '2026-12-14'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/context/platform-config.ts
   - src/app/explore/partnerships/collaborations/
   - public/images/collaborations/
   - src/app/favicon.ico
@@ -1031,9 +1032,9 @@ src/app/explore/shoe-finder/page.tsx는 src/shared/Mockup/shoe-finder/ShoeFinder
 
 `/signup`은 가입 방법만 표시한다. 이메일 가입은 `/signup/verify`로 이동하고, 카카오·네이버 가입은 연결되지 않았다는 안내를 표시한다. 이전 카카오 약관 동의·정보 입력·가입 완료 화면은 운영 가입 흐름에서 분리해 `src/shared/Mockup/signup` 및 `Mockup/Signup` Storybook에 보존한다. 별도 앱 URL은 추가하지 않았다.
 
-`src/app/layout.tsx`는 User-Agent를 읽지 않는다. `<body className="platform-web">`로 시작하고, `src/context/platform.tsx`의 `PlatformProvider`가 화면 폭(`matchMedia('(max-width: 1024px)')`)으로 1024px 이하는 `mobile`, 초과는 `web`을 선택해 `<body>`의 `platform-*` 클래스를 바꾼다. `.app`의 클래스는 `ShopShell`의 `ShopFrame`이 같은 값으로 설정한다. 서버와 최초 hydration은 `web`이며 명시한 preview `platform`은 화면 폭보다 우선한다. 2026-10-28 [화면 폭 기반 플랫폼으로 전환](#화면-폭-기반-플랫폼으로-전환-2026-10-28)에서 UA 판별과 `src/lib/device.ts`를 제거했다.
+루트 레이아웃은 브라우저가 직전에 기록한 화면 모드의 세션 쿠키를 읽어 서버 HTML의 `body`와 `ShopShell.initialPlatform`에 같은 값을 사용한다. `mobile` 쿠키가 있으면 첫 서버 렌더와 첫 hydration을 모바일로 시작하며, 값이 없거나 유효하지 않으면 `web`으로 시작한다. [플랫폼 상태와 판별](state.md#shopshell)을 참고한다.
 
-루트 레이아웃은 공통 `ShopShell`에 페이지를 전달한다. `Suspense`는 화면 로딩 대체 콘텐츠를 제공하고, PC(`.app.platform-web`)에는 `--layout-web-min-width`가 적용된다.
+Next.js는 루트 레이아웃의 `cookies()` 사용에 따라 요청마다 페이지를 렌더링한다. 공통 셸은 루트 로딩 대체 화면을 거치지 않고 서버 HTML에 전달되며, 페이지가 소유한 로딩과 Suspense 경계는 각 화면에서 관리한다. PC 캔버스에는 `--layout-web-min-width`가 적용된다.
 
 ## 파일 기반 경로
 
