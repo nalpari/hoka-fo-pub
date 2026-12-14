@@ -8,6 +8,12 @@ const mobileTilePrice = css.raw({
   '& [data-product-price] span > span': { fontWeight: 'normal' },
 });
 
+const mobileRecommendationText = css.raw({
+  '&&& :is([data-product-gender], [data-product-name], [data-product-price] :is(del, span))': {
+    fontSize: 'body.14',
+  },
+});
+
 const orderName = css.raw({
   fontFamily: 'en',
   fontWeight: 'medium',
@@ -149,12 +155,12 @@ export const productCardRecipe = cva({
         },
       },
       recommendation: {
-        _mobile: { gap: '3' },
+        _mobile: { ...mobileRecommendationText, gap: '3' },
         '&& [data-product-identity-labels]': { gap: '0', _mobile: { gap: '0.5' } },
         '&& [data-product-identity-details]': { gap: '1' },
         '&& [data-product-price]': { pt: '1', _mobile: { pt: '0.5' } },
         '&&& :is([data-product-gender], [data-product-name], [data-product-selling-price], [data-product-selling-price] > span)':
-          { fontSize: 'body.16', lineHeight: 'body', _mobile: { fontSize: 'body.13' } },
+          { fontSize: 'body.16', lineHeight: 'body' },
         '&& :is([data-product-gender], [data-product-name], [aria-label$=" 할인"], [data-product-selling-price])':
           {
             fontFamily: 'en',
@@ -208,6 +214,10 @@ export const productCardRecipe = cva({
         _mobile: { '&&& [data-product-gender]': { fontSize: 'body.13' } },
       },
       bestSeller: {
+        _mobile: {
+          ...mobileRecommendationText,
+          '&&& [data-product-selling-price] > span': { fontWeight: 'bold' },
+        },
         'article&&': { gap: '12px', _mobile: { gap: '8px' } },
         'article& div:has(> [data-product-gender])': { gap: '0', _mobile: { gap: '2px' } },
         'article& div:has(> [data-product-price])': { gap: '10px', _mobile: { gap: '4px' } },

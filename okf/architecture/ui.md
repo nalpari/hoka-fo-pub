@@ -6985,7 +6985,7 @@ Chromium에서 PC 1920·1431px과 모바일 375px로 기획전 카드의 초기 
 
 [ProductCard.recipe.tsx](../../src/components/common/molecules/ProductCard/ProductCard.recipe.tsx)가 `listing`·`showcase`·`history`의 루트, 본문 타이포·간격, 관심상품 위치와 품절·장바구니 외형을 관리한다. 같은 모듈에 상품상세에서 사용하는 `ProductIdentity`·`ProductPrice` 스타일을 둔다. `ProductCard`는 표시 데이터와 옵션, 색상 미리보기 및 관심상품 동작을 조합한다.
 
-`variant`의 기본값은 `listing`, `bodyPresentation`의 기본값은 `default`다. 생략과 `undefined`는 같은 기본값을 사용한다. `plp`는 일반 상품 목록과 주문 흐름 추천 본문에 적용하고 `bestSeller`는 홈 베스트셀러 카드의 간격과 타이포에 적용한다. 홈 베스트셀러 모바일 판매가는 기존 13px와 행간 19.5px를 사용한다. 썸네일 비율은 `ProductThumbnail`이 관리한다. 상품상세와 러닝세션 추천의 `showcase`는 [러닝세션 기준 공통 추천](#러닝세션-기준-추천상품-공통-레시피-2026-12-01)을 따른다.
+`variant`의 기본값은 `listing`, `bodyPresentation`의 기본값은 `default`다. 생략과 `undefined`는 같은 기본값을 사용한다. `plp`는 일반 상품 목록과 주문 흐름 추천 본문에 적용하고 `bestSeller`는 홈 베스트셀러 카드의 간격과 타이포에 적용한다. 홈 베스트셀러의 모바일 글자 크기는 [모바일 추천 상품 카드 글자 크기](#모바일-추천-상품-카드-글자-크기-2026-12-14)를 따른다. 썸네일 비율은 `ProductThumbnail`이 관리한다. 상품상세와 러닝세션 추천의 `showcase`는 [러닝세션 기준 공통 추천](#러닝세션-기준-추천상품-공통-레시피-2026-12-01)을 따른다.
 
 Codex가 커밋 `c103222b`의 소스와 레시피 적용 작업 트리를 Chromium PC 1440×900과 MO 390×844에서 대조했다. 카드·판매가 영역 전후 29쌍의 크기와 타이포 실측이 일치했고, 28쌍의 픽셀이 일치했다. 퍼블리싱 가이드 PC 한 쌍은 상품 이미지 영역에서 픽셀 차이가 있었다. Featured MEN Best에서 PC·MO의 색상 선택에 따른 대표 이미지 변경과 관심상품 토글, PC 호버 미리보기의 Escape 닫기를 확인했다. 출처는 이번 작업의 `ProductCard.tsx`, `ProductCard.recipe.tsx`, `HomeContent.tsx`, `home.recipe.tsx`와 전후 브라우저 캡처다.
 
@@ -7019,9 +7019,15 @@ Codex가 PC 1440×900과 MO 390×844에서 세 영역의 전후 스크린샷을 
 
 두 추천상품 캐러셀은 `recommendationListRecipe`와 `ProductCard.bodyPresentation="recommendation"`으로 상품 목록을 공유한다. 장바구니·빈 장바구니·주문완료 제목은 PC 32px Bold 700, 상품상세·러닝세션 추천 제목은 PC 36px Black 900이며 두 그룹의 MO 제목은 20px Bold 700이다. 의류 상품상세의 함께 본 상품은 MO에 표시한다.
 
-Figma 추천상품 프레임의 카드 사이 간격은 PC 16px·MO 10px다. 성별·상품명·판매가 숫자는 PC 16px·MO 13px Medium 500, 원 단위는 같은 크기에 Bold 700이다. 텍스트 행간은 150%로 PC 24px·MO 19.5px다. 성별과 상품명 사이 간격은 PC 0px·MO 2px, 상품명과 가격 사이 간격은 PC 8px·MO 6px다. Figma의 영문 Body Medium 스타일과 원 단위 Pretendard Bold를 기존 폰트 매핑에 연결한다. 썸네일은 기존 `showcase` 비율을 사용한다.
+Figma 추천상품 프레임의 카드 사이 간격은 PC 16px·MO 10px다. 당시 성별·상품명·판매가 숫자는 PC 16px·MO 13px Medium 500, 원 단위는 같은 크기에 Bold 700이었다. 텍스트 행간은 150%로 PC 24px·MO 19.5px였다. 현재 모바일 글자 크기는 [후속 규격](#모바일-추천-상품-카드-글자-크기-2026-12-14)을 따른다. 성별과 상품명 사이 간격은 PC 0px·MO 2px, 상품명과 가격 사이 간격은 PC 8px·MO 6px다. Figma의 영문 Body Medium 스타일과 원 단위 Pretendard Bold를 기존 폰트 매핑에 연결한다. 썸네일은 기존 `showcase` 비율을 사용한다.
 
 Codex가 PC 1920×1080과 MO 375×844에서 11개 추천 영역의 제목·카드 간격·타이포를 실측하고 시안 캡처와 대조했다. PC 시안의 썸네일은 342×456px, 브라우저 장바구니는 약 339×425px다. 출처는 [HOKA Design](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)의 PC·MO 추천상품 프레임과 `ProductCard.recipe.tsx`, `ProductRecommendations.recipe.tsx`, `OrderRecommendations.recipe.tsx` 작업 트리다.
+
+## 모바일 추천 상품 카드 글자 크기 (2026-12-14)
+
+HKIT-3827의 2.5개 노출 추천 캐러셀은 모바일에서 성별·상품명·가격을 14px로 표시한다. 판매가·정상가·할인율과 원 단위에 적용한다. 공통 크기는 홈 `bestSeller`와 상품상세·러닝세션·주문 흐름의 `recommendation` 본문에서 사용한다. 모바일 Best sellers 원본에서 성별·상품명·판매가 숫자는 The Future HOKA Medium(500), 원 단위는 Pretendard Bold(700)이고, 가로 간격은 카드 사이 10px·가격 행 8px이다. 출처는 이슈에 첨부된 규격, Figma의 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP) 모바일 Best sellers 속성 패널과 `ProductCard.recipe.tsx` 작업 트리다.
+
+Codex가 Chromium에서 홈·상품상세·러닝세션·빈 장바구니·주문완료의 카드 글자 크기를 측정했다. 375px에서 14px, 1440px에서 16px이었다. 상품상세·러닝세션은 할인 상품의 정상가·할인율·원 단위까지 확인했다. 후속 대조에서 홈 판매가 원 단위를 400에서 700으로 맞추고, 375px의 홈·상품상세에서 500·700 굵기와 10px·8px 가로 간격을 실측했다.
 
 ## 문의 내용 접기와 답변 상시 표시 (2026-12-01)
 
