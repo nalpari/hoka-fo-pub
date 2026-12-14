@@ -998,3 +998,9 @@ PC 회사명은 메뉴 제목과 같은 b3B 스타일과 20px 본문 간격을 �
 HKIT-3829에 따라 Company·Customer Care·Resources·Shop의 모바일 아코디언 제목은 The Future HOKA Bold(700)로 표시한다. `src/context/ShopShell.recipe.tsx`의 Black 굵기 재정의를 제거해 `FooterAccordionNavigation`의 `b4B`가 굵기를 결정한다. 출처는 이슈에 첨부된 비교 화면, [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Mobile / Footer / Active 및 코드 작업 트리다.
 
 Codex가 Chromium에서 모바일 375px의 네 제목이 900에서 700으로 바뀌고 16px 크기와 20.8px 행간을 유지하는 것을 확인했다. Company 메뉴를 열고 닫았으며 PC 1440px의 네 제목은 기존 700이었다.
+
+## 모바일 내비게이션 1차 메뉴 높이 (2026-12-14)
+
+HKIT-3834의 Mobile / Top Nav 시안에서 첫 카테고리 행 높이는 49px, Mobile / Men Category의 아코디언 트리거는 50px이다. `src/context/ShopShell.recipe.tsx`의 모바일 1차 메뉴 행에 최소 높이 49px과 상하 패딩 12px을 적용해 24px 높이의 기존 텍스트 줄 상자에서 시안의 행 높이를 맞췄다. 출처는 이슈에 첨부된 비교 화면, [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP) 속성 패널과 작업 트리다.
+
+Codex가 Chromium 320px과 375px에서 1차 메뉴 49px, 상세 메뉴 아코디언 50px과 상세 진입·아코디언 열기·뒤로 가기·메뉴 닫기를 확인했다.
