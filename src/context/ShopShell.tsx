@@ -203,7 +203,7 @@ function MenuDrawerGroups({ columns, onNavigate }: MenuDrawerGroupsProps) {
             </Typography>
           ),
           content: (
-            <Stack as="ul" gap="24px" listStyleType="none" p="0" m="0">
+            <Stack as="ul" gap="4" listStyleType="none" p="0" m="0">
               {column.items.map((item) => (
                 <li key={item.label}>
                   {item.to ? (

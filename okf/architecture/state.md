@@ -1004,3 +1004,9 @@ Codex가 Chromium에서 모바일 375px의 네 제목이 900에서 700으로 바
 HKIT-3834의 Mobile / Top Nav 시안에서 첫 카테고리 행 높이는 49px, Mobile / Men Category의 아코디언 트리거는 50px이다. `src/context/ShopShell.recipe.tsx`의 모바일 1차 메뉴 행에 최소 높이 49px과 상하 패딩 12px을 적용해 24px 높이의 기존 텍스트 줄 상자에서 시안의 행 높이를 맞췄다. 출처는 이슈에 첨부된 비교 화면, [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP) 속성 패널과 작업 트리다.
 
 Codex가 Chromium 320px과 375px에서 1차 메뉴 49px, 상세 메뉴 아코디언 50px과 상세 진입·아코디언 열기·뒤로 가기·메뉴 닫기를 확인했다.
+
+## 모바일 내비게이션 하위 카테고리 간격 (2026-12-14)
+
+HKIT-3835의 모바일 상세 메뉴에서 펼친 하위 카테고리 항목 사이는 16px이다. `src/context/ShopShell.tsx`의 `MenuDrawerGroups`가 목록의 세로 간격을 관리한다. 출처는 이슈에 첨부된 16px 규격과 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Mobile / Men Category다.
+
+Codex가 Chromium 320px·375px에서 남성·여성 상세 메뉴의 액티비티를 열고 항목 사이 간격 16px과 뒤로 가기를 확인했다.
