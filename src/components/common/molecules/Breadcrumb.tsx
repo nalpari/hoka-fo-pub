@@ -38,15 +38,22 @@ export type BreadcrumbProps = {
   items: BreadcrumbItem[];
   /** 현재 화면에서 링크를 처리했으면 true를 반환합니다. (Returns true when a link is handled locally.) */
   onNavigate?: (item: BreadcrumbItem) => boolean;
-  /** 기본값은 standard입니다. featured는 PC·모바일에서 같은 라벨 스타일과 구분 간격을 사용합니다. */
-  variant?: 'standard' | 'featured';
+  /** 기본값은 standard입니다. catalog는 모바일 13px, featured는 PC·모바일에서 같은 라벨을 사용합니다. */
+  variant?: 'standard' | 'catalog' | 'featured';
 };
+
+const mobileLabels = {
+  standard: 'b8M',
+  catalog: 'b7M',
+  featured: 'b6M',
+} as const;
 
 /** 현재 페이지의 탐색 경로를 표시합니다. (Displays the navigation path to the current page.) */
 export function Breadcrumb({ items, onNavigate, variant = 'standard' }: BreadcrumbProps) {
-  const styles = breadcrumbStyles({ variant });
-  const itemStyle = breadcrumbStyles.raw({ variant }).item;
-  const mobileLabel = variant === 'featured' ? 'b6M' : 'b8M';
+  const styleVariant = variant === 'catalog' ? 'standard' : variant;
+  const styles = breadcrumbStyles({ variant: styleVariant });
+  const itemStyle = breadcrumbStyles.raw({ variant: styleVariant }).item;
+  const mobileLabel = mobileLabels[variant];
 
   return (
     <Box
