@@ -77,7 +77,7 @@ export function RunningGuideContent({ guide }: { guide: RunningGuide }) {
                 className={styles.purpose}
                 data-paired={purpose.groups.length > 1 || undefined}
               >
-                <Typography as="p" web="b2B" mo="b4B" className={styles.purposeLabel}>
+                <Typography as="p" web="h10" mo="b4B" className={styles.purposeLabel}>
                   {purpose.label}
                 </Typography>
                 <div

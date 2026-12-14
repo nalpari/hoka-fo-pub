@@ -64,7 +64,7 @@ export const runningGuideStyles = {
   purposes: css({
     display: 'flex',
     gap: '44px',
-    _mobile: { flexDir: 'column', gap: '20px' },
+    _mobile: { flexDir: 'column', gap: '24px' },
   }),
   purpose: css({
     display: 'grid',
@@ -92,8 +92,8 @@ export const runningGuideStyles = {
     display: 'grid',
     alignItems: 'start',
     alignContent: 'start',
-    gap: '10px',
-    _mobile: { gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)' },
+    gap: '12px',
+    _mobile: { gap: '10px', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)' },
   }),
   typeDescription: css({ color: '#B3B3B3', whiteSpace: 'pre-line' }),
   groups: css({
@@ -106,19 +106,20 @@ export const runningGuideStyles = {
     maxW: '1554px',
     mx: 'auto',
     py: '128px',
+    _web: { '&:not([data-trail])': { paddingTop: '140px' } },
     '&[data-trail]': {
       maxW: '1252px',
       '--guide-card-width': 'max(283px, calc((100% - 60px) / 4))',
       containerName: 'trail-running-catalog',
     },
-    _mobile: { gap: '56px', gridTemplateColumns: 'minmax(0,1fr)', w: '100%', py: '64px' },
+    _mobile: { gap: '56px', gridTemplateColumns: 'minmax(0,1fr)', w: '100%', py: '70px' },
   }),
   groupRow: css({
     display: 'flex',
     flexWrap: 'wrap',
     justifyContent: 'center',
     w: '100%',
-    gap: '56px 36px',
+    gap: '60px 36px',
     // Road wraps below five cards; the speed and race groups make the widest remaining line.
     '@container road-running-catalog (width < 1487px)': {
       _web: { justifyContent: 'flex-start', maxW: '897px', mx: 'auto' },
@@ -156,10 +157,10 @@ export const runningGuideStyles = {
   groupHeader: css({
     display: 'grid',
     alignContent: 'start',
-    gap: '12px',
+    gap: '24px',
     minH: '104px',
-    pb: '24px',
-    _mobile: { minH: 0, gap: '8px', px: 'var(--guide-gutter)', pb: '28px' },
+    pb: '36px',
+    _mobile: { minH: 0, gap: '16px', px: 'var(--guide-gutter)', pb: '32px' },
   }),
   groupDescription: css({ color: '#555', whiteSpace: 'pre-line' }),
   trailRaceDescription: css({
@@ -184,7 +185,7 @@ export const runningGuideStyles = {
     },
   }),
   product: css({ minW: 0, _mobile: { scrollSnapAlign: 'start' } }),
-  productCard: css({ overflow: 'hidden', borderRadius: '12px', bg: '#F7F7F9' }),
+  productCard: css({ overflow: 'hidden', borderRadius: '10px', bg: '#F7F7F9' }),
   productMedia: css({ position: 'relative', aspectRatio: '298 / 244' }),
   productImage: css({ objectFit: 'contain' }),
   productSummary: css({
@@ -218,13 +219,14 @@ export const runningGuideStyles = {
     _mobile: {
       gridTemplateColumns: '70px minmax(0,1fr)',
       alignContent: 'center',
+      alignItems: 'center',
       gap: '8px',
-      minH: '38px',
       px: '4px',
       py: '8px',
+      '&:nth-child(3), &:nth-child(4)': { minH: '60px' },
       '& dd': {
         position: 'relative',
-        ps: '9px',
+        ps: '10px',
         '&::before': {
           content: '""',
           position: 'absolute',
