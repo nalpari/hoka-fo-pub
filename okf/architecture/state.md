@@ -250,6 +250,12 @@ sources:
     title: 'src/app/cart/page.tsx'
 ---
 
+## 모바일 공통 상단 띠배너 높이 (2026-12-14)
+
+`HeaderPromotionBanner`는 플랫폼별 `--layout-promotion-banner-height`를 사용한다. 모바일은 44px, PC는 50px이다. 띠배너 아래 내비게이션에는 별도 헤더 높이 변수 52px·88px을 사용한다. 출처는 `ShopShell.tsx`와 `global.scss` 작업 트리다. [HKIT-3819](https://hokakorea.atlassian.net/jira/browse/HKIT-3819)
+
+홈을 Chromium에서 실측했다. 320px·375px·1024px에서 띠배너 44px과 내비게이션 52px, 1025px·1440px에서 50px과 88px을 확인했다. 다섯 폭 모두 두 영역이 맞닿고 띠배너 링크는 배너 안에 표시됐다.
+
 ## PC GNB 로그인·계정·장바구니 이동 후 포커스 (2026-12-10)
 
 PC 메가메뉴가 열린 상태에서 헤더의 로그인 텍스트 링크, 계정 아이콘 또는 장바구니 아이콘으로 같은 탭에서 이동하면 `SiteHeader`가 메뉴를 닫는다. `AppLayout`은 목적지 경로가 반영된 뒤 해당 화면의 `main`에 포커스를 준다. 이미 같은 경로라면 현재 본문에 포커스를 준다. `main`에 필요한 경우 설정하는 `tabIndex=-1`은 일반 Tab 순서에 본문 자체를 추가하지 않는다.

@@ -1562,7 +1562,7 @@ function HeaderPromotionBanner({ buttonType }: { buttonType?: HeaderPromotionBut
       aria-label="홍보 배너"
       justifyContent="center"
       containerType="inline-size"
-      h="50px"
+      h="var(--layout-promotion-banner-height)"
       gap="10px"
       bg="var(--hoka-black)"
       css={shellStyles.headerPromotionBanner}

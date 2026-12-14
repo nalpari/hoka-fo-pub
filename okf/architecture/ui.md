@@ -1079,6 +1079,10 @@ PC 일반 상품 목록과 검색 결과가 공유하는 정렬에 `compact`를 
 
 로컬 Chromium에서 1408px 상품 목록의 성별 섹션 패딩 18px와 접기 동작, 1408px 검색 결과 및 375px 상품 목록 필터 시트의 성별 섹션 패딩 24px를 확인했다.
 
+## 모바일 상태 화면과 띠배너 높이 (2026-12-14)
+
+`SystemStatusPage`는 모바일 본문 최소 높이를 계산할 때 헤더 높이와 공통 띠배너 변수를 사용한다. Chromium 375×900의 `/preview-not-found`에서 본문 최소 높이 804px을 확인했다. 출처는 `SystemStatusPage.tsx`와 `global.scss` 작업 트리다. [공통 띠배너 규격과 실측](state.md#모바일-공통-상단-띠배너-높이-2026-12-14)
+
 ## 남성·여성·키즈 상품 목록 브레드크럼 (2026-12-14)
 
 `productListingMetadata.ts`에서 첫 브레드크럼은 `genderBreadcrumbs`의 `남성`·`여성`·`키즈`를 사용하고, 일반 목록 제목은 별도의 `genderTitleLabels`를 사용한다. 첫 브레드크럼 링크는 `/products?gender=men`, `/products?gender=women`, `/products?gender=kids`를 사용한다. 출처는 사용자 브라우저 코멘트와 작업 트리다.
