@@ -1097,6 +1097,12 @@ PC 일반 상품 목록과 검색 결과가 공유하는 정렬에 `compact`를 
 
 2026-12-09 Codex가 로컬 Chromium의 남성 상품 목록에서 브레드크럼 외곽 하단 여백 때문에 탐색 경로 행에서 제목까지 26px였음을 확인했다. 보정 후 PC 1025px·1200px·1440px에서 탐색 경로 행에서 제목까지와 제목에서 상품 그리드까지를 각각 18px로 측정했다. 모바일 390px·1024px에서는 브레드크럼 외곽에서 제목 행까지 10px, 제목 행에서 상품 그리드까지 62px를 확인했다.
 
+## 모바일 PLP 브레드크럼과 제목 간격 (2026-12-14)
+
+HKIT-3837의 모바일 일반 상품 목록에서 GNB 하단과 브레드크럼 행 사이 24px, 브레드크럼 행과 제목·필터 행 사이 10px, 제목·필터 행 높이 32px, 제목 행 아래 8px을 적용한다. 제목 행 높이는 후속 사용자 요청을 반영했다. `plp.recipe.tsx`의 상품 목록 레이아웃에서 중복 상단 패딩과 브레드크럼 하단 패딩을 제거하고, `ProductListingPage.tsx`의 모바일 상품 목록 필터 버튼에서 기존 높이 변수를 재정의한다. 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 모바일 신발·의류 시안과 작업 트리다.
+
+Codex가 Chromium 320px·375px에서 신발 및 의류 목록의 헤더를 측정했다. 간격은 24px·10px·8px, 제목·필터 행 높이는 32px이었다. 필터 열기와 Escape 닫기를 확인했다. 391px 트레일 러닝과 375px 의류에서 제목·상품 수 묶음과 필터 버튼을 수직 가운데 정렬하고 두 요소의 중심 좌표 차이가 0.01px 미만임을 측정했다. 의류는 로컬 예시 상품 0건 상태에서 확인했다.
+
 ## PC PLP 상품 카드 본문 간격 (2026-12-11)
 
 PC 일반 상품 목록의 `plp` 카드 본문은 배지–성별 6px, 성별–상품명 0px, 상품명–가격 8px, 가격–추천 활동 12px, 추천 활동–옵션 수 6px을 적용한다. 상품명–가격은 그룹 간격 4px과 가격 상단 패딩 4px, 가격–추천 활동은 그룹 간격 6px과 활동 상단 패딩 6px으로 구성한다. 배지 가로 간격은 6px이다. 출처는 이슈, Product Tiles의 PC-Product Details 정의와 `ProductCard.recipe.tsx` 작업 트리다. [HKIT-3777](https://hokakorea.atlassian.net/jira/browse/HKIT-3777) · [HOKA Design](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)

@@ -1077,15 +1077,17 @@ function SearchListingLayout({
 type ProductFilterTriggerProps = {
   onClick: () => void;
   label?: string;
+  style?: CSSProperties;
 };
 /** 공통 compact 버튼으로 모바일 필터를 엽니다. (Opens mobile filters with the shared compact button.) */
-function ProductFilterTrigger({ onClick, label = '필터' }: ProductFilterTriggerProps) {
+function ProductFilterTrigger({ onClick, label = '필터', style }: ProductFilterTriggerProps) {
   return (
     <Button
       aria-haspopup="dialog"
       onClick={onClick}
       variant="filterTrigger"
       size="compact"
+      style={style}
       iconRight="sliders-regular"
       iconSize={16}
     >
@@ -1276,7 +1278,10 @@ function ProductListingLayout({
       className={plpStyles.layout.catalog}
       headerAction={
         platform === 'mobile' ? (
-          <ProductFilterTrigger onClick={() => onFilterDrawerOpenChange(true)} />
+          <ProductFilterTrigger
+            onClick={() => onFilterDrawerOpenChange(true)}
+            style={{ '--button-height': '32px' } as CSSProperties}
+          />
         ) : (
           sortAction
         )
