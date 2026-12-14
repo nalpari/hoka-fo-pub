@@ -291,7 +291,6 @@ export const footerNavigationColumn = css.raw({
 
 export const footerAccordionStyles = {
   title: css({
-    fontWeight: 'black',
     lineHeight: '20.8px',
     textBoxTrim: 'none',
     textBoxEdge: 'cap alphabetic',
