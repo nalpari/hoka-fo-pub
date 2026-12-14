@@ -42,7 +42,11 @@ export const homeStyles = {
     },
   }),
 
-  bestSellerTabRail: css({ '&&': { gap: '8px', _mobile: { gap: '6px' } } }),
+  bestSellerTabViewport: css({
+    _mobile: { w: 'calc(100% + var(--spacing-4))' },
+  }),
+
+  bestSellerTabRail: css({ '&&': { gap: '8px', _mobile: { gap: '6px', pr: '4' } } }),
 
   bestSellerTab: css({
     '&&': { height: '35px' },

@@ -3691,6 +3691,12 @@ Codex가 Chromium PC 1440px·모바일 390px에서 `/support/faq/preview-expande
 
 Codex가 Chromium에서 홈을 열고 플랫폼 적용 후 카드 영역을 측정했다. 모바일 375px에서 이미지와 제목 사이 34px → 16px, 제목과 버튼 영역 사이 30.5px → 12px을 확인했다. PC 1440px에서는 각각 17px과 18px이었다.
 
+## 모바일 홈 Best sellers 카테고리 탭 (2026-12-14)
+
+HKIT-3826에 따라 홈 Best sellers 카테고리 탭의 모바일 스크롤 영역을 화면 오른쪽 끝까지 확장한다. `HomeContent.tsx`에서 `FilterTabs`의 뷰포트에 `home.recipe.tsx`의 화면 전용 스타일을 전달한다. 왼쪽 16px은 뷰포트 바깥에 두고, 오른쪽 16px은 스크롤되는 탭 목록 끝에 둔다. 공통 탭 스타일의 너비와 선택 처리에는 영향이 없다. 출처는 이슈 스크린샷과 두 소스 파일의 작업 트리다.
+
+Codex가 Chromium에서 모바일 320·375·391·406·768px의 뷰포트 우측 경계와 PC 1440px의 기존 경계를 확인했다. 가로 스크롤이 필요한 모바일 320·375·391·406px에서 끝까지 이동하면 마지막 탭 뒤에 약 16px이 남았고, 마지막 탭 선택과 상품 목록 갱신이 동작했다. 320px에서 문서 너비가 322px인 기존 상태도 변경 전후 동일했다.
+
 ## 홈 베스트셀러와 공통 카드 레시피 연결 2026-12-01
 
 홈 `/`의 `HomeContent`는 베스트셀러 카드에 `bodyPresentation="bestSeller"`를 전달한다. 홈의 제목·탭·캐러셀 폭은 `home.recipe.tsx`, 카드 내부 간격과 타이포는 [공통 레시피](ui.md#productcard-스타일-레시피-통합-2026-12-01)가 담당한다. 출처는 `HomeContent.tsx`, `home.recipe.tsx`와 PC·MO 전후 캡처다.

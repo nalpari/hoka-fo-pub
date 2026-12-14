@@ -1,3 +1,7 @@
+## 2026-12-14 모바일 홈 Best sellers 카테고리 탭
+
+HKIT-3826의 모바일 탭 스크롤 영역을 화면 오른쪽 끝까지 확장하고 마지막 탭 뒤에 16px을 적용했다. [구현과 실측](architecture/routing.md#모바일-홈-best-sellers-카테고리-탭-2026-12-14)
+
 ## 2026-12-14 모바일 Find my HOKA 이미지 여백
 
 HKIT-3825의 모바일 카드 이미지 영역을 정사각형으로 조정했다. [구현과 실측](architecture/home-product-design.md#모바일-find-my-hoka-이미지-여백-2026-12-14)

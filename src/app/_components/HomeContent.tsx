@@ -126,6 +126,7 @@ function HomeBestSellerSection() {
       tabs={
         <FilterTabs
           ariaLabel="베스트셀러 카테고리 필터"
+          className={homeStyles.bestSellerTabViewport}
           itemClassName={() => homeStyles.bestSellerTab}
           onValueChange={setSelectedTab}
           options={isWeb ? bestSellerFilterTabs : mobileBestSellerFilterTabs}
