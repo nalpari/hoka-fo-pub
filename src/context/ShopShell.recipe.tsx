@@ -166,7 +166,6 @@ export const MenuDrawerBackButtonStyles = {
     cursor: 'pointer',
     _focusVisible: { outline: '2px solid currentColor!', outlineOffset: '3px!' },
   }),
-  backIcon: css({ transform: 'rotate(180deg)' }),
 };
 
 export const menuDrawerUtilityLabel = css({ lineHeight: '18.2px' });
