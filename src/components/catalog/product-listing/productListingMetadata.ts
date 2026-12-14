@@ -7,9 +7,9 @@
 import type { BreadcrumbItem } from '@/components/common/molecules/Breadcrumb';
 
 const genderBreadcrumbs: Record<string, { label: string }> = {
-  men: { label: 'Men' },
-  women: { label: 'Women' },
-  kids: { label: 'Kids' },
+  men: { label: '남성' },
+  women: { label: '여성' },
+  kids: { label: '키즈' },
 };
 
 const genderTitleLabels: Record<string, string> = {
@@ -19,9 +19,9 @@ const genderTitleLabels: Record<string, string> = {
 };
 
 const genderFeaturedTitleLabels: Record<string, string> = {
-  men: "Men's",
-  women: "Women's",
-  kids: "Kids'",
+  men: '남성',
+  women: '여성',
+  kids: '키즈',
 };
 
 const featuredListingMetadata = new Map(

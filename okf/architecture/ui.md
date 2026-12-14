@@ -1079,6 +1079,14 @@ PC 일반 상품 목록과 검색 결과가 공유하는 정렬에 `compact`를 
 
 로컬 Chromium에서 1408px 상품 목록의 성별 섹션 패딩 18px와 접기 동작, 1408px 검색 결과 및 375px 상품 목록 필터 시트의 성별 섹션 패딩 24px를 확인했다.
 
+## 남성·여성·키즈 상품 목록 브레드크럼 (2026-12-14)
+
+`productListingMetadata.ts`에서 첫 브레드크럼은 `genderBreadcrumbs`의 `남성`·`여성`·`키즈`를 사용하고, 일반 목록 제목은 별도의 `genderTitleLabels`를 사용한다. 첫 브레드크럼 링크는 `/products?gender=men`, `/products?gender=women`, `/products?gender=kids`를 사용한다. 출처는 사용자 브라우저 코멘트와 작업 트리다.
+
+일반 목록에서 Featured 제목을 조합할 때는 별도의 `genderFeaturedTitleLabels`에 정의된 `남성`·`여성`·`키즈` 접두어를 사용한다.
+
+로컬 개발 서버의 HTML에서 남성·여성·키즈 신발 목록과 남성·여성 Featured Best의 첫 브레드크럼에 한글 레이블과 기존 링크가 표시되는 것을 확인했다.
+
 ## PC 일반 상품 목록 제목 간격 (2026-12-09)
 
 일반 상품 목록의 PC 탐색 경로 행과 제목 행 사이, 제목 행과 필터·상품 그리드 시작점 사이를 각각 18px로 맞춘다. [plp.recipe.tsx](../../src/components/catalog/plp.recipe.tsx)의 목록 전용 스타일에서 브레드크럼 외곽 높이를 콘텐츠에 맞춰 하단의 8px를 제거하고, 헤더 내부 간격과 고정 헤더 하단 패딩을 지정한다. 출처는 [HKIT-3778 본문과 첨부 화면](https://hokakorea.atlassian.net/browse/HKIT-3778), 사용자 브라우저 코멘트와 스타일 작업 트리다.
