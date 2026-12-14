@@ -434,9 +434,8 @@ function MenuDrawerBackButton({ label, onBack, buttonRef }: MenuDrawerBackButton
     >
       <Flex alignItems="center" justifyContent="flex-start" gap="4px">
         <Icon
-          name="chevron-right-solid"
+          name="hoka-nav-chevron-left-regular"
           size="24px"
-          className={shellStyles.MenuDrawerBackButtonStyles.backIcon}
           aria-hidden="true"
         />
         <Typography web="h2B" mo="h7B">

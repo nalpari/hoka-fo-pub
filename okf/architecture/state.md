@@ -1020,3 +1020,5 @@ Codex가 Chromium 320px·375px에서 Customer Care를 열어 제목과 Membershi
 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Footer - Mobile과 Mobile / Footer / Active를 대조했다. 두 상태에서 모바일 카테고리 제목은 16px Bold(700), 제목 행은 56px이다. 링크에는 14px Regular(400), 세로 트림과 22px 세로 간격을 적용한다. 세로 트림을 지원하지 않는 브라우저는 일반 줄 상자가 커지는 만큼 11px 간격을 사용한다. 펼친 목록의 가로 간격은 0이고 제목과 화살표는 행 양 끝에 정렬한다.
 
 375px에서 접힌 메뉴는 224px, 열린 목록은 약 189.4px로 측정됐다. 320px에서도 같은 높이와 좌우 여백을 확인했고, PC 1440px 제목은 18px Bold(700)였다.
+
+모바일 메뉴 하위 화면의 뒤로 가기에는 공통 hoka-nav-chevron-left-regular 아이콘을 24px 프레임으로 사용한다.
