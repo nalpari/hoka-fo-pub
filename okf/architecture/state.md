@@ -1026,3 +1026,7 @@ Codex가 Chromium 320px·375px에서 Customer Care를 열어 제목과 Membershi
 375px에서 접힌 메뉴는 224px, 열린 목록은 약 189.4px로 측정됐다. 320px에서도 같은 높이와 좌우 여백을 확인했고, PC 1440px 제목은 18px Bold(700)였다.
 
 모바일 메뉴 하위 화면의 뒤로 가기에는 공통 hoka-nav-chevron-left-regular 아이콘을 24px 프레임으로 사용한다.
+
+모바일 메뉴 아코디언은 접힌 상태에서 plus-regular 18px, 펼친 상태에서 minus-regular 18px 아이콘을 표시한다.
+
+모바일 메뉴 1차 카테고리의 오른쪽 화살표는 공통 chevron-right 아이콘을 18px로 표시한다.

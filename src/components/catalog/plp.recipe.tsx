@@ -155,6 +155,7 @@ export const plpStyles = {
         },
       },
     }),
+    activityFilter: css({ marginRight: '-9px' }),
     activityTabs: css({
       flex: '1',
       '& > [role="group"]': { h: '18px', mb: '0', gap: '4' },

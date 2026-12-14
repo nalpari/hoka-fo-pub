@@ -1165,6 +1165,7 @@ function ProductActivityNavigation({
             aria-label="상품 필터 열기"
             aria-haspopup="dialog"
             size={36}
+            className={plpStyles.layout.activityFilter}
             onClick={onOpenFilters}
           >
             <Icon name="sliders-regular" />

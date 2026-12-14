@@ -425,7 +425,8 @@ export const pdpStyles = {
       },
     }),
     identity: css({
-      _web: { '& h1': { overflowWrap: 'anywhere' } },
+      minW: '0',
+      '& h1': { overflowWrap: 'anywhere' },
     }),
     resultsSheetContent: css({ '&&': { p: '24px 16px 0' } }),
     resultsSheetFooter: css({
@@ -460,7 +461,7 @@ export const pdpStyles = {
       borderRadius: '52px',
       bg: 'var(--color-white-000)',
     }),
-    panelOptions: css.raw({ '& > section': { flexDirection: 'column-reverse', gap: '4px' } }),
+    panelOptions: css.raw({ '& > section': { flexDirection: 'column-reverse', gap: '0' } }),
     apparelPanel: css({ _mobile: { gap: '34px' } }),
     apparelSummary: css({ _mobile: { gap: '5' } }),
     apparelIdentity: css({

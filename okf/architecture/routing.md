@@ -3849,3 +3849,7 @@ IA 205 `배송지 수정`의 기존 기본 화면과 입력 오류 링크에 다
 출처는 배송지 수정 알럿 두 종의 [화면설계서](https://www.figma.com/design/4cJ1LkWUgme3lklyQ9U8qr/)와 두 preview 진입점, `AddressStatePreview.tsx`, `screenConnections.ts` 작업 트리다.
 
 Codex는 PC 1440px·모바일 390px에서 IA의 이름·URL 검색과 기존 수정 화면 링크, 두 확인창의 직접 진입·새로고침, 문구·버튼 순서, Escape 닫기·포커스 복귀와 확인 후 표시 상태를 확인했다.
+
+상품 상세 제목은 PC·모바일에서 공백 없는 긴 상품명도 영역 안에서 줄바꿈한다.
+
+상품 상세 모바일 컬러 썸네일 영역과 컬러명 사이의 별도 4px 간격을 제거한다.
