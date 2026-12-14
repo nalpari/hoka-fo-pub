@@ -1275,6 +1275,7 @@ function ProductListingLayout({
   return (
     <ContentLayout
       breadcrumbItems={breadcrumbItems}
+      breadcrumbVariant="catalog"
       className={plpStyles.layout.catalog}
       headerAction={
         platform === 'mobile' ? (
