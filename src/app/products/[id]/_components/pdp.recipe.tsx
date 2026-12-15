@@ -304,7 +304,7 @@ export const pdpStyles = {
         px: '6',
         py: '5',
         alignItems: 'start',
-        _mobile: { p: '16px', '& > span:first-child': { fontWeight: '600!' } },
+        _mobile: { p: '12px 16px', '& > span:first-child': { fontWeight: '600!' } },
       }),
       description: css.raw({
         display: 'flex',
@@ -314,7 +314,7 @@ export const pdpStyles = {
         py: '5',
         minW: '0',
         overflowWrap: 'anywhere',
-        _mobile: { pl: '0', pr: '16px', py: '16px' },
+        _mobile: { pl: '0', pr: '16px', py: '12px' },
       }),
     },
   },
