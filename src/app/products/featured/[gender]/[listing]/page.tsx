@@ -28,7 +28,7 @@ export default async function Page({ params }: PageProps<'/products/featured/[ge
     category: '',
     activity: '',
   };
-  const breadcrumbItems = getBreadcrumbItems(metadata);
+  const breadcrumbItems = getBreadcrumbItems(metadata).map(({ label }) => ({ label }));
   const title = breadcrumbItems[breadcrumbItems.length - 1].label;
 
   return (

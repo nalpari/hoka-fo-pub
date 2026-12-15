@@ -533,6 +533,8 @@ IA의 MEN·WOMEN 신발 활동과 SHOES 성별 활동 목록은 GNB와 같은 `m
 
 ## Featured Best·New 전용 목록 (2026-12-01)
 
+2026-12-15 요청에 따라 전용 Best·New 페이지의 브레드크럼은 1단계 성별과 2단계 Featured를 일반 텍스트로 표시하고, 마지막 Best·New 라벨에 현재 페이지 상태를 표시한다. 전용 페이지에서 라벨만 전달하며 일반 PLP의 브레드크럼 링크 계약을 유지한다. 출처는 사용자 브라우저 코멘트와 `src/app/products/featured/[gender]/[listing]/page.tsx` 작업 트리다. PC 1247px과 모바일 375px에서 남성·여성 Best·New 네 경로의 브레드크럼에 링크가 없고 마지막 항목의 `aria-current="page"`가 유지되는 것을 확인했다. 일반 여성 트레일 러닝 목록의 성별 링크도 확인했다.
+
 MEN·WOMEN Featured Best·New 목록은 `/products/featured/{men|women}/{best|new}`의 네 직접 경로에서 열린다. GNB와 IA 3·5·60·62는 전용 경로를 사용한다. `src/proxy.ts`는 정확히 한 성별과 한 분류가 일치하는 기존 `/products?gender=…&sort=popular|new` 요청을 쿼리 없는 신규 경로로 307 전환한다. 지원하지 않는 전용 경로는 404이며 성별 없는 Best와 기존 Sale·Coming Soon에는 일반 목록을 사용한다.
 
 네 전용 경로의 모바일 상품 그리드는 화면 양끝까지 표시한다. Breadcrumb와 제목 영역은 좌우 16px 여백을 사용한다. [상품 카드 표시 규격](ui.md#featured-상품-카드-컬러칩-2026-12-01).
