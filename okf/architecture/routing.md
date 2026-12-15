@@ -11,6 +11,10 @@ generated:
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
   - src/context/platform-config.ts
+  - src/app/explore/guides/
+  - public/images/running-guides/
+  - src/app/explore/partnerships/utmb/
+  - public/images/utmb/
   - src/app/explore/partnerships/collaborations/
   - public/images/collaborations/
   - src/app/favicon.ico
@@ -399,6 +403,15 @@ working_tree_sources:
   - src/stories/features/Mockup/signup/SignupSteps.stories.tsx
   - src/app/locales/page.tsx
 sources:
+  - id: figma-story-running-guides
+    resource: https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh
+    title: '컨텐츠 디자인 · Story / 로드러닝화와 트레일러닝화'
+  - id: figma-story-utmb
+    resource: https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh
+    title: '컨텐츠 디자인 · Story / UTMB'
+  - id: hoka-utmb-official-video-section
+    resource: https://hoka.com.my/pages/utmb
+    title: 'HOKA UTMB · Come Run the World'
   - id: figma-story-collaborations
     resource: https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh
     title: '컨텐츠 디자인 · Story / Collaborations'
@@ -565,6 +578,49 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 ## 모바일 상품 상세 탭 하단선 (2026-12-14)
 
 모바일 상품 상세의 고정 탭은 부모 좌우 패딩을 넘어 화면 양 끝까지 펼쳐져 하단선과 탭 너비가 이어진다. 의류 탭의 좌우 보정은 공통 탭 스타일에서 처리하며 모바일 탭 높이 44px을 유지한다. 출처는 사용자 요청, [상품 상세 탭 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)과 `src/app/products/[id]/_components/pdp.recipe.tsx` 작업 트리다. 2026-12-14에 Chromium 390px에서 신발·의류 미리보기 탭 양 끝이 각각 0px·390px임을 확인했다.
+
+## 로드·트레일 러닝 가이드 (2026-12-11)
+
+스토리의 Featured 메뉴와 IA 153·154의 기본 화면 링크는 각각 `/explore/guides/road-running`, `/explore/guides/trail-running`을 연다. 두 경로는 공통 가이드 본문에 각 라우트가 준비한 소개·러닝 목적·상품 비교 데이터를 전달한다. PC·모바일 히어로 이미지는 `desktopImage`와 `mobileImage`로 선택한다. PC는 유형별 카드 열을 나란히 배치하고 모바일은 여러 모델의 카드와 비교 정보가 함께 가로로 움직이도록 구성한다. 단일 모델 유형은 가용 너비를 채운다. 디자인과 사진 출처는 [컨텐츠 디자인의 Story / 로드러닝화와 트레일러닝화](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)다. 사용자 제공 참고 사이트는 [미국 HOKA 로드 러닝 가이드](https://www.hoka.com/en/us/road-running-guide/)와 [미국 HOKA 트레일 러닝 가이드](https://www.hoka.com/en/us/trail-running-guide/)다.
+
+2026-12-11 사용자 확인에 따라 사내 Typography 등록값과 Figma 수치가 다른 항목은 용도와 가까운 등록값을 사용했다. 아래 수치는 크기(px)·굵기·줄높이(px) 순이다.
+
+| 텍스트와 플랫폼 | Figma 속성 | 적용 토큰과 실측 기준 |
+| --- | --- | --- |
+| 배너 영문 제목 PC | 56 / 900 / 67.2 | D3 · 58 / 900 / 58 |
+| 배너 영문 제목 모바일 | 30 / 900 / 43 | H4B · 30 / 900 / 30 |
+| 배너 한글 라벨 모바일 | 18 / 700 / 21.6 | B3B · 18 / 700 / 27 |
+| 유형 가이드 제목 PC | 44 / 900 / 54 | H1B · 44 / 900 / 52.8 |
+| 유형 가이드 제목 모바일 | 로드 28, 트레일 27 / 900 / 34 | H5B · 28 / 900 / 33.6 |
+| 유형 영역의 러닝 목적 PC / 모바일 | 22 / 700 / 30 · 16 / 700 / 22 | B2B · 20 / 700 / 30 · B4B · 16 / 700 / 24 |
+| 유형명 PC / 모바일 | 36 / 700 / 44 · 24 / 700 / 30 | H4 · 36 / 700 / 43.2 · H6 · 24 / 700 / 28.8 |
+| 상품군 영문 제목 PC / 모바일 | 44 / 900 / 48 · 32 / 900 / 36 | H1B · 44 / 900 / 44 · H3B · 32 / 900 / 32 |
+| 상품군 한글 설명 모바일 | 15 / 400·700 / 22 | B5·B5B · 15 / 400·700 / 22.5 |
+| 상품명 PC / 모바일 | 28 / 900 / 34 · 26 / 900 / 34 | H8B · 28 / 900 / 28 · H6B · 24 / 900 / 24 |
+| 상품 설명 모바일 | 14 / 400 / 20 | B6 · 14 / 400 / 21 |
+| 상품 CTA PC / 모바일 | 16 / 600 / 20.8 · 14 / 600 / 18.2 | B4S · 16 / 600 / 24 · B6S · 14 / 600 / 21 |
+
+상품 CTA는 퍼블리싱에서 현재 제공되는 활동·성별 상품 목록으로 연결된다. 상품 서비스 연동 시 카탈로그 소유자가 모델별 목적지를 연결한다.
+
+PC 상품 카드는 최소 283px을 사용하고 가용 너비에 따라 늘어난다. 한 줄에 상품군이 모두 들어가지 않으면 가장 넓은 줄을 기준으로 카드 묶음 전체를 가운데 배치하고 각 줄의 첫 카드를 같은 왼쪽 기준선에 맞춘다. 줄바꿈은 브라우저 폭이 아니라 상품 영역의 가용 너비로 판단한다. 로드 가이드는 1487px 미만에서 너비 897px, 트레일 가이드는 1192px 미만에서 너비 873px의 정렬 영역을 사용한다. 스크롤바가 있는 1206px Chromium에서 카드 너비 283px과 로드 x=147px, 트레일 x=159px의 공통 시작선을 확인했다.
+
+트레일 상품 영역 너비가 1192px 이상인 PC는 데일리 트레일화와 레이스화가 제목·설명 행을 공유한다. 설명이 여러 줄이 되어도 같은 줄의 카드 상단과 비교표 시작점이 일치한다. 데일리 트레일화 소개의 강조 문구는 PC 시안처럼 별도 줄에 표시한다. Chromium에서 상품 영역 1192px 전환점과 1920px 화면의 카드·비교표 정렬을 확인했다.
+
+모바일 상품 비교표는 행 사이와 마지막 행 아래에 1px 가로선을 표시한다. 항목명과 값 사이의 세로 구분선은 `1px × 12px`, `#B3B3B3`이며 값이 여러 줄이면 행 전체의 수직 중앙에 배치한다. Chromium 375px·587px·810px에서 로드 8개와 트레일 4개 상품의 비교표를 확인했다.
+
+트레일 레이스화 설명은 모바일 600~1024px에서 시안의 입력 줄바꿈을 일반 공백으로 처리한다. Chromium 599px·600px·810px·1024px·1025px에서 줄 수 전환과 글자 크기·굵기를 확인했다.
+
+## HOKA x UTMB (2026-12-11)
+
+`/explore/partnerships/utmb`는 스토리의 Partnerships 메뉴와 IA 158에서 연다. 상단과 마지막 배너는 시안에서 추출한 PC·모바일 `desktopImage`와 `mobileImage`를 공통 플랫폼 값에 맞춰 사용한다. 소개, 영상, UTMB®·CCC®·OCC 코스, 러닝 스톤과 UTMB 인덱스, 마무리 문구는 동일한 페이지에 배치한다. 코스 가이드는 PC에서 네 열, 모바일에서 두 열을 사용하고 탭 전환은 이미 전달받은 표시 데이터를 바꾼다. 출처는 작업 트리와 [컨텐츠 디자인의 Story / UTMB](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)다. 기록은 Codex에서 2026-12-11에 작성했다.
+
+페이지 제목은 PC 50px·Black(900)·130%, 모바일 25px·Black(900)·150%를 사용한다. ‘Come run the world’는 PC 36px, 모바일 30px에 Black(900)·120%를 적용한다. 2026-12-11 사용자 확인에 따라 UTMB 코스 탭의 선택 상태는 Figma 숫자 값인 The Future HOKA Medium(500), 미선택은 Regular(400)를 쓰며 PC 16px, 모바일 14px에 공통 행간 130%를 적용한다. 단일 흰 캡슐 안에서 투명한 각 탭의 선택 여부는 파란 하단선으로, 키보드 포커스는 텍스트 주변 윤곽선으로 표시한다.
+
+코스 보조 수치는 PC 20px, 모바일 16px, 행간 130%다. `106마일`, `8,420피트`, `1.1배`처럼 혼합된 표기에서 숫자 묶음은 소수점과 자릿수 구분 기호를 포함해 The Future HOKA Medium(500), 한글은 Pretendard SemiBold(600)를 사용한다. 데이터 문자열과 탭은 기존 코스 가이드가 관리한다. Chromium 1920px·375px·320px에서 UTMB·CCC·OCC를 각각 선택하여 굵기, 글자 크기와 캡슐 안의 탭 배치를 확인했다.
+
+UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_components/utmb.recipe.tsx`에서 관리한다. 각 컴포넌트는 담당하는 스타일 묶음을 가져와 기존 마크업에 적용한다.
+
+영상은 HOKA 공식 UTMB 페이지의 ‘Come Run the World’ 섹션에서 확인한 HOKA TV 영상으로 연결한다. YouTube 개인정보 보호 모드 임베드를 사용한다. 공식 페이지의 iframe ID와 YouTube 임베드 메타데이터를 대조했고 로컬 브라우저에서 영상 제목과 플레이어 표시를 확인했다. [HOKA UTMB](https://hoka.com.my/pages/utmb) · [HOKA x UTMB 영상](https://www.youtube.com/watch?v=DEm5Boi4lN8)
 
 ## HOKA x Collaborations (2026-12-11)
 
@@ -3877,3 +3933,13 @@ Codex는 PC 1440px·모바일 390px에서 IA의 이름·URL 검색과 기존 수
 상품 상세 제목은 PC·모바일에서 공백 없는 긴 상품명도 영역 안에서 줄바꿈한다.
 
 상품 상세 모바일 컬러 썸네일 영역과 컬러명 사이의 별도 4px 간격을 제거한다.
+
+로드·트레일 러닝 가이드의 PC 러닝 목적 라벨은 공통 Typography h10(22px)을 사용한다.
+
+러닝 가이드 PC 유형명과 설명 사이 간격은 12px이다.
+
+로드 러닝 가이드 PC 상품 비교 영역의 상단 여백은 140px이다.
+
+러닝 가이드 PC 상품 유형 제목과 설명 사이 간격은 24px이다.
+
+러닝 가이드 모바일 비교표의 특징과 추천 고객 행만 최소 높이 60px을 적용한다.

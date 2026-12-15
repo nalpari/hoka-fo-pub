@@ -376,7 +376,7 @@ test('locale handoff is registered at Common D2 without inventing an original IA
   });
 });
 
-test('Featured owns Running Session while UTMB remains a menu-only source IA', () => {
+test('Featured owns Running Session while Partnerships links to UTMB', () => {
   const featured = screens.find((screen) => screen.iaNumber === 155);
   const utmb = screens.find((screen) => screen.iaNumber === 158);
   assert.equal(getScreenConnection(featured).route, undefined);
@@ -386,8 +386,10 @@ test('Featured owns Running Session while UTMB remains a menu-only source IA', (
     ),
   );
   assert.deepEqual(utmb.depths.slice(0, 3), ['EXPLORE', 'Partnerships', 'UTMB']);
-  assert.equal(getScreenConnection(utmb).route, undefined);
-  assert.deepEqual(getScreenConnection(utmb).sourceFiles, []);
+  assert.equal(getScreenConnection(utmb).route, '/explore/partnerships/utmb');
+  assert.ok(
+    getScreenConnection(utmb).sourceFiles.includes('src/app/explore/partnerships/utmb/page.tsx'),
+  );
   for (const number of [155, 258, 259]) {
     assert.deepEqual(screens.find((screen) => screen.iaNumber === number).depths.slice(0, 3), [
       'EXPLORE',
@@ -399,6 +401,21 @@ test('Featured owns Running Session while UTMB remains a menu-only source IA', (
   const featuredIndex = screens.findIndex((screen) => screen.iaNumber === 155);
   assert.equal(screens[featuredIndex + 1].iaNumber, 258);
   assert.equal(screens[featuredIndex + 2].iaNumber, 259);
+});
+
+test('Featured running guides link from their original IA rows to separate pages', () => {
+  for (const [number, label, slug] of [
+    [153, '로드 러닝 가이드', 'road-running'],
+    [154, '트레일 러닝 가이드', 'trail-running'],
+  ]) {
+    const screen = screens.find(({ iaNumber }) => iaNumber === number);
+    const connection = getScreenConnection(screen);
+    const route = `/explore/guides/${slug}`;
+
+    assert.deepEqual(screen.depths.slice(0, 3), ['EXPLORE', 'Featured', label]);
+    assert.equal(connection.route, route);
+    assert.ok(connection.sourceFiles.includes(`src/app${route}/page.tsx`));
+  }
 });
 
 function files(directory) {
