@@ -124,6 +124,7 @@ export const pdpStyles = {
       borderTop: '1px solid token(colors.black.20)',
       overflowWrap: 'anywhere',
       whiteSpace: 'pre-wrap',
+      _mobile: { mx: '-16px', px: '16px' },
     }),
     title: css({ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }),
     metadata: css({ textAlign: 'center', _mobile: { textAlign: 'left' } }),
