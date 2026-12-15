@@ -103,7 +103,7 @@ const facts = cva({
         display: 'grid',
         borderBlock: '1px solid var(--color-border-default)',
         _mobile: {
-          py: '32px',
+          py: '24px',
         },
       },
       guide: {},
@@ -115,7 +115,7 @@ export const runClubSessionFactSlots = (variant: 'hero' | 'guide') => ({
   root: css.raw(facts.raw({ variant }), {
     display: variant === 'hero' ? 'grid' : 'block',
     gridTemplateColumns: 'none',
-    gap: variant === 'hero' ? '12px normal' : 'normal',
+    gap: variant === 'hero' ? '16px normal' : 'normal',
     _web: variant === 'hero' ? { rowGap: '16px', columnGap: '16px' } : undefined,
   }),
   row: css.raw({
