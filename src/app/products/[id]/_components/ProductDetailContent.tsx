@@ -1448,7 +1448,7 @@ function ProductDetailMedia({
       <Box position="relative">
         <ProductDetailGallery onOpenImage={onOpenImage} images={images} productName={productName} />
         {platform === 'mobile' && (
-          <Box position="absolute" top="16px" right="16px" zIndex="2">
+          <Box position="absolute" top="16px" right="9px" zIndex="2">
             {mobileActions}
           </Box>
         )}
@@ -2345,12 +2345,13 @@ function ProductDetailHeaderActions({
   return (
     <>
       {platform === 'mobile' && (
-        <HStack gap="16px">
-          <ShareButton ref={shareTrigger} size="24px" onClick={() => setShareOpen(true)} />
+        <HStack gap="6px" minH="38px">
+          <ShareButton ref={shareTrigger} size="34px" onClick={() => setShareOpen(true)} />
           <Wishlist
             active={wish}
             ariaLabel="관심상품"
             iconSize="20px"
+            size="34px"
             onActiveChange={onWishChange}
           />
         </HStack>
