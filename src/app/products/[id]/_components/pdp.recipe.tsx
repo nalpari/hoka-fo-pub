@@ -256,7 +256,7 @@ export const pdpStyles = {
   support: {
     root: css({ borderTop: '1px solid var(--color-black-20)' }),
     item: css({ borderBottom: '1px solid var(--color-black-20)' }),
-    trigger: css({ minH: '77px' }),
+    trigger: css({ minH: '77px', _mobile: { minH: '46px' } }),
     apparelTrigger: css({ minH: '77px', _mobile: { minH: '46px' } }),
     apparelEmptyInquiry: css({ _mobile: { gap: '0' } }),
     accordionItem: css({
