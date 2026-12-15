@@ -24,6 +24,18 @@ export type ScreenConnection = {
   sourceFiles: string[];
 };
 const connections: Record<number, ScreenConnection> = {
+  153: {
+    route: '/explore/guides/road-running',
+    sourceFiles: ['src/app/explore/guides/road-running/page.tsx'],
+  },
+  154: {
+    route: '/explore/guides/trail-running',
+    sourceFiles: ['src/app/explore/guides/trail-running/page.tsx'],
+  },
+  158: {
+    route: '/explore/partnerships/utmb',
+    sourceFiles: ['src/app/explore/partnerships/utmb/page.tsx'],
+  },
   268: {
     route: '/explore/partnerships/collaborations',
     routeLabel: '컬렉션 보러가기 버튼 있음',

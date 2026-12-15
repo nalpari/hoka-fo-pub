@@ -4,12 +4,13 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-10T01:30:23Z'
+updated: '2026-12-15T01:18:13Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/styles/collaborationsHtml.ts
   - src/types/component-contracts/app-page.d.ts
   - src/components/common/molecules/LegalDocument.tsx
   - src/components/common/molecules/Breadcrumb.tsx
@@ -1062,6 +1063,12 @@ sources:
 ## Collaborations 섹션 탐색 스크롤 (2026-12-11)
 
 `global.scss`의 루트 스크롤 규칙은 Collaborations 본문이 렌더링되고 브라우저의 동작 줄이기 설정이 꺼진 경우에 적용한다. [탐색 동작과 확인 범위](routing.md#hoka-x-collaborations-2026-12-11)
+
+백오피스 HTML 테스트에서는 `src/styles/collaborationsHtml.ts`를 Panda 전역 스타일에 포함한다. 규칙은 `.hoka-bo-collaborations`에 한정하며 기존 영문·한글 텍스트 스타일과 사이트 폰트·색상 토큰을 사용한다. 등록용 HTML은 이 스타일시트를 로드하는 사이트에서 표시한다. [HTML 등록 테스트](routing.md#백오피스-본문-html-등록-테스트)
+
+상품 바로가기는 화면 하단 중앙에 고정하며 모바일 안전 영역을 반영한다. 캡슐형 외곽에 HOKA 기본 버튼 색상과 흰색 화살표를 사용한다. 마우스 오버가 가능하고 동작 줄이기 설정이 꺼져 있으면 180ms 동안 위로 4px 이동한다. 레이블은 PC B4 Medium(16px/500/24px), 모바일 B6 Medium(14px/500/21px)을 사용한다. `data-scroll-target`의 스크롤 여백은 PC에서 사이트 헤더와 고정 탐색 영역을 포함하며 모바일에서는 사이트 헤더 높이를 사용한다. [BO 등록 및 FO 연동 가이드](routing.md#bo-등록-및-fo-연동-가이드)
+
+상품목록 시작점이 뷰포트 하단에 닿으면 바로가기 링크가 180ms에 걸쳐 사라지며, 비활성 상태에서는 포인터나 키보드로 접근할 수 없다. 시작점이 다시 뷰포트 아래로 벗어나면 링크가 나타난다. 동작 줄이기 설정에서는 투명도 전환을 생략한다.
 
 홈 카드 섹션의 타입 계약은 `src/types/component-contracts/app-page.d.ts`에서 각 섹션의 표시 목록과 플랫폼을 받는다. `MainContentCard`에는 섹션이 선택한 단일 이미지 경로를 전달한다. [홈 카드의 플랫폼별 썸네일](home-product-design.md#홈-카드의-플랫폼별-썸네일-2026-12-10).
 
@@ -7098,3 +7105,7 @@ LegalDocument는 푸터 약관 탭과 회원가입 약관 모달에서 문단·�
 모바일 상품 상세의 프로모션·분류 정보와 상품명 영역 사이 간격은 8px이다.
 
 모바일 상품 상세의 상품명과 가격 사이 간격은 12px이다.
+
+## 드롭다운 필수 표시 (2026-12-15)
+
+`Dropdown.showRequiredMark`는 생략하거나 `undefined`를 전달하면 기본값 `true`를 사용한다. `false`는 라벨의 별표만 숨기며 `required`는 Select의 필수 속성으로 계속 전달한다. 적용 화면과 확인 경로는 [주문 취소·반품 신청 필수 표시](routing.md#주문-취소반품-신청-필수-표시-2026-12-15)를 참고한다. 출처는 `src/components/common/atoms/Dropdown.tsx` 작업 트리다.

@@ -160,6 +160,8 @@ export type DropdownProps = {
   ariaLabel: string;
   label?: ReactNode;
   required?: boolean;
+  /** 필수 라벨의 별표 표시 여부입니다. 기본값은 true이며 required 동작에는 영향을 주지 않습니다. */
+  showRequiredMark?: boolean;
   hint?: ReactNode;
   error?: ReactNode;
   invalid?: boolean;
@@ -206,6 +208,7 @@ export function Dropdown({
   ariaLabel,
   label,
   required: requiredProp,
+  showRequiredMark = true,
   hint,
   error,
   invalid = false,
@@ -499,7 +502,7 @@ export function Dropdown({
           {label ? (
             <span className={css({ display: 'flex', alignItems: 'center', h: '16px', gap: '4px' })}>
               <Typography variant="b8">
-                {required ? '* ' : ''}
+                {required && showRequiredMark ? '* ' : ''}
                 {label}
               </Typography>
               {info ? (
