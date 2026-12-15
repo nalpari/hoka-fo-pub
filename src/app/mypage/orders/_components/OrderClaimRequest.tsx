@@ -116,6 +116,7 @@ export function OrderClaimRequest({
           name={`${kind}Reason`}
           label="사유"
           required
+          showRequiredMark={false}
           defaultValue={returning ? '' : undefined}
           placeholder={returning ? '사유를 선택해주세요' : undefined}
           value={reason}
@@ -136,7 +137,7 @@ export function OrderClaimRequest({
         />
         <TextFormField
           id={`${kind}-details`}
-          label="* 상세내용 (선택)"
+          label="상세내용 (선택)"
           variant="boxed"
           renderControl={(control) => (
             <Stack css={styles.fieldControl}>

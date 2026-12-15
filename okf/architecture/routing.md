@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-14'
+updated: '2026-12-15'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -582,6 +582,14 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 모바일 상품 상세 갤러리 아이콘 정렬 (2026-12-15)
+
+모바일 상품 이미지의 공유·관심상품 버튼은 헤더 장바구니·메뉴 버튼과 각각 가로 중심선을 맞춘다. `ProductDetailContent.tsx`의 모바일 액션에 34px 버튼, 6px 간격과 오른쪽 9px 여백을 적용하며 기존 아이콘 크기는 유지한다. 출처는 사용자 브라우저 코멘트와 작업 트리다. Chromium 390px에서 장바구니·공유 버튼의 중심은 324px, 메뉴·관심상품 버튼의 중심은 364px로 확인했다.
+
+## 모바일 상품 상세 탭 하단선 (2026-12-14)
+
+모바일 상품 상세의 고정 탭은 부모 좌우 패딩을 넘어 화면 양 끝까지 펼쳐져 하단선과 탭 너비가 이어진다. 의류 탭의 좌우 보정은 공통 탭 스타일에서 처리하며 모바일 탭 높이 44px을 유지한다. 출처는 사용자 요청, [상품 상세 탭 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)과 `src/app/products/[id]/_components/pdp.recipe.tsx` 작업 트리다. 2026-12-14에 Chromium 390px에서 신발·의류 미리보기 탭 양 끝이 각각 0px·390px임을 확인했다.
 
 ## 로드·트레일 러닝 가이드 (2026-12-11)
 
@@ -1571,7 +1579,7 @@ Figma `2121:63862`의 팝업 `2121:64323` 기준으로 `OrderTrackingDialog` PC 
 
 Figma PC `2203:77591`, 모바일 `2203:76651`을 기준으로 568px PC 모달·모바일 하단 팝업에 상품 체크, 수량, 사유, 상세내용, 고정 금액을 배치했다. 입력은 로컬 초안이며 실제 취소 요청·금액 계산·완료 이동은 미연결이다. 데이터는 전달된 `order.items`를 사용한다. 출처: `OrdersPage.tsx`, `OrdersProducts.tsx`, `OrderClaimRequest.tsx`, `orders/[preview]/page.tsx` 작업 트리 및 사용자 Figma 섹션 `2203:76650`.
 
-주문 취소 신청의 사유 선택은 공통 `Dropdown`을 사용한다. `label="사유"`, `required`, `value={reason}`, `onValueChange={setReason}`으로 제목·필수 표시·선택 상태를 연결하고 중복 FormField와 native Select를 제거했다. 신청 진입 URL은 유지한다. 출처: `OrderClaimRequest.tsx`, `common/atoms/Dropdown.tsx` (2026-11-03).
+주문 취소 신청의 사유 선택은 공통 `Dropdown`을 사용한다. `label="사유"`, `required`, `value={reason}`, `onValueChange={setReason}`으로 제목·필수 속성·선택 상태를 연결하고 중복 FormField와 native Select를 제거했다. 신청 진입 URL은 유지한다. 출처: `OrderClaimRequest.tsx`, `common/atoms/Dropdown.tsx` (2026-11-03).
 
 공통 Dropdown의 `layer="modal"`은 포털 z-index를 120으로 지정해 ModalDialog(100) 위에서 옵션을 클릭할 수 있게 한다. 기본 layer는 기존 10을 유지한다. 취소 사유에만 modal 옵션을 적용했다.
 
@@ -3422,6 +3430,12 @@ Codex는 2026-11-27 KST에 PC 1427px와 모바일 375px에서 HOKA Run Hat 사�
 
 장바구니·주문서와 쿠폰 팝업에는 `총 결제금액`을 사용한다. 주문 상세와 PC 취소 상세에는 `결제금액`을 사용한다. 취소·반품 관련 화면과 퍼블리싱 가이드의 `취소 사유`, `단순 변심`, `환불 수단` 띄어쓰기를 정리하고 환불 소요기간 안내의 별표를 제거했다. 출처는 사용자 포함 지시와 `CartOrderActions.tsx`, `CheckoutCouponDialog.tsx`, `CheckoutDiscountSummary.tsx`, `CheckoutForm.tsx`, `OrderClaimRequest.tsx`, `OrderDetails.tsx`, `descriptionListExamples.tsx` 작업 트리다. 공용 상태 문구는 [주문 취소·반품 표시](ui.md#주문-취소반품-상태-문구-2026-11-27)를 참고한다.
 
+## 주문 취소·반품 신청 필수 표시 (2026-12-15)
+
+HKIT-3816에 따라 취소·반품 신청에서 사유와 상세내용 라벨 앞의 별표를 제거한다. 사유의 기본 선택값과 필수 속성은 유지하며, 상세내용은 선택 항목이다. 기존 확인 경로는 `/mypage/orders/preview-cancel-request`와 `/mypage/orders/preview-return-request`다. 출처는 [HKIT-3816](https://hokakorea.atlassian.net/jira/browse/HKIT-3816)과 `src/app/mypage/orders/_components/OrderClaimRequest.tsx` 작업 트리다.
+
+Edge 375px·1440px에서 두 확인 경로의 라벨, 사유 필수 속성, 기본 선택값과 다른 사유 선택을 확인했다. 상세내용은 필수 속성 없이 표시된다.
+
 ## 주문 취소 신청의 반품비 표시 2026-11-27
 
 `OrderClaimRequest`의 반품비 안내와 금액 요약 행은 반품 신청에만 표시한다. 주문 취소 신청은 상품금액과 취소예정금액의 기존 고정 표시값을 사용한다. 출처는 사용자 브라우저 코멘트와 `src/app/mypage/orders/_components/OrderClaimRequest.tsx` 작업 트리다. Codex가 2026-11-27 KST에 PC 1333px·모바일 375px에서 두 신청 미리보기의 반품비 및 예정금액 표시를 확인했다.
@@ -3678,7 +3692,7 @@ Chromium 1440px·390px의 신발 상세와 의류 미리보기에서 컬러명 `
 
 ## 주문 반품 사유의 초기 선택 (2026-12-11)
 
-주문/배송조회에서 배송완료 주문의 환불 신청을 열거나 `/mypage/orders/preview-return-request`로 진입하면 반품 사유의 로컬 초안이 비어 있고 `사유를 선택해주세요`가 표시된다. 필수 표시는 유지하며 항목을 직접 고르면 사유 값이 반영된다. 출처는 기획자 요청 화면과 `OrderClaimRequest.tsx` 작업 트리다. [Dropdown 표시 계약](ui.md#dropdown의-미선택-안내-문구-2026-12-11)
+주문/배송조회에서 배송완료 주문의 환불 신청을 열거나 `/mypage/orders/preview-return-request`로 진입하면 반품 사유의 로컬 초안이 비어 있고 `사유를 선택해주세요`가 표시된다. 사유는 필수 항목이며 항목을 직접 고르면 사유 값이 반영된다. 라벨 표시는 2026-12-15 [주문 취소·반품 신청 필수 표시](#주문-취소반품-신청-필수-표시-2026-12-15)를 따른다. 출처는 기획자 요청 화면과 `OrderClaimRequest.tsx` 작업 트리다. [Dropdown 표시 계약](ui.md#dropdown의-미선택-안내-문구-2026-12-11)
 
 Chromium 1464px·390px에서 직접 확인 경로의 미선택 상태, 필수 표시, 오배송 선택과 새로고침 초기화를 확인했다. 주문/배송조회에서 환불 신청을 열고 사유를 선택한 뒤 닫았다가 다시 열면 미선택으로 돌아왔다. 같은 폭의 주문 취소 신청에서는 기존 단순 변심 기본값이 표시됐다.
 
