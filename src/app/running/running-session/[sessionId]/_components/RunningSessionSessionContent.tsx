@@ -201,7 +201,7 @@ export function RunningSessionSessionHero({
             : '(max-width: 1199px) 515px, (max-width: 1450px) calc((100vw - 170px) / 2), 640px'
         }
       />
-      <Stack gap="32px" _mobile={{ px: '4', pt: '4', pb: '72px' }}>
+      <Stack gap="32px" _mobile={{ gap: '24px', px: '4', pt: '4', pb: '72px' }}>
         <Stack gap="12px" _mobile={{ gap: '18px' }}>
           <HStack>
             <Badge

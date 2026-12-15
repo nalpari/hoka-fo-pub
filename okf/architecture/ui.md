@@ -4,12 +4,14 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-10T01:30:23Z'
+updated: '2026-12-15T07:54:32Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/lib/getThumbnailEdgeColor.ts
+  - src/styles/collaborationsHtml.ts
   - src/types/component-contracts/app-page.d.ts
   - src/components/common/molecules/LegalDocument.tsx
   - src/components/common/molecules/Breadcrumb.tsx
@@ -1060,9 +1062,47 @@ sources:
 
 # 컴포넌트와 스타일
 
+## 모바일 러닝세션 세션안내 행 여백 (2026-12-15)
+
+러닝세션 상세의 세션안내 항목은 모바일 상하 16px 패딩을 사용한다. PC의 상하 18px과 상단 요약의 별도 간격은 유지한다. 출처는 HKIT-3870 사용자 요청과 `RunningSession.recipe.tsx` 작업 트리다. Chromium 390px·1440px에서 체크인 항목의 패딩을 확인했다.
+
+## 모바일 러닝세션 상세 요약 간격 (2026-12-15)
+
+러닝세션 상세 요약은 모바일에서 구분선과 요약 내용의 상하 여백을 24px, 요약 행 사이는 16px로 둔다. 요약과 주변 영역 간격도 24px이며 PC는 기존 설정을 유지한다. 출처는 HKIT-3869 사용자 첨부, `RunningSession.recipe.tsx`와 `RunningSessionSessionContent.tsx` 작업 트리다. Chromium 390px·1440px에서 요약과 주변 영역의 계산 간격을 확인했다.
+
+## 모바일 러닝세션 카드 배지 간격 (2026-12-15)
+
+모바일 러닝세션 카드에서 배지와 제목 영역 사이는 8px이다. 출처는 사용자 브라우저 코멘트와 `RunningSession.recipe.tsx` 작업 트리다.
+
+## 모바일 러닝세션 카드 간격 (2026-12-15)
+
+모바일 러닝세션 목록은 카드 본문 아래 16px과 다음 카드 전 32px을 더해 본문에서 다음 이미지까지 48px을 둔다. 출처는 HKIT-3868 사용자 첨부와 `RunningSession.recipe.tsx` 작업 트리다. Chromium 390px에서 본문 끝과 다음 이미지 시작 사이 48px을 확인했다.
+
+## 모바일 러닝세션 상세 배지 패딩 (2026-12-15)
+
+러닝세션 상세의 모바일 카테고리 배지는 목록과 같이 상하 4px 패딩을 사용한다. 두 화면은 `runClubCategoryBadge`를 공유하며 PC 설정은 유지한다. 출처는 HKIT-3867 사용자 요청과 `RunningSession.recipe.tsx`, `RunningSessionPage.tsx` 작업 트리다. Chromium 390px·1440px에서 목록과 상세 배지의 패딩과 높이를 확인했다.
+
+## 모바일 러닝세션 목록 배지 패딩 (2026-12-15)
+
+모바일 러닝세션 목록의 Road·Trail 배지는 상하 4px 패딩을 사용한다. PC의 배지 설정은 유지한다. 출처는 HKIT-3866 사용자 첨부, [러닝세션 배지 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design), `RunningSessionPage.tsx`와 `RunningSession.recipe.tsx` 작업 트리다. Chromium 390px에서 두 배지의 높이 23px과 상하 4px, 1440px에서 높이 27px을 확인했다.
+
+## 모바일 러닝세션 필터 너비 (2026-12-15)
+
+러닝세션 모바일 필터의 전체·로드 러닝·트레일 러닝 버튼은 각각 58px·87px·100px 너비와 좌우 16px 패딩을 사용한다. PC 버튼 너비는 유지한다. 출처는 사용자 선택 [러닝세션 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)과 `RunningSession.recipe.tsx` 작업 트리다. Chromium 375px에서 버튼 너비를 확인했다.
+
+## 모바일 러닝세션 소개 간격과 줄바꿈 (2026-12-15)
+
+러닝세션 목록의 모바일 제목과 소개 사이 간격은 16px이며, 소개는 첫 문장 뒤에서 줄을 바꾼다. 출처는 HKIT-3864 사용자 첨부와 `RunningSessionPage.tsx`, `RunningSession.recipe.tsx` 작업 트리다. Chromium 375px에서 간격과 줄바꿈 요소를 확인했다.
+
 ## Collaborations 섹션 탐색 스크롤 (2026-12-11)
 
 `global.scss`의 루트 스크롤 규칙은 Collaborations 본문이 렌더링되고 브라우저의 동작 줄이기 설정이 꺼진 경우에 적용한다. [탐색 동작과 확인 범위](routing.md#hoka-x-collaborations-2026-12-11)
+
+백오피스 HTML 테스트에서는 `src/styles/collaborationsHtml.ts`를 Panda 전역 스타일에 포함한다. 규칙은 `.hoka-bo-collaborations`에 한정하며 기존 영문·한글 텍스트 스타일과 사이트 폰트·색상 토큰을 사용한다. 등록용 HTML은 이 스타일시트를 로드하는 사이트에서 표시한다. [HTML 등록 테스트](routing.md#백오피스-본문-html-등록-테스트)
+
+상품 바로가기는 화면 하단 중앙에 고정하며 모바일 안전 영역을 반영한다. 캡슐형 외곽에 HOKA 기본 버튼 색상과 흰색 화살표를 사용한다. 마우스 오버가 가능하고 동작 줄이기 설정이 꺼져 있으면 180ms 동안 위로 4px 이동한다. 레이블은 PC B4 Medium(16px/500/24px), 모바일 B6 Medium(14px/500/21px)을 사용한다. `data-scroll-target`의 스크롤 여백은 PC에서 사이트 헤더와 고정 탐색 영역을 포함하며 모바일에서는 사이트 헤더 높이를 사용한다. [BO 등록 및 FO 연동 가이드](routing.md#bo-등록-및-fo-연동-가이드)
+
+상품목록 시작점이 뷰포트 하단에 닿으면 바로가기 링크가 180ms에 걸쳐 사라지며, 비활성 상태에서는 포인터나 키보드로 접근할 수 없다. 시작점이 다시 뷰포트 아래로 벗어나면 링크가 나타난다. 동작 줄이기 설정에서는 투명도 전환을 생략한다.
 
 홈 카드 섹션의 타입 계약은 `src/types/component-contracts/app-page.d.ts`에서 각 섹션의 표시 목록과 플랫폼을 받는다. `MainContentCard`에는 섹션이 선택한 단일 이미지 경로를 전달한다. [홈 카드의 플랫폼별 썸네일](home-product-design.md#홈-카드의-플랫폼별-썸네일-2026-12-10).
 
@@ -1115,6 +1155,35 @@ Codex가 Chromium에서 신발 375px과 의류 320px의 링크·현재 위치를
 HKIT-3837의 모바일 일반 상품 목록에서 GNB 하단과 브레드크럼 행 사이 24px, 브레드크럼 행과 제목·필터 행 사이 10px, 제목·필터 행 높이 32px, 제목 행 아래 8px을 적용한다. 제목 행 높이는 후속 사용자 요청을 반영했다. `plp.recipe.tsx`의 상품 목록 레이아웃에서 중복 상단 패딩과 브레드크럼 하단 패딩을 제거하고, `ProductListingPage.tsx`의 모바일 상품 목록 필터 버튼에서 기존 높이 변수를 재정의한다. 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 모바일 신발·의류 시안과 작업 트리다.
 
 Codex가 Chromium 320px·375px에서 신발 및 의류 목록의 헤더를 측정했다. 간격은 24px·10px·8px, 제목·필터 행 높이는 32px이었다. 필터 열기와 Escape 닫기를 확인했다. 391px 트레일 러닝과 375px 의류에서 제목·상품 수 묶음과 필터 버튼을 수직 가운데 정렬하고 두 요소의 중심 좌표 차이가 0.01px 미만임을 측정했다. 의류는 로컬 예시 상품 0건 상태에서 확인했다.
+
+## 상품 타일 본문 세로 간격 (2026-12-15)
+
+[디자인 진행중](https://www.figma.com/design/4VkPuezGVQoWQt3gn0ZbYx)의 **공통 사용 가이드 → Product Tiles** 프레임과 사용자 첨부 캡처를 기준으로 한다. 표는 카드 본문에서 위·아래 두 항목이 시안에 나온 순서대로 인접할 때의 세로 간격이다. 단위는 px이다.
+
+| 위 항목 → 아래 항목 | PC | 모바일 |
+| --- | ---: | ---: |
+| 배지 → 구매일 | 6 | 6 |
+| 구매일 → 성별 | 6 | 6 |
+| 성별 → 상품명 | 0 | 2 |
+| 상품명 → 옵션 요약 | 4 | 4 |
+| 옵션 요약 → 옵션 변경 | 8 | 6 |
+| 옵션 변경 → 수량 조절 | 10 | — |
+| 수량 조절 → 정가 | 8 | — |
+| 옵션 변경 → 정가 | — | 8 |
+| 정가 → 할인율·할인가 행 | 4 | 4 |
+| 할인율·할인가 행 → 신청일 | 4 | 4 |
+| 신청일 → 추천 활동 | 12 | 8 |
+| 추천 활동 → 컬러 수 | 6 | 6 |
+| 컬러 썸네일 → 별점·리뷰 수 | 21 | 13 |
+| 별점·리뷰 수 → 리뷰 문구 | 9 | 9 |
+| 리뷰 문구 → 장바구니 담기 | 18 | 12 |
+| 장바구니 담기 → 환불완료 | 6 | 18 |
+
+`—`는 해당 플랫폼 예시에 항목 조합이 표시되지 않았다는 뜻이다. 컬러 수와 컬러 썸네일 사이, 할인율과 할인가 사이의 가로 간격은 이 시안에서 수치가 지정되지 않았다. 중간 항목이 생략되는 화면은 표시되는 항목 조합에 해당하는 화면별 정의를 확인한다. [PC PLP 상품 카드 본문 간격](#pc-plp-상품-카드-본문-간격-2026-12-11)에는 PC 일반 목록의 실제 항목 조합과 실측값을 기록한다.
+
+공통 `ProductCard`의 목록·캐러셀 본문에서 성별–상품명 간격은 PC 0px·모바일 2px이다. 검색과 Featured의 PC 배지–식별 영역 및 추천 활동–옵션 수는 6px 간격을 적용한다. PC 1440px·모바일 375px에서 홈 Best sellers, 신발 PLP, 검색, 남성 Featured Best·New를 캡처했다. 홈과 신발 PLP는 기존 화면 규격이 적용되어 캡처 전후 기준 간격이 같았다. 의류·용품 빈 목록은 캡처로 확인했다.
+
+관심상품과 최근 본 상품은 같은 상품 카드 간격을 사용한다. PC 1440px에서 성별–상품명은 2px에서 0px로 바뀌었고, 모바일 375px에서는 2px이다. 추천 활동–옵션 수는 두 화면의 PC·모바일에서 8px에서 6px로 바뀌었다.
 
 ## PC PLP 상품 카드 본문 간격 (2026-12-11)
 
@@ -7166,3 +7235,7 @@ LegalDocument는 푸터 약관 탭과 회원가입 약관 모달에서 문단·�
 ## 드롭다운 필수 표시 (2026-12-15)
 
 `Dropdown.showRequiredMark`는 생략하거나 `undefined`를 전달하면 기본값 `true`를 사용한다. `false`는 라벨의 별표만 숨기며 `required`는 Select의 필수 속성으로 계속 전달한다. 적용 화면과 확인 경로는 [주문 취소·반품 신청 필수 표시](routing.md#주문-취소반품-신청-필수-표시-2026-12-15)를 참고한다. 출처는 `src/components/common/atoms/Dropdown.tsx` 작업 트리다.
+
+## 주문서 썸네일 배경 (HKIT-3876)
+
+공통 `OrderProductSummary`는 선택적 `onImageLoad`를 썸네일에 전달한다. 주문서만 이 콜백에 공용 `getThumbnailEdgeColor`를 연결해 고른 가장자리 색을 적용하며 색을 얻을 수 없으면 투명하게 표시한다. 유틸리티는 정사각형 이미지, 불균일하거나 투명한 가장자리, Canvas 읽기 실패 시 `null`을 반환한다. [HKIT-3876](https://hokakorea.atlassian.net/jira/browse/HKIT-3876)

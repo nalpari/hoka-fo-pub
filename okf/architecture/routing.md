@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-15'
+updated: '2026-12-15T07:54:32Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -23,7 +23,13 @@ working_tree_sources:
   - src/app/explore/partnerships/utmb/
   - public/images/utmb/
   - src/context/platform-config.ts
+  - src/app/explore/guides/
+  - public/images/running-guides/
+  - src/app/explore/partnerships/utmb/
+  - public/images/utmb/
+  - public/bo-html/collaborations.html
   - src/app/explore/partnerships/collaborations/
+  - src/styles/collaborationsHtml.ts
   - public/images/collaborations/
   - src/app/favicon.ico
   - src/app/support/terms/_components/TermsDocument.tsx
@@ -543,6 +549,8 @@ IA의 MEN·WOMEN 신발 활동과 SHOES 성별 활동 목록은 GNB와 같은 `m
 
 ## Featured Best·New 전용 목록 (2026-12-01)
 
+2026-12-15 요청에 따라 전용 Best·New 페이지의 브레드크럼은 1단계 성별과 2단계 Featured를 일반 텍스트로 표시하고, 마지막 Best·New 라벨에 현재 페이지 상태를 표시한다. 전용 페이지에서 라벨만 전달하며 일반 PLP의 브레드크럼 링크 계약을 유지한다. 출처는 사용자 브라우저 코멘트와 `src/app/products/featured/[gender]/[listing]/page.tsx` 작업 트리다. PC 1247px과 모바일 375px에서 남성·여성 Best·New 네 경로의 브레드크럼에 링크가 없고 마지막 항목의 `aria-current="page"`가 유지되는 것을 확인했다. 일반 여성 트레일 러닝 목록의 성별 링크도 확인했다.
+
 MEN·WOMEN Featured Best·New 목록은 `/products/featured/{men|women}/{best|new}`의 네 직접 경로에서 열린다. GNB와 IA 3·5·60·62는 전용 경로를 사용한다. `src/proxy.ts`는 정확히 한 성별과 한 분류가 일치하는 기존 `/products?gender=…&sort=popular|new` 요청을 쿼리 없는 신규 경로로 307 전환한다. 지원하지 않는 전용 경로는 404이며 성별 없는 Best와 기존 Sale·Coming Soon에는 일반 목록을 사용한다.
 
 네 전용 경로의 모바일 상품 그리드는 화면 양끝까지 표시한다. Breadcrumb와 제목 영역은 좌우 16px 여백을 사용한다. [상품 카드 표시 규격](ui.md#featured-상품-카드-컬러칩-2026-12-01).
@@ -582,6 +590,46 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 러닝세션 상세 모바일 요약 간격 (2026-12-15)
+
+`/running/running-session/[sessionId]`의 모바일 요약과 구분선·주변 영역 간격은 24px, 요약 항목 사이는 16px이다. [적용 소유권과 검증](ui.md#모바일-러닝세션-상세-요약-간격-2026-12-15).
+
+## 모바일 상품 고시 정보 행 여백 (2026-12-15)
+
+모바일 상품 고시 정보의 항목과 값은 상하 12px 여백을 사용하며 좌우 배치는 유지한다. 출처는 HKIT-3863 사용자 요청과 `pdp.recipe.tsx` 작업 트리다.
+
+## 모바일 상품 고시 정보 펼침 (2026-12-15)
+
+모바일 상품 고시 정보의 회색 배경은 화면 양끝까지 펼치고 항목 열은 125px, 좌우 여백은 16px이다. 구분선은 양끝 16px을 비우고, 항목·내용은 12px, 항목 부연은 10px로 표시한다. PC는 기존 배치를 유지한다. 출처는 사용자 요청, [상품 상세 디자인](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)과 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다. Chromium 390px·1440px에서 배경, 항목 위치와 크기를 확인했다.
+
+## 모바일 상품 문의 펼침 배경과 여백 (2026-12-15)
+
+상품문의 펼침 영역의 모바일 회색 배경은 화면 양끝까지 펼치고 내용에는 좌우 16px 패딩을 둔다. PC의 기존 좌우 24px 패딩은 유지한다. 출처는 HKIT-3860 사용자 첨부와 `pdp.recipe.tsx` 작업 트리다. Chromium의 펼침 미리보기에서 모바일 390px 배경의 양끝과 좌우 패딩, PC 1440px 패딩을 확인했다.
+
+## 모바일 상품 안내 아코디언 높이 (2026-12-15)
+
+상품 상세의 상품 고시 정보·배송 및 반품·관리 방법 버튼은 모바일에서 최소 높이 46px과 하단 1px 구분선을 사용한다. PC 버튼의 최소 높이는 기존 77px이다. 출처는 HKIT-3859 사용자 첨부와 `pdp.recipe.tsx` 작업 트리다. Chromium 390px·1440px에서 세 버튼 높이를 각각 46px·77px로 확인했다.
+
+## 상품 문의 목록 하단 간격 (2026-12-15)
+
+상품 상세 문의 목록과 상품 고시 정보 사이 간격은 PC 96px, 모바일 72px이다. 더보기 버튼이 있으면 버튼을 포함한 문의 영역 뒤에 간격을 둔다. 의류 문의 없음 미리보기의 기존 간격 예외는 유지한다. 출처는 HKIT-3858 사용자 첨부와 `ProductDetailContent.tsx` 작업 트리다. Chromium 1440px·390px의 더보기 표시 화면에서 각각 96px·72px을 확인했다.
+
+## 모바일 상품 문의 목록 텍스트 배치 (2026-12-15)
+
+모바일 상품 문의 행은 첫 줄에 작성자와 날짜, 둘째 줄에 제목과 처리 상태를 배치한다. PC와 다른 문의 목록은 기존 배치를 유지한다. 출처는 HKIT-3857 사용자 첨부와 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다. Chromium 390px에서 공개·비공개 글의 두 줄 배치와 1440px PC의 한 줄 배치를 확인했다.
+
+## 모바일 상품 문의 버튼 크기 (2026-12-15)
+
+모바일 상품문의의 문의하기 버튼은 88×32px, 글자 굵기 400을 사용한다. PC 버튼은 기존 120×36px과 굵기를 유지한다. 출처는 HKIT-3855 사용자 첨부와 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다. Chromium 390px과 1440px에서 각각 크기와 글자 굵기를 확인했다.
+
+## 모바일 상품 문의 행 좌우 여백 (2026-12-15)
+
+모바일 상품 문의 행은 좌우 내부 패딩을 제거해 내용이 목록 양쪽 선에 맞는다. 다른 문의 목록은 기존 여백을 유지한다. 출처는 사용자 요청, [상품 문의 리스트 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)과 `ProductDetailContent.tsx` 작업 트리다.
+
+## 상품 상세 문의 구분선 색상 (2026-12-15)
+
+상품 상세 문의 제목 아래 선은 PC·모바일 모두 검정(`#000000`), 게시글 구분선은 `#E9EAEB`다. 다른 문의 목록의 선은 기존 공통 스타일을 유지한다. 출처는 사용자 첨부와 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다. Chromium 1440px·390px에서 제목 아래 선과 게시글 다섯 건의 계산 색상을 확인했다.
 
 ## 모바일 상품 상세 갤러리 아이콘 정렬 (2026-12-15)
 
@@ -635,6 +683,36 @@ UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_comp
 영상은 HOKA 공식 UTMB 페이지의 ‘Come Run the World’ 섹션에서 확인한 HOKA TV 영상으로 연결한다. YouTube 개인정보 보호 모드 임베드를 사용한다. 공식 페이지의 iframe ID와 YouTube 임베드 메타데이터를 대조했고 로컬 브라우저에서 영상 제목과 플레이어 표시를 확인했다. [HOKA UTMB](https://hoka.com.my/pages/utmb) · [HOKA x UTMB 영상](https://www.youtube.com/watch?v=DEm5Boi4lN8)
 
 ## HOKA x Collaborations (2026-12-11)
+
+### 백오피스 본문 HTML 등록 테스트
+
+두 Collaborations URL은 사이트 레이아웃과 `<head>`를 유지하며 본문에 [등록용 HTML](../../public/bo-html/collaborations.html)을 렌더링한다. 기존 React 화면과 표시 데이터는 비교용으로 보존한다. HTML 본문은 공통 폰트·색상·헤더 높이 변수와 같은 사이트 경로를 사용한다. 캠페인 사진·상품·Archive 첫 카드에 각각 제공된 CDN URL을 사용한다.
+
+백오피스 등록용 원본에는 HTML 본문만 담는다. 레이아웃과 타이포그래피는 사이트가 로드한 `panda.css`의 Collaborations 범위 규칙을 사용한다. 테스트 라우트는 저장소의 고정 HTML 파일을 읽고 `CollaborationsHtmlInteractions`가 본문의 데이터 속성에 동작을 연결한다. 본문 교체와 페이지 이탈 시 이벤트와 크기 감시를 정리한다.
+
+PC 1309px과 모바일 375px에서 등록용 원본에 `<style>`과 `<script>`가 없고 사이트 스타일시트가 Collaborations 규칙을 제공하는 것을 확인했다. 기존 폰트 스택, PC 3열·모바일 1열 배치, CDN 이미지 세 장, 링크 표시별 URL, 섹션 해시 이동, PC 상품·Archive 캐러셀을 확인했다. 이전 인라인 스타일 검증에서는 모바일 캠페인 사진이 375 × 420px 전폭으로 표시되었다.
+
+#### BO 등록 및 FO 연동 가이드
+
+**BO에 등록할 영역**은 [등록용 HTML](../../public/bo-html/collaborations.html)의 `<main class="hoka-bo-collaborations" data-collaborations-page …>` 시작 태그부터 대응하는 `</main>`까지다. `Collaborations` 제목, 섹션 탭, 캠페인 카피와 이미지, 상품 캐러셀, Archive 전체가 이 범위에 포함된다. 공통 헤더·푸터·폰트와 CSS는 FO 레이아웃에서 출력한다. BO 입력 값에는 `<html>`, `<head>`, `<body>`, `<script>`, `<style>`, 인라인 이벤트 핸들러를 넣지 않는다. BO가 `style` 속성을 제거하면 `--bo-copy-width`에 의한 캠페인 설명 최대 너비가 빠지므로 등록 후 줄바꿈을 확인한다.
+
+| 기능 | BO HTML에 넣는 속성 | FO에서 연결하는 동작 |
+| --- | --- | --- |
+| 섹션 탭 | 탐색 컨테이너에 `data-tab`, 각 링크에 `href="#marni"`처럼 섹션 ID 지정 | 클릭하면 해당 섹션으로 이동한다. 수동 스크롤 시 현재 섹션 링크에 `aria-current="location"`을 표시한다. |
+| 캐러셀 | 영역에 `data-carousel`, 스크롤 목록에 `data-carousel-track`, 버튼 그룹에 `data-carousel-controls`, 각 버튼에 `data-carousel-prev` 또는 `data-carousel-next` 지정 | 상품 및 Archive 캐러셀은 독립적으로 움직인다. PC에서 이전·다음 버튼을 제공하고 양끝에서 해당 버튼을 비활성화한다. 모바일은 가로 스와이프로 조작한다. |
+| 영역 바로가기 | 탭 아래에 `class="bo-jump" data-scroll-to href="#products"` 링크를 두고, 본문 최하단 상품목록 영역에 `id="products"`, `data-scroll-target`, `tabindex="-1"`을 지정 | 링크를 뷰포트 하단 중앙에 고정한다. 실행하면 URL 해시를 기록하고 상품목록 영역으로 스크롤과 포커스를 옮긴다. 상품목록의 시작점이 화면에 들어오거나 지나면 링크를 숨기고, 위로 돌아와 시작점이 화면 아래로 벗어나면 다시 표시한다. 동작 줄이기 설정에서는 즉시 이동하고 표시 상태도 즉시 바뀐다. |
+
+ID는 페이지에서 고유하게 유지한다. 각 캐러셀의 화살표는 `type="button"`과 `aria-label`을 유지하고, `aria-controls`에 해당 트랙의 ID를 적는다. 버튼 그룹의 `hidden`은 FO 초기화 후 해제된다. 캐러셀 트랙의 직계 자식이 카드이므로 카드 외부에 별도 래퍼를 추가할 때는 카드 이동 간격을 다시 확인한다. `bo-*` 클래스는 Panda 스타일이 사용하는 이름이다. 캠페인 이미지의 `<picture>`와 `<source srcset>`은 PC·모바일 이미지 분기를 담으므로 BO 저장 후 최종 HTML에 보존되는지 확인한다.
+
+`#products`는 Archive 다음, 등록 본문 `</main>` 직전에 두는 빈 상품목록 영역이다. 실제 상품목록을 연결할 때 FO 개발자는 이 요소 내부에 출력하고 `id`, `data-scroll-target`, `tabindex`를 유지한다. `#wtaps-products`는 WTAPS 캐러셀의 트랙 ID다.
+
+FO 개발자는 현재 저장소 파일을 읽는 [본문 로더](../../src/app/explore/partnerships/collaborations/_components/CollaborationsHtml.tsx)를 기준으로 BO에서 승인·검증된 본문을 연결한다. 호스트는 [동작 연결 컴포넌트](../../src/app/explore/partnerships/collaborations/_components/CollaborationsHtmlInteractions.tsx)와 [Panda 전역 규칙](../../src/styles/collaborationsHtml.ts)을 함께 적용한다. 실제 BO 데이터를 연결할 때는 서비스 연동 담당자가 본문 조회·갱신·실패 처리를 맡는다. 저장하고 다시 열었을 때 위 속성과 이미지 경로가 보존되는지 확인하고, FO에서 기본 화면과 컬렉션 링크 숨김 화면을 각각 열어 세 동작을 점검한다. 현재 등록용 HTML에서는 상품 바로가기 링크가 주석 처리되어 있다. 링크를 활성화하면 컬렉션 링크 숨김 여부와 별개로 표시된다.
+
+2026-12-15 로컬 확인에서는 PC 1378px의 탭 클릭과 수동 스크롤, 키보드 상품 바로가기, 상품·Archive 캐러셀의 독립 이동을 확인했다. 모바일 375px에서는 컬렉션 링크 숨김 상태의 상품 바로가기와 터치 스와이프를 확인했다. 등록 본문에 `<script>`와 `<style>`이 없고 브라우저의 동작 줄이기 설정을 반영한다. 실제 BO 저장 후의 마크업 보존 여부는 확인이 필요하다.
+
+하단 고정형 바로가기는 PC 1378px 기본 화면과 모바일 375px 컬렉션 링크 숨김 화면에서 스크롤 중에도 하단 중앙에 유지되는 것을 확인했다. PC 클릭과 모바일 뷰포트에서의 키보드 Enter로 빈 `#products`까지 이동하고 해당 영역에 포커스가 들어가는 것을 확인했다.
+
+PC 1378px과 모바일 375px에서 `#products`에 도달했을 때 페이드아웃하고 위로 돌아가면 다시 표시되는 것을 확인했다. 모바일에서는 동작 줄이기 설정의 즉시 숨김과 `#products`로 직접 열었을 때의 숨김도 확인했다.
 
 IA 268의 기본 화면은 `/explore/partnerships/collaborations`다. `/explore/partnerships/collaborations/preview-without-collection-button`은 같은 화면에 `showCollectionButton={false}`를 전달한다. GNB는 기본 화면으로 이동한다. 두 URL이 WTAPS·MARNI·BEAMS와 Archive의 데이터를 공유한다. ‘컬렉션 보러가기’는 캠페인의 `collectionHref`를 여는 링크다. 확인용 데이터는 공통 기획전 목록 `/collection`에 연결하며, 운영 연결 시 캠페인별 목적지를 전달한다. PC 1309px과 모바일 375px에서 세 캠페인의 링크, MARNI 링크의 키보드 진입과 링크 없음 화면을 확인했다.
 
@@ -3830,9 +3908,15 @@ Codex가 Chromium에서 모바일 320·375·391·406·768px의 뷰포트 우측 
 
 `/cart`, `/cart/preview-empty`, `/checkout/preview-complete`의 추천 영역은 [주문 흐름 공통 레시피](ui.md#주문-흐름-추천상품의-공통-레시피-2026-12-01)를 사용한다. 빈 장바구니와 주문완료는 추천 레일에 전체 콘텐츠 폭을 제공하고, 안내 영역의 기존 좌우 여백은 안내 영역에서 적용한다. 출처는 `CartContent.tsx`, `CartEmptyContent.tsx`, `CheckoutComplete.tsx`, `CheckoutLayout.tsx`, `cart/preview-empty/page.tsx` 작업 트리와 해당 세 경로의 PC·MO 브라우저 비교다.
 
+## 상품 상세 함께 본 상품 (2026-12-15)
+
+PC·모바일 상품 상세에서 ‘추천 상품’과 ‘다른 고객이 함께 본 상품’을 기본으로 표시한다. 후자는 ‘추천 상품’ 바로 아래에 배치한다. 일반 상세는 현재 상품과 첫 추천 레일 상품을 제외한 카탈로그 예시를 최대 6개 표시한다. 의류 미리보기는 PC·모바일에서 시안의 전용 예시를 공유한다. 두 영역은 상품의 색상·사이즈·발볼 선택 및 품절 상태와 별개로 표시한다. 공통 `ProductRecommendations`에 준비된 목록을 넘긴다. 실제 함께 본 상품의 조회와 최신 결과 전달은 상품 상세 통합 소유자 책임이다. 출처는 사용자 요청과 `src/app/products/[id]/_components/ProductDetailContent.tsx` 작업 트리다.
+
+Edge 1440px에서 신발 두 상품과 의류 미리보기의 두 번째 레일을 확인했다. 신발 예시 6개는 현재 상품과 첫 레일에 표시된 상품을 제외하며, 의류 예시는 링크 없이 표시된다. 신발 상세에서 추천 영역의 계산된 `column-gap`과 `row-gap`, 두 섹션 사이 실측 간격은 모두 96px이었다. 모바일 620px 신발 상세와 375px 신발 상세·의류 미리보기에서 두 번째 레일과 섹션 사이 40px 간격을 확인했다. PC 1440px과 모바일 620px에서 전체 품절·일부 발볼 품절 미리보기에도 두 영역이 표시되었다. PC 신발 상세의 색상·발볼·사이즈 변경 후에도 두 영역이 유지되는 것을 확인했다.
+
 ## 러닝세션과 상품상세의 추천상품 연결 2026-12-01
 
-`/running/running-session/yeouido-night`, `/products/shoe-1`, `/products/pdp-preview/apparel`의 추천 영역은 [러닝세션 기준 공통 레시피](ui.md#러닝세션-기준-추천상품-공통-레시피-2026-12-01)를 사용한다. 의류 상품상세의 ‘다른 고객이 함께 본 상품’은 MO에서만 표시되며 준비된 표시 전용 상품의 `href: null`을 그대로 전달한다. Codex가 PC 미노출, MO 링크 부재, 공통 캐러셀의 탐색을 확인했다. 출처는 각 진입 화면과 `ProductRecommendations.tsx` 작업 트리다.
+`/running/running-session/yeouido-night`, `/products/shoe-1`, `/products/pdp-preview/apparel`의 추천 영역은 [러닝세션 기준 공통 레시피](ui.md#러닝세션-기준-추천상품-공통-레시피-2026-12-01)를 사용한다. 당시 의류 상품상세의 ‘다른 고객이 함께 본 상품’은 MO에서만 표시되었으며 준비된 표시 전용 상품의 `href: null`을 그대로 전달한다. Codex가 당시 PC 미노출, MO 링크 부재, 공통 캐러셀의 탐색을 확인했다. 현재 표시는 [상품 상세 함께 본 상품](#상품-상세-함께-본-상품-2026-12-15)을 따른다. 출처는 각 진입 화면과 `ProductRecommendations.tsx` 작업 트리다.
 
 ## 마이페이지와 SUPPORT 브레드크럼 계층 (2026-12-01)
 
@@ -3989,3 +4073,17 @@ Codex는 PC 1440px·모바일 390px에서 IA의 이름·URL 검색과 기존 수
 상품 상세 제목은 PC·모바일에서 공백 없는 긴 상품명도 영역 안에서 줄바꿈한다.
 
 상품 상세 모바일 컬러 썸네일 영역과 컬러명 사이의 별도 4px 간격을 제거한다.
+
+로드·트레일 러닝 가이드의 PC 러닝 목적 라벨은 공통 Typography h10(22px)을 사용한다.
+
+러닝 가이드 PC 유형명과 설명 사이 간격은 12px이다.
+
+로드 러닝 가이드 PC 상품 비교 영역의 상단 여백은 140px이다.
+
+러닝 가이드 PC 상품 유형 제목과 설명 사이 간격은 24px이다.
+
+러닝 가이드 모바일 비교표의 특징과 추천 고객 행만 최소 높이 60px을 적용한다.
+
+## 주문서 상품 썸네일 여백 (HKIT-3876)
+
+주문서 `/checkout` 상품 요약의 썸네일은 고른 이미지 가장자리의 색으로 여백을 채운다. Chromium의 PC 1440px와 모바일 375px에서 테스트 이미지를 사용해 세로형·가로형 샘플링, 불균일·투명 가장자리와 Canvas 읽기 차단 시의 투명 배경, 96px·80px 프레임 및 `contain`을 확인했다. [공통 썸네일 옵션](ui.md#주문서-썸네일-배경-hkit-3876)

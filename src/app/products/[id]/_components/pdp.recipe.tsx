@@ -99,6 +99,21 @@ export const pdpStyles = {
   },
 
   inquiries: {
+    productColumns: css({
+      _mobile: {
+        '& > :nth-child(1)': { gridColumn: '1', gridRow: '2' },
+        '& > :nth-child(2)': { gridColumn: '1', gridRow: '1' },
+        '& > :nth-child(3)': { gridColumn: '2', gridRow: '1', textAlign: 'right' },
+        '& > :nth-child(4)': { gridColumn: '2', gridRow: '2', textAlign: 'right' },
+      },
+    }),
+    action: css({
+      _mobile: {
+        '--pdp-inquiry-button-height': '32px',
+        '& > span > span': { fontWeight: '400!' },
+      },
+    }),
+    productItem: css({ '&&': { borderBottom: '1px solid var(--color-black-20)' } }),
     trigger: css({
       textAlign: 'left',
       _focusVisible: { outline: '2px solid var(--color-focus-ring)', outlineOffset: '-2px' },
@@ -109,6 +124,7 @@ export const pdpStyles = {
       borderTop: '1px solid token(colors.black.20)',
       overflowWrap: 'anywhere',
       whiteSpace: 'pre-wrap',
+      _mobile: { mx: '-16px', px: '16px' },
     }),
     title: css({ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }),
     metadata: css({ textAlign: 'center', _mobile: { textAlign: 'left' } }),
@@ -239,9 +255,10 @@ export const pdpStyles = {
   },
 
   support: {
+    noticeNote: css({ _mobile: { '&&': { fontSize: 'body.10' } } }),
     root: css({ borderTop: '1px solid var(--color-black-20)' }),
     item: css({ borderBottom: '1px solid var(--color-black-20)' }),
-    trigger: css({ minH: '77px' }),
+    trigger: css({ minH: '77px', _mobile: { minH: '46px' } }),
     apparelTrigger: css({ minH: '77px', _mobile: { minH: '46px' } }),
     apparelEmptyInquiry: css({ _mobile: { gap: '0' } }),
     accordionItem: css({
@@ -256,6 +273,7 @@ export const pdpStyles = {
         gap: '0',
         bg: 'black.10',
         mb: '8',
+        _mobile: { mx: '-16px', mb: '0' },
       }),
       row: css.raw({
         display: 'grid',
@@ -264,6 +282,20 @@ export const pdpStyles = {
         minH: '60px',
         borderBottom: '1px solid token(colors.black.20)',
         _last: { borderBottom: 'none' },
+        _mobile: {
+          position: 'relative',
+          gridTemplateColumns: '125px minmax(0, 1fr)',
+          minH: '0',
+          borderBottom: 'none',
+          '&:not(:last-child)::after': {
+            content: '""',
+            position: 'absolute',
+            bottom: '0',
+            left: '16px',
+            right: '16px',
+            borderBottom: '1px solid token(colors.black.20)',
+          },
+        },
       }),
       term: css.raw({
         display: 'flex',
@@ -272,6 +304,7 @@ export const pdpStyles = {
         px: '6',
         py: '5',
         alignItems: 'start',
+        _mobile: { p: '12px 16px', '& > span:first-child': { fontWeight: '600!' } },
       }),
       description: css.raw({
         display: 'flex',
@@ -281,6 +314,7 @@ export const pdpStyles = {
         py: '5',
         minW: '0',
         overflowWrap: 'anywhere',
+        _mobile: { pl: '0', pr: '16px', py: '12px' },
       }),
     },
   },

@@ -501,7 +501,7 @@ function ProductDetailsOptions({
         <VStack
           data-product-options
           gridArea="1 / 1"
-          gap="3"
+          gap="1.5"
           alignItems="flex-start"
           visibility={colorPreview.open ? 'hidden' : 'visible'}
           aria-hidden={colorPreview.open}

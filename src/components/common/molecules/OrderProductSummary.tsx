@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 
-import { type ReactNode } from 'react';
+import { type ComponentProps, type ReactNode } from 'react';
 import { usePlatform } from '@/context/platform';
 
 import { css, cx } from 'styled-system/css';
@@ -28,6 +28,7 @@ type SummaryImageProps = {
   name: string;
   variant?: SummaryVariant;
   imageSize?: { web: SummaryImageSize; mobile: SummaryImageSize };
+  onImageLoad?: ComponentProps<typeof Image>['onLoad'];
 };
 
 const defaultImageSizes = {
@@ -290,6 +291,7 @@ export function OrderProductSummary({
   statusText,
   cartAction,
   onClick,
+  onImageLoad,
   wishlist,
 }: OrderProductSummaryProps) {
   const platform = usePlatform();
@@ -298,6 +300,7 @@ export function OrderProductSummary({
   const size = summaryImageSizes[currentSize];
   const thumbnail = (
     <Image
+      key={onImageLoad ? image : undefined}
       src={image}
       alt={name}
       width={webSize}
@@ -305,6 +308,7 @@ export function OrderProductSummary({
       sizes={`${currentSize}px`}
       style={{ width: size, height: size }}
       className={css({ flexShrink: '0', display: 'block', objectFit: 'contain', bg: 'black.10' })}
+      onLoad={onImageLoad}
     />
   );
   const Root = onClick ? 'button' : 'div';

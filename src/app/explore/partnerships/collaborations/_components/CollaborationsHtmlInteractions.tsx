@@ -1,0 +1,196 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+
+function getFragmentTarget(root: HTMLElement, hash: string) {
+  if (!hash.startsWith('#') || hash.length < 2) return null;
+
+  const id = hash.slice(1);
+  const document = root.ownerDocument;
+  let target = document.getElementById(id);
+  if (!target && id.includes('%')) {
+    try {
+      target = document.getElementById(decodeURIComponent(id));
+    } catch {
+      return null;
+    }
+  }
+  return target && root.contains(target) ? target : null;
+}
+
+function bindTabs(root: HTMLElement, nav: HTMLElement, signal: AbortSignal) {
+  const tabs = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')).flatMap(
+    (link) => {
+      const section = getFragmentTarget(root, link.hash);
+      return section ? [{ link, section }] : [];
+    },
+  );
+  const tabsFromEnd = [...tabs].reverse();
+
+  const select = (current: (typeof tabs)[number] | undefined) => {
+    tabs.forEach((tab) => {
+      if (tab === current) tab.link.setAttribute('aria-current', 'location');
+      else tab.link.removeAttribute('aria-current');
+    });
+  };
+
+  const selectFromHash = () => {
+    const target = getFragmentTarget(root, window.location.hash);
+    select(tabs.find(({ section }) => target && section.contains(target)) ?? tabs[0]);
+  };
+
+  let frame: number | undefined;
+  const selectFromScroll = () => {
+    if (frame !== undefined) return;
+
+    frame = requestAnimationFrame(() => {
+      frame = undefined;
+      const current = tabsFromEnd.find(({ section }) => {
+        const margin = Number.parseFloat(window.getComputedStyle(section).scrollMarginTop) || 0;
+        return section.getBoundingClientRect().top <= margin + 2;
+      });
+      select(current ?? tabs[0]);
+    });
+  };
+
+  window.addEventListener('hashchange', selectFromHash, { signal });
+  window.addEventListener('scroll', selectFromScroll, { passive: true, signal });
+  selectFromHash();
+
+  return () => {
+    if (frame !== undefined) cancelAnimationFrame(frame);
+  };
+}
+
+function bindCarousel(carousel: HTMLElement, reducedMotion: MediaQueryList, signal: AbortSignal) {
+  const rail = carousel.querySelector<HTMLElement>('[data-carousel-track]');
+  const controls = carousel.querySelector<HTMLElement>('[data-carousel-controls]');
+  const previous = controls?.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+  const next = controls?.querySelector<HTMLButtonElement>('[data-carousel-next]');
+  if (!rail || !controls || !previous || !next) return;
+
+  const updateControls = () => {
+    previous.disabled = rail.scrollLeft <= 1;
+    next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
+  };
+
+  const move = (direction: -1 | 1) => {
+    const positions = Array.from(rail.children)
+      .filter(
+        (card): card is HTMLElement =>
+          card instanceof HTMLElement && !!card.getClientRects().length,
+      )
+      .map((card) => card.offsetLeft);
+    const left =
+      direction === 1
+        ? (positions.find((position) => position > rail.scrollLeft + 1) ??
+          rail.scrollWidth - rail.clientWidth)
+        : (positions.reverse().find((position) => position < rail.scrollLeft - 1) ?? 0);
+
+    rail.scrollTo({ left, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  };
+
+  controls.hidden = false;
+  carousel.setAttribute('data-carousel-ready', '');
+  previous.addEventListener('click', () => move(-1), { signal });
+  next.addEventListener('click', () => move(1), { signal });
+  rail.addEventListener('scroll', updateControls, { passive: true, signal });
+
+  const resize = new ResizeObserver(updateControls);
+  resize.observe(rail);
+  updateControls();
+
+  return () => {
+    resize.disconnect();
+    controls.hidden = true;
+    carousel.removeAttribute('data-carousel-ready');
+  };
+}
+
+function bindScrollLinks(root: HTMLElement, signal: AbortSignal) {
+  const selector = 'a[data-scroll-to][href^="#"]';
+  const links = Array.from(root.querySelectorAll<HTMLAnchorElement>(selector)).flatMap((link) => {
+    const target = getFragmentTarget(root, link.hash);
+    return target && !link.inert ? [{ link, target }] : [];
+  });
+
+  let frame: number | undefined;
+  const updateVisibility = () => {
+    frame = undefined;
+    links.forEach(({ link, target }) => {
+      const reached = target.getBoundingClientRect().top <= window.innerHeight;
+      link.toggleAttribute('data-scroll-to-reached', reached);
+      link.inert = reached;
+    });
+  };
+
+  const scheduleVisibilityUpdate = () => {
+    if (frame === undefined) frame = requestAnimationFrame(updateVisibility);
+  };
+
+  window.addEventListener('scroll', scheduleVisibilityUpdate, { passive: true, signal });
+  window.addEventListener('resize', scheduleVisibilityUpdate, { signal });
+  const resize = new ResizeObserver(scheduleVisibilityUpdate);
+  resize.observe(root);
+  updateVisibility();
+
+  root.addEventListener(
+    'click',
+    (event) => {
+      if (
+        event.defaultPrevented ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+
+      const link = event.target instanceof Element ? event.target.closest(selector) : null;
+      if (!(link instanceof HTMLAnchorElement) || !root.contains(link)) return;
+
+      // The native link handles smooth fragment navigation and browser history.
+      getFragmentTarget(root, link.hash)?.focus({ preventScroll: true });
+    },
+    { signal },
+  );
+
+  return () => {
+    resize.disconnect();
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    links.forEach(({ link }) => {
+      link.removeAttribute('data-scroll-to-reached');
+      link.inert = false;
+    });
+  };
+}
+
+/** 고정 HTML 본문의 탭, 캐러셀과 바로가기를 연결합니다. (Binds tabs, carousels and jump links for the HTML fragment.) */
+export function CollaborationsHtmlInteractions({ html }: { html: string }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = containerRef.current?.querySelector<HTMLElement>('[data-collaborations-page]');
+    if (!root) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const tabCleanups = Array.from(root.querySelectorAll<HTMLElement>('[data-tab]')).map((nav) =>
+      bindTabs(root, nav, signal),
+    );
+    const carouselCleanups = Array.from(root.querySelectorAll<HTMLElement>('[data-carousel]')).map(
+      (carousel) => bindCarousel(carousel, reducedMotion, signal),
+    );
+    const scrollLinksCleanup = bindScrollLinks(root, signal);
+
+    return () => {
+      controller.abort();
+      tabCleanups.forEach((cleanup) => cleanup());
+      carouselCleanups.forEach((cleanup) => cleanup?.());
+      scrollLinksCleanup();
+    };
+  }, [html]);
+
+  return <div ref={containerRef} dangerouslySetInnerHTML={{ __html: html }} />;
+}

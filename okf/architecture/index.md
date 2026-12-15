@@ -1,5 +1,7 @@
 # 아키텍처
 
+- [상품 상세 함께 본 상품](routing.md#상품-상세-함께-본-상품-2026-12-15) - PC·모바일 기본 노출, 섹션 사이 PC 96px·모바일 40px.
+
 - [주문 취소·반품 신청 필수 표시](routing.md#주문-취소반품-신청-필수-표시-2026-12-15) · [드롭다운 라벨 옵션](ui.md#드롭다운-필수-표시-2026-12-15).
 
 - [모바일 PDP 리뷰·상품문의 건수](routing.md#모바일-pdp-리뷰상품문의-건수-2026-12-14) - 제목 옆 건수 20px.
@@ -34,6 +36,8 @@
 
 - [로드·트레일 러닝 가이드와 IA 153·154](routing.md#로드트레일-러닝-가이드-2026-12-11) - 플랫폼별 배너, 모바일 상품 비교와 타이포그래피 적용 차이.
 
+- [상품 타일 본문 세로 간격](ui.md#상품-타일-본문-세로-간격-2026-12-15) - PC·모바일 Product Tiles의 항목별 시안 수치.
+
 - [PC PLP 상품 카드 본문 간격](ui.md#pc-plp-상품-카드-본문-간격-2026-12-11) - 배지·성별·상품명·가격·활동·옵션 수 사이 간격.
 
 - [PDP 옵션 컬러명 굵기](routing.md#pdp-옵션-컬러명-굵기-2026-12-11) - PC·모바일 HOKA 14px Medium(500).
@@ -63,7 +67,7 @@
 
 - [HOKA x UTMB와 IA 158](routing.md#hoka-x-utmb-2026-12-11) - PC·모바일 배너, 코스 탭의 폰트와 선택 표시, 공식 영상 연결.
 
-- [HOKA x Collaborations와 IA 268](routing.md#hoka-x-collaborations-2026-12-11) - PC·모바일 레이아웃, 버튼 표시별 직접 URL과 타이포그래피 매핑.
+- [HOKA x Collaborations와 IA 268](routing.md#hoka-x-collaborations-2026-12-11) - PC·모바일 레이아웃, 버튼 표시별 직접 URL과 타이포그래피 매핑. [BO 등록 및 FO 연동 가이드](routing.md#bo-등록-및-fo-연동-가이드)에서 본문 등록 범위와 동작 속성을 확인한다.
 
 - [PC GNB 로그인·계정·장바구니 이동 후 포커스](state.md#pc-gnb-로그인계정장바구니-이동-후-포커스-2026-12-10) - 열린 메가메뉴를 닫고 목적지 본문에 포커스를 전달한다.
 
@@ -152,7 +156,7 @@
 
 - [상품 IA 상태 이름과 Case 폴더](routing.md#상품-ia-상태-이름과-case-폴더-2026-12-01) · [Collection 제목과 Featured Breadcrumb·제목](ui.md#collection과-featured-페이지-제목-2026-12-01) · [Featured GNB 활성 표시](state.md#featured-목록의-gnb-활성-표시-2026-12-01).
 
-- [Featured Best·New 전용 목록](routing.md#featured-bestnew-전용-목록-2026-12-01) · [Featured 상품 카드](ui.md#featured-상품-카드-컬러칩-2026-12-01) - MEN·WOMEN 주소, 모바일 전체 너비 그리드, 카드 타이포그래피와 컬러칩.
+- [Featured Best·New 전용 목록](routing.md#featured-bestnew-전용-목록-2026-12-01) · [Featured 상품 카드](ui.md#featured-상품-카드-컬러칩-2026-12-01) - MEN·WOMEN 주소, 텍스트 브레드크럼, 모바일 전체 너비 그리드, 카드 타이포그래피와 컬러칩.
 
 - [고객센터 답변 패널 배경](ui.md#고객센터-답변-패널-배경-공통화-2026-12-01) - FAQ와 1:1 문의의 공통 회색 토큰.
 - [목록 더보기 배치 공통화](ui.md#목록-더보기-배치-공통화-2026-12-01) - DataList의 24px 여백과 가운데 정렬.
