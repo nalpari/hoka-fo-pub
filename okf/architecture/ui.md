@@ -7098,3 +7098,7 @@ LegalDocument는 푸터 약관 탭과 회원가입 약관 모달에서 문단·�
 모바일 상품 상세의 프로모션·분류 정보와 상품명 영역 사이 간격은 8px이다.
 
 모바일 상품 상세의 상품명과 가격 사이 간격은 12px이다.
+
+## 드롭다운 필수 표시 (2026-12-15)
+
+`Dropdown.showRequiredMark`는 생략하거나 `undefined`를 전달하면 기본값 `true`를 사용한다. `false`는 라벨의 별표만 숨기며 `required`는 Select의 필수 속성으로 계속 전달한다. 적용 화면과 확인 경로는 [주문 취소·반품 신청 필수 표시](routing.md#주문-취소반품-신청-필수-표시-2026-12-15)를 참고한다. 출처는 `src/components/common/atoms/Dropdown.tsx` 작업 트리다.

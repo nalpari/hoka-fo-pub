@@ -1485,7 +1485,7 @@ Figma `2121:63862`의 팝업 `2121:64323` 기준으로 `OrderTrackingDialog` PC 
 
 Figma PC `2203:77591`, 모바일 `2203:76651`을 기준으로 568px PC 모달·모바일 하단 팝업에 상품 체크, 수량, 사유, 상세내용, 고정 금액을 배치했다. 입력은 로컬 초안이며 실제 취소 요청·금액 계산·완료 이동은 미연결이다. 데이터는 전달된 `order.items`를 사용한다. 출처: `OrdersPage.tsx`, `OrdersProducts.tsx`, `OrderClaimRequest.tsx`, `orders/[preview]/page.tsx` 작업 트리 및 사용자 Figma 섹션 `2203:76650`.
 
-주문 취소 신청의 사유 선택은 공통 `Dropdown`을 사용한다. `label="사유"`, `required`, `value={reason}`, `onValueChange={setReason}`으로 제목·필수 표시·선택 상태를 연결하고 중복 FormField와 native Select를 제거했다. 신청 진입 URL은 유지한다. 출처: `OrderClaimRequest.tsx`, `common/atoms/Dropdown.tsx` (2026-11-03).
+주문 취소 신청의 사유 선택은 공통 `Dropdown`을 사용한다. `label="사유"`, `required`, `value={reason}`, `onValueChange={setReason}`으로 제목·필수 속성·선택 상태를 연결하고 중복 FormField와 native Select를 제거했다. 신청 진입 URL은 유지한다. 출처: `OrderClaimRequest.tsx`, `common/atoms/Dropdown.tsx` (2026-11-03).
 
 공통 Dropdown의 `layer="modal"`은 포털 z-index를 120으로 지정해 ModalDialog(100) 위에서 옵션을 클릭할 수 있게 한다. 기본 layer는 기존 10을 유지한다. 취소 사유에만 modal 옵션을 적용했다.
 
@@ -3335,6 +3335,12 @@ Codex는 2026-11-27 KST에 PC 1427px와 모바일 375px에서 HOKA Run Hat 사�
 ## 결제와 환불 화면 문구 2026-11-27
 
 장바구니·주문서와 쿠폰 팝업에는 `총 결제금액`을 사용한다. 주문 상세와 PC 취소 상세에는 `결제금액`을 사용한다. 취소·반품 관련 화면과 퍼블리싱 가이드의 `취소 사유`, `단순 변심`, `환불 수단` 띄어쓰기를 정리하고 환불 소요기간 안내의 별표를 제거했다. 출처는 사용자 포함 지시와 `CartOrderActions.tsx`, `CheckoutCouponDialog.tsx`, `CheckoutDiscountSummary.tsx`, `CheckoutForm.tsx`, `OrderClaimRequest.tsx`, `OrderDetails.tsx`, `descriptionListExamples.tsx` 작업 트리다. 공용 상태 문구는 [주문 취소·반품 표시](ui.md#주문-취소반품-상태-문구-2026-11-27)를 참고한다.
+
+## 주문 취소·반품 신청 필수 표시 (2026-12-15)
+
+HKIT-3816에 따라 취소·반품 신청에서 사유와 상세내용 라벨 앞의 별표를 제거한다. 사유의 기본 선택값과 필수 속성은 유지하며, 상세내용은 선택 항목이다. 기존 확인 경로는 `/mypage/orders/preview-cancel-request`와 `/mypage/orders/preview-return-request`다. 출처는 [HKIT-3816](https://hokakorea.atlassian.net/jira/browse/HKIT-3816)과 `src/app/mypage/orders/_components/OrderClaimRequest.tsx` 작업 트리다.
+
+Edge 375px·1440px에서 두 확인 경로의 라벨, 사유 필수 속성, 기본 선택값과 다른 사유 선택을 확인했다. 상세내용은 필수 속성 없이 표시된다.
 
 ## 주문 취소 신청의 반품비 표시 2026-11-27
 
