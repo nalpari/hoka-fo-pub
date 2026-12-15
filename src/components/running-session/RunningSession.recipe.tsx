@@ -68,7 +68,7 @@ export const runClubStyles = {
     rowGap: '24',
     _mobile: {
       gridTemplateColumns: '1fr',
-      rowGap: '16px',
+      rowGap: '32px',
     },
   }),
   result: css.raw({ gap: '3' }),
@@ -86,7 +86,7 @@ export const runClubStyles = {
   overlayContent: css.raw({ gap: '8px', color: 'white.0' }),
   overlayLocation: css.raw({ gap: '8px' }),
   cardContent: css.raw({ gap: '24px', _mobile: { p: '16px' } }),
-  cardHeader: css.raw({ gap: '14px', _mobile: { gap: '16px' } }),
+  cardHeader: css.raw({ gap: '14px', _mobile: { gap: '8px' } }),
   badgeLine: css.raw({ justifyContent: 'flex-start' }),
   cardTitleFont: { fontFamily: 'var(--font-family-korean)' },
   cardAction: css({ w: '140px', '& > span': { w: '100%' }, _mobile: { display: 'none' } }),
