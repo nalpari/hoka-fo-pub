@@ -187,7 +187,7 @@ function RunningSessionSessionCardContent({ session }: { session: RunningSession
           <Flex css={runClubStyles.badgeLine}>
             <Badge
               {...runningSessionCategoryBadgeProps[session.category]}
-              className={[runClubCategoryBadge, runClubStyles.listBadge].join(' ')}
+              className={runClubCategoryBadge}
             >
               {session.category}
             </Badge>

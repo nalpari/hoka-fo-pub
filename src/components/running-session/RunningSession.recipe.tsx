@@ -17,10 +17,12 @@ const headerControls = css.raw({
   },
 });
 
-export const runClubCategoryBadge = css({ _web: { minH: '27px', py: '3px' } });
+export const runClubCategoryBadge = css({
+  _web: { minH: '27px', py: '3px' },
+  _mobile: { '&&': { minH: '0', py: '4px' } },
+});
 
 export const runClubStyles = {
-  listBadge: css({ _mobile: { '&&': { minH: '0', py: '4px' } } }),
   layout: css.raw(layout, { gap: '4', pb: '96px', _mobile: { pb: '72px' } }),
   emptyLayout: css.raw(layout, { gap: '4', pb: '160px', _mobile: { pb: '0' } }),
   body: css.raw({ w: '100%', gap: '32px', _mobile: { gap: '0' } }),
