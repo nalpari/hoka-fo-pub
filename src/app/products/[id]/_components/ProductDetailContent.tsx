@@ -955,14 +955,12 @@ type ProductDetailNavigationProps = {
   apparel: boolean;
 };
 /** The measured native nav keeps its HTMLElement ref contract. */
-function ProductDetailNavigation({ ref, items, activeId, apparel }: ProductDetailNavigationProps) {
+function ProductDetailNavigation({ ref, items, activeId }: ProductDetailNavigationProps) {
   return (
     <nav
       ref={ref}
       aria-label="상품 상세 정보"
-      className={[pdpStyles.navigation.root, apparel && pdpStyles.navigation.apparel]
-        .filter(Boolean)
-        .join(' ')}
+      className={pdpStyles.navigation.root}
       style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
     >
       {items.map((item) => (
@@ -1448,7 +1446,7 @@ function ProductDetailMedia({
       <Box position="relative">
         <ProductDetailGallery onOpenImage={onOpenImage} images={images} productName={productName} />
         {platform === 'mobile' && (
-          <Box position="absolute" top="16px" right="16px" zIndex="2">
+          <Box position="absolute" top="16px" right="9px" zIndex="2">
             {mobileActions}
           </Box>
         )}
@@ -2345,12 +2343,13 @@ function ProductDetailHeaderActions({
   return (
     <>
       {platform === 'mobile' && (
-        <HStack gap="16px">
-          <ShareButton ref={shareTrigger} size="24px" onClick={() => setShareOpen(true)} />
+        <HStack gap="6px" minH="38px">
+          <ShareButton ref={shareTrigger} size="34px" onClick={() => setShareOpen(true)} />
           <Wishlist
             active={wish}
             ariaLabel="관심상품"
             iconSize="20px"
+            size="34px"
             onActiveChange={onWishChange}
           />
         </HStack>

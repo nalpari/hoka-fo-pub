@@ -237,7 +237,7 @@ export function ProductIdentity({
 }: ProductIdentityProps) {
   if (variant === 'detail') {
     return (
-      <VStack alignItems="start" gap="4" minW="0" w="full">
+      <VStack alignItems="start" gap="4" minW="0" w="full" _mobile={{ gap: '2' }}>
         {promotion || gender || activities?.length ? (
           <VStack alignItems="start" gap="2">
             {promotion && (
@@ -277,7 +277,7 @@ export function ProductIdentity({
             ) : null}
           </VStack>
         ) : null}
-        <VStack alignItems="start" gap="4" minW="0" w="full">
+        <VStack alignItems="start" gap="4" minW="0" w="full" _mobile={{ gap: '3' }}>
           <ContentHeader
             alignItems="start"
             titleAs="h1"

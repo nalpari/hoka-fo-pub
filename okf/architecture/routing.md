@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-14'
+updated: '2026-12-15'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -557,6 +557,14 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 모바일 상품 상세 갤러리 아이콘 정렬 (2026-12-15)
+
+모바일 상품 이미지의 공유·관심상품 버튼은 헤더 장바구니·메뉴 버튼과 각각 가로 중심선을 맞춘다. `ProductDetailContent.tsx`의 모바일 액션에 34px 버튼, 6px 간격과 오른쪽 9px 여백을 적용하며 기존 아이콘 크기는 유지한다. 출처는 사용자 브라우저 코멘트와 작업 트리다. Chromium 390px에서 장바구니·공유 버튼의 중심은 324px, 메뉴·관심상품 버튼의 중심은 364px로 확인했다.
+
+## 모바일 상품 상세 탭 하단선 (2026-12-14)
+
+모바일 상품 상세의 고정 탭은 부모 좌우 패딩을 넘어 화면 양 끝까지 펼쳐져 하단선과 탭 너비가 이어진다. 의류 탭의 좌우 보정은 공통 탭 스타일에서 처리하며 모바일 탭 높이 44px을 유지한다. 출처는 사용자 요청, [상품 상세 탭 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)과 `src/app/products/[id]/_components/pdp.recipe.tsx` 작업 트리다. 2026-12-14에 Chromium 390px에서 신발·의류 미리보기 탭 양 끝이 각각 0px·390px임을 확인했다.
 
 ## HOKA x Collaborations (2026-12-11)
 

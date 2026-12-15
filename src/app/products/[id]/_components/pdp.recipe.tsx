@@ -189,9 +189,6 @@ export const pdpStyles = {
   },
 
   navigation: {
-    apparel: css({
-      _mobile: { mx: '-16px' },
-    }),
     root: css({
       pos: 'sticky',
       top: 'var(--layout-site-header-height)',
@@ -201,6 +198,7 @@ export const pdpStyles = {
       borderBottom: '1px solid var(--color-black-20)',
       bg: 'var(--hoka-white)',
       _mobile: {
+        mx: '-16px',
         borderBottomWidth: '0',
         boxShadow: 'inset 0 -1px var(--color-black-20)',
       },
