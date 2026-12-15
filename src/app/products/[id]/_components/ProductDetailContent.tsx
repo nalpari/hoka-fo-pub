@@ -1198,12 +1198,18 @@ function ProductDetailNoticeTable({ items }: { items: readonly ProductDetailSpec
         id: label,
         term: (
           <>
-            <Typography variant="b6B">{label}</Typography>
-            {note ? <Typography variant="b6">{note}</Typography> : null}
+            <Typography variant="b6B" mo="b8">
+              {label}
+            </Typography>
+            {note ? (
+              <Typography variant="b6" className={pdpStyles.support.noticeNote}>
+                {note}
+              </Typography>
+            ) : null}
           </>
         ),
         description: (
-          <Typography variant="b6">
+          <Typography variant="b6" mo="b8">
             {Array.isArray(value)
               ? value.join(' | ')
               : typeof value === 'string' && label === '컬러'
