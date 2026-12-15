@@ -99,6 +99,7 @@ export const pdpStyles = {
   },
 
   inquiries: {
+    productItem: css({ '&&': { borderBottom: '1px solid var(--color-black-20)' } }),
     trigger: css({
       textAlign: 'left',
       _focusVisible: { outline: '2px solid var(--color-focus-ring)', outlineOffset: '-2px' },

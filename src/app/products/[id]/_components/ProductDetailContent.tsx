@@ -319,7 +319,7 @@ function InquiryBoardHeader({
       justifyContent="space-between"
       gap="4"
       pb={variant === 'product' ? '23px' : '5'}
-      className={dataListBoundaryRecipe({ bottom: 'subtle' })}
+      className={dataListBoundaryRecipe({ bottom: variant === 'product' ? 'strong' : 'subtle' })}
       _mobile={
         variant === 'product'
           ? {
@@ -360,7 +360,7 @@ function InquiryBoardHeader({
                     order: '2',
                     mt: '16px',
                     py: '16px',
-                    borderTop: '1px solid var(--color-black-20)',
+                    borderTop: '1px solid var(--color-black-100)',
                   }
                 : undefined
             }
@@ -552,6 +552,7 @@ function InquiryBoard({
             }).root
           }
           triggerClassName={pdpStyles.inquiries.trigger}
+          itemClassName={variant === 'product' ? pdpStyles.inquiries.productItem : undefined}
           panelClassName={
             variant === 'product' ? pdpStyles.inquiries.productPanel : pdpStyles.inquiries.panel
           }
