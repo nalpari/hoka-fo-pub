@@ -4,12 +4,13 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-15T07:29:59Z'
+updated: '2026-12-15T07:54:32Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/lib/getThumbnailEdgeColor.ts
   - src/styles/collaborationsHtml.ts
   - src/types/component-contracts/app-page.d.ts
   - src/components/common/molecules/LegalDocument.tsx
@@ -7170,3 +7171,7 @@ LegalDocument는 푸터 약관 탭과 회원가입 약관 모달에서 문단·�
 ## 드롭다운 필수 표시 (2026-12-15)
 
 `Dropdown.showRequiredMark`는 생략하거나 `undefined`를 전달하면 기본값 `true`를 사용한다. `false`는 라벨의 별표만 숨기며 `required`는 Select의 필수 속성으로 계속 전달한다. 적용 화면과 확인 경로는 [주문 취소·반품 신청 필수 표시](routing.md#주문-취소반품-신청-필수-표시-2026-12-15)를 참고한다. 출처는 `src/components/common/atoms/Dropdown.tsx` 작업 트리다.
+
+## 주문서 썸네일 배경 (HKIT-3876)
+
+공통 `OrderProductSummary`는 선택적 `onImageLoad`를 썸네일에 전달한다. 주문서만 이 콜백에 공용 `getThumbnailEdgeColor`를 연결해 고른 가장자리 색을 적용하며 색을 얻을 수 없으면 투명하게 표시한다. 유틸리티는 정사각형 이미지, 불균일하거나 투명한 가장자리, Canvas 읽기 실패 시 `null`을 반환한다. [HKIT-3876](https://hokakorea.atlassian.net/jira/browse/HKIT-3876)

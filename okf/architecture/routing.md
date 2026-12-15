@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-15T01:18:13Z'
+updated: '2026-12-15T07:54:32Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -4023,3 +4023,7 @@ Codex는 PC 1440px·모바일 390px에서 IA의 이름·URL 검색과 기존 수
 러닝 가이드 PC 상품 유형 제목과 설명 사이 간격은 24px이다.
 
 러닝 가이드 모바일 비교표의 특징과 추천 고객 행만 최소 높이 60px을 적용한다.
+
+## 주문서 상품 썸네일 여백 (HKIT-3876)
+
+주문서 `/checkout` 상품 요약의 썸네일은 고른 이미지 가장자리의 색으로 여백을 채운다. Chromium의 PC 1440px와 모바일 375px에서 테스트 이미지를 사용해 세로형·가로형 샘플링, 불균일·투명 가장자리와 Canvas 읽기 차단 시의 투명 배경, 96px·80px 프레임 및 `contain`을 확인했다. [공통 썸네일 옵션](ui.md#주문서-썸네일-배경-hkit-3876)
