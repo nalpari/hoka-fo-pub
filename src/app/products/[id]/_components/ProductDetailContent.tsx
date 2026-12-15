@@ -1405,7 +1405,8 @@ function ProductDetailSections({
           ]
             .filter(Boolean)
             .join(' ')}
-          gap="24px"
+          gap="96px"
+          _mobile={{ gap: '72px' }}
         >
           <ProductDetailInquiryContent empty={inquiriesEmpty} expanded={inquiriesExpanded} />
           <ProductDetailSupportSections
