@@ -4,12 +4,14 @@ title: '공통 상태와 데모 데이터'
 description: '로그인, 장바구니와 목 데이터의 수명 및 제약을 설명한다.'
 tags: [react, state, mock-data]
 status: draft
-updated: '2026-12-11'
+updated: '2026-12-14'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
 source_revision: 84b1d96781349d795089b9e2f737aad11a02172d
 working_tree_sources:
+  - src/context/platform.tsx
+  - src/context/platform-config.ts
   - src/context/ShopShell.recipe.tsx
   - src/components/catalog/ProductListingPage.tsx
   - src/app/screen-index/screenProgress.ts
@@ -474,7 +476,9 @@ CartPage는 기존 선택·관심상품·옵션 편집 상태, 상품 조회와 
 | ----------------------- | ---------------------------------------------------------------- | ------------------------------------------------- |
 | 로그인 여부             | `ShopShell` `state.isLoggedIn` 표시값(생략 시 `false`)           | props로만 바뀐다. 저장소·인증 연동 없음           |
 | 장바구니·관심·최근 개수 | `state.cartCount`·`wishlistCount`·`recentCount`(생략 시 12·3·7)  | 헤더 표시값. 장바구니 항목 상태는 셸에 없다       |
-| 플랫폼                  | `PlatformProvider`가 화면 폭 1024px로 선택, 명시 `platform` 우선 | 서버·최초 hydration은 `web`, 창 크기 변경 시 갱신 |
+| 플랫폼                  | `PlatformProvider`가 화면 폭 1024px로 선택, 명시 `platform` 우선 | 서버·최초 hydration은 `initialPlatform`, 창 크기 변경 시 갱신 |
+
+2026-12-14: 루트 레이아웃이 전달한 서버 스냅샷을 첫 hydration까지 사용한다. 초기 스냅샷을 받는 자동 모드의 `PlatformProvider`는 실제 `matchMedia` 결과를 `hoka-viewport-platform` 세션 쿠키에 기록한다. 실제 뷰포트와 스냅샷이 다르면 미디어 쿼리로 공통 셸을 숨기고, 실제 모드가 적용되면 표시한다. 화면 폭에 맞는 스냅샷은 바로 표시된다. 명시적 미리보기는 지정된 플랫폼을 사용한다. 출처는 `src/context/platform.tsx`, `src/context/platform-config.ts`, `src/context/ShopShell.tsx` 작업 트리다.
 
 `/cart`는 `cart-preview.ts` fixture와 로컬 UI 상태만, `/login`은 로컬 입력과 고정 오류 표시만 사용한다. 아래 로그인 구조 설명의 `onLogin`·데모 검증·홈 이동과 `src/components/features/*` 경로는 2026-10-30 [장바구니·로그인 서비스 상태 제거](#장바구니로그인-서비스-상태-제거-2026-10-30) 전 기록이다.
 

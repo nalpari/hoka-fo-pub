@@ -25,7 +25,7 @@ import { ShopPreviewContext } from '@/context/ShopPreviewContext';
 import { useRecentSearches } from '@/hooks/useRecentSearches';
 import { useScrollPin } from '@/lib/useScrollPin';
 
-import { cx } from 'styled-system/css';
+import { css, cx } from 'styled-system/css';
 import {
   Box,
   Circle,
@@ -72,6 +72,16 @@ import {
 import { supportContactHours, supportContacts } from '@/data/supportContacts';
 
 import * as shellStyles from './ShopShell.recipe';
+
+// Hide an automatic server snapshot only when it disagrees with the actual viewport.
+const mismatchedFrameStyles = {
+  web: css({
+    '@media (max-width: 1024px) and (scripting: enabled)': { visibility: 'hidden' },
+  }),
+  mobile: css({
+    '@media (width > 1024px) and (scripting: enabled)': { visibility: 'hidden' },
+  }),
+};
 
 type MenuDrawerFrameProps = {
   children: ReactNode;
@@ -2574,10 +2584,12 @@ export type ShopState = {
 };
 /** 쇼핑 상태와 플랫폼 컨텍스트를 제공하고 공통 레이아웃을 구성합니다. (Provides shopping state and platform context within the common layout.) */
 export function ShopShell({
+  initialPlatform,
   platform,
   children,
   state,
 }: {
+  readonly initialPlatform?: Platform;
   readonly state?: ShopState;
   readonly platform?: Platform;
   readonly children: ReactNode;
@@ -2592,8 +2604,8 @@ export function ShopShell({
 
   return (
     <ShopPreviewContext.Provider value={{ isLoggedIn, logout: () => setPreviewLoggedOut(true) }}>
-      <PlatformProvider platform={platform}>
-        <ShopFrame>
+      <PlatformProvider platform={platform} initialPlatform={initialPlatform}>
+        <ShopFrame automatic={platform === undefined}>
           <AppLayout
             cart={state?.cartCount ?? 12}
             isLoggedIn={isLoggedIn}
@@ -2608,10 +2620,21 @@ export function ShopShell({
     </ShopPreviewContext.Provider>
   );
 }
-function ShopFrame({ children }: { children: ReactNode }) {
+function ShopFrame({ automatic, children }: { automatic: boolean; children: ReactNode }) {
   const platform = usePlatform();
-  return <div className={`app platform-${platform}`}>{children}</div>;
+  return (
+    <div
+      className={cx(
+        'app',
+        `platform-${platform}`,
+        automatic && mismatchedFrameStyles[platform],
+      )}
+    >
+      {children}
+    </div>
+  );
 }
+
 export {
   MegaMenuAD,
   MenuDrawer,

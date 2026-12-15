@@ -336,7 +336,7 @@ function InquiryBoardHeader({
         titleAs="h3"
         title={variant === 'product' ? title : `${title}(${count})`}
         count={variant === 'product' ? count : undefined}
-        countProps={{ variant: 'b1M' }}
+        countProps={{ web: 'b1M', mo: 'b2M' }}
         variant={variant === 'product' ? 'productSection' : 'standard'}
         titleProps={{
           id: headingId,
@@ -955,14 +955,12 @@ type ProductDetailNavigationProps = {
   apparel: boolean;
 };
 /** The measured native nav keeps its HTMLElement ref contract. */
-function ProductDetailNavigation({ ref, items, activeId, apparel }: ProductDetailNavigationProps) {
+function ProductDetailNavigation({ ref, items, activeId }: ProductDetailNavigationProps) {
   return (
     <nav
       ref={ref}
       aria-label="상품 상세 정보"
-      className={[pdpStyles.navigation.root, apparel && pdpStyles.navigation.apparel]
-        .filter(Boolean)
-        .join(' ')}
+      className={pdpStyles.navigation.root}
       style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
     >
       {items.map((item) => (
@@ -1087,7 +1085,7 @@ function ProductDetailReviews({ count, id, className, children }: ProductDetailR
       headerProps={{
         titleAs: 'h2',
         count,
-        countProps: { variant: 'b1M' },
+        countProps: { web: 'b1M', mo: 'b2M' },
         variant: 'productSection',
         titleProps: { web: 'h10B', mo: 'h8' },
       }}

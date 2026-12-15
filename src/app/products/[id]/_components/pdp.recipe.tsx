@@ -189,9 +189,6 @@ export const pdpStyles = {
   },
 
   navigation: {
-    apparel: css({
-      _mobile: { '& > a': { py: '12.5px' } },
-    }),
     root: css({
       pos: 'sticky',
       top: 'var(--layout-site-header-height)',
@@ -200,7 +197,11 @@ export const pdpStyles = {
       gridTemplateColumns: 'repeat(3, 1fr)',
       borderBottom: '1px solid var(--color-black-20)',
       bg: 'var(--hoka-white)',
-      _mobile: { mx: '-16px' },
+      _mobile: {
+        mx: '-16px',
+        borderBottomWidth: '0',
+        boxShadow: 'inset 0 -1px var(--color-black-20)',
+      },
     }),
     link: css({
       display: 'flex',
@@ -213,6 +214,7 @@ export const pdpStyles = {
       borderBottom: '2px solid transparent',
       '&[aria-current="location"]': { borderBottomColor: 'var(--color-black-100)' },
       _focusVisible: { outline: '2px solid var(--color-focus-ring)' },
+      _mobile: { minH: '44px', py: '0' },
     }),
     label: css({
       '&&': {

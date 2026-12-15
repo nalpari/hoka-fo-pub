@@ -10,6 +10,7 @@ generated:
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/context/platform-config.ts
   - src/app/explore/partnerships/collaborations/
   - public/images/collaborations/
   - src/app/favicon.ico
@@ -563,7 +564,7 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 ## 모바일 상품 상세 탭 하단선 (2026-12-14)
 
-모바일 상품 상세의 고정 탭은 부모 좌우 패딩을 넘어 화면 양 끝까지 펼쳐져 하단선과 탭 너비가 이어진다. 의류 탭의 기존 좌우 보정은 공통 탭 스타일에서 처리하고 의류 전용 세로 간격은 유지한다. 출처는 사용자 요청, [상품 상세 탭 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)과 `src/app/products/[id]/_components/pdp.recipe.tsx` 작업 트리다. 2026-12-14에 Chromium 390px에서 신발·의류 미리보기 탭 양 끝이 각각 0px·390px임을 확인했다.
+모바일 상품 상세의 고정 탭은 부모 좌우 패딩을 넘어 화면 양 끝까지 펼쳐져 하단선과 탭 너비가 이어진다. 의류 탭의 좌우 보정은 공통 탭 스타일에서 처리하며 모바일 탭 높이 44px을 유지한다. 출처는 사용자 요청, [상품 상세 탭 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)과 `src/app/products/[id]/_components/pdp.recipe.tsx` 작업 트리다. 2026-12-14에 Chromium 390px에서 신발·의류 미리보기 탭 양 끝이 각각 0px·390px임을 확인했다.
 
 ## HOKA x Collaborations (2026-12-11)
 
@@ -1039,9 +1040,9 @@ src/app/explore/shoe-finder/page.tsx는 src/shared/Mockup/shoe-finder/ShoeFinder
 
 `/signup`은 가입 방법만 표시한다. 이메일 가입은 `/signup/verify`로 이동하고, 카카오·네이버 가입은 연결되지 않았다는 안내를 표시한다. 이전 카카오 약관 동의·정보 입력·가입 완료 화면은 운영 가입 흐름에서 분리해 `src/shared/Mockup/signup` 및 `Mockup/Signup` Storybook에 보존한다. 별도 앱 URL은 추가하지 않았다.
 
-`src/app/layout.tsx`는 User-Agent를 읽지 않는다. `<body className="platform-web">`로 시작하고, `src/context/platform.tsx`의 `PlatformProvider`가 화면 폭(`matchMedia('(max-width: 1024px)')`)으로 1024px 이하는 `mobile`, 초과는 `web`을 선택해 `<body>`의 `platform-*` 클래스를 바꾼다. `.app`의 클래스는 `ShopShell`의 `ShopFrame`이 같은 값으로 설정한다. 서버와 최초 hydration은 `web`이며 명시한 preview `platform`은 화면 폭보다 우선한다. 2026-10-28 [화면 폭 기반 플랫폼으로 전환](#화면-폭-기반-플랫폼으로-전환-2026-10-28)에서 UA 판별과 `src/lib/device.ts`를 제거했다.
+루트 레이아웃은 브라우저가 직전에 기록한 화면 모드의 세션 쿠키를 읽어 서버 HTML의 `body`와 `ShopShell.initialPlatform`에 같은 값을 사용한다. `mobile` 쿠키가 있으면 첫 서버 렌더와 첫 hydration을 모바일로 시작하며, 값이 없거나 유효하지 않으면 `web`으로 시작한다. [플랫폼 상태와 판별](state.md#shopshell)을 참고한다.
 
-루트 레이아웃은 공통 `ShopShell`에 페이지를 전달한다. `Suspense`는 화면 로딩 대체 콘텐츠를 제공하고, PC(`.app.platform-web`)에는 `--layout-web-min-width`가 적용된다.
+Next.js는 루트 레이아웃의 `cookies()` 사용에 따라 요청마다 페이지를 렌더링한다. 공통 셸은 루트 로딩 대체 화면을 거치지 않고 서버 HTML에 전달되며, 페이지가 소유한 로딩과 Suspense 경계는 각 화면에서 관리한다. PC 캔버스에는 `--layout-web-min-width`가 적용된다.
 
 ## 파일 기반 경로
 
@@ -2894,6 +2895,16 @@ LoginContent 제목의 들여쓰기와 약관 페이지 tabs 객체 줄바꿈만
 
 변경 파일 ESLint·Prettier, 전체 TypeScript·Panda 생성 및 Next.js 프로덕션 빌드를 통과했다. OKF 작업 트리 매핑 검사에서 누락이 없었다. 전체 lint는 범위 밖 `tests/wh-file-summary.test.mjs`의 URL/Request/Response 전역에 대한 기존 no-undef8건으로 실패했다. 후속 탭 굵기 수정 후1920px PC·375px MO에서 리뷰 앵커를 선택해 미선택400·선택600을 계산 스타일로 확인했고 대상 ESLint와 전체 TypeScript도 통과했다. 명시적 고정 플랫폼 검증은 개발서버 reload/HMR 타임아웃으로 완료하지 못했으며 임시 Provider 변경은 원복했다. 서비스 요청·인증·저장·재시도는 이번 표시 배치 변경의 검증 범위가 아니다.
 
+## 모바일 PDP 고정 탭 높이 (2026-12-14)
+
+HKIT-3850 첨부 시안에 따라 신발과 의류의 모바일 상세 고정 탭에 44px 최소 높이를 적용한다. 탭 링크의 모바일 상하 패딩을 제거하고, 하단 구분선은 높이에 포함되지 않는 내부 그림자로 표시한다. 기존 스크롤 추적은 실제 탭 높이를 측정해 앵커 위치에 반영한다. 출처는 [HKIT-3850](https://hokakorea.atlassian.net/jira/browse/HKIT-3850) 첨부 시안과 `src/app/products/[id]/_components/pdp.recipe.tsx` 작업 트리다.
+
+Edge에서 신발 상세 320·375px과 의류 미리보기 375px의 고정 탭 및 각 링크가 44px임을 확인했다. 375px 신발 상세에서 세 앵커 이동과 선택 상태를 확인했다. PC 1440px의 탭 높이는 67px이었다.
+
+## 모바일 PDP 리뷰·상품문의 건수 (2026-12-14)
+
+HKIT-3851의 모바일 리뷰·상품문의 제목 옆 건수는 HOKA Medium(500) 20px(`b2M`)을 적용한다. PDP 호출부가 모바일 변형을 선택하며 PC에서는 `b1M` 24px을 사용한다. Edge의 375px 신발 상세와 문의 없음 예시에서 제목과 건수의 실제 크기가 모두 20px이었고, 건수 0도 표시되었다. 1440px PC에서는 건수 24px을 확인했다. 출처는 [HKIT-3851](https://hokakorea.atlassian.net/jira/browse/HKIT-3851) 첨부 시안과 `src/app/products/[id]/_components/ProductDetailContent.tsx` 작업 트리다.
+
 ## 상품정보 표시 데이터와 5줄 더보기 (2026-11-20)
 
 현재 스타일과 본문 접힘 기준은 [상품 정보 PC·모바일 타이포와 간격](#상품-정보-pc모바일-타이포와-간격-2026-11-27)을 따른다.
@@ -2932,7 +2943,7 @@ PC 신발의 Tech Specs와 특징 섹션 영문 제목은 28px/900/30.72px이다
 
 `ProductInformation`은 모바일 의류에서 본문을 최대 5줄, 나머지 PDP에서는 최대 4줄로 접는다. 현재 플랫폼과 상품 유형의 줄 수를 기준으로 본문이 넘칠 때 더 보기/닫기로 전환한다. 클리프턴에는 펼친 상태의 새로운 특징과 러닝 용도 행을 표시한다. PC 접힌 시안의 라벨은 ‘러닝 유형’, 그 외 상태는 ‘러닝 용도’이며 값은 현재 상품의 `runningType`을 사용한다.
 
-모바일 의류 미리보기는 초기 컬러명을 표시하고 사이즈 선택 없이 시작한다. PC 의류 미리보기의 M은 플랫폼별 표시 기본값이다. 사용자가 선택하거나 컬러 변경으로 선택이 초기화되면 해당 상태를 사용한다. 모바일 의류의 상품 상세 내비게이션은 화면 폭을 채우고 높이 49px이다. 375px에서 상품 정보 박스 아래부터 탭 끝까지 83px, 탭 아래부터 특징 섹션까지 40px이다. 출처는 위 Figma 모바일 의류 캡처, 사용자 첨부와 `ProductDetailContent.tsx`·`pdp.recipe.tsx` 작업 트리다. [옵션과 추천 활동 규격](ui.md#모바일-의류-pdp-간격-2026-11-30).
+모바일 의류 미리보기는 초기 컬러명을 표시하고 사이즈 선택 없이 시작한다. PC 의류 미리보기의 M은 플랫폼별 표시 기본값이다. 사용자가 선택하거나 컬러 변경으로 선택이 초기화되면 해당 상태를 사용한다. 당시 모바일 의류의 상품 상세 내비게이션은 화면 폭을 채우고 높이가 49px이었다. 현재 높이는 [모바일 PDP 고정 탭 높이](#모바일-pdp-고정-탭-높이-2026-12-14)를 따른다. 375px에서 상품 정보 박스 아래부터 탭 끝까지 83px, 탭 아래부터 특징 섹션까지 40px이다. 출처는 위 Figma 모바일 의류 캡처, 사용자 첨부와 `ProductDetailContent.tsx`·`pdp.recipe.tsx` 작업 트리다. [옵션과 추천 활동 규격](ui.md#모바일-의류-pdp-간격-2026-11-30).
 
 섹션 제목은 PC 22px/MO 20px Black(900), 소제목은 PC 16px/MO 15px Bold(700)와 130% 행간, 본문은 PC 16px/24px, MO 15px/23px Regular(400)다. 모바일 Figma 스타일의 명목 행간은 22.5px이며 내보낸 텍스트의 줄 간 실제 간격은 23px다. 소제목·본문·버튼 라벨·규격 행은 텍스트 상하 여백을 줄인다. 자간은 한글 Pretendard의 기존 −0.02em과 영문 `11 GTX`의 The Future HOKA 15px Regular 자간 0을 사용한다.
 
