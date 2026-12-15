@@ -250,11 +250,11 @@ export const productCardBodyRecipe = sva({
   variants: {
     variant: {
       listing: {
-        identity: { gap: '3', _mobile: { gap: '1.5' } },
+        identity: { gap: '1.5' },
         identityDetails: { gap: '3', _mobile: { gap: '1' } },
-        identityLabels: { gap: '3', _mobile: { gap: '0.5' } },
+        identityLabels: { gap: '0', _mobile: { gap: '0.5' } },
         details: { _mobile: { gap: '1.5' } },
-        options: { _mobile: { gap: '1.5' } },
+        options: { gap: '1.5' },
         activity: {
           '&&': { lineHeight: 'normal' },
           _mobile: { py: '0.5', '&&': { lineHeight: 'body' } },
@@ -263,14 +263,14 @@ export const productCardBodyRecipe = sva({
       showcase: {
         identity: { gap: '1' },
         identityDetails: { gap: '4', _mobile: { gap: '1' } },
-        identityLabels: { gap: '2.5', _mobile: { gap: '0.5' } },
+        identityLabels: { gap: '0', _mobile: { gap: '0.5' } },
       },
       history: {
         identity: { gap: '1.5' },
         identityDetails: { gap: '1' },
-        identityLabels: { gap: '0.5' },
+        identityLabels: { gap: '0', _mobile: { gap: '0.5' } },
         details: { gap: '2.5' },
-        options: { gap: '2' },
+        options: { gap: '1.5' },
       },
     },
   },
