@@ -451,6 +451,7 @@ function InquirySubject({
     <Grid
       as="span"
       data-list-columns
+      className={variant === 'product' ? pdpStyles.inquiries.productColumns : undefined}
       gridTemplateColumns="minmax(0, 1fr) 100px 100px 100px"
       alignItems="center"
       w="100%"
@@ -459,8 +460,8 @@ function InquirySubject({
       pr={variant === 'product' ? '0' : '5'}
       rowGap="0"
       _mobile={{
-        gridTemplateColumns: 'minmax(0, 1fr) auto auto',
-        rowGap: '3',
+        gridTemplateColumns: variant === 'product' ? 'minmax(0, 1fr) auto' : 'minmax(0, 1fr) auto auto',
+        rowGap: variant === 'product' ? '0' : '3',
         pl: variant === 'product' ? '0' : '3',
         pr: variant === 'product' ? '0' : '3',
         py: '4',
@@ -473,7 +474,7 @@ function InquirySubject({
         minW="0"
         direction={variant === 'product' ? 'row-reverse' : 'row'}
         justifyContent={variant === 'product' ? 'flex-end' : undefined}
-        _mobile={{ gridColumn: '1 / -1' }}
+        _mobile={{ gridColumn: variant === 'product' ? '1' : '1 / -1' }}
       >
         <Typography variant="b6" className={pdpStyles.inquiries.title}>
           {item.visibility === 'restricted' ? '비공개 문의글입니다.' : item.title}

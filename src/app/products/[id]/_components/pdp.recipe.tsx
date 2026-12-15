@@ -99,6 +99,14 @@ export const pdpStyles = {
   },
 
   inquiries: {
+    productColumns: css({
+      _mobile: {
+        '& > :nth-child(1)': { gridColumn: '1', gridRow: '2' },
+        '& > :nth-child(2)': { gridColumn: '1', gridRow: '1' },
+        '& > :nth-child(3)': { gridColumn: '2', gridRow: '1', textAlign: 'right' },
+        '& > :nth-child(4)': { gridColumn: '2', gridRow: '2', textAlign: 'right' },
+      },
+    }),
     productItem: css({ '&&': { borderBottom: '1px solid var(--color-black-20)' } }),
     trigger: css({
       textAlign: 'left',
