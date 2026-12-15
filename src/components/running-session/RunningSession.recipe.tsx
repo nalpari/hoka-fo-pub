@@ -126,7 +126,7 @@ export const runClubSessionFactSlots = (variant: 'hero' | 'guide') => ({
     borderTop: variant === 'guide' ? '1px solid var(--color-border-default)' : undefined,
     _last:
       variant === 'guide' ? { borderBottom: '1px solid var(--color-border-default)' } : undefined,
-    _mobile: { py: variant === 'hero' ? '0' : '24px' },
+    _mobile: { py: variant === 'hero' ? '0' : '16px' },
   }),
   description: css.raw({ m: '0' }),
 });
