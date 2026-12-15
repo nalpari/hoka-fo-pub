@@ -100,7 +100,7 @@ function RunningSessionHeader({ filter, onFilterChange }: RunningSessionHeaderPr
         description: (
           <>
             경쾌한 도심의 로드 러닝부터 거친 트레일까지.
-            <br className={runClubStyles.desktopLineBreak} /> 당신의 모든 러닝을{' '}
+            <br /> 당신의 모든 러닝을{' '}
             <Typography as="span" variant="b4" language="en">
               HOKA Run Club
             </Typography>

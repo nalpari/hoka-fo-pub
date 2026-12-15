@@ -1060,6 +1060,10 @@ sources:
 
 # 컴포넌트와 스타일
 
+## 모바일 러닝세션 소개 간격과 줄바꿈 (2026-12-15)
+
+러닝세션 목록의 모바일 제목과 소개 사이 간격은 16px이며, 소개는 첫 문장 뒤에서 줄을 바꾼다. 출처는 HKIT-3864 사용자 첨부와 `RunningSessionPage.tsx`, `RunningSession.recipe.tsx` 작업 트리다. Chromium 375px에서 간격과 줄바꿈 요소를 확인했다.
+
 ## Collaborations 섹션 탐색 스크롤 (2026-12-11)
 
 `global.scss`의 루트 스크롤 규칙은 Collaborations 본문이 렌더링되고 브라우저의 동작 줄이기 설정이 꺼진 경우에 적용한다. [탐색 동작과 확인 범위](routing.md#hoka-x-collaborations-2026-12-11)
