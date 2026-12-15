@@ -1,3 +1,7 @@
+## 2026-12-15 상품 타일 본문 세로 간격
+
+Product Tiles 공통 가이드의 PC·모바일 항목 간격 16개를 정리했다. [시안 기준과 수치](architecture/ui.md#상품-타일-본문-세로-간격-2026-12-15)
+
 ## 2026-12-15 Featured Best·New 브레드크럼 링크 제거
 
 남성·여성 Best·New 전용 페이지의 브레드크럼 1·2단계에서 링크를 제거했다. [적용 범위와 확인](architecture/routing.md#featured-bestnew-전용-목록-2026-12-01)
