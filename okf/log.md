@@ -1,3 +1,19 @@
+## 2026-12-15 Collaborations 상품목록 도달 시 바로가기 숨김
+
+`#products` 시작점에 도달하면 바로가기 버튼을 페이드아웃하고 위로 스크롤하면 다시 표시한다. [BO 등록 및 FO 연동 가이드](architecture/routing.md#bo-등록-및-fo-연동-가이드)
+
+## 2026-12-15 Collaborations 하단 상품목록 연결점
+
+Archive 다음에 빈 `#products`를 두고 상품 바로가기의 스크롤 및 포커스 대상을 연결했다. [BO 등록 및 FO 연동 가이드](architecture/routing.md#bo-등록-및-fo-연동-가이드)
+
+## 2026-12-15 Collaborations 하단 고정 상품 바로가기
+
+BO 본문의 상품 바로가기를 하단 고정 캡슐형으로 이동했다. 흰색 화살표와 동작 줄이기 설정을 반영하는 호버 애니메이션을 적용했다. [BO 등록 및 FO 연동 가이드](architecture/routing.md#bo-등록-및-fo-연동-가이드)
+
+## 2026-12-15 Collaborations BO 본문 동작과 개발 인계
+
+BO 등록용 HTML에 `data-tab`, `data-carousel`, `data-scroll-to`를 적용했다. 개발팀이 등록할 본문 범위, 유지할 속성, FO에서 연결할 스타일과 동작을 기록했다. [BO 등록 및 FO 연동 가이드](architecture/routing.md#bo-등록-및-fo-연동-가이드)
+
 ## 2026-12-15 주문 취소·반품 신청 필수 표시
 
 HKIT-3816의 사유와 상세내용 라벨에서 별표 표시를 제거했다. [적용 경로](architecture/routing.md#주문-취소반품-신청-필수-표시-2026-12-15)
@@ -206,6 +222,18 @@ PC 목록의 Road·Trail 배지 배경을 37px에서 27px로 줄였다. [규격�
 ## 2026-12-11 PC GNB 카테고리 행 정렬
 
 카테고리 제목과 하위 항목을 최소 24px 행의 수직 중앙에 배치했다. [PC GNB 카테고리 행 정렬](architecture/state.md#pc-gnb-카테고리-행-정렬-2026-12-11)
+
+## 2026-12-11 Collaborations 등록용 HTML에서 스크립트 분리
+
+백오피스의 스크립트 태그 제한에 맞춰 등록용 HTML에서 동작 코드를 제거했다. 사이트 페이지가 고정된 HTML 구조에 섹션 활성 표시와 캐러셀 조작을 연결한다. [등록 계약](architecture/routing.md#백오피스-본문-html-등록-테스트)
+
+## 2026-12-11 Collaborations 등록용 HTML의 Panda 스타일 연결
+
+등록용 HTML에서 `<style>` 블록을 제거하고 사이트 `panda.css`에서 본문 레이아웃과 공통 타이포그래피를 적용했다. [HTML 적용 범위](architecture/routing.md#백오피스-본문-html-등록-테스트)
+
+## 2026-12-11 Collaborations 백오피스 HTML 등록 테스트
+
+전용 브랜치에서 기존 사이트 레이아웃을 유지하고 Collaborations 본문을 등록용 HTML로 교체했다. 캠페인 사진·상품·Archive에서 백오피스 CDN 테스트 이미지를 사용한다. [HTML 소스와 적용 범위](architecture/routing.md#백오피스-본문-html-등록-테스트)
 
 ## 2026-12-11 Collaborations Archive 상품명 폰트 수정
 

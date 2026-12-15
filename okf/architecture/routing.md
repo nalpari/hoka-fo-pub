@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-15'
+updated: '2026-12-15T01:18:13Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -15,7 +15,9 @@ working_tree_sources:
   - public/images/running-guides/
   - src/app/explore/partnerships/utmb/
   - public/images/utmb/
+  - public/bo-html/collaborations.html
   - src/app/explore/partnerships/collaborations/
+  - src/styles/collaborationsHtml.ts
   - public/images/collaborations/
   - src/app/favicon.ico
   - src/app/support/terms/_components/TermsDocument.tsx
@@ -623,6 +625,36 @@ UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_comp
 영상은 HOKA 공식 UTMB 페이지의 ‘Come Run the World’ 섹션에서 확인한 HOKA TV 영상으로 연결한다. YouTube 개인정보 보호 모드 임베드를 사용한다. 공식 페이지의 iframe ID와 YouTube 임베드 메타데이터를 대조했고 로컬 브라우저에서 영상 제목과 플레이어 표시를 확인했다. [HOKA UTMB](https://hoka.com.my/pages/utmb) · [HOKA x UTMB 영상](https://www.youtube.com/watch?v=DEm5Boi4lN8)
 
 ## HOKA x Collaborations (2026-12-11)
+
+### 백오피스 본문 HTML 등록 테스트
+
+두 Collaborations URL은 사이트 레이아웃과 `<head>`를 유지하며 본문에 [등록용 HTML](../../public/bo-html/collaborations.html)을 렌더링한다. 기존 React 화면과 표시 데이터는 비교용으로 보존한다. HTML 본문은 공통 폰트·색상·헤더 높이 변수와 같은 사이트 경로를 사용한다. 캠페인 사진·상품·Archive 첫 카드에 각각 제공된 CDN URL을 사용한다.
+
+백오피스 등록용 원본에는 HTML 본문만 담는다. 레이아웃과 타이포그래피는 사이트가 로드한 `panda.css`의 Collaborations 범위 규칙을 사용한다. 테스트 라우트는 저장소의 고정 HTML 파일을 읽고 `CollaborationsHtmlInteractions`가 본문의 데이터 속성에 동작을 연결한다. 본문 교체와 페이지 이탈 시 이벤트와 크기 감시를 정리한다.
+
+PC 1309px과 모바일 375px에서 등록용 원본에 `<style>`과 `<script>`가 없고 사이트 스타일시트가 Collaborations 규칙을 제공하는 것을 확인했다. 기존 폰트 스택, PC 3열·모바일 1열 배치, CDN 이미지 세 장, 링크 표시별 URL, 섹션 해시 이동, PC 상품·Archive 캐러셀을 확인했다. 이전 인라인 스타일 검증에서는 모바일 캠페인 사진이 375 × 420px 전폭으로 표시되었다.
+
+#### BO 등록 및 FO 연동 가이드
+
+**BO에 등록할 영역**은 [등록용 HTML](../../public/bo-html/collaborations.html)의 `<main class="hoka-bo-collaborations" data-collaborations-page …>` 시작 태그부터 대응하는 `</main>`까지다. `Collaborations` 제목, 섹션 탭, 캠페인 카피와 이미지, 상품 캐러셀, Archive 전체가 이 범위에 포함된다. 공통 헤더·푸터·폰트와 CSS는 FO 레이아웃에서 출력한다. BO 입력 값에는 `<html>`, `<head>`, `<body>`, `<script>`, `<style>`, 인라인 이벤트 핸들러를 넣지 않는다. BO가 `style` 속성을 제거하면 `--bo-copy-width`에 의한 캠페인 설명 최대 너비가 빠지므로 등록 후 줄바꿈을 확인한다.
+
+| 기능 | BO HTML에 넣는 속성 | FO에서 연결하는 동작 |
+| --- | --- | --- |
+| 섹션 탭 | 탐색 컨테이너에 `data-tab`, 각 링크에 `href="#marni"`처럼 섹션 ID 지정 | 클릭하면 해당 섹션으로 이동한다. 수동 스크롤 시 현재 섹션 링크에 `aria-current="location"`을 표시한다. |
+| 캐러셀 | 영역에 `data-carousel`, 스크롤 목록에 `data-carousel-track`, 버튼 그룹에 `data-carousel-controls`, 각 버튼에 `data-carousel-prev` 또는 `data-carousel-next` 지정 | 상품 및 Archive 캐러셀은 독립적으로 움직인다. PC에서 이전·다음 버튼을 제공하고 양끝에서 해당 버튼을 비활성화한다. 모바일은 가로 스와이프로 조작한다. |
+| 영역 바로가기 | 탭 아래에 `class="bo-jump" data-scroll-to href="#products"` 링크를 두고, 본문 최하단 상품목록 영역에 `id="products"`, `data-scroll-target`, `tabindex="-1"`을 지정 | 링크를 뷰포트 하단 중앙에 고정한다. 실행하면 URL 해시를 기록하고 상품목록 영역으로 스크롤과 포커스를 옮긴다. 상품목록의 시작점이 화면에 들어오거나 지나면 링크를 숨기고, 위로 돌아와 시작점이 화면 아래로 벗어나면 다시 표시한다. 동작 줄이기 설정에서는 즉시 이동하고 표시 상태도 즉시 바뀐다. |
+
+ID는 페이지에서 고유하게 유지한다. 각 캐러셀의 화살표는 `type="button"`과 `aria-label`을 유지하고, `aria-controls`에 해당 트랙의 ID를 적는다. 버튼 그룹의 `hidden`은 FO 초기화 후 해제된다. 캐러셀 트랙의 직계 자식이 카드이므로 카드 외부에 별도 래퍼를 추가할 때는 카드 이동 간격을 다시 확인한다. `bo-*` 클래스는 Panda 스타일이 사용하는 이름이다. 캠페인 이미지의 `<picture>`와 `<source srcset>`은 PC·모바일 이미지 분기를 담으므로 BO 저장 후 최종 HTML에 보존되는지 확인한다.
+
+`#products`는 Archive 다음, 등록 본문 `</main>` 직전에 두는 빈 상품목록 영역이다. 실제 상품목록을 연결할 때 FO 개발자는 이 요소 내부에 출력하고 `id`, `data-scroll-target`, `tabindex`를 유지한다. `#wtaps-products`는 WTAPS 캐러셀의 트랙 ID다.
+
+FO 개발자는 현재 저장소 파일을 읽는 [본문 로더](../../src/app/explore/partnerships/collaborations/_components/CollaborationsHtml.tsx)를 기준으로 BO에서 승인·검증된 본문을 연결한다. 호스트는 [동작 연결 컴포넌트](../../src/app/explore/partnerships/collaborations/_components/CollaborationsHtmlInteractions.tsx)와 [Panda 전역 규칙](../../src/styles/collaborationsHtml.ts)을 함께 적용한다. 실제 BO 데이터를 연결할 때는 서비스 연동 담당자가 본문 조회·갱신·실패 처리를 맡는다. 저장하고 다시 열었을 때 위 속성과 이미지 경로가 보존되는지 확인하고, FO에서 기본 화면과 컬렉션 링크 숨김 화면을 각각 열어 세 동작을 점검한다. 현재 등록용 HTML에서는 상품 바로가기 링크가 주석 처리되어 있다. 링크를 활성화하면 컬렉션 링크 숨김 여부와 별개로 표시된다.
+
+2026-12-15 로컬 확인에서는 PC 1378px의 탭 클릭과 수동 스크롤, 키보드 상품 바로가기, 상품·Archive 캐러셀의 독립 이동을 확인했다. 모바일 375px에서는 컬렉션 링크 숨김 상태의 상품 바로가기와 터치 스와이프를 확인했다. 등록 본문에 `<script>`와 `<style>`이 없고 브라우저의 동작 줄이기 설정을 반영한다. 실제 BO 저장 후의 마크업 보존 여부는 확인이 필요하다.
+
+하단 고정형 바로가기는 PC 1378px 기본 화면과 모바일 375px 컬렉션 링크 숨김 화면에서 스크롤 중에도 하단 중앙에 유지되는 것을 확인했다. PC 클릭과 모바일 뷰포트에서의 키보드 Enter로 빈 `#products`까지 이동하고 해당 영역에 포커스가 들어가는 것을 확인했다.
+
+PC 1378px과 모바일 375px에서 `#products`에 도달했을 때 페이드아웃하고 위로 돌아가면 다시 표시되는 것을 확인했다. 모바일에서는 동작 줄이기 설정의 즉시 숨김과 `#products`로 직접 열었을 때의 숨김도 확인했다.
 
 IA 268의 기본 화면은 `/explore/partnerships/collaborations`다. `/explore/partnerships/collaborations/preview-without-collection-button`은 같은 화면에 `showCollectionButton={false}`를 전달한다. GNB는 기본 화면으로 이동한다. 두 URL이 WTAPS·MARNI·BEAMS와 Archive의 데이터를 공유한다. ‘컬렉션 보러가기’는 캠페인의 `collectionHref`를 여는 링크다. 확인용 데이터는 공통 기획전 목록 `/collection`에 연결하며, 운영 연결 시 캠페인별 목적지를 전달한다. PC 1309px과 모바일 375px에서 세 캠페인의 링크, MARNI 링크의 키보드 진입과 링크 없음 화면을 확인했다.
 
