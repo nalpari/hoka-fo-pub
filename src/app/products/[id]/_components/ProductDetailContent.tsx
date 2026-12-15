@@ -461,7 +461,8 @@ function InquirySubject({
       _mobile={{
         gridTemplateColumns: 'minmax(0, 1fr) auto auto',
         rowGap: '3',
-        px: '3',
+        pl: variant === 'product' ? '0' : '3',
+        pr: variant === 'product' ? '0' : '3',
         py: '4',
       }}
     >
