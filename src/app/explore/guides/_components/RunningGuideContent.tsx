@@ -156,7 +156,11 @@ export function RunningGuideContent({ guide }: { guide: RunningGuide }) {
                       <div className={styles.productCard}>
                         <div className={styles.productMedia}>
                           <Image
-                            src={`/images/running-guides/${product.image}.webp`}
+                            src={
+                              product.comingSoon
+                                ? '/images/running-guides/bondi-10.webp'
+                                : `/images/running-guides/${product.image}`
+                            }
                             alt={product.comingSoon ? '출시 예정' : ''}
                             fill
                             sizes={
@@ -164,7 +168,12 @@ export function RunningGuideContent({ guide }: { guide: RunningGuide }) {
                                 ? '(max-width: 1024px) calc(100vw - 32px), 298px'
                                 : '298px'
                             }
-                            className={styles.productImage}
+                            className={cx(
+                              styles.productImage,
+                              !product.comingSoon &&
+                                product.imageHasBackdrop &&
+                                styles.catalogImage,
+                            )}
                           />
                         </div>
                         <div className={styles.productSummary}>
@@ -198,13 +207,13 @@ export function RunningGuideContent({ guide }: { guide: RunningGuide }) {
                         </div>
                       </div>
                       <dl className={styles.facts}>
-                        {guideFactLabels.map((label, index) => (
-                          <div key={label} className={styles.fact}>
+                        {[...product.facts, product.weight, product.drop].map((value, index) => (
+                          <div key={guideFactLabels[index]} className={styles.fact}>
                             <Typography as="dt" web="b6" mo="b8" className={styles.factLabel}>
-                              {label}
+                              {guideFactLabels[index]}
                             </Typography>
                             <Typography as="dd" web="b4" mo="b6">
-                              {product.facts[index]}
+                              {value}
                             </Typography>
                           </div>
                         ))}
