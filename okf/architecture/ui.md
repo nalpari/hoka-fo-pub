@@ -1060,6 +1060,10 @@ sources:
 
 # 컴포넌트와 스타일
 
+## 모바일 러닝세션 필터 너비 (2026-12-15)
+
+러닝세션 모바일 필터의 전체·로드 러닝·트레일 러닝 버튼은 각각 58px·87px·100px 너비와 좌우 16px 패딩을 사용한다. PC 버튼 너비는 유지한다. 출처는 사용자 선택 [러닝세션 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)과 `RunningSession.recipe.tsx` 작업 트리다. Chromium 375px에서 버튼 너비를 확인했다.
+
 ## 모바일 러닝세션 소개 간격과 줄바꿈 (2026-12-15)
 
 러닝세션 목록의 모바일 제목과 소개 사이 간격은 16px이며, 소개는 첫 문장 뒤에서 줄을 바꾼다. 출처는 HKIT-3864 사용자 첨부와 `RunningSessionPage.tsx`, `RunningSession.recipe.tsx` 작업 트리다. Chromium 375px에서 간격과 줄바꿈 요소를 확인했다.

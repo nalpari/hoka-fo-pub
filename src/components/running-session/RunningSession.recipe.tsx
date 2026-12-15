@@ -53,7 +53,10 @@ export const runClubStyles = {
     _mobile: {
       w: 'auto',
       '--button-height': '32px',
-      '--button-padding-x': '8px',
+      '--button-padding-x': '16px',
+      '&:nth-child(1)': { w: '58px' },
+      '&:nth-child(2)': { w: '87px' },
+      '&:nth-child(3)': { w: '100px' },
     },
   }),
   results: css.raw({
