@@ -2886,7 +2886,7 @@ function ProductDetailPanel({
     </Box>
   );
 }
-/** Owns the recommendation regions' leading space, common interval, and platform visibility. */
+/** Owns spacing for the recommendation regions and displays the supplied lists. */
 function ProductDetailRecommendations({
   platform,
   products,
@@ -2931,7 +2931,7 @@ function ProductDetailFooter({
       <ProductDetailRecommendations
         platform={platform}
         products={recommendations}
-        alsoViewed={platform === 'mobile' ? alsoViewed : undefined}
+        alsoViewed={alsoViewed}
       />
       {platform === 'mobile' && (
         <ProductPurchaseActions
@@ -3140,9 +3140,13 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
         ? [product.primaryImage, product.hoverImage]
         : [];
   const recommendationCandidates = catalogue.filter((item) => item.id !== product?.id);
-  const recommendations = recommendationCandidates.slice(0, 6);
-  // [ 개발팀 바인딩 ] 두 레일은 별도 표시 목록입니다. 의류 미리보기의 함께 본 상품은 시안의 전용 표시 데이터이며 상세 URL과 열람 이력을 연결하지 않습니다. 통합 소유자가 실제 상품 ID와 상세 URL을 포함한 조회 결과를 공급하고 로딩·오류·재시도와 서버 응답 교체를 처리합니다.
-  const alsoViewed = preview === 'apparel' ? apparelAlsoViewedProducts : undefined;
+  const recommendationCount = 6;
+  const recommendations = recommendationCandidates.slice(0, recommendationCount);
+  // [ 개발팀 바인딩 ] RouteContent는 두 레일의 표시 목록을 각각 준비합니다. 일반 상세는 카탈로그 예시를, 의류 미리보기는 시안의 링크 없는 예시를 사용합니다. 상품 상세 통합 소유자가 상품 ID를 기준으로 실제 추천 목록을 조회하고 상품 ID·상세 URL과 함께 공급하며, 로딩·실패·재시도 및 상품 변경 시 목록 교체를 담당합니다.
+  const alsoViewed =
+    preview === 'apparel'
+      ? apparelAlsoViewedProducts
+      : recommendationCandidates.slice(recommendationCount, recommendationCount * 2);
   // PC/MO는 문의 영역의 DOM 소유자가 달라 hydration 후 현재 fragment 대상을 찾습니다.
   useEffect(() => {
     if (preview && window.location.hash === '#product-inquiries') {

@@ -3858,9 +3858,15 @@ Codex가 Chromium에서 모바일 320·375·391·406·768px의 뷰포트 우측 
 
 `/cart`, `/cart/preview-empty`, `/checkout/preview-complete`의 추천 영역은 [주문 흐름 공통 레시피](ui.md#주문-흐름-추천상품의-공통-레시피-2026-12-01)를 사용한다. 빈 장바구니와 주문완료는 추천 레일에 전체 콘텐츠 폭을 제공하고, 안내 영역의 기존 좌우 여백은 안내 영역에서 적용한다. 출처는 `CartContent.tsx`, `CartEmptyContent.tsx`, `CheckoutComplete.tsx`, `CheckoutLayout.tsx`, `cart/preview-empty/page.tsx` 작업 트리와 해당 세 경로의 PC·MO 브라우저 비교다.
 
+## 상품 상세 함께 본 상품 (2026-12-15)
+
+PC·모바일 상품 상세에서 ‘추천 상품’과 ‘다른 고객이 함께 본 상품’을 기본으로 표시한다. 후자는 ‘추천 상품’ 바로 아래에 배치한다. 일반 상세는 현재 상품과 첫 추천 레일 상품을 제외한 카탈로그 예시를 최대 6개 표시한다. 의류 미리보기는 PC·모바일에서 시안의 전용 예시를 공유한다. 두 영역은 상품의 색상·사이즈·발볼 선택 및 품절 상태와 별개로 표시한다. 공통 `ProductRecommendations`에 준비된 목록을 넘긴다. 실제 함께 본 상품의 조회와 최신 결과 전달은 상품 상세 통합 소유자 책임이다. 출처는 사용자 요청과 `src/app/products/[id]/_components/ProductDetailContent.tsx` 작업 트리다.
+
+Edge 1440px에서 신발 두 상품과 의류 미리보기의 두 번째 레일을 확인했다. 신발 예시 6개는 현재 상품과 첫 레일에 표시된 상품을 제외하며, 의류 예시는 링크 없이 표시된다. 신발 상세에서 추천 영역의 계산된 `column-gap`과 `row-gap`, 두 섹션 사이 실측 간격은 모두 96px이었다. 모바일 620px 신발 상세와 375px 신발 상세·의류 미리보기에서 두 번째 레일과 섹션 사이 40px 간격을 확인했다. PC 1440px과 모바일 620px에서 전체 품절·일부 발볼 품절 미리보기에도 두 영역이 표시되었다. PC 신발 상세의 색상·발볼·사이즈 변경 후에도 두 영역이 유지되는 것을 확인했다.
+
 ## 러닝세션과 상품상세의 추천상품 연결 2026-12-01
 
-`/running/running-session/yeouido-night`, `/products/shoe-1`, `/products/pdp-preview/apparel`의 추천 영역은 [러닝세션 기준 공통 레시피](ui.md#러닝세션-기준-추천상품-공통-레시피-2026-12-01)를 사용한다. 의류 상품상세의 ‘다른 고객이 함께 본 상품’은 MO에서만 표시되며 준비된 표시 전용 상품의 `href: null`을 그대로 전달한다. Codex가 PC 미노출, MO 링크 부재, 공통 캐러셀의 탐색을 확인했다. 출처는 각 진입 화면과 `ProductRecommendations.tsx` 작업 트리다.
+`/running/running-session/yeouido-night`, `/products/shoe-1`, `/products/pdp-preview/apparel`의 추천 영역은 [러닝세션 기준 공통 레시피](ui.md#러닝세션-기준-추천상품-공통-레시피-2026-12-01)를 사용한다. 당시 의류 상품상세의 ‘다른 고객이 함께 본 상품’은 MO에서만 표시되었으며 준비된 표시 전용 상품의 `href: null`을 그대로 전달한다. Codex가 당시 PC 미노출, MO 링크 부재, 공통 캐러셀의 탐색을 확인했다. 현재 표시는 [상품 상세 함께 본 상품](#상품-상세-함께-본-상품-2026-12-15)을 따른다. 출처는 각 진입 화면과 `ProductRecommendations.tsx` 작업 트리다.
 
 ## 마이페이지와 SUPPORT 브레드크럼 계층 (2026-12-01)
 
