@@ -566,6 +566,10 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 모바일 상품 문의 행은 첫 줄에 작성자와 날짜, 둘째 줄에 제목과 처리 상태를 배치한다. PC와 다른 문의 목록은 기존 배치를 유지한다. 출처는 HKIT-3857 사용자 첨부와 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다. Chromium 390px에서 공개·비공개 글의 두 줄 배치와 1440px PC의 한 줄 배치를 확인했다.
 
+## 모바일 상품 문의 버튼 크기 (2026-12-15)
+
+모바일 상품문의의 문의하기 버튼은 88×32px, 글자 굵기 400을 사용한다. PC 버튼은 기존 120×36px과 굵기를 유지한다. 출처는 HKIT-3855 사용자 첨부와 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다. Chromium 390px과 1440px에서 각각 크기와 글자 굵기를 확인했다.
+
 ## 모바일 상품 문의 행 좌우 여백 (2026-12-15)
 
 모바일 상품 문의 행은 좌우 내부 패딩을 제거해 내용이 목록 양쪽 선에 맞는다. 다른 문의 목록은 기존 여백을 유지한다. 출처는 사용자 요청, [상품 문의 리스트 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)과 `ProductDetailContent.tsx` 작업 트리다.

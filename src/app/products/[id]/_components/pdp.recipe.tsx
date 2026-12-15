@@ -107,6 +107,12 @@ export const pdpStyles = {
         '& > :nth-child(4)': { gridColumn: '2', gridRow: '2', textAlign: 'right' },
       },
     }),
+    action: css({
+      _mobile: {
+        '--pdp-inquiry-button-height': '32px',
+        '& > span > span': { fontWeight: '400!' },
+      },
+    }),
     productItem: css({ '&&': { borderBottom: '1px solid var(--color-black-20)' } }),
     trigger: css({
       textAlign: 'left',

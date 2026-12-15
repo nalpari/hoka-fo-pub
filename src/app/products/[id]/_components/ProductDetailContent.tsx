@@ -597,7 +597,7 @@ function ProductInquiryAction({ initialOpen = false }: { initialOpen?: boolean }
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   return (
-    <Box w="120px" flexShrink="0">
+    <Box w="120px" flexShrink="0" _mobile={{ w: '88px' }}>
       {!initialOpen ? (
         <Button
           ref={triggerRef}
@@ -606,7 +606,8 @@ function ProductInquiryAction({ initialOpen = false }: { initialOpen?: boolean }
           variant="secondary"
           size="short"
           fullWidth
-          style={{ '--button-height': '36px', '--button-label-weight': '400' } as CSSProperties}
+          className={pdpStyles.inquiries.action}
+          style={{ '--button-height': 'var(--pdp-inquiry-button-height, 36px)' } as CSSProperties}
         >
           문의하기
         </Button>
