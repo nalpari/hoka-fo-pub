@@ -1081,6 +1081,10 @@ sources:
 
 러닝세션 상세의 모바일 카테고리 배지는 목록과 같이 상하 4px 패딩을 사용한다. 두 화면은 `runClubCategoryBadge`를 공유하며 PC 설정은 유지한다. 출처는 HKIT-3867 사용자 요청과 `RunningSession.recipe.tsx`, `RunningSessionPage.tsx` 작업 트리다. Chromium 390px·1440px에서 목록과 상세 배지의 패딩과 높이를 확인했다.
 
+## 러닝세션 카드 제목과 장소명 말줄임 (2026-12-16)
+
+러닝세션 목록은 한 줄 카드 제목과 가용 너비에 따라 줄을 바꾸는 거리 표시를 사용한다. [레이아웃 규격과 확인 결과](running-session-design.md#러닝세션-카드-제목과-장소명-말줄임-2026-12-16)
+
 ## 모바일 러닝세션 목록 배지 패딩 (2026-12-15)
 
 모바일 러닝세션 목록의 Road·Trail 배지는 상하 4px 패딩을 사용한다. PC의 배지 설정은 유지한다. 출처는 HKIT-3866 사용자 첨부, [러닝세션 배지 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design), `RunningSessionPage.tsx`와 `RunningSession.recipe.tsx` 작업 트리다. Chromium 390px에서 두 배지의 높이 23px과 상하 4px, 1440px에서 높이 27px을 확인했다.
