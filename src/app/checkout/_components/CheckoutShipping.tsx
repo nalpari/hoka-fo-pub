@@ -104,9 +104,9 @@ function CheckoutShippingForm({
   draft,
   onDraftChange,
   errors,
-  dialog = false,
+  dialog,
 }: {
-  dialog?: boolean;
+  dialog?: 'new' | 'edit';
   draft: ShippingDraft;
   onDraftChange: Dispatch<SetStateAction<ShippingDraft>>;
   errors?: ShippingErrors;
@@ -127,7 +127,7 @@ function CheckoutShippingForm({
               autoComplete: 'off',
             },
             fields[2],
-            { ...fields[3], required: true },
+            { ...fields[3], required: dialog === 'edit' },
           ]
         : fields
       ).map((field) => (
@@ -154,7 +154,7 @@ function CheckoutShippingForm({
           address: { disabled: !dialog, inputProps: { name: 'address', readOnly: !dialog } },
           addressDetail: {
             disabled: addressDetailDisabled,
-            required: dialog,
+            required: Boolean(dialog),
             inputProps: { name: 'addressDetail' },
           },
         }}
@@ -477,7 +477,7 @@ export function CheckoutShipping({
               />
             ) : (
               <CheckoutShippingForm
-                dialog
+                dialog={addressView}
                 key={addressView}
                 draft={draft}
                 onDraftChange={setDraft}
