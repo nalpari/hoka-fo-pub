@@ -183,7 +183,7 @@ export const roadRunningGuide = {
             '안정감과 강력한 추진력을 두루 갖춘 카본화',
             '풀코스 레이스 끝까지 안정적인 주행을 유지하고 싶은 러너',
           ],
-          weight: '226g (유니섹스)',
+          weight: '226g (UNI)',
           drop: '7mm',
           comingSoon: true,
           unisex: true,

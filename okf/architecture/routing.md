@@ -4,13 +4,14 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-15T09:00:20Z'
+updated: '2026-12-16T00:19:01Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
   - src/app/explore/guides/
+  - src/app/explore/guides/running-guides.data.ts
   - public/images/running-guides/
   - src/app/our-impact/page.tsx
   - src/app/our-impact/_components/OurImpactContent.tsx
@@ -640,6 +641,8 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 모바일 상품 상세의 고정 탭은 부모 좌우 패딩을 넘어 화면 양 끝까지 펼쳐져 하단선과 탭 너비가 이어진다. 의류 탭의 좌우 보정은 공통 탭 스타일에서 처리하며 모바일 탭 높이 44px을 유지한다. 출처는 사용자 요청, [상품 상세 탭 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)과 `src/app/products/[id]/_components/pdp.recipe.tsx` 작업 트리다. 2026-12-14에 Chromium 390px에서 신발·의류 미리보기 탭 양 끝이 각각 0px·390px임을 확인했다.
 
 ## 로드·트레일 러닝 가이드 (2026-12-11)
+
+2026-12-16 사용자 첨부 이미지에 따라 로드 러닝화 가이드의 레이스화 비교표에서 Rocket X3 무게를 `226g (UNI)`로 표시한다. PC와 모바일은 `running-guides.data.ts`의 같은 값을 사용한다. Codex는 Rocket X3 표시 데이터와 TypeScript 검사를 확인했다.
 
 스토리의 Featured 메뉴와 IA 153·154의 기본 화면 링크는 각각 `/explore/guides/road-running`, `/explore/guides/trail-running`을 연다. 두 경로는 공통 가이드 본문에 각 라우트가 준비한 소개·러닝 목적·상품 비교 데이터를 전달한다. PC·모바일 히어로 이미지는 `desktopImage`와 `mobileImage`로 선택한다. PC는 유형별 카드 열을 나란히 배치하고 모바일은 여러 모델의 카드와 비교 정보가 함께 가로로 움직이도록 구성한다. 단일 모델 유형은 가용 너비를 채운다. 디자인과 사진 출처는 [컨텐츠 디자인의 Story / 로드러닝화와 트레일러닝화](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)다. 사용자 제공 참고 사이트는 [미국 HOKA 로드 러닝 가이드](https://www.hoka.com/en/us/road-running-guide/)와 [미국 HOKA 트레일 러닝 가이드](https://www.hoka.com/en/us/trail-running-guide/)다.
 
