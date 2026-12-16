@@ -122,6 +122,13 @@ export const runningSessionSessions: RunningSessionSession[] = [
     applicationOpeningLabel: '1월 23일 (토) 10:00 신청 시작',
   },
 ];
+
+export const runningSessionListPreview = runningSessionSessions.map((session) =>
+  session.id === 'yeouido-night'
+    ? { ...session, location: '여의도 한강공원 물빛광장 너른들판과 샛강생태공원 산책로' }
+    : session,
+);
+
 // 운영 응답의 절대 경로/URL은 그대로 사용하고 시안 파일명에만 기본 디렉터리를 붙입니다.
 export const runningSessionImage = (file: string) =>
   file.startsWith('/') || /^https?:\/\//.test(file) ? file : `/images/running-session/${file}`;

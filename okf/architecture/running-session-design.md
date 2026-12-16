@@ -46,6 +46,12 @@ sources:
 
 # 러닝세션 목록·상세 Figma 적용
 
+## 러닝세션 카드 제목과 장소명 말줄임 (2026-12-16)
+
+목록 카드의 제목은 한 줄을 넘으면 말줄임한다. 이미지 위 날짜·장소 영역의 좌우 여백은 PC 32px, 모바일 16px이다. 장소와 거리가 함께 들어가면 한 줄에 표시한다. 공간이 부족하면 거리를 다음 줄 가운데에 표시하고, 장소명이 가용 너비를 넘으면 한 줄에서 말줄임한다.
+
+출처는 사용자 브라우저 코멘트와 첨부 시안, `RunningSessionPage.tsx`, `RunningSession.recipe.tsx`, `runningSession.data.ts` 작업 트리다. 기본 목록 fixture의 첫 여의도 카드에 긴 장소명을 적용했다. Chromium PC 1440px과 모바일 375px에서 예시의 말줄임, 거리 줄바꿈, 좌우 여백을 확인했다. 브라우저에서 긴 제목과 장소명을 주입한 별도 검사에서는 1440px·1025px·1024px·375px·320px에서 짧은 장소의 한 줄 표시와 긴 텍스트의 말줄임을 확인했다.
+
 ## 세션 안내 하단 주의 사항 (2026-12-11)
 
 PC·모바일 세션 안내 하단의 `주의 사항` 제목에는 정보 문자를 표시하지 않는다. 본문은 상단 안내 사항과 `noteItem`을 공유해 줄높이 1.75를 적용한다. 출처는 이슈와 `RunningSessionSessionContent.tsx`, `RunningSession.recipe.tsx` 작업 트리다. [HKIT-3815](https://hokakorea.atlassian.net/browse/HKIT-3815)

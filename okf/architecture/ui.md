@@ -1082,6 +1082,10 @@ sources:
 
 러닝세션 상세의 모바일 카테고리 배지는 목록과 같이 상하 4px 패딩을 사용한다. 두 화면은 `runClubCategoryBadge`를 공유하며 PC 설정은 유지한다. 출처는 HKIT-3867 사용자 요청과 `RunningSession.recipe.tsx`, `RunningSessionPage.tsx` 작업 트리다. Chromium 390px·1440px에서 목록과 상세 배지의 패딩과 높이를 확인했다.
 
+## 러닝세션 카드 제목과 장소명 말줄임 (2026-12-16)
+
+러닝세션 목록은 한 줄 카드 제목과 가용 너비에 따라 줄을 바꾸는 거리 표시를 사용한다. [레이아웃 규격과 확인 결과](running-session-design.md#러닝세션-카드-제목과-장소명-말줄임-2026-12-16)
+
 ## 모바일 러닝세션 목록 배지 패딩 (2026-12-15)
 
 모바일 러닝세션 목록의 Road·Trail 배지는 상하 4px 패딩을 사용한다. PC의 배지 설정은 유지한다. 출처는 HKIT-3866 사용자 첨부, [러닝세션 배지 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design), `RunningSessionPage.tsx`와 `RunningSession.recipe.tsx` 작업 트리다. Chromium 390px에서 두 배지의 높이 23px과 상하 4px, 1440px에서 높이 27px을 확인했다.
@@ -1354,6 +1358,7 @@ PC·모바일 결과의 옵션명은 14px/400, 행 금액 숫자와 원 단위�
 
 ## 마이페이지·검색 UI 피드백 (2026-12-07)
 
+- PC 검색 패널 닫기 행은 76px이고, 닫기 아이콘은 18px이다. 모바일은 기존 56px 행과 20px 아이콘을 사용한다. [위치 규격](state.md#pc-검색-패널-닫기-버튼-위치-2026-12-16).
 - 검색 패널 닫기 행의 하단선을 양쪽 플랫폼에서 제거하고 모바일 검색 입력 포커스 선을 2px로 표시한다. [입력과 닫기 검증](state.md#공통-검색-패널의-입력-강조-2026-12-07).
 
 - 재입고 알림 상품 행 상하 패딩은 PC 24px, 모바일 16px이다. 최근 본 상품의 빈 안내는 최대 320px 영역을 사용한다. 출처는 `MyPageProductHistory.tsx`와 `EmptyState.recipe.tsx`다.
@@ -1415,11 +1420,11 @@ Best·New는 `ProductCard.thumbnailInteraction="color-chips"`와 `listing` 프�
 
 ### 신발 카드의 색상·발볼 요약 예시 (2026-12-04)
 
-`ProductCard.variantSummaryDisplay`에 `colors-widths`를 전달하면 상품 데이터의 색상 수와 발볼 수를 표시한다. 각 수가 1이면 단수, 그 외에는 복수로 표기한다. 색상 단독은 `1 Color`, 조합은 `1 color, 2 widths` 형식이다. 모바일에서는 기존 색상 칩 위에 문구를 표시하고 PC에서는 기존 호버·포커스 미리보기를 사용한다. 생략 또는 `undefined`는 기존 카드별 요약 표시를 따른다. 일반 상품목록의 기본 예시와 BEST·NEW는 첫 신발 카드에만 `colors-widths`를 지정한다. 출처는 `ProductCard.tsx`, `ProductListingPage.tsx`, `FeaturedProductResults.tsx`와 Featured fixture의 작업 트리다.
+`ProductCard.variantSummaryDisplay`에 `colors-widths`를 전달하면 상품 데이터의 색상 수와 발볼 수를 표시한다. 각 수가 1이면 단수, 그 외에는 복수로 표기한다. 색상 단독과 조합의 첫 단어는 모두 대문자로 시작한다. `1 Color`, `2 Colors`, `1 Color, 2 widths` 형식으로 표시한다. 모바일에서는 기존 색상 칩 위에 문구를 표시하고 PC에서는 기존 호버·포커스 미리보기를 사용한다. 생략 또는 `undefined`는 기존 카드별 요약 표시를 따른다. 일반 상품목록의 기본 예시와 BEST·NEW는 첫 신발 카드에만 `colors-widths`를 지정한다. 출처는 `ProductCard.tsx`, `ProductListingPage.tsx`, `FeaturedProductResults.tsx`와 Featured fixture의 작업 트리다.
 
 2026-12-04에 Codex가 Chromium PC 1440px와 모바일 390px에서 기본 상품목록과 남성·여성 BEST·NEW를 열어 각 목록에 신발 카드의 동시 요약 문구가 한 건씩 표시되는 것을 확인했다.
 
-관심상품과 최근 본 상품의 첫 Speedgoat 7 GTX 예시는 `history` 카드의 기존 텍스트 영역에 `6 colors, 2 widths`를 표시한다. 발볼 수는 해당 예시에 준비한 Regular·Wide 옵션을 사용한다. 나머지 카드는 색상 수를 표시한다. 출처는 `ProductCard.tsx`와 `MyPageProductHistory.tsx`의 작업 트리다.
+관심상품과 최근 본 상품의 첫 Speedgoat 7 GTX 예시는 `history` 카드의 기존 텍스트 영역에 `6 Colors, 2 widths`를 표시한다. 발볼 수는 해당 예시에 준비한 Regular·Wide 옵션을 사용한다. 나머지 카드는 색상 수를 표시한다. 출처는 `ProductCard.tsx`와 `MyPageProductHistory.tsx`의 작업 트리다.
 
 2026-12-04에 Codex가 Chromium PC 1440px와 모바일 390px의 두 화면에서 각 신발 예시 한 건과 색상 수만 표시하는 나머지 다섯 건을 확인했다. 최근 본 상품 빈 화면에 상품 카드가 없음을 확인했다.
 

@@ -420,10 +420,12 @@ function ProductVariantSummary({
 }: ProductVariantSummaryProps) {
   const countLabel = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
+  const colorsLabel = countLabel(colorCount, 'Color');
+  const widthsLabel = countLabel(widthCount, 'width');
   const summaryText = {
-    colors: countLabel(colorCount, 'Color'),
-    widths: countLabel(widthCount, 'width'),
-    'colors-widths': `${countLabel(colorCount, 'color')}, ${countLabel(widthCount, 'width')}`,
+    colors: colorsLabel,
+    widths: widthsLabel,
+    'colors-widths': `${colorsLabel}, ${widthsLabel}`,
   }[display ?? 'colors-widths'];
   const summary = (
     <Typography

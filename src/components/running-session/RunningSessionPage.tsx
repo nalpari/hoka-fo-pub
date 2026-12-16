@@ -23,8 +23,8 @@ import { type RunningSessionEntry } from '@/components/running-session/runningSe
 import {
   runningSessionCategoryBadgeProps,
   runningSessionImage,
+  runningSessionListPreview,
   type RunningSessionSession,
-  runningSessionSessions,
 } from '@/components/running-session/runningSession.data';
 
 import { runClubCategoryBadge, runClubStyles } from './RunningSession.recipe';
@@ -166,10 +166,10 @@ function RunningSessionSessionCardImage({ session }: { session: RunningSessionSe
             {session.overlayDate}
           </Typography>
           <HStack css={runClubStyles.overlayLocation}>
-            <Typography web="h6B" mo="h3B">
+            <Typography web="h6B" mo="h3B" className={runClubStyles.overlayLocationName}>
               {session.location}
             </Typography>
-            <Typography web="h6B" mo="h3B" language="en">
+            <Typography web="h6B" mo="h3B" language="en" className={runClubStyles.overlayDistance}>
               {session.distance}
             </Typography>
           </HStack>
@@ -200,6 +200,7 @@ function RunningSessionSessionCardContent({ session }: { session: RunningSession
               web: 'h8B',
               mo: 'h7B',
               language: 'ko',
+              className: runClubStyles.cardTitle,
               style: runClubStyles.cardTitleFont,
             }}
             description={
@@ -269,7 +270,9 @@ type RunningSessionPageProps = {
   sessions?: RunningSessionSession[];
 };
 /** 런클럽 세션 목록과 필터를 구성합니다 (Displays the run club page composition). */
-export function RunningSessionPage({ sessions = runningSessionSessions }: RunningSessionPageProps) {
+export function RunningSessionPage({
+  sessions = runningSessionListPreview,
+}: RunningSessionPageProps) {
   const [filter, setFilter] = useState<RunningSessionFilter>('all');
   const entries = undefined;
   const visibleSessions = sessions.filter(

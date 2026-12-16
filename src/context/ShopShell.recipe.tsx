@@ -309,7 +309,13 @@ export const searchDialogPopup = css({
   overflowY: 'auto',
 });
 
-export const searchFormLabel = css({ display: 'block' });
+export const searchSuggestionControl = css({
+  minW: '0',
+  maxW: '100%',
+  '& > span, & > span > span': { minW: '0' },
+});
+
+export const searchFormLabel = css({ display: 'block', truncate: true });
 
 export const searchFormFieldRoot = (hasError: boolean, mobile: boolean) =>
   css.raw({
@@ -329,7 +335,9 @@ export const searchRecentHeader = css.raw({
 
 export const searchKeywordButtonStyle = { '--button-label-size': '14px' } as CSSProperties;
 
-export const searchKeywordLabel = css({ display: 'block', lineHeight: 'body' });
+export const searchKeywordLabel = css({ display: 'block', lineHeight: 'body', truncate: true });
+
+export const searchKeywordChipItem = css({ minW: '0', maxW: '100%' });
 
 export const searchRecentIndex = css({ minW: '20px' });
 
