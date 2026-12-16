@@ -1,3 +1,7 @@
+## 2026-12-16 상품 상세 Tech Specs 그래프 라벨 정렬 (HKIT-3878)
+
+PC·모바일 그래프의 중간값 문구를 트랙 중앙에 맞췄다. [적용 범위와 실측](architecture/routing.md#상품-상세-tech-specs-그래프-라벨-정렬-hkit-3878)
+
 ## 2026-12-16 로드 러닝화 가이드 Rocket X3 무게 표기
 
 레이스화 비교표의 Rocket X3 무게 표기를 `226g (UNI)`로 변경했다. [가이드 표시 데이터](architecture/routing.md#로드트레일-러닝-가이드-2026-12-11)
