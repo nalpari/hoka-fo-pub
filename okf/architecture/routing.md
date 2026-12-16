@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-16T00:19:01Z'
+updated: '2026-12-16T00:34:36Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -515,6 +515,12 @@ PC 1920px에서 주문/배송조회 날짜 22px를 확인했다. PC 1920px·모�
 사용자 화면 코멘트에 따라 PC `/mypage/returns`에 항목이 있을 때 기간 필터 아래 목록 시작선을 제거했다. PC 1920px·모바일 375px에서 시작선 0px와 항목 내 구분선 1px을 확인했다. PC 빈 목록의 기존 시작선은 2px이다.
 
 두 플랫폼의 기본 목업은 [PC 기준 공통 주문 그룹](../../src/components/orders/orders.data.ts)을 사용한다. 준비된 `line`에 `additionalLines`가 있으면 한 주문정보 아래 같은 상세 진입 식별자로 표시한다. 기존 단일 상품 데이터와 외부에서 제공한 현재 목록도 그대로 표시한다. PC·모바일에서 취소완료와 환불완료를 각각 눌러 대응하는 상세 제목이 표시되는 것을 확인했다.
+
+## 상품 상세 Tech Specs 그래프 라벨 정렬 (HKIT-3878)
+
+PC·모바일 공통 `ProductTechnicalScale`은 트랙 아래 라벨을 동일 너비 열로 배치한다. 가운데 문구는 트랙 전체 폭의 중앙에, 양 끝 문구는 각각 트랙의 시작과 끝에 맞춘다. 출처는 [HKIT-3878 첨부 화면](https://hokakorea.atlassian.net/jira/browse/HKIT-3878)과 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다.
+
+2026-12-16 Codex는 Chrome에서 `/products/shoe-1`의 1440px·390px·320px 화면을 실측했다. 세 그래프 모두 가운데 및 양 끝 라벨의 오차가 1px 미만이었으며 글자 크기는 PC 16px·모바일 13px이었다.
 
 ## 모바일 신발 상세 Tech Specs (2026-12-04)
 

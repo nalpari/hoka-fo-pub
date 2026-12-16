@@ -813,13 +813,13 @@ function ProductTechnicalScale({
       gap="3"
     >
       <ProductTechnicalScaleBar level={level} />
-      <Flex justifyContent="space-between" gap="2">
+      <Grid gridAutoFlow="column" gridAutoColumns="minmax(0, 1fr)" gap="2">
         {labels.map((label) => (
           <Typography key={label} variant="b4" className={pdpStyles.techSpecs.scaleLabel}>
             {label}
           </Typography>
         ))}
-      </Flex>
+      </Grid>
     </ContentSection>
   );
 }

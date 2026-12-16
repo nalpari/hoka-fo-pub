@@ -165,6 +165,9 @@ export const pdpStyles = {
       '&&': { fontSize: 'body.20', fontWeight: '800', lineHeight: 'body' },
     }),
     scaleLabel: css({
+      textAlign: 'center',
+      _first: { textAlign: 'start' },
+      _last: { textAlign: 'end' },
       '&&': { fontSize: 'body.16', lineHeight: 'body', _mobile: { fontSize: 'body.13' } },
     }),
     valueClassName: css(technicalSpecValue),
