@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-15T07:54:32Z'
+updated: '2026-12-15T09:00:20Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -666,7 +666,11 @@ PC 상품 카드는 최소 283px을 사용하고 가용 너비에 따라 늘어�
 
 트레일 상품 영역 너비가 1192px 이상인 PC는 데일리 트레일화와 레이스화가 제목·설명 행을 공유한다. 설명이 여러 줄이 되어도 같은 줄의 카드 상단과 비교표 시작점이 일치한다. 데일리 트레일화 소개의 강조 문구는 PC 시안처럼 별도 줄에 표시한다. Chromium에서 상품 영역 1192px 전환점과 1920px 화면의 카드·비교표 정렬을 확인했다.
 
-모바일 상품 비교표는 행 사이와 마지막 행 아래에 1px 가로선을 표시한다. 항목명과 값 사이의 세로 구분선은 `1px × 12px`, `#B3B3B3`이며 값이 여러 줄이면 행 전체의 수직 중앙에 배치한다. Chromium 375px·587px·810px에서 로드 8개와 트레일 4개 상품의 비교표를 확인했다.
+모바일 상품 비교표는 행 사이와 마지막 행 아래에 1px 가로선을 표시한다. 2026-12-15 시안에 맞춰 PC는 항목명과 값을 좌우로 배치한다. 모바일은 항목명과 값 사이의 세로선을 제거하고 값이 여러 줄이어도 항목명을 첫 줄에 맞춘다. 로드 8개·트레일 4개 상품에 무게와 드롭을 추가했다. 로드 무게 자료는 W 8 / M 10 기준이다. 데일리 트레일 카드는 Challenger 9, Speedgoat 7, Mafate 5 순서이며, Bondi 10·Rocket X3·Cielo X1 3.0·Mafate 5는 Coming Soon 이미지를 공유한다.
+
+상품 컷은 Deckers 상품 이미지(Arahi 9 SSTC, Clifton PRO MRTS, Tecton X4 FNTN)와 지정 SKU의 판매 페이지 상품 이미지(Gaviota 6 ALKT, Clifton 11 ARSS, Speedgoat 7 BCKT)를 사용한다. [Gaviota 6](https://supersports.com.vn/en/products/giay-chay-bo-nu-hoka-gaviota-6-wide-1171935-alkt-alkt) · [Clifton 11](https://www.thegioichaybo.vn/products/giay-chay-bo-nam-hoka-clifton-11-wide-be) · [Speedgoat 7](https://supersports.com.vn/en/collections/hoka-speedgoat/products/giay-chay-trail-nam-hoka-speedgoat-7-wide-1171930-bckt-bckt)
+
+Chromium PC 1440px·모바일 375px에서 두 가이드의 카드 순서, 12개 상품의 무게·드롭, 이미지 로드, 비교 행의 상단 정렬 및 가로 넘침 여부를 확인했다.
 
 트레일 레이스화 설명은 모바일 600~1024px에서 시안의 입력 줄바꿈을 일반 공백으로 처리한다. Chromium 599px·600px·810px·1024px·1025px에서 줄 수 전환과 글자 크기·굵기를 확인했다.
 
