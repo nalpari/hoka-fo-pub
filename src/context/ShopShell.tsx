@@ -1110,7 +1110,7 @@ function SearchForm({ query, onQueryChange, onSearch, error = '' }: SearchFormPr
       />
       <Button variant="unstyled" type="submit" hidden aria-label="검색 실행" />
       {error ? (
-        <Box p={{ base: '32px', _mobile: '8px 0 0' }}>
+        <Box p={{ base: '12px 32px 32px', _mobile: '8px 0 0' }}>
           <StatusMessage tone="error" textProps={{ tone: 'accent' }} id="site-search-error">
             {error}
           </StatusMessage>
@@ -1129,6 +1129,7 @@ function SearchKeywordButton({ query, onNavigateSearch }: SearchKeywordButtonPro
       href={`/search?q=${encodeURIComponent(query)}&scope=${encodeURIComponent('전체')}`}
       variant="plain"
       size="lg"
+      className={shellStyles.searchSuggestionControl}
       onMouseDown={(event) => event.preventDefault()}
       onNavigate={() => onNavigateSearch(query)}
     >
@@ -1148,7 +1149,7 @@ function RecentSearchItem({ query, onNavigateSearch, onRemove }: RecentSearchIte
 
   return (
     <HStack as="li" gap="2" _mobile={{ justifyContent: 'space-between' }}>
-      <HStack gap="2">
+      <HStack gap="2" minW="0">
         <Icon name="timer-regular" size={18} />
         <SearchKeywordButton query={query} onNavigateSearch={onNavigateSearch} />
       </HStack>
@@ -1181,6 +1182,7 @@ function RecentSearches({
     <ContentSection
       as="section"
       flex="1"
+      minW="0"
       aria-labelledby="recent-search-title"
       gap={{ base: '6', _mobile: '4' }}
       title="최근 검색어"
@@ -1228,17 +1230,14 @@ function RecommendedSearches({ queries, onSearch }: RecommendedSearchesProps) {
     >
       <Flex as="ul" flexWrap="wrap" gap="8px 4px" pb="2" listStyleType="none">
         {queries.map((query) => (
-          <li key={query}>
+          <li key={query} className={shellStyles.searchKeywordChipItem}>
             <Button
               variant="chip"
+              className={shellStyles.searchSuggestionControl}
               style={shellStyles.searchKeywordButtonStyle}
               onClick={() => onSearch(query)}
             >
-              <Typography
-                variant="b6"
-
-                className={shellStyles.searchKeywordLabel}
-              >
+              <Typography variant="b6" className={shellStyles.searchKeywordLabel}>
                 {query}
               </Typography>
             </Button>
@@ -1268,7 +1267,7 @@ function PopularSearches({ queries, onNavigateSearch }: PopularSearchesProps) {
         as="ol"
         gridAutoFlow="column"
         gridTemplateRows="repeat(5, auto)"
-        gridTemplateColumns="1fr 1fr"
+        gridTemplateColumns="repeat(2, minmax(0, 1fr))"
         listStyleType="none"
         gap="12px 16px"
         _mobile={{ gap: '16px', py: '8px' }}
@@ -1307,8 +1306,8 @@ function SearchSuggestions({
   const hasRecentSearches = recentSearches.length > 0;
   return (
     <Flex
-      gap="0"
-      p="32px"
+      gap="16px"
+      p="0 32px 32px"
       _mobile={{
         flexDirection: 'column',
         gap: '32px',
@@ -1325,7 +1324,7 @@ function SearchSuggestions({
           onClear={onClearRecent}
         />
       )}
-      <Stack flex="1" gap="32px">
+      <Stack flex="1" minW="0" gap="32px">
         <RecommendedSearches queries={suggestedSearches} onSearch={onSearch} />
         <PopularSearches queries={popularSearches} onNavigateSearch={onNavigateSearch} />
       </Stack>
@@ -1403,7 +1402,7 @@ function SearchOverlay({
           as="ul"
           aria-label="자동완성 검색어"
           gap="16px"
-          p="32px 48px"
+          p="12px 48px 32px"
           listStyleType="none"
           _mobile={{ px: '16px', pt: '0', pb: '16px' }}
         >

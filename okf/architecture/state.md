@@ -336,6 +336,16 @@ Typography의 화면 전용 variant를 표준 heading/body scale로 바꾼 변�
 
 GNB의 PC 메가메뉴와 모바일 드로어는 `src/data/megaMenu.ts`의 항목을 공유한다. `to`가 있는 HOKA x Collaborations는 기본 라우트를 열고, 목적지가 없는 UTMB 항목은 메뉴 안에 이름을 표시한다. 캠페인 탭은 섹션 해시를 따르며 상품·Archive 이동은 공통 Carousel의 화면 상태로 처리한다. [라우팅과 IA 상태](routing.md#hoka-x-collaborations-2026-12-11)
 
+## 검색 패널의 긴 검색어 말줄임 (2026-12-16)
+
+PC·모바일 공통 검색 패널에서 최근·추천·인기 검색어는 각 항목의 가용 너비를 넘으면 한 줄로 말줄임한다. 검색어의 전체 문자열은 검색과 삭제 동작에 전달한다. 최근 검색어의 삭제 버튼과 인기 검색어의 두 열은 긴 문자열에도 해당 영역 안에 배치한다. 출처는 사용자 첨부 화면과 `ShopShell.tsx`, `ShopShell.recipe.tsx` 작업 트리다.
+
+Chromium 1440px·1025px·1024px·375px·320px에서 긴 한글 검색어를 표시해 말줄임, 삭제 버튼 위치, 인기 검색어 두 열과 패널의 가로 스크롤 여부를 확인했다. 1440px·375px에서는 최근 검색어 삭제와 검색 결과 이동도 확인했다. PC에서 최근 검색어와 추천·인기 검색어 열 사이 간격은 16px이며 1440px·1025px에서 실측했다. 모바일은 1024px·375px에서 영역 사이 세로 간격 32px을 확인했다.
+
+## PC 검색 패널 닫기 버튼 위치 (2026-12-16)
+
+PC 검색 패널의 기본 검색어 화면은 높이 76px인 닫기 행 직후에 시작한다. `xmark-large` 아이콘의 18×18px 프레임은 패널 상단에서 49px, 오른쪽에서 32px 떨어진다. 클릭 영역은 36×36px이다. 출처는 Figma `Desktop / Search_최근검색어`의 닫기 행과 `SearchHeader.tsx`, `ShopShell.tsx` 작업 트리다. [HOKA 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)
+
 ## 공통 검색 패널의 입력 강조 (2026-12-07)
 
 `ShopShell`은 기존 검색어·자동완성·닫기 상태를 사용하며 자동완성의 일치 문자열을 굵게 표시한다. Chromium PC 1920px와 모바일 375px에서 `러닝`을 입력해 일치 글자의 계산 굵기 700을 확인했다. 출처는 `src/context/ShopShell.tsx`다.
