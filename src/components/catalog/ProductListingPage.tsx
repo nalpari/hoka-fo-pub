@@ -798,7 +798,7 @@ function ProductListingResults({
             {shown.map((product) => (
               <ProductCard
                 key={product.id}
-                bodyPresentation={isSearchPage ? 'default' : 'plp'}
+                bodyPresentation={isSearchPage ? 'search' : 'plp'}
                 options={catalogProductCardOptions}
                 product={product}
                 soldOut={product.listingSoldOut}

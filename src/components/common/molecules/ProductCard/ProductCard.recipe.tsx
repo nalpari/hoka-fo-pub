@@ -8,6 +8,12 @@ const mobileTilePrice = css.raw({
   '& [data-product-price] span > span': { fontWeight: 'normal' },
 });
 
+const catalogTextWeight = css.raw({
+  '&&& :is([data-product-gender], [data-product-name], [data-product-selling-price])': {
+    fontWeight: 'medium',
+  },
+});
+
 const mobileRecommendationText = css.raw({
   '&&& :is([data-product-gender], [data-product-name], [data-product-price] :is(del, span))': {
     fontSize: 'body.14',
@@ -116,6 +122,7 @@ export const productCardRecipe = cva({
     },
     bodyPresentation: {
       default: {},
+      search: catalogTextWeight,
       exhibition: {
         gap: '2.5',
         '&& :is([data-product-details], [data-product-identity], [data-product-options])': {
@@ -169,6 +176,7 @@ export const productCardRecipe = cva({
         '&&& [data-product-selling-price] > span': { fontWeight: 'bold' },
       },
       featured: {
+        ...catalogTextWeight,
         _mobile: {
           '& :is([data-product-gender][data-product-gender], [data-product-name][data-product-name], [data-product-promotion] > span:not([aria-hidden]))':
             {
@@ -194,9 +202,9 @@ export const productCardRecipe = cva({
         },
       },
       plp: {
+        ...catalogTextWeight,
         '&& :is([data-product-gender], [data-product-name], [data-product-regular-price])': {
           fontSize: 'body.16',
-          fontWeight: 'medium',
           lineHeight: '20.8px',
           _mobile: { fontSize: 'body.13', lineHeight: '18.2px' },
         },
