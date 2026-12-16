@@ -1,3 +1,7 @@
+## 2026-12-16 PC GNB 카테고리 호버 밑줄 (HKIT-3879)
+
+PC 주요 메뉴의 파란 밑줄을 버튼 너비에 맞춰 양 끝에서 6px씩 안쪽에 배치했다. [적용 범위와 실측](architecture/state.md#pc-gnb-카테고리-호버-밑줄-hkit-3879)
+
 ## 2026-12-16 상품 상세 Tech Specs 그래프 라벨 정렬 (HKIT-3878)
 
 PC·모바일 그래프의 중간값 문구를 트랙 중앙에 맞췄다. [적용 범위와 실측](architecture/routing.md#상품-상세-tech-specs-그래프-라벨-정렬-hkit-3878)
