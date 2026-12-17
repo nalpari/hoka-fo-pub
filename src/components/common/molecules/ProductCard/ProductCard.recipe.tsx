@@ -151,6 +151,7 @@ export const productCardActionRecipe = sva({
 });
 
 export const productCardStyles = {
+  koreanName: css({ fontFamily: 'ko', fontWeight: '700' }),
   name: css({
     minW: '0',
     maxW: 'full',
