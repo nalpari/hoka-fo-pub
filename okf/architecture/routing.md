@@ -1799,6 +1799,10 @@ HomeContent의 이미지 비율 강제 override를 제거하고 공통 ProductTh
 
 OrdersContent·OrdersPage·OrdersStatus와 주문 preview page 네 곳의 import 그룹·정렬만 정리했다. 경로·상태·표시 동작은 변경하지 않았다. 최종 작업 트리의 전체 ESLint와 typecheck가 통과했다. 출처: 해당 주문 라우트 파일 작업 트리.
 
+## 주문 상품 요약의 글자 규격 적용 화면 (2026-12-17)
+
+주문 상세·신청, 주문서·쿠폰, 상품리뷰, 재입고 알림과 문의 주문상품 조회의 화면별 콘텐츠는 기존 호출부가 소유한다. `OrderProductSummary`의 대체 콘텐츠는 상품명·옵션·가격과 단락 그룹의 역할 속성을 통해 공통 글자 규격과 간격을 적용한다. [주문 상품 요약의 글자 크기와 굵기](ui.md#주문-상품-요약의-글자-크기와-굵기)
+
 ## 상품 타일 재사용 화면과 가이드 추가 예시 (2026-11-03)
 
 기존 장바구니/주문완료 추천·PC 장바구니 행·마이페이지 주문 요약/리뷰/재입고·취소/반품 신청·문의 주문상품 조회에 공통 ProductCard/OrderProductSummary/OrderHistoryProduct를 연결했다. /products/[id]의 배지·메타·h1·가격은 ProductIdentity detail을 사용한다. 라우트 진입점·URL·준비된 데이터/ID·선택/액션 owner는 유지하며 API나 새 상태 URL을 추가하지 않았다. 관련 import graph는 정식 screen-files/build 명령으로 생성했다.

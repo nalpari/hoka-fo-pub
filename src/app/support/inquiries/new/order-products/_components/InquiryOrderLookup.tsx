@@ -220,8 +220,12 @@ export function InquiryOrderLookup({
                                   name={item.name}
                                   imageSize={{ web: 64, mobile: 64 }}
                                   content={
-                                    <div className={classes.productText}>
+                                    <div
+                                      data-product-identity-details
+                                      className={classes.productText}
+                                    >
                                       <Typography
+                                        data-product-name
                                         web="b4M"
                                         mo="b7M"
                                         language="en"
@@ -230,6 +234,7 @@ export function InquiryOrderLookup({
                                         {item.name}
                                       </Typography>
                                       <Typography
+                                        data-product-option
                                         variant="b8"
                                         language="ko"
                                         className={classes.productOptions}

@@ -1176,13 +1176,27 @@ Codex가 Chromium 320px·375px에서 신발 및 의류 목록의 헤더를 측�
 | 추천 활동·컬러 수와 발볼 안내 | 14px · Regular 400 | 12px · Regular 400 | 150% |
 | 카드의 장바구니 담기 라벨 | 14px · Medium 500 | 12px · Medium 500 | 공통 Button·Typography |
 
+### 주문 상품 요약의 글자 크기와 굵기
+
+`ProductCard`와 `OrderProductSummary`는 `ProductCard.recipe.tsx`의 `productBodyStyles`를 공유한다. 성별·상품명·할인율·판매가 숫자는 PC 16px·모바일 13px Medium(500), 취소선 정상가는 같은 크기 Regular(400), 판매가 원 단위는 Bold(700)다. 주문 옵션은 카드의 옵션 안내와 같은 PC 14px·모바일 12px Regular(400)를 사용한다. 공통 본문 글자의 행간은 150%다. 주문서·쿠폰·취소 및 반품 신청·재입고 알림·리뷰·문의 주문상품 조회의 대체 `content`는 해당 항목에 공통 역할 속성을 사용한다.
+
+대체 콘텐츠에서는 `data-product-name`, `data-product-gender`, `data-product-option`으로 항목 역할을 지정한다. 공통 `ProductPrice`는 금액 역할 속성을 제공한다. 단락 그룹은 `data-product-identity`, `data-product-identity-details`, `data-product-identity-labels`를 사용한다. 썸네일 규격, 수량 조절·리뷰·처리상태 영역의 배치, 주문 표의 별도 금액 열은 각 화면에서 관리한다. 출처는 사용자 요청과 `ProductCard.recipe.tsx`, `OrderProductSummary.tsx` 및 주문 상품 요약 호출부 작업 트리다.
+
+Chromium PC 1440px·모바일 375px에서 34개 경로의 대표 주문 상품 행을 변경 전후로 비교했다. 표시된 본문 항목의 글자 크기와 굵기를 확인했으며 각 쌍의 썸네일 크기와 썸네일에서 본문까지의 16px 간격도 일치했다. 상품목록·검색·기획전·홈 베스트셀러·관심상품의 상품 카드 10개에서도 기존 실측값과 일치했다. 로컬 Webpack 촬영 시 고객센터 색상 선언은 생성 CSS에서 임시 보정했다.
+
+### 상품 카드와 주문 상품 요약 단락 간격
+
+Chromium PC 1440px·모바일 375px에서 34개 주문 상품 요약 경로의 전후 대표 행을 비교했다. 대표 8개 경로는 글자 크기·굵기를 통일한 Git 스테이지를 기준으로 변경 전 간격을 다시 측정했다. 취소 신청의 상품명과 옵션 사이는 두 플랫폼에서 6px에서 4px로, 보유 쿠폰 조회의 옵션과 가격 사이는 PC 4px에서 8px, 모바일 4px에서 6px로 바뀌었다. 기존 상품 카드 10개에서는 본문 실측값이 일치했다.
+
 디자인에서 상품명·할인율·판매가 숫자는 영문 Body Medium, 정상가는 한글 Body Regular, 판매가 원 단위는 Pretendard Bold로 지정되어 있다. 카드의 상품명은 기존 Typography 언어 판정을 사용한다. 카드가 제공하는 요소에만 공통 스타일을 적용하며, 구매일·옵션 변경·수량 조절·신청일·리뷰·환불 상태의 전체 시안 간격은 아래 [상품 타일 간격 기록](#상품-타일-본문-세로-간격-2026-12-15)을 참고한다.
 
 | 인접한 본문 요소 | PC | 모바일 |
 | --- | ---: | ---: |
 | 배지 → 식별 영역 | 6px | 6px |
 | 성별 → 상품명 | 0px | 2px |
+| 상품명 → 주문 옵션 | 4px | 4px |
 | 상품명 → 첫 가격 줄 | 8px | 6px |
+| 주문 옵션 → 첫 가격 줄 | 8px | 6px |
 | 취소선 정상가 → 할인 판매가 줄 | 4px | 4px |
 | 할인율 ↔ 판매가 가로 간격 | 8px | 8px |
 | 판매가 → 추천 활동 | 12px | 8px |
@@ -1191,7 +1205,7 @@ Codex가 Chromium 320px·375px에서 신발 및 의류 목록의 헤더를 측�
 
 가격 시작 간격은 식별 그룹 간격 4px과 가격 상단 여백 PC 4px·모바일 2px을 합한 값이다. 가격 다음 추천 활동에는 본문 그룹 간격 6px과 활동 상단 여백 PC 6px·모바일 2px을 적용한다. 배지 사이 가로 간격은 PC 정의의 6px을 공통으로 사용한다. 모바일 참조에는 배지 하나가 표시된다. 할인율과 금액 사이 8px은 두 참조에서 확인했다.
 
-공통 본문은 `productCardContentRecipe`가 소유한다. 카드 너비·썸네일 비율·본문 좌우 여백·옵션의 표시 조건·호버와 선택·품절 딤은 각 화면의 기존 계약을 따른다. `thumbnailSpacing`은 본문 바깥에서 썸네일과 본문 사이 간격을 선택한다. 상품 상세·장바구니·주문서가 독립적으로 호출하는 `ProductIdentity`와 `ProductPrice`는 각자의 가격 표시 규격을 사용한다. 출처는 위 두 Figma 파일과 `ProductCard.tsx`, `ProductCard.recipe.tsx` 작업 트리다.
+본문 글자와 단락 간격은 `productBodyStyles`가 소유한다. 카드 너비·썸네일 비율·본문 좌우 여백·옵션의 표시 조건·호버와 선택·품절 딤은 각 화면의 기존 계약을 따른다. `thumbnailSpacing`은 본문 바깥에서 썸네일과 본문 사이 간격을 선택한다. 상품 상세·장바구니·주문서가 독립적으로 호출하는 `ProductIdentity`와 `ProductPrice`는 각자의 가격 표시 규격을 사용한다. 출처는 위 두 Figma 파일과 `ProductCard.tsx`, `ProductCard.recipe.tsx` 작업 트리다.
 
 Chromium PC 1440px와 모바일 375px에서 20개 URL의 카드 영역 22곳을 변경 전후로 촬영했다. 상품명·성별, 가격·할인율·원 단위, 표시되는 배지·활동 및 옵션 안내의 계산 글자 스타일을 공통 값과 대조했다. 표시되는 항목 조합에서 성별과 상품명, 상품명과 가격, 가격과 추천 활동, 정상가와 판매가, 할인율과 판매가의 간격을 확인했다. 변경 전은 검색과 일반 목록을 먼저 통일한 작업 트리다. 촬영은 로컬 Webpack의 생성 CSS에서 고객센터 색상 선언을 임시 보정해 진행했다.
 
@@ -7027,7 +7041,7 @@ OrderActionBar는 PC에서 투명 배경으로 상위 주문내역 패널 색을
 
 공통 ProductCard의 history variant는 상품명·성별을 PC 16px Medium, 모바일 13px Medium으로 표시하고 가격도 같은 크기 기준을 적용한다. 관심상품과 최근 본 상품에 동일하게 적용한다.
 
-OrderProductSummary의 inquiry variant는 PC·모바일 모두 이미지 64px, 상품명 13px Medium(500), 옵션 12px Regular(400)를 사용한다.
+문의의 주문상품은 `OrderProductSummary`의 `inquiry` variant를 사용하며 PC·모바일 모두 이미지 64px을 적용한다. 이름과 옵션은 [주문 상품 요약의 공통 규격](#주문-상품-요약의-글자-크기와-굵기)을 적용한다.
 
 ## 주문 취소와 배송조회 팝업 검수 (2026-11-30)
 

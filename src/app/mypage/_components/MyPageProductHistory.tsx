@@ -43,7 +43,7 @@ const productHistoryGridMetrics = css({
 });
 
 const restockListStyles = {
-  mobileDate: css({ display: 'none', _mobile: { display: 'block', mt: '6px' } }),
+  mobileDate: css({ display: 'none', _mobile: { display: 'block' } }),
   dateCell: css({ textAlign: 'center', _mobile: { srOnly: true } }),
 };
 
@@ -114,11 +114,17 @@ function MyPageRestockList({ items, entries }: Props) {
                 image={entry?.product.primaryImage ?? product.primaryImage}
                 imageSize={{ web: 96, mobile: 64 }}
                 content={
-                  <Stack gap="0" minW="0">
-                    {gender && <Typography variant="b6">{gender}</Typography>}
-                    <Typography variant="b6" className={css({ fontWeight: 'medium' })}>
-                      {name}
-                    </Typography>
+                  <Stack data-product-identity minW="0">
+                    <Stack data-product-identity-labels>
+                      {gender && (
+                        <Typography data-product-gender variant="b6">
+                          {gender}
+                        </Typography>
+                      )}
+                      <Typography data-product-name variant="b6">
+                        {name}
+                      </Typography>
+                    </Stack>
                     <Typography
                       aria-hidden="true"
                       variant="b6"

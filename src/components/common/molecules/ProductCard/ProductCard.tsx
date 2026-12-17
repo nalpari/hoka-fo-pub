@@ -31,6 +31,7 @@ import { type Product } from '@/mocks/products';
 
 import {
   orderProductTypographyRecipe,
+  productBodyStyles,
   productCardActionRecipe,
   productCardBodyRecipe,
   productCardContentRecipe,
@@ -191,6 +192,7 @@ function ProductPrice({
         >
           {won(price)}
           <Typography
+            data-product-price-unit
             variant={detailPrice ? 'b3B' : 'b4B'}
             web={web}
             weight={web ? 'bold' : undefined}
@@ -589,7 +591,7 @@ function ProductDetails({
   widthCount,
 }: ProductDetailsProps) {
   return (
-    <Card.Content className={productCardContentRecipe({ variant })}>
+    <Card.Content className={cx(productBodyStyles, productCardContentRecipe({ variant }))}>
       <VStack css={productCardBodyRecipe.raw({ variant }).details} data-product-details>
         <ProductIdentity
           discountLabel={discountLabel}

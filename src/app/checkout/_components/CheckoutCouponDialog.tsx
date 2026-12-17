@@ -119,9 +119,11 @@ export function CheckoutCouponDialog({ onClose }: { onClose: () => void }) {
                   name={group.name}
                   imageSize={{ web: 96, mobile: 80 }}
                   content={
-                    <Stack gap="4px" minW="0">
-                      <Typography className={productTypography.name}>{group.name}</Typography>
-                      <Typography className={productTypography.options}>
+                    <Stack data-product-identity-details minW="0">
+                      <Typography data-product-name className={productTypography.name}>
+                        {group.name}
+                      </Typography>
+                      <Typography data-product-option className={productTypography.options}>
                         {group.optionText}
                       </Typography>
                       <ProductPrice variant="checkout" price={group.amount} />

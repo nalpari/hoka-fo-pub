@@ -202,46 +202,41 @@ const cardPriceText = css.raw({
   _mobile: { fontSize: 'body.13' },
 });
 
-const cardSecondaryText = css.raw({
-  fontSize: 'body.14',
-  fontWeight: 'normal',
-  lineHeight: 'body',
-  _mobile: { fontSize: 'body.12' },
+export const productBodyStyles = css({
+  '&&& :is([data-product-gender], [data-product-name], [data-product-selling-price], [data-product-discount])':
+    { ...cardPriceText, fontWeight: 'medium' },
+  '&&& [data-product-price-unit]': { ...cardPriceText, fontWeight: 'bold' },
+  '&&& [data-product-price] :is(del, del > span)': { ...cardPriceText, fontWeight: 'normal' },
+  '&&& :is([data-product-activity], [data-product-variant-summary], [data-product-option])': {
+    fontSize: 'body.14',
+    fontWeight: 'normal',
+    lineHeight: 'body',
+    _mobile: { fontSize: 'body.12' },
+  },
+  '&& [data-product-promotion] > span:not([aria-hidden])': {
+    fontSize: 'body.14',
+    fontWeight: 'medium',
+    lineHeight: 'body',
+    _mobile: { fontSize: 'body.13' },
+  },
+  '&& :is([data-product-details], [data-product-identity], [data-product-options])': {
+    gap: '1.5',
+  },
+  '&& [data-product-identity-details]': { gap: '1' },
+  '&& [data-product-identity-labels]': { gap: '0', _mobile: { gap: '0.5' } },
+  '&& [data-product-promotion]': { columnGap: '1.5' },
+  '&& [data-product-option-row]': { columnGap: '2' },
+  '&& [data-product-price]': {
+    '--product-card-price-row-gap': '4px',
+    '--product-card-discount-column-gap': '8px',
+    pt: '1',
+    _mobile: { pt: '0.5' },
+  },
+  '&&& [data-product-activity]': { pt: '1.5', pb: '0', _mobile: { pt: '0.5' } },
 });
 
 export const productCardContentRecipe = cva({
-  base: {
-    color: 'text.primary',
-    '&& :is([data-product-details], [data-product-identity], [data-product-options])': {
-      gap: '1.5',
-    },
-    '&& [data-product-identity-details]': { gap: '1' },
-    '&& [data-product-identity-labels]': { gap: '0', _mobile: { gap: '0.5' } },
-    '&& [data-product-promotion]': { columnGap: '1.5' },
-    '&& [data-product-promotion] > span:not([aria-hidden])': {
-      fontSize: 'body.14',
-      fontWeight: 'medium',
-      lineHeight: 'body',
-      _mobile: { fontSize: 'body.13' },
-    },
-    '&& [data-product-price]': {
-      '--product-card-price-row-gap': '4px',
-      '--product-card-discount-column-gap': '8px',
-      pt: '1',
-      _mobile: { pt: '0.5' },
-    },
-    '&&& :is([data-product-gender], [data-product-name], [data-product-selling-price], [data-product-discount])':
-      { ...cardPriceText, fontWeight: 'medium' },
-    '&&& [data-product-selling-price] > span': { ...cardPriceText, fontWeight: 'bold' },
-    '&&& [data-product-price] :is(del, del > span)': { ...cardPriceText, fontWeight: 'normal' },
-    '&&& [data-product-activity]': {
-      ...cardSecondaryText,
-      pt: '1.5',
-      pb: '0',
-      _mobile: { fontSize: 'body.12', pt: '0.5' },
-    },
-    '&& [data-product-variant-summary]': cardSecondaryText,
-  },
+  base: { color: 'text.primary' },
   variants: {
     variant: {
       listing: {
