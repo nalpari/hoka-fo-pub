@@ -1,3 +1,7 @@
+## 2026-12-17 Collaborations 캠페인 상품명 굵기와 크기
+
+캠페인 상품명에 PC 16px·500·21px, 모바일 14px·500·150%와 검정을 적용했다. [구현 규격](architecture/ui.md#collaborations-이미지-링크와-캠페인-상품명-2026-12-17)
+
 ## 2026-12-17 Collaborations 이미지 링크 준비
 
 BO에서 목적지를 입력할 수 있도록 이미지 31개에 앵커를 추가했다. [연동 가이드](architecture/routing.md#bo-등록-및-fo-연동-가이드)

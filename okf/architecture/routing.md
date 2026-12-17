@@ -727,7 +727,7 @@ CTA 유무별 PC 1920px·모바일 375px 프레임을 확인했다. PC의 콘텐
 | 캠페인 설명 | PC·모바일 16px/400/150%, 한글 Pretendard와 영문 The Future HOKA | 한영 B4 16px/400/24px |
 | 캠페인 탐색 탭 | PC Regular 모드와 숫자 500, 16px/130%. 모바일 12px/130%, 선택 700·미선택 400 | 영문 B4 16px/400/24px. 모바일 B8B·B8 12px/700·400/18px |
 | 컬렉션 보러가기 | PC 16px, 모바일 14px, Medium 모드와 숫자 600, 행간 130% | 한글 B4M 16px/500/24px, B6M 14px/500/21px |
-| 캠페인 상품 이름 | PC 18px, 모바일 14px, Heading Weights Black 모드와 숫자 500 | 영문 Wide H10B 22px/900/22px, Compact H8B 20px/900/20px |
+| 캠페인 상품 이름 | 2026-12-17 사용자 지정. PC 16px·500·21px, 모바일 14px·500·150%, 검정 | 영문 B4M과 PC 줄높이 21px, 모바일 B6M과 줄높이 150%. PC·모바일 `#000000`. |
 | Archive 카드 상품명 | The Future HOKA Regular 400. PC 18px, 모바일 14px. 카드 캡션의 Body 스타일을 기준으로 판정 | 영문 B3 18px/400/27px, B6 14px/400/21px |
 
 Archive 카드 상품명은 PC 1309px에서 16개, 모바일 375px에서 15개 모두 표의 크기·굵기·줄높이로 렌더링됐고 HOKA Regular 폰트가 로드되었다.

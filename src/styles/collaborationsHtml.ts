@@ -304,10 +304,14 @@ export const collaborationsHtmlStyles = defineGlobalStyles({
     mixBlendMode: 'multiply',
   },
   '.hoka-bo-collaborations .bo-product figcaption': {
-    '@media (max-width: 1024px)': {
-      textStyle: 'en-compact-h8B',
+    textStyle: 'en-common-b4M',
+    color: 'black.100',
+    '@media (min-width: 1025px)': {
+      lineHeight: '21px',
     },
-    textStyle: 'en-wide-h10B',
+    '@media (max-width: 1024px)': {
+      textStyle: 'en-common-b6M',
+    },
   },
   '.hoka-bo-collaborations .bo-controls': {
     display: 'flex',
