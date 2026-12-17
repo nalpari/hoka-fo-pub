@@ -105,6 +105,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Styling rules
 
+- 일반 상품목록·검색·기획전·Best/New·추천 상품·관심상품·최근 본 상품 카드의 본문은 공통 [상품 카드 본문 정책](okf/architecture/ui.md#상품-카드-본문-공통-정책-2026-12-17)을 따른다. `ProductCard`에서 타이포와 단락 간격을 관리한다. `thumbnailSpacing`은 썸네일과 본문 사이 간격에만 사용한다.
+
 - 상품 옵션을 한 줄로 요약할 때 공통 `formatProductOptions`로 색상, 사이즈, 발볼 순서로 표시한다. 없는 옵션은 구분자와 함께 생략하고, 화면에서 수량을 함께 표시하는 경우 옵션 뒤에 둔다.
 
 - 상품 종류가 섞일 수 있는 상품 카드 목록은 PC·모바일 모두 의류 기준 이미지 프레임 비율 `371 / 464`를 적용한다. 현재 표시 중인 상품 종류에 따라 비율을 바꾸지 않고 목록 단위로 `ProductThumbnail`의 `listing`을 사용한다. `ProductCard`의 본문 variant가 별도로 필요한 경우 `thumbnailVariant="listing"`으로 이미지 비율을 지정한다.

@@ -80,7 +80,7 @@ const examples: readonly TileExample[] = [
     id: 'tile-showcase',
     title: '메인 · 추천 상품',
     description:
-      '데스크탑 약 4:5 · 모바일 3:4 이미지. bodyPresentation 기본값은 default이며, plp는 상품 목록 본문 규격을 적용합니다.',
+      '데스크탑 약 4:5 · 모바일 3:4 이미지. 카드 본문은 공통 규격을 사용합니다. thumbnailSpacing을 생략하거나 default로 지정하면 variant의 기본 간격을 적용합니다.',
     variant: 'showcase',
     options: [],
   },

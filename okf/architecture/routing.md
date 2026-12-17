@@ -564,7 +564,7 @@ Chromium PC 1440×900·모바일 390×844의 기본 상세 전후 캡처는 양�
 
 ## 기획전 상품 카드 표시 (2026-12-08)
 
-`/collection`의 `SpecialExhibitionContent`는 상품 격자에서 공통 `ProductCard`의 `bodyPresentation="exhibition"`을 선택한다. 카드 내부의 반응형 글자 스타일과 간격은 [공통 상품 카드 레시피](ui.md#기획전-상품-카드의-글자-스타일과-간격-2026-12-08)가 담당한다. Codex는 2026-12-08 KST에 이 경로를 PC·모바일 Chromium에서 확인했다. 작업 트리 출처는 `src/app/collection/_components/SpecialExhibitionContent.tsx`다.
+`/collection`의 `SpecialExhibitionContent`는 공통 `ProductCard`에 `thumbnailSpacing="exhibition"`을 전달해 이미지와 본문 사이 간격을 지정한다. 기획전과 남녀 Featured Best·New의 상품 카드 본문은 공통 정책을 적용한다. 기존 그리드, 상품 상세 링크와 준비된 상품 데이터는 각 라우트가 관리한다. 작업 트리 출처는 `SpecialExhibitionContent.tsx`와 `FeaturedProductResults.tsx`다. [상품 카드 본문 공통 정책](ui.md#상품-카드-본문-공통-정책-2026-12-17)
 
 ## 기획전 상품 카드 품절 상태 (2026-12-08)
 
@@ -3877,7 +3877,7 @@ Codex가 Chromium에서 모바일 320·375·391·406·768px의 뷰포트 우측 
 
 ## 홈 베스트셀러와 공통 카드 레시피 연결 2026-12-01
 
-홈 `/`의 `HomeContent`는 베스트셀러 카드에 `bodyPresentation="bestSeller"`를 전달한다. 홈의 제목·탭·캐러셀 폭은 `home.recipe.tsx`, 카드 내부 간격과 타이포는 [공통 레시피](ui.md#productcard-스타일-레시피-통합-2026-12-01)가 담당한다. 출처는 `HomeContent.tsx`, `home.recipe.tsx`와 PC·MO 전후 캡처다.
+홈 `/`의 `HomeContent`는 베스트셀러 카드의 썸네일과 본문 사이 간격을 `thumbnailSpacing="bestSeller"`로 지정한다. 홈의 제목·탭·캐러셀 폭은 `home.recipe.tsx`가 관리한다. 출처는 `HomeContent.tsx`, `home.recipe.tsx`와 PC·모바일 전후 캡처다. [상품 카드 본문 공통 정책](ui.md#상품-카드-본문-공통-정책-2026-12-17)
 
 ## 장바구니·주문완료 추천상품 공통 연결 2026-12-01
 

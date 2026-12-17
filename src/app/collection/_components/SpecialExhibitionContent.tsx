@@ -94,7 +94,7 @@ export function SpecialExhibitionContent({ categories }: SpecialExhibitionConten
                 <Grid css={collectionStyles.products}>
                   {category.products.map((product) => (
                     <ProductCard
-                      bodyPresentation="exhibition"
+                      thumbnailSpacing="exhibition"
                       href={`/products/${product.id}`}
                       key={product.id}
                       options={['promotion', 'like', 'colors']}

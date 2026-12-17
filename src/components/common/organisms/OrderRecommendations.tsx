@@ -42,7 +42,7 @@ export function OrderRecommendations({
   const cards = items.map((item) => (
     <ProductCard
       key={item.id}
-      bodyPresentation={layout === 'compact' ? 'default' : 'recommendation'}
+      thumbnailSpacing={layout === 'compact' ? 'default' : 'recommendation'}
       href={item.href}
       product={{
         id: item.id,
