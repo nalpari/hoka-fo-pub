@@ -243,7 +243,8 @@ export function RouteContent({
   const sourceEntries = previewExpanded ? expandedFaqPreviewEntries : faqs;
   const [category, setCategory] = useState<FaqCategory>('전체');
   const [query, setQuery] = useState(previewEmpty ? '검색 결과 없음' : '');
-  const [shown, setShown] = useState(10);
+  const pageSize = 10;
+  const [shown, setShown] = useState(pageSize);
   const [open, setOpen] = useState<string | null | undefined>(
     previewExpanded ? 'preview-member-benefits' : undefined,
   );
@@ -263,13 +264,13 @@ export function RouteContent({
   const more =
     shown < entries.length
       ? {
-          counter: { current: displayed.length, total: entries.length },
-          onLoadMore: () => setShown((count) => count + 10),
+          counter: { current: shown / pageSize, total: Math.ceil(entries.length / pageSize) },
+          onLoadMore: () => setShown((count) => count + pageSize),
         }
       : undefined;
   const changeCategory = (next: FaqCategory) => {
     setCategory(next);
-    setShown(10);
+    setShown(pageSize);
     setOpen(null);
   };
   return (
@@ -297,7 +298,7 @@ export function RouteContent({
         onCategoryChange={changeCategory}
         onQueryChange={(value) => {
           setQuery(value);
-          setShown(10);
+          setShown(pageSize);
         }}
       />
       {

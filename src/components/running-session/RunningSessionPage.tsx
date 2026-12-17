@@ -23,11 +23,11 @@ import { type RunningSessionEntry } from '@/components/running-session/runningSe
 import {
   runningSessionCategoryBadgeProps,
   runningSessionImage,
+  runningSessionListPreview,
   type RunningSessionSession,
-  runningSessionSessions,
 } from '@/components/running-session/runningSession.data';
 
-import { runClubStyles } from './RunningSession.recipe';
+import { runClubCategoryBadge, runClubStyles } from './RunningSession.recipe';
 
 function RunningSessionHistoryLink({ compact = false }: { compact?: boolean }) {
   return (
@@ -100,7 +100,7 @@ function RunningSessionHeader({ filter, onFilterChange }: RunningSessionHeaderPr
         description: (
           <>
             경쾌한 도심의 로드 러닝부터 거친 트레일까지.
-            <br className={runClubStyles.desktopLineBreak} /> 당신의 모든 러닝을{' '}
+            <br /> 당신의 모든 러닝을{' '}
             <Typography as="span" variant="b4" language="en">
               HOKA Run Club
             </Typography>
@@ -166,10 +166,10 @@ function RunningSessionSessionCardImage({ session }: { session: RunningSessionSe
             {session.overlayDate}
           </Typography>
           <HStack css={runClubStyles.overlayLocation}>
-            <Typography web="h6B" mo="h3B">
+            <Typography web="h6B" mo="h3B" className={runClubStyles.overlayLocationName}>
               {session.location}
             </Typography>
-            <Typography web="h6B" mo="h3B" language="en">
+            <Typography web="h6B" mo="h3B" language="en" className={runClubStyles.overlayDistance}>
               {session.distance}
             </Typography>
           </HStack>
@@ -185,7 +185,10 @@ function RunningSessionSessionCardContent({ session }: { session: RunningSession
       header={
         <Stack css={runClubStyles.cardHeader}>
           <Flex css={runClubStyles.badgeLine}>
-            <Badge {...runningSessionCategoryBadgeProps[session.category]}>
+            <Badge
+              {...runningSessionCategoryBadgeProps[session.category]}
+              className={runClubCategoryBadge}
+            >
               {session.category}
             </Badge>
           </Flex>
@@ -197,6 +200,7 @@ function RunningSessionSessionCardContent({ session }: { session: RunningSession
               web: 'h8B',
               mo: 'h7B',
               language: 'ko',
+              className: runClubStyles.cardTitle,
               style: runClubStyles.cardTitleFont,
             }}
             description={
@@ -266,7 +270,9 @@ type RunningSessionPageProps = {
   sessions?: RunningSessionSession[];
 };
 /** 런클럽 세션 목록과 필터를 구성합니다 (Displays the run club page composition). */
-export function RunningSessionPage({ sessions = runningSessionSessions }: RunningSessionPageProps) {
+export function RunningSessionPage({
+  sessions = runningSessionListPreview,
+}: RunningSessionPageProps) {
   const [filter, setFilter] = useState<RunningSessionFilter>('all');
   const entries = undefined;
   const visibleSessions = sessions.filter(

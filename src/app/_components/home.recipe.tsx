@@ -42,7 +42,11 @@ export const homeStyles = {
     },
   }),
 
-  bestSellerTabRail: css({ '&&': { gap: '8px', _mobile: { gap: '6px' } } }),
+  bestSellerTabViewport: css({
+    _mobile: { w: 'calc(100% + var(--spacing-4))' },
+  }),
+
+  bestSellerTabRail: css({ '&&': { gap: '8px', _mobile: { gap: '6px', pr: '4' } } }),
 
   bestSellerTab: css({
     '&&': { height: '35px' },
@@ -76,8 +80,9 @@ export const homeStyles = {
     '& .card__action a > span > span': { textStyle: 'ko-common-b4S', lineHeight: '1.3' },
     _mobile: {
       '& h3': { textStyle: 'en-compact-h6B', lineHeight: '23.04px' },
+      '&&': { gap: '0' },
       '& .card__header': { mt: '16px' },
-      '& .card__footer': { mt: '12.5px' },
+      '& .card__footer': { mt: '12px' },
       '& .card__action a > span > span': { textStyle: 'ko-common-b6S', lineHeight: '1.3' },
     },
   }),
@@ -225,6 +230,7 @@ export const homeStyles = {
       '--shoe-finder-text-inset': '16px',
       aspectRatio: '253 / 336.88',
       borderRadius: '8px',
+      '& .card__content': { aspectRatio: '1 / 1' },
       '& .card__header': { mt: '-10.39%', pt: '0', pr: '14px' },
       '& h3': { textStyle: 'en-compact-h6B', lineHeight: '23.04px' },
       '& .card__action': { pt: '10px' },

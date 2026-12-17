@@ -237,7 +237,7 @@ export function ProductIdentity({
 }: ProductIdentityProps) {
   if (variant === 'detail') {
     return (
-      <VStack alignItems="start" gap="5" _mobile={{ gap: '4' }} minW="0" w="full">
+      <VStack alignItems="start" gap="4" minW="0" w="full" _mobile={{ gap: '2' }}>
         {promotion || gender || activities?.length ? (
           <VStack alignItems="start" gap="2">
             {promotion && (
@@ -277,7 +277,7 @@ export function ProductIdentity({
             ) : null}
           </VStack>
         ) : null}
-        <VStack alignItems="start" gap="5" minW="0" w="full">
+        <VStack alignItems="start" gap="4" minW="0" w="full" _mobile={{ gap: '3' }}>
           <ContentHeader
             alignItems="start"
             titleAs="h1"
@@ -287,7 +287,7 @@ export function ProductIdentity({
                 index % 2 ? (
                   <Typography
                     key={index}
-                    web="h8B"
+                    web="h6B"
                     mo="h5B"
                     className={productDetailIdentityStyles.koreanTitle}
                   >
@@ -420,10 +420,12 @@ function ProductVariantSummary({
 }: ProductVariantSummaryProps) {
   const countLabel = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
+  const colorsLabel = countLabel(colorCount, 'Color');
+  const widthsLabel = countLabel(widthCount, 'width');
   const summaryText = {
-    colors: countLabel(colorCount, 'Color'),
-    widths: countLabel(widthCount, 'width'),
-    'colors-widths': `${countLabel(colorCount, 'color')}, ${countLabel(widthCount, 'width')}`,
+    colors: colorsLabel,
+    widths: widthsLabel,
+    'colors-widths': `${colorsLabel}, ${widthsLabel}`,
   }[display ?? 'colors-widths'];
   const summary = (
     <Typography
@@ -501,7 +503,7 @@ function ProductDetailsOptions({
         <VStack
           data-product-options
           gridArea="1 / 1"
-          gap="3"
+          gap="1.5"
           alignItems="flex-start"
           visibility={colorPreview.open ? 'hidden' : 'visible'}
           aria-hidden={colorPreview.open}
@@ -750,12 +752,13 @@ export type ProductCardOption =
 export type ProductCardProps = {
   /**
    * 카드 안쪽의 타이포와 간격을 선택합니다.
-   * 생략 또는 undefined는 카드 variant 기본값을 사용합니다.
-   * featured는 Best·New 모바일 타일, recommendation은 추천 캐러셀 상품 카드에 적용합니다.
+   * 생략 또는 undefined는 default를 사용합니다.
+   * search, plp, featured는 검색, 일반 상품 목록, Best·New에 적용합니다.
+   * recommendation은 추천 캐러셀 상품 카드에 적용합니다.
    * exhibition은 기획전 목록의 PC·모바일 글자 스타일과 간격을 적용합니다.
    */
   bodyPresentation?:
-    'default' | 'plp' | 'bestSeller' | 'featured' | 'recommendation' | 'exhibition';
+    'default' | 'search' | 'plp' | 'bestSeller' | 'featured' | 'recommendation' | 'exhibition';
   /** 생략 또는 undefined이면 기존 굵기를 유지하며 지정한 표시 부위에만 Medium을 적용합니다. */
   textWeights?: { identity?: 'medium'; promotion?: 'medium'; cart?: 'medium' };
   discountLabel?: string;

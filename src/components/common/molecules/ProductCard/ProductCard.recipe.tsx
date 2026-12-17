@@ -8,6 +8,18 @@ const mobileTilePrice = css.raw({
   '& [data-product-price] span > span': { fontWeight: 'normal' },
 });
 
+const catalogTextWeight = css.raw({
+  '&&& :is([data-product-gender], [data-product-name], [data-product-selling-price])': {
+    fontWeight: 'medium',
+  },
+});
+
+const mobileRecommendationText = css.raw({
+  '&&& :is([data-product-gender], [data-product-name], [data-product-price] :is(del, span))': {
+    fontSize: 'body.14',
+  },
+});
+
 const orderName = css.raw({
   fontFamily: 'en',
   fontWeight: 'medium',
@@ -110,6 +122,7 @@ export const productCardRecipe = cva({
     },
     bodyPresentation: {
       default: {},
+      search: catalogTextWeight,
       exhibition: {
         gap: '2.5',
         '&& :is([data-product-details], [data-product-identity], [data-product-options])': {
@@ -149,19 +162,21 @@ export const productCardRecipe = cva({
         },
       },
       recommendation: {
-        _mobile: { gap: '3' },
+        _mobile: { ...mobileRecommendationText, gap: '3' },
         '&& [data-product-identity-labels]': { gap: '0', _mobile: { gap: '0.5' } },
         '&& [data-product-identity-details]': { gap: '1' },
         '&& [data-product-price]': { pt: '1', _mobile: { pt: '0.5' } },
         '&&& :is([data-product-gender], [data-product-name], [data-product-selling-price], [data-product-selling-price] > span)':
-          { fontSize: 'body.16', lineHeight: 'body', _mobile: { fontSize: 'body.13' } },
-        '&& :is([data-product-gender], [data-product-name], [data-product-selling-price])': {
-          fontFamily: 'en',
-          fontWeight: 'medium',
-        },
+          { fontSize: 'body.16', lineHeight: 'body' },
+        '&& :is([data-product-gender], [data-product-name], [aria-label$=" 할인"], [data-product-selling-price])':
+          {
+            fontFamily: 'en',
+            fontWeight: 'medium',
+          },
         '&&& [data-product-selling-price] > span': { fontWeight: 'bold' },
       },
       featured: {
+        ...catalogTextWeight,
         _mobile: {
           '& :is([data-product-gender][data-product-gender], [data-product-name][data-product-name], [data-product-promotion] > span:not([aria-hidden]))':
             {
@@ -187,16 +202,30 @@ export const productCardRecipe = cva({
         },
       },
       plp: {
+        ...catalogTextWeight,
         '&& :is([data-product-gender], [data-product-name], [data-product-regular-price])': {
           fontSize: 'body.16',
-          fontWeight: 'medium',
           lineHeight: '20.8px',
           _mobile: { fontSize: 'body.13', lineHeight: '18.2px' },
+        },
+        _web: {
+          '& :is([data-product-details], [data-product-identity], [data-product-options])': {
+            rowGap: '1.5',
+          },
+          '& [data-product-promotion]': { columnGap: '1.5' },
+          '& [data-product-identity-details]': { rowGap: '1' },
+          '& [data-product-identity-labels]': { rowGap: '0' },
+          '& [data-product-price]': { pt: '1' },
+          '& [data-product-activity]': { pt: '1.5' },
         },
         // The PLP size takes precedence over the listing gender label's mobile size.
         _mobile: { '&&& [data-product-gender]': { fontSize: 'body.13' } },
       },
       bestSeller: {
+        _mobile: {
+          ...mobileRecommendationText,
+          '&&& [data-product-selling-price] > span': { fontWeight: 'bold' },
+        },
         'article&&': { gap: '12px', _mobile: { gap: '8px' } },
         'article& div:has(> [data-product-gender])': { gap: '0', _mobile: { gap: '2px' } },
         'article& div:has(> [data-product-price])': { gap: '10px', _mobile: { gap: '4px' } },
@@ -229,11 +258,11 @@ export const productCardBodyRecipe = sva({
   variants: {
     variant: {
       listing: {
-        identity: { gap: '3', _mobile: { gap: '1.5' } },
+        identity: { gap: '1.5' },
         identityDetails: { gap: '3', _mobile: { gap: '1' } },
-        identityLabels: { gap: '3', _mobile: { gap: '0.5' } },
+        identityLabels: { gap: '0', _mobile: { gap: '0.5' } },
         details: { _mobile: { gap: '1.5' } },
-        options: { _mobile: { gap: '1.5' } },
+        options: { gap: '1.5' },
         activity: {
           '&&': { lineHeight: 'normal' },
           _mobile: { py: '0.5', '&&': { lineHeight: 'body' } },
@@ -242,14 +271,14 @@ export const productCardBodyRecipe = sva({
       showcase: {
         identity: { gap: '1' },
         identityDetails: { gap: '4', _mobile: { gap: '1' } },
-        identityLabels: { gap: '2.5', _mobile: { gap: '0.5' } },
+        identityLabels: { gap: '0', _mobile: { gap: '0.5' } },
       },
       history: {
         identity: { gap: '1.5' },
         identityDetails: { gap: '1' },
-        identityLabels: { gap: '0.5' },
+        identityLabels: { gap: '0', _mobile: { gap: '0.5' } },
         details: { gap: '2.5' },
-        options: { gap: '2' },
+        options: { gap: '1.5' },
       },
     },
   },
@@ -346,7 +375,7 @@ export const productDetailIdentityStyles = {
     '& > span[aria-hidden]': { h: '13px', _mobile: { h: '11px' } },
   }),
   title: css({ '&&': { m: '0', lineHeight: '30.72px' } }),
-  koreanTitle: css({ _mobile: { '&&': { lineHeight: '30.72px' } } }),
+  koreanTitle: css({ '&&': { lineHeight: 'inherit' } }),
   discount: css({
     fontSize: 'body.18',
     lineHeight: 'body',

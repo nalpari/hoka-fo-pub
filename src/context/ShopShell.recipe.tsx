@@ -59,29 +59,12 @@ export const MenuDrawerGroupsStyles = {
   }),
   sale: css({ color: '#ff0000' }),
   indicator: css({
-    position: 'relative',
-    display: 'block',
-    w: '16px',
-    h: '16px',
-    _before: {
-      content: '""',
-      position: 'absolute',
-      left: '2px',
-      top: '7px',
-      w: '13px',
-      h: '1.5px',
-      bg: 'currentColor',
+    display: 'flex',
+    '& > :nth-child(2)': { display: 'none' },
+    'button[aria-expanded="true"] &': {
+      '& > :nth-child(1)': { display: 'none' },
+      '& > :nth-child(2)': { display: 'inline-block' },
     },
-    _after: {
-      content: '""',
-      position: 'absolute',
-      left: '8px',
-      top: '1px',
-      w: '1.5px',
-      h: '13px',
-      bg: 'currentColor',
-    },
-    'button[aria-expanded="true"] &': { _after: { display: 'none' } },
   }),
 };
 
@@ -99,7 +82,8 @@ export const menuDrawerShoppingRow = cva({
     alignItems: 'center',
     justifyContent: 'space-between',
     w: '100%',
-    py: '4',
+    minH: '49px',
+    py: '3',
     color: 'inherit',
     textDecoration: 'none',
     textAlign: 'left',
@@ -165,7 +149,6 @@ export const MenuDrawerBackButtonStyles = {
     cursor: 'pointer',
     _focusVisible: { outline: '2px solid currentColor!', outlineOffset: '3px!' },
   }),
-  backIcon: css({ transform: 'rotate(180deg)' }),
 };
 
 export const menuDrawerUtilityLabel = css({ lineHeight: '18.2px' });
@@ -268,6 +251,16 @@ export const FooterLegalLinksStyles = {
 };
 
 export const FooterNavigationLinksStyles = {
+  mobileList: css({
+    columnGap: '0',
+    rowGap: '11px',
+    '@supports (text-box-trim: trim-both)': { rowGap: '22px' },
+  }),
+  mobileLabel: css({
+    display: 'block',
+    textBoxTrim: 'trim-both',
+    textBoxEdge: 'cap alphabetic',
+  }),
   link: css({ color: 'var(--color-black-10)' }),
   webEnglishLabel: css({ lineHeight: '18.2px' }),
 };
@@ -290,13 +283,13 @@ export const footerNavigationColumn = css.raw({
 });
 
 export const footerAccordionStyles = {
+  trigger: css({ minH: '56px' }),
   title: css({
-    fontWeight: 'black',
     lineHeight: '20.8px',
-    textBoxTrim: 'none',
+    textBoxTrim: 'trim-both',
     textBoxEdge: 'cap alphabetic',
   }),
-  panel: css({ pt: '0', pl: '7', pb: '4' }),
+  panel: css({ pt: '0', pb: '4' }),
 };
 
 // Search dialog
@@ -316,7 +309,13 @@ export const searchDialogPopup = css({
   overflowY: 'auto',
 });
 
-export const searchFormLabel = css({ display: 'block' });
+export const searchSuggestionControl = css({
+  minW: '0',
+  maxW: '100%',
+  '& > span, & > span > span': { minW: '0' },
+});
+
+export const searchFormLabel = css({ display: 'block', truncate: true });
 
 export const searchFormFieldRoot = (hasError: boolean, mobile: boolean) =>
   css.raw({
@@ -336,7 +335,9 @@ export const searchRecentHeader = css.raw({
 
 export const searchKeywordButtonStyle = { '--button-label-size': '14px' } as CSSProperties;
 
-export const searchKeywordLabel = css({ display: 'block', lineHeight: 'body' });
+export const searchKeywordLabel = css({ display: 'block', lineHeight: 'body', truncate: true });
+
+export const searchKeywordChipItem = css({ minW: '0', maxW: '100%' });
 
 export const searchRecentIndex = css({ minW: '20px' });
 
@@ -381,13 +382,21 @@ export const headerPromotionBanner = css.raw({ '&&': { color: 'var(--hoka-white)
 
 export const MegaMenuListStyles = {
   title: css({
+    display: 'flex',
+    alignItems: 'center',
+    minH: '24px',
     m: 0,
     '&&': {
       color: 'black',
+      lineHeight: '24px',
       textTransform: 'capitalize',
     },
   }),
-  featuredTitle: css({ lineHeight: '23.04px' }),
+  item: css({
+    display: 'flex',
+    alignItems: 'center',
+    minH: '24px',
+  }),
   featuredItem: css({ lineHeight: '20.8px' }),
 };
 
@@ -496,17 +505,13 @@ export const megaNavigationStyles = {
       bg: 'transparent !important',
       _after: {
         position: 'absolute',
-        left: '50%',
+        insetInline: '6px',
         bottom: 0,
-        w: '65px',
         h: '1',
-        bgImage: "url('/images/header/nav-active-line.svg')",
-        bgPosition: 'center',
-        bgRepeat: 'no-repeat',
-        bgSize: '100% 100%',
+        borderRadius: 'full',
+        bg: 'blue.100',
         content: '""',
         opacity: 0,
-        transform: 'translateX(-50%)',
         transition: 'opacity 0.18s ease',
       },
       _hover: {

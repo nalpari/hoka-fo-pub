@@ -4,12 +4,14 @@ title: '공통 상태와 데모 데이터'
 description: '로그인, 장바구니와 목 데이터의 수명 및 제약을 설명한다.'
 tags: [react, state, mock-data]
 status: draft
-updated: '2026-12-11'
+updated: '2026-12-16'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
 source_revision: 84b1d96781349d795089b9e2f737aad11a02172d
 working_tree_sources:
+  - src/context/platform.tsx
+  - src/context/platform-config.ts
   - src/context/ShopShell.recipe.tsx
   - src/components/catalog/ProductListingPage.tsx
   - src/app/screen-index/screenProgress.ts
@@ -250,11 +252,31 @@ sources:
     title: 'src/app/cart/page.tsx'
 ---
 
+## 모바일 공통 상단 띠배너 높이 (2026-12-14)
+
+`HeaderPromotionBanner`는 플랫폼별 `--layout-promotion-banner-height`를 사용한다. 모바일은 44px, PC는 50px이다. 띠배너 아래 내비게이션에는 별도 헤더 높이 변수 52px·88px을 사용한다. 출처는 `ShopShell.tsx`와 `global.scss` 작업 트리다. [HKIT-3819](https://hokakorea.atlassian.net/jira/browse/HKIT-3819)
+
+홈을 Chromium에서 실측했다. 320px·375px·1024px에서 띠배너 44px과 내비게이션 52px, 1025px·1440px에서 50px과 88px을 확인했다. 다섯 폭 모두 두 영역이 맞닿고 띠배너 링크는 배너 안에 표시됐다.
+
 ## PC GNB 로그인·계정·장바구니 이동 후 포커스 (2026-12-10)
 
 PC 메가메뉴가 열린 상태에서 헤더의 로그인 텍스트 링크, 계정 아이콘 또는 장바구니 아이콘으로 같은 탭에서 이동하면 `SiteHeader`가 메뉴를 닫는다. `AppLayout`은 목적지 경로가 반영된 뒤 해당 화면의 `main`에 포커스를 준다. 이미 같은 경로라면 현재 본문에 포커스를 준다. `main`에 필요한 경우 설정하는 `tabIndex=-1`은 일반 Tab 순서에 본문 자체를 추가하지 않는다.
 
 출처는 사용자 제보와 `src/context/ShopShell.tsx` 작업 트리다. Codex가 2026-12-10 PC Chromium 1420px에서 로그인 상태의 마이페이지·장바구니, 비로그인 상태의 로그인 텍스트·계정 아이콘·장바구니, 현재 장바구니 링크의 재실행을 마우스와 키보드로 확인했다. 실행 후 펼쳐진 메뉴는 0개였고 각 화면의 `main`에 포커스가 잡혔다. 로그인 화면에서 이어서 누른 Tab은 아이디 입력란으로 이동했다.
+
+## PC GNB 카테고리 호버 밑줄 (HKIT-3879)
+
+PC GNB의 주요 메뉴 밑줄은 각 버튼 양 끝에서 6px씩 안쪽에 배치한다. 높이 4px의 파란 선은 호버·키보드 포커스·활성 상태에 공통으로 적용한다. 출처는 [HKIT-3879 첨부 화면](https://hokakorea.atlassian.net/jira/browse/HKIT-3879)과 `src/context/ShopShell.recipe.tsx` 작업 트리다.
+
+2026-12-16 Codex는 Chrome 1440px에서 남성·여성·신발 밑줄 약 54.41px, 스토리 밑줄 약 69.59px와 각 버튼의 좌우 여백 6px을 실측했다. 키보드 포커스로 밑줄이 표시되고 Escape로 메뉴가 닫히는 동작과 390px에서 모바일 전체 메뉴가 열리는 동작을 확인했다.
+
+## PC GNB 카테고리 행 정렬 (2026-12-11)
+
+PC 메가메뉴의 카테고리 제목과 하위 항목에 각각 최소 높이 24px을 적용하고 행 안에서 내용을 수직 중앙에 정렬한다. 제목의 글꼴·크기·굵기를 유지하고 줄높이를 24px로 통일해 하위 목록의 시작을 맞춘다. 제목 아래와 하위 항목 사이는 기존 20px 간격을 사용한다. 줄바꿈되는 하위 항목은 내용에 맞춰 늘어난다.
+
+출처는 사용자 브라우저 코멘트와 첨부 화면, `src/context/ShopShell.tsx` 및 `src/context/ShopShell.recipe.tsx` 작업 트리다.
+
+Chromium 1440px에서 남성·여성·신발·스토리의 제목 높이와 첫 하위 항목의 시작선을 확인했다. 남성·여성·신발의 한 줄 항목은 모두 24px이고, 스토리의 두 줄 항목은 48px로 표시됐다. 390px에서 모바일 메뉴가 열리고 PC 패널이 렌더링되지 않음을 확인했다.
 
 ## PC GNB 카테고리 세로 간격 (2026-12-09)
 
@@ -284,6 +306,10 @@ PC 메가메뉴의 현재 링크는 경로와 정렬한 쿼리 키를 비교하�
 
 출처는 사용자 첨부 화면과 작업 트리의 `ShopShell.tsx`, `ShopShell.recipe.tsx`, `megaMenu.ts`다. 기록은 Codex, 2026-12-01T05:58:15+00:00.
 
+## 러닝 가이드의 스토리 GNB 활성 표시 (2026-12-11)
+
+PC GNB는 `/explore/guides/` 아래에서 기존 메뉴 데이터와 현재 경로를 대조한다. 로드·트레일 러닝 가이드 경로가 일치하면 스토리 트리거와 해당 링크의 현재 상태를 표시한다. [가이드 경로와 IA 연결](routing.md#로드트레일-러닝-가이드-2026-12-11)
+
 ## Featured 목록의 GNB 활성 표시 (2026-12-01)
 
 PC 헤더는 현재 경로가 GNB에 등록된 MEN·WOMEN Featured Best·New 주소와 일치할 때 해당 메뉴를 현재 위치로 표시한다. 열린 메가메뉴가 있으면 그 메뉴의 밑줄을 표시하고 닫으면 현재 경로의 밑줄이 돌아온다. `aria-current`는 현재 경로를, `aria-expanded`는 메뉴 패널의 열림을 표시한다. 출처는 `ShopShell.tsx` 작업 트리다.
@@ -309,6 +335,16 @@ Typography의 화면 전용 variant를 표준 heading/body scale로 바꾼 변�
 ## 스토리 Partnerships 메뉴 (2026-12-11)
 
 GNB의 PC 메가메뉴와 모바일 드로어는 `src/data/megaMenu.ts`의 항목을 공유한다. `to`가 있는 HOKA x Collaborations는 기본 라우트를 열고, 목적지가 없는 UTMB 항목은 메뉴 안에 이름을 표시한다. 캠페인 탭은 섹션 해시를 따르며 상품·Archive 이동은 공통 Carousel의 화면 상태로 처리한다. [라우팅과 IA 상태](routing.md#hoka-x-collaborations-2026-12-11)
+
+## 검색 패널의 긴 검색어 말줄임 (2026-12-16)
+
+PC·모바일 공통 검색 패널에서 최근·추천·인기 검색어는 각 항목의 가용 너비를 넘으면 한 줄로 말줄임한다. 검색어의 전체 문자열은 검색과 삭제 동작에 전달한다. 최근 검색어의 삭제 버튼과 인기 검색어의 두 열은 긴 문자열에도 해당 영역 안에 배치한다. 출처는 사용자 첨부 화면과 `ShopShell.tsx`, `ShopShell.recipe.tsx` 작업 트리다.
+
+Chromium 1440px·1025px·1024px·375px·320px에서 긴 한글 검색어를 표시해 말줄임, 삭제 버튼 위치, 인기 검색어 두 열과 패널의 가로 스크롤 여부를 확인했다. 1440px·375px에서는 최근 검색어 삭제와 검색 결과 이동도 확인했다. PC에서 최근 검색어와 추천·인기 검색어 열 사이 간격은 16px이며 1440px·1025px에서 실측했다. 모바일은 1024px·375px에서 영역 사이 세로 간격 32px을 확인했다.
+
+## PC 검색 패널 닫기 버튼 위치 (2026-12-16)
+
+PC 검색 패널의 기본 검색어 화면은 높이 76px인 닫기 행 직후에 시작한다. `xmark-large` 아이콘의 18×18px 프레임은 패널 상단에서 49px, 오른쪽에서 32px 떨어진다. 클릭 영역은 36×36px이다. 출처는 Figma `Desktop / Search_최근검색어`의 닫기 행과 `SearchHeader.tsx`, `ShopShell.tsx` 작업 트리다. [HOKA 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)
 
 ## 공통 검색 패널의 입력 강조 (2026-12-07)
 
@@ -460,7 +496,9 @@ CartPage는 기존 선택·관심상품·옵션 편집 상태, 상품 조회와 
 | ----------------------- | ---------------------------------------------------------------- | ------------------------------------------------- |
 | 로그인 여부             | `ShopShell` `state.isLoggedIn` 표시값(생략 시 `false`)           | props로만 바뀐다. 저장소·인증 연동 없음           |
 | 장바구니·관심·최근 개수 | `state.cartCount`·`wishlistCount`·`recentCount`(생략 시 12·3·7)  | 헤더 표시값. 장바구니 항목 상태는 셸에 없다       |
-| 플랫폼                  | `PlatformProvider`가 화면 폭 1024px로 선택, 명시 `platform` 우선 | 서버·최초 hydration은 `web`, 창 크기 변경 시 갱신 |
+| 플랫폼                  | `PlatformProvider`가 화면 폭 1024px로 선택, 명시 `platform` 우선 | 서버·최초 hydration은 `initialPlatform`, 창 크기 변경 시 갱신 |
+
+2026-12-14: 루트 레이아웃이 전달한 서버 스냅샷을 첫 hydration까지 사용한다. 초기 스냅샷을 받는 자동 모드의 `PlatformProvider`는 실제 `matchMedia` 결과를 `hoka-viewport-platform` 세션 쿠키에 기록한다. 실제 뷰포트와 스냅샷이 다르면 미디어 쿼리로 공통 셸을 숨기고, 실제 모드가 적용되면 표시한다. 화면 폭에 맞는 스냅샷은 바로 표시된다. 명시적 미리보기는 지정된 플랫폼을 사용한다. 출처는 `src/context/platform.tsx`, `src/context/platform-config.ts`, `src/context/ShopShell.tsx` 작업 트리다.
 
 `/cart`는 `cart-preview.ts` fixture와 로컬 UI 상태만, `/login`은 로컬 입력과 고정 오류 표시만 사용한다. 아래 로그인 구조 설명의 `onLogin`·데모 검증·홈 이동과 `src/components/features/*` 경로는 2026-10-30 [장바구니·로그인 서비스 상태 제거](#장바구니로그인-서비스-상태-제거-2026-10-30) 전 기록이다.
 
@@ -971,10 +1009,44 @@ ShopShell의 AppLayout은 /screen-index와 /screen-review에서 공통 쇼핑 �
 
 공통 셸의 PC 푸터는 HOKA Fly Human Fly 로고를 144.455 × 28px로 표시한다.
 
-PC 푸터의 네 메뉴 그룹 제목과 회사명은 굵기 700으로 표시한다.
+PC 푸터의 네 메뉴 그룹 제목과 회사명은 굵기 700으로 표시한다. [모바일 푸터 카테고리 제목](#모바일-푸터-카테고리-제목-2026-12-14)에도 굵기 700을 적용한다.
 
 PC 푸터의 고객센터 연락처·운영시간·휴무일은 서비스이용약관과 같은 14px 본문 서식을 사용하며 각 행 사이 간격은 PC 10px·모바일 12px이다.
 
 PC 회사명은 메뉴 제목과 같은 b3B 스타일과 20px 본문 간격을 사용한다.
 
 푸터 해외 사이트 링크의 화살표는 12×12px로 표시한다.
+
+## 모바일 푸터 카테고리 제목 (2026-12-14)
+
+HKIT-3829에 따라 Company·Customer Care·Resources·Shop의 모바일 아코디언 제목은 The Future HOKA Bold(700)로 표시한다. `src/context/ShopShell.recipe.tsx`의 Black 굵기 재정의를 제거해 `FooterAccordionNavigation`의 `b4B`가 굵기를 결정한다. 출처는 이슈에 첨부된 비교 화면, [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Mobile / Footer / Active 및 코드 작업 트리다.
+
+Codex가 Chromium에서 모바일 375px의 네 제목이 900에서 700으로 바뀌고 16px 크기와 20.8px 행간을 유지하는 것을 확인했다. Company 메뉴를 열고 닫았으며 PC 1440px의 네 제목은 기존 700이었다.
+
+## 모바일 내비게이션 1차 메뉴 높이 (2026-12-14)
+
+HKIT-3834의 Mobile / Top Nav 시안에서 첫 카테고리 행 높이는 49px, Mobile / Men Category의 아코디언 트리거는 50px이다. `src/context/ShopShell.recipe.tsx`의 모바일 1차 메뉴 행에 최소 높이 49px과 상하 패딩 12px을 적용해 24px 높이의 기존 텍스트 줄 상자에서 시안의 행 높이를 맞췄다. 출처는 이슈에 첨부된 비교 화면, [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP) 속성 패널과 작업 트리다.
+
+Codex가 Chromium 320px과 375px에서 1차 메뉴 49px, 상세 메뉴 아코디언 50px과 상세 진입·아코디언 열기·뒤로 가기·메뉴 닫기를 확인했다.
+
+## 모바일 내비게이션 하위 카테고리 간격 (2026-12-14)
+
+HKIT-3835의 모바일 상세 메뉴에서 펼친 하위 카테고리 항목 사이는 16px이다. `src/context/ShopShell.tsx`의 `MenuDrawerGroups`가 목록의 세로 간격을 관리한다. 출처는 이슈에 첨부된 16px 규격과 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Mobile / Men Category다.
+
+Codex가 Chromium 320px·375px에서 남성·여성 상세 메뉴의 액티비티를 열고 항목 사이 간격 16px과 뒤로 가기를 확인했다.
+
+## 모바일 푸터 하위 링크 정렬 (2026-12-14)
+
+HKIT-3828에 따라 모바일 푸터 하위 링크를 상위 제목과 같은 왼쪽 선에 정렬한다. `src/context/ShopShell.recipe.tsx`의 아코디언 패널에서 왼쪽 28px 패딩을 제거했고, `SiteFooter`의 공통 좌우 16px을 사용한다. 출처는 이슈에 첨부된 비교 스크린샷과 작업 트리다.
+
+Codex가 Chromium 320px·375px에서 Customer Care를 열어 제목과 Membership 시작점이 각각 왼쪽 16px이고 푸터 좌우 패딩이 16px임을 측정했다. 닫기 동작과 1440px PC 푸터 탐색 표시도 확인했다.
+
+[Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Footer - Mobile과 Mobile / Footer / Active를 대조했다. 두 상태에서 모바일 카테고리 제목은 16px Bold(700), 제목 행은 56px이다. 링크에는 14px Regular(400), 세로 트림과 22px 세로 간격을 적용한다. 세로 트림을 지원하지 않는 브라우저는 일반 줄 상자가 커지는 만큼 11px 간격을 사용한다. 펼친 목록의 가로 간격은 0이고 제목과 화살표는 행 양 끝에 정렬한다.
+
+375px에서 접힌 메뉴는 224px, 열린 목록은 약 189.4px로 측정됐다. 320px에서도 같은 높이와 좌우 여백을 확인했고, PC 1440px 제목은 18px Bold(700)였다.
+
+모바일 메뉴 하위 화면의 뒤로 가기에는 공통 hoka-nav-chevron-left-regular 아이콘을 24px 프레임으로 사용한다.
+
+모바일 메뉴 아코디언은 접힌 상태에서 plus-regular 18px, 펼친 상태에서 minus-regular 18px 아이콘을 표시한다.
+
+모바일 메뉴 1차 카테고리의 오른쪽 화살표는 공통 chevron-right 아이콘을 18px로 표시한다.

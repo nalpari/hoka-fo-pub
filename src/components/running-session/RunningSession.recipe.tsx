@@ -17,6 +17,11 @@ const headerControls = css.raw({
   },
 });
 
+export const runClubCategoryBadge = css({
+  _web: { minH: '27px', py: '3px' },
+  _mobile: { '&&': { minH: '0', py: '4px' } },
+});
+
 export const runClubStyles = {
   layout: css.raw(layout, { gap: '4', pb: '96px', _mobile: { pb: '72px' } }),
   emptyLayout: css.raw(layout, { gap: '4', pb: '160px', _mobile: { pb: '0' } }),
@@ -31,14 +36,13 @@ export const runClubStyles = {
     alignItems: 'center',
     textAlign: 'center',
     _mobile: {
-      gap: '24px',
+      gap: '16px',
       pb: '24px',
       alignItems: 'flex-start',
       textAlign: 'left',
       w: '100%',
     },
   }),
-  desktopLineBreak: css({ _mobile: { display: 'none' } }),
   pageTitle: css({ '&&': { lineHeight: '30.72px' } }),
   headerControls,
   desktopHistory: css.raw({ justifyContent: 'flex-end', _mobile: { display: 'none' } }),
@@ -52,7 +56,10 @@ export const runClubStyles = {
     _mobile: {
       w: 'auto',
       '--button-height': '32px',
-      '--button-padding-x': '8px',
+      '--button-padding-x': '16px',
+      '&:nth-child(1)': { w: '58px' },
+      '&:nth-child(2)': { w: '87px' },
+      '&:nth-child(3)': { w: '100px' },
     },
   }),
   results: css.raw({
@@ -60,8 +67,8 @@ export const runClubStyles = {
     columnGap: '4',
     rowGap: '24',
     _mobile: {
-      gridTemplateColumns: '1fr',
-      rowGap: '16px',
+      gridTemplateColumns: 'minmax(0, 1fr)',
+      rowGap: '32px',
     },
   }),
   result: css.raw({ gap: '3' }),
@@ -76,11 +83,20 @@ export const runClubStyles = {
   }),
   cardImage: css({ w: '100%', h: '100%', objectFit: 'cover' }),
   imageOverlay: css.raw({ pos: 'absolute', left: '0', top: '0', w: '100%', h: '100%' }),
-  overlayContent: css.raw({ gap: '8px', color: 'white.0' }),
-  overlayLocation: css.raw({ gap: '8px' }),
+  overlayContent: css.raw({
+    w: '100%',
+    px: '32px',
+    gap: '8px',
+    color: 'white.0',
+    _mobile: { px: '16px' },
+  }),
+  overlayLocation: css.raw({ w: '100%', flexWrap: 'wrap', justifyContent: 'center', gap: '8px' }),
+  overlayLocationName: css({ maxW: '100%', truncate: true }),
+  overlayDistance: css({ flexShrink: 0, whiteSpace: 'nowrap' }),
   cardContent: css.raw({ gap: '24px', _mobile: { p: '16px' } }),
-  cardHeader: css.raw({ gap: '14px', _mobile: { gap: '16px' } }),
+  cardHeader: css.raw({ gap: '14px', _mobile: { gap: '8px' } }),
   badgeLine: css.raw({ justifyContent: 'flex-start' }),
+  cardTitle: css({ truncate: true }),
   cardTitleFont: { fontFamily: 'var(--font-family-korean)' },
   cardAction: css({ w: '140px', '& > span': { w: '100%' }, _mobile: { display: 'none' } }),
 };
@@ -96,7 +112,7 @@ const facts = cva({
         display: 'grid',
         borderBlock: '1px solid var(--color-border-default)',
         _mobile: {
-          py: '32px',
+          py: '24px',
         },
       },
       guide: {},
@@ -108,17 +124,18 @@ export const runClubSessionFactSlots = (variant: 'hero' | 'guide') => ({
   root: css.raw(facts.raw({ variant }), {
     display: variant === 'hero' ? 'grid' : 'block',
     gridTemplateColumns: 'none',
-    gap: variant === 'hero' ? '12px normal' : 'normal',
+    gap: variant === 'hero' ? '16px normal' : 'normal',
+    _web: variant === 'hero' ? { rowGap: '16px', columnGap: '16px' } : undefined,
   }),
   row: css.raw({
     display: 'grid',
     gridTemplateColumns: variant === 'hero' ? '58px minmax(0, 1fr)' : '60px minmax(0, 1fr)',
     gap: '16px',
-    py: variant === 'hero' ? '0' : '24px',
+    py: variant === 'hero' ? '0' : '18px',
     borderTop: variant === 'guide' ? '1px solid var(--color-border-default)' : undefined,
     _last:
       variant === 'guide' ? { borderBottom: '1px solid var(--color-border-default)' } : undefined,
-    _mobile: { py: variant === 'hero' ? '0' : '24px' },
+    _mobile: { py: variant === 'hero' ? '0' : '16px' },
   }),
   description: css.raw({ m: '0' }),
 });
@@ -137,9 +154,11 @@ export const runClubDetailStyles = {
     },
   }),
   noteHeading: css({ m: '0' }),
-  noteItem: css({ _before: { content: '"- "' } }),
+  noteItem: css({
+    '&&': { lineHeight: '1.75' },
+    _before: { content: '"- "' },
+  }),
   mobileOnlyFact: css({ display: 'none!', _mobile: { display: 'grid!' } }),
-  posterEyebrow: css({ fontSize: 'heading.24' }),
   posterTitle: css({ overflowWrap: 'anywhere' }),
   detailText: css({ display: 'block', mt: '4px' }),
   image: css({ w: '100%', h: 'auto', aspectRatio: '1', objectFit: 'cover', display: 'block' }),

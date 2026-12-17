@@ -71,7 +71,8 @@ export function InquiryOrderLookup({
   const more =
     visibleCount < filteredOrders.length
       ? {
-          counter: { current: visibleCount, total: filteredOrders.length },
+          // The preview shows an initial batch, then loads the rest in one click.
+          counter: { current: 1, total: 2 },
           onLoadMore: () => setVisibleCount(filteredOrders.length),
         }
       : undefined;

@@ -798,7 +798,7 @@ function ProductListingResults({
             {shown.map((product) => (
               <ProductCard
                 key={product.id}
-                bodyPresentation={isSearchPage ? 'default' : 'plp'}
+                bodyPresentation={isSearchPage ? 'search' : 'plp'}
                 options={catalogProductCardOptions}
                 product={product}
                 soldOut={product.listingSoldOut}
@@ -1077,15 +1077,17 @@ function SearchListingLayout({
 type ProductFilterTriggerProps = {
   onClick: () => void;
   label?: string;
+  style?: CSSProperties;
 };
 /** 공통 compact 버튼으로 모바일 필터를 엽니다. (Opens mobile filters with the shared compact button.) */
-function ProductFilterTrigger({ onClick, label = '필터' }: ProductFilterTriggerProps) {
+function ProductFilterTrigger({ onClick, label = '필터', style }: ProductFilterTriggerProps) {
   return (
     <Button
       aria-haspopup="dialog"
       onClick={onClick}
       variant="filterTrigger"
       size="compact"
+      style={style}
       iconRight="sliders-regular"
       iconSize={16}
     >
@@ -1130,6 +1132,9 @@ type ProductActivityNavigationProps = {
   onActivityChange: (activity: string) => void;
   onOpenFilters: () => void;
 };
+
+const activityNavigationHeight = '46px';
+
 /** Keep the activity rail and filter action together below the mobile GNB. */
 function ProductActivityNavigation({
   activity,
@@ -1138,7 +1143,7 @@ function ProductActivityNavigation({
 }: ProductActivityNavigationProps) {
   const { markerRef, pinned } = useScrollPin();
   return (
-    <Box h="54px">
+    <Box h={activityNavigationHeight}>
       <Box ref={markerRef} h="1px" mb="-1px" scrollMarginTop="var(--layout-site-header-height)" />
       <HStack
         as="nav"
@@ -1147,7 +1152,7 @@ function ProductActivityNavigation({
         top={pinned ? 'var(--layout-site-header-height)' : undefined}
         insetInline={pinned ? '0' : undefined}
         zIndex="10"
-        h="54px"
+        h={activityNavigationHeight}
         px="4"
         gap={pinned ? '3' : '0'}
         bg="var(--hoka-white)"
@@ -1160,6 +1165,7 @@ function ProductActivityNavigation({
             aria-label="상품 필터 열기"
             aria-haspopup="dialog"
             size={36}
+            className={plpStyles.layout.activityFilter}
             onClick={onOpenFilters}
           >
             <Icon name="sliders-regular" />
@@ -1273,10 +1279,14 @@ function ProductListingLayout({
   return (
     <ContentLayout
       breadcrumbItems={breadcrumbItems}
+      breadcrumbVariant="catalog"
       className={plpStyles.layout.catalog}
       headerAction={
         platform === 'mobile' ? (
-          <ProductFilterTrigger onClick={() => onFilterDrawerOpenChange(true)} />
+          <ProductFilterTrigger
+            onClick={() => onFilterDrawerOpenChange(true)}
+            style={{ '--button-height': '32px' } as CSSProperties}
+          />
         ) : (
           sortAction
         )

@@ -52,9 +52,9 @@ sources:
 
 ## 플랫폼과 반응형
 
-`src/context/platform.tsx`가 `PlatformProvider`와 `usePlatform()`을 제공한다. 자동 모드는 `matchMedia('(max-width: 1024px)')`를 구독해 1024px 이하를 `mobile`, 초과를 `web`으로 선택한다. 서버와 최초 hydration은 `web`이고 클라이언트에서 화면 폭에 맞춘다. 명시한 preview `platform`은 화면 폭보다 우선한다.
+`src/context/platform.tsx`가 `PlatformProvider`와 `usePlatform()`을 제공한다. 자동 모드는 `matchMedia('(max-width: 1024px)')`를 구독해 1024px 이하를 `mobile`, 초과를 `web`으로 선택한다. 서버와 최초 hydration은 요청의 초기 플랫폼을 공유하고 클라이언트에서 실제 화면 폭에 맞춘다. 명시한 preview `platform`은 화면 폭보다 우선한다.
 
-자동 모드의 body·app 클래스와 모달·시트 포털은 같은 플랫폼을 사용한다. 명시 플랫폼은 body 자동 동기화를 하지 않는다. 화면 크기 변경을 key로 사용하거나 상호작용 트리를 복제하지 않으며 입력·선택·열린 overlay 상태는 기존 소유자에서 유지한다.
+자동 모드의 body·app 클래스와 모달·시트 포털은 같은 플랫폼을 사용한다. 명시 플랫폼은 body 자동 동기화를 하지 않는다. 화면 크기 변경을 key로 사용하거나 상호작용 트리를 복제하지 않으며 입력·선택·열린 overlay 상태는 기존 소유자에서 유지한다. [모바일 새로고침의 초기 플랫폼](state.md#shopshell)은 공통 셸에서 처리한다.
 
 자동 PC 모드의 1024px 초과~1200px 미만은 1200px 캔버스와 가로 스크롤을 사용한다. 1200px 이상에서는 세로 스크롤바 때문에 추가 가로 넘침이 생기지 않아야 한다. 관련 변경은 1024/1025px, 1199/1200px, 열린 overlay의 왕복 리사이즈와 명시 PC/MO preview를 각각 확인한다.
 

@@ -4,13 +4,21 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-11'
+updated: '2026-12-16T00:34:36Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/context/platform-config.ts
+  - src/app/explore/guides/
+  - src/app/explore/guides/running-guides.data.ts
+  - public/images/running-guides/
+  - src/app/explore/partnerships/utmb/
+  - public/images/utmb/
+  - public/bo-html/collaborations.html
   - src/app/explore/partnerships/collaborations/
+  - src/styles/collaborationsHtml.ts
   - public/images/collaborations/
   - src/app/favicon.ico
   - src/app/support/terms/_components/TermsDocument.tsx
@@ -398,6 +406,15 @@ working_tree_sources:
   - src/stories/features/Mockup/signup/SignupSteps.stories.tsx
   - src/app/locales/page.tsx
 sources:
+  - id: figma-story-running-guides
+    resource: https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh
+    title: '컨텐츠 디자인 · Story / 로드러닝화와 트레일러닝화'
+  - id: figma-story-utmb
+    resource: https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh
+    title: '컨텐츠 디자인 · Story / UTMB'
+  - id: hoka-utmb-official-video-section
+    resource: https://hoka.com.my/pages/utmb
+    title: 'HOKA UTMB · Come Run the World'
   - id: figma-story-collaborations
     resource: https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh
     title: '컨텐츠 디자인 · Story / Collaborations'
@@ -483,6 +500,12 @@ PC 1920px에서 주문/배송조회 날짜 22px를 확인했다. PC 1920px·모�
 
 두 플랫폼의 기본 목업은 [PC 기준 공통 주문 그룹](../../src/components/orders/orders.data.ts)을 사용한다. 준비된 `line`에 `additionalLines`가 있으면 한 주문정보 아래 같은 상세 진입 식별자로 표시한다. 기존 단일 상품 데이터와 외부에서 제공한 현재 목록도 그대로 표시한다. PC·모바일에서 취소완료와 환불완료를 각각 눌러 대응하는 상세 제목이 표시되는 것을 확인했다.
 
+## 상품 상세 Tech Specs 그래프 라벨 정렬 (HKIT-3878)
+
+PC·모바일 공통 `ProductTechnicalScale`은 트랙 아래 라벨을 동일 너비 열로 배치한다. 가운데 문구는 트랙 전체 폭의 중앙에, 양 끝 문구는 각각 트랙의 시작과 끝에 맞춘다. 출처는 [HKIT-3878 첨부 화면](https://hokakorea.atlassian.net/jira/browse/HKIT-3878)과 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다.
+
+2026-12-16 Codex는 Chrome에서 `/products/shoe-1`의 1440px·390px·320px 화면을 실측했다. 세 그래프 모두 가운데 및 양 끝 라벨의 오차가 1px 미만이었으며 글자 크기는 PC 16px·모바일 13px이었다.
+
 ## 모바일 신발 상세 Tech Specs (2026-12-04)
 
 일반 신발의 모바일 상세에도 구매 옵션 아래에 PC와 같은 `ProductTechSpecs`를 표시한다. 상세 전체를 표시하는 기존 미리보기와 클리프톤에도 공통 컴포넌트를 사용한다. 무게와 힐투토 드롭은 현재 상품의 표시 사양에 있는 항목만 표시하며, 일반 신발은 제공된 용도·발볼·쿠셔닝·안정성을 표시한다. 출처는 사용자 요청과 [ProductDetailContent 작업 트리](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)의 상세 표시 분기다.
@@ -516,6 +539,8 @@ IA의 MEN·WOMEN 신발 활동과 SHOES 성별 활동 목록은 GNB와 같은 `m
 `/mypage/wishlist`와 `/mypage/recent`의 기본 화면은 `MyPageProductHistory.tsx`에 준비된 첫 Speedgoat 7 GTX 카드에 각각 색상 수와 발볼 수를 표시한다. 통합 소유자가 `entries`를 전달하면 기본 색상 수 표시를 사용한다.
 
 ## Featured Best·New 전용 목록 (2026-12-01)
+
+2026-12-15 요청에 따라 전용 Best·New 페이지의 브레드크럼은 1단계 성별과 2단계 Featured를 일반 텍스트로 표시하고, 마지막 Best·New 라벨에 현재 페이지 상태를 표시한다. 전용 페이지에서 라벨만 전달하며 일반 PLP의 브레드크럼 링크 계약을 유지한다. 출처는 사용자 브라우저 코멘트와 `src/app/products/featured/[gender]/[listing]/page.tsx` 작업 트리다. PC 1247px과 모바일 375px에서 남성·여성 Best·New 네 경로의 브레드크럼에 링크가 없고 마지막 항목의 `aria-current="page"`가 유지되는 것을 확인했다. 일반 여성 트레일 러닝 목록의 성별 링크도 확인했다.
 
 MEN·WOMEN Featured Best·New 목록은 `/products/featured/{men|women}/{best|new}`의 네 직접 경로에서 열린다. GNB와 IA 3·5·60·62는 전용 경로를 사용한다. `src/proxy.ts`는 정확히 한 성별과 한 분류가 일치하는 기존 `/products?gender=…&sort=popular|new` 요청을 쿼리 없는 신규 경로로 307 전환한다. 지원하지 않는 전용 경로는 404이며 성별 없는 Best와 기존 Sale·Coming Soon에는 일반 목록을 사용한다.
 
@@ -557,7 +582,135 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 # 라우팅과 플랫폼
 
+## 러닝세션 상세 모바일 요약 간격 (2026-12-15)
+
+`/running/running-session/[sessionId]`의 모바일 요약과 구분선·주변 영역 간격은 24px, 요약 항목 사이는 16px이다. [적용 소유권과 검증](ui.md#모바일-러닝세션-상세-요약-간격-2026-12-15).
+
+## 모바일 상품 고시 정보 행 여백 (2026-12-15)
+
+모바일 상품 고시 정보의 항목과 값은 상하 12px 여백을 사용하며 좌우 배치는 유지한다. 출처는 HKIT-3863 사용자 요청과 `pdp.recipe.tsx` 작업 트리다.
+
+## 모바일 상품 고시 정보 펼침 (2026-12-15)
+
+모바일 상품 고시 정보의 회색 배경은 화면 양끝까지 펼치고 항목 열은 125px, 좌우 여백은 16px이다. 구분선은 양끝 16px을 비우고, 항목·내용은 12px, 항목 부연은 10px로 표시한다. PC는 기존 배치를 유지한다. 출처는 사용자 요청, [상품 상세 디자인](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)과 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다. Chromium 390px·1440px에서 배경, 항목 위치와 크기를 확인했다.
+
+## 모바일 상품 문의 펼침 배경과 여백 (2026-12-15)
+
+상품문의 펼침 영역의 모바일 회색 배경은 화면 양끝까지 펼치고 내용에는 좌우 16px 패딩을 둔다. PC의 기존 좌우 24px 패딩은 유지한다. 출처는 HKIT-3860 사용자 첨부와 `pdp.recipe.tsx` 작업 트리다. Chromium의 펼침 미리보기에서 모바일 390px 배경의 양끝과 좌우 패딩, PC 1440px 패딩을 확인했다.
+
+## 모바일 상품 안내 아코디언 높이 (2026-12-15)
+
+상품 상세의 상품 고시 정보·배송 및 반품·관리 방법 버튼은 모바일에서 최소 높이 46px과 하단 1px 구분선을 사용한다. PC 버튼의 최소 높이는 기존 77px이다. 출처는 HKIT-3859 사용자 첨부와 `pdp.recipe.tsx` 작업 트리다. Chromium 390px·1440px에서 세 버튼 높이를 각각 46px·77px로 확인했다.
+
+## 상품 문의 목록 하단 간격 (2026-12-15)
+
+상품 상세 문의 목록과 상품 고시 정보 사이 간격은 PC 96px, 모바일 72px이다. 더보기 버튼이 있으면 버튼을 포함한 문의 영역 뒤에 간격을 둔다. 의류 문의 없음 미리보기의 기존 간격 예외는 유지한다. 출처는 HKIT-3858 사용자 첨부와 `ProductDetailContent.tsx` 작업 트리다. Chromium 1440px·390px의 더보기 표시 화면에서 각각 96px·72px을 확인했다.
+
+## 모바일 상품 문의 목록 텍스트 배치 (2026-12-15)
+
+모바일 상품 문의 행은 첫 줄에 작성자와 날짜, 둘째 줄에 제목과 처리 상태를 배치한다. PC와 다른 문의 목록은 기존 배치를 유지한다. 출처는 HKIT-3857 사용자 첨부와 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다. Chromium 390px에서 공개·비공개 글의 두 줄 배치와 1440px PC의 한 줄 배치를 확인했다.
+
+## 모바일 상품 문의 버튼 크기 (2026-12-15)
+
+모바일 상품문의의 문의하기 버튼은 88×32px, 글자 굵기 400을 사용한다. PC 버튼은 기존 120×36px과 굵기를 유지한다. 출처는 HKIT-3855 사용자 첨부와 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다. Chromium 390px과 1440px에서 각각 크기와 글자 굵기를 확인했다.
+
+## 모바일 상품 문의 행 좌우 여백 (2026-12-15)
+
+모바일 상품 문의 행은 좌우 내부 패딩을 제거해 내용이 목록 양쪽 선에 맞는다. 다른 문의 목록은 기존 여백을 유지한다. 출처는 사용자 요청, [상품 문의 리스트 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)과 `ProductDetailContent.tsx` 작업 트리다.
+
+## 상품 상세 문의 구분선 색상 (2026-12-15)
+
+상품 상세 문의 제목 아래 선은 PC·모바일 모두 검정(`#000000`), 게시글 구분선은 `#E9EAEB`다. 다른 문의 목록의 선은 기존 공통 스타일을 유지한다. 출처는 사용자 첨부와 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다. Chromium 1440px·390px에서 제목 아래 선과 게시글 다섯 건의 계산 색상을 확인했다.
+
+## 모바일 상품 상세 갤러리 아이콘 정렬 (2026-12-15)
+
+모바일 상품 이미지의 공유·관심상품 버튼은 헤더 장바구니·메뉴 버튼과 각각 가로 중심선을 맞춘다. `ProductDetailContent.tsx`의 모바일 액션에 34px 버튼, 6px 간격과 오른쪽 9px 여백을 적용하며 기존 아이콘 크기는 유지한다. 출처는 사용자 브라우저 코멘트와 작업 트리다. Chromium 390px에서 장바구니·공유 버튼의 중심은 324px, 메뉴·관심상품 버튼의 중심은 364px로 확인했다.
+
+## 모바일 상품 상세 탭 하단선 (2026-12-14)
+
+모바일 상품 상세의 고정 탭은 부모 좌우 패딩을 넘어 화면 양 끝까지 펼쳐져 하단선과 탭 너비가 이어진다. 의류 탭의 좌우 보정은 공통 탭 스타일에서 처리하며 모바일 탭 높이 44px을 유지한다. 출처는 사용자 요청, [상품 상세 탭 디자인](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)과 `src/app/products/[id]/_components/pdp.recipe.tsx` 작업 트리다. 2026-12-14에 Chromium 390px에서 신발·의류 미리보기 탭 양 끝이 각각 0px·390px임을 확인했다.
+
+## 로드·트레일 러닝 가이드 (2026-12-11)
+
+2026-12-16 사용자 첨부 이미지에 따라 로드 러닝화 가이드의 레이스화 비교표에서 Rocket X3 무게를 `226g (UNI)`로 표시한다. PC와 모바일은 `running-guides.data.ts`의 같은 값을 사용한다. Codex는 Rocket X3 표시 데이터와 TypeScript 검사를 확인했다.
+
+스토리의 Featured 메뉴와 IA 153·154의 기본 화면 링크는 각각 `/explore/guides/road-running`, `/explore/guides/trail-running`을 연다. 두 경로는 공통 가이드 본문에 각 라우트가 준비한 소개·러닝 목적·상품 비교 데이터를 전달한다. PC·모바일 히어로 이미지는 `desktopImage`와 `mobileImage`로 선택한다. PC는 유형별 카드 열을 나란히 배치하고 모바일은 여러 모델의 카드와 비교 정보가 함께 가로로 움직이도록 구성한다. 단일 모델 유형은 가용 너비를 채운다. 디자인과 사진 출처는 [컨텐츠 디자인의 Story / 로드러닝화와 트레일러닝화](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)다. 사용자 제공 참고 사이트는 [미국 HOKA 로드 러닝 가이드](https://www.hoka.com/en/us/road-running-guide/)와 [미국 HOKA 트레일 러닝 가이드](https://www.hoka.com/en/us/trail-running-guide/)다.
+
+2026-12-11 사용자 확인에 따라 사내 Typography 등록값과 Figma 수치가 다른 항목은 용도와 가까운 등록값을 사용했다. 아래 수치는 크기(px)·굵기·줄높이(px) 순이다.
+
+| 텍스트와 플랫폼 | Figma 속성 | 적용 토큰과 실측 기준 |
+| --- | --- | --- |
+| 배너 영문 제목 PC | 56 / 900 / 67.2 | D3 · 58 / 900 / 58 |
+| 배너 영문 제목 모바일 | 30 / 900 / 43 | H4B · 30 / 900 / 30 |
+| 배너 한글 라벨 모바일 | 18 / 700 / 21.6 | B3B · 18 / 700 / 27 |
+| 유형 가이드 제목 PC | 44 / 900 / 54 | H1B · 44 / 900 / 52.8 |
+| 유형 가이드 제목 모바일 | 로드 28, 트레일 27 / 900 / 34 | H5B · 28 / 900 / 33.6 |
+| 유형 영역의 러닝 목적 PC / 모바일 | 22 / 700 / 30 · 16 / 700 / 22 | B2B · 20 / 700 / 30 · B4B · 16 / 700 / 24 |
+| 유형명 PC / 모바일 | 36 / 700 / 44 · 24 / 700 / 30 | H4 · 36 / 700 / 43.2 · H6 · 24 / 700 / 28.8 |
+| 상품군 영문 제목 PC / 모바일 | 44 / 900 / 48 · 32 / 900 / 36 | H1B · 44 / 900 / 44 · H3B · 32 / 900 / 32 |
+| 상품군 한글 설명 모바일 | 15 / 400·700 / 22 | B5·B5B · 15 / 400·700 / 22.5 |
+| 상품명 PC / 모바일 | 28 / 900 / 34 · 26 / 900 / 34 | H8B · 28 / 900 / 28 · H6B · 24 / 900 / 24 |
+| 상품 설명 모바일 | 14 / 400 / 20 | B6 · 14 / 400 / 21 |
+| 상품 CTA PC / 모바일 | 16 / 600 / 20.8 · 14 / 600 / 18.2 | B4S · 16 / 600 / 24 · B6S · 14 / 600 / 21 |
+
+상품 CTA는 퍼블리싱에서 현재 제공되는 활동·성별 상품 목록으로 연결된다. 상품 서비스 연동 시 카탈로그 소유자가 모델별 목적지를 연결한다.
+
+PC 상품 카드는 최소 283px을 사용하고 가용 너비에 따라 늘어난다. 한 줄에 상품군이 모두 들어가지 않으면 가장 넓은 줄을 기준으로 카드 묶음 전체를 가운데 배치하고 각 줄의 첫 카드를 같은 왼쪽 기준선에 맞춘다. 줄바꿈은 브라우저 폭이 아니라 상품 영역의 가용 너비로 판단한다. 로드 가이드는 1487px 미만에서 너비 897px, 트레일 가이드는 1192px 미만에서 너비 873px의 정렬 영역을 사용한다. 스크롤바가 있는 1206px Chromium에서 카드 너비 283px과 로드 x=147px, 트레일 x=159px의 공통 시작선을 확인했다.
+
+트레일 상품 영역 너비가 1192px 이상인 PC는 데일리 트레일화와 레이스화가 제목·설명 행을 공유한다. 설명이 여러 줄이 되어도 같은 줄의 카드 상단과 비교표 시작점이 일치한다. 데일리 트레일화 소개의 강조 문구는 PC 시안처럼 별도 줄에 표시한다. Chromium에서 상품 영역 1192px 전환점과 1920px 화면의 카드·비교표 정렬을 확인했다.
+
+모바일 상품 비교표는 행 사이와 마지막 행 아래에 1px 가로선을 표시한다. 2026-12-15 시안에 맞춰 PC는 항목명과 값을 좌우로 배치한다. 모바일은 항목명과 값 사이의 세로선을 제거하고 값이 여러 줄이어도 항목명을 첫 줄에 맞춘다. 로드 8개·트레일 4개 상품에 무게와 드롭을 추가했다. 로드 무게 자료는 W 8 / M 10 기준이다. 데일리 트레일 카드는 Challenger 9, Speedgoat 7, Mafate 5 순서이며, Bondi 10·Rocket X3·Cielo X1 3.0·Mafate 5는 Coming Soon 이미지를 공유한다.
+
+상품 컷은 Deckers 상품 이미지(Arahi 9 SSTC, Clifton PRO MRTS, Tecton X4 FNTN)와 지정 SKU의 판매 페이지 상품 이미지(Gaviota 6 ALKT, Clifton 11 ARSS, Speedgoat 7 BCKT)를 사용한다. [Gaviota 6](https://supersports.com.vn/en/products/giay-chay-bo-nu-hoka-gaviota-6-wide-1171935-alkt-alkt) · [Clifton 11](https://www.thegioichaybo.vn/products/giay-chay-bo-nam-hoka-clifton-11-wide-be) · [Speedgoat 7](https://supersports.com.vn/en/collections/hoka-speedgoat/products/giay-chay-trail-nam-hoka-speedgoat-7-wide-1171930-bckt-bckt)
+
+Chromium PC 1440px·모바일 375px에서 두 가이드의 카드 순서, 12개 상품의 무게·드롭, 이미지 로드, 비교 행의 상단 정렬 및 가로 넘침 여부를 확인했다.
+
+트레일 레이스화 설명은 모바일 600~1024px에서 시안의 입력 줄바꿈을 일반 공백으로 처리한다. Chromium 599px·600px·810px·1024px·1025px에서 줄 수 전환과 글자 크기·굵기를 확인했다.
+
+## HOKA x UTMB (2026-12-11)
+
+`/explore/partnerships/utmb`는 스토리의 Partnerships 메뉴와 IA 158에서 연다. 상단과 마지막 배너는 시안에서 추출한 PC·모바일 `desktopImage`와 `mobileImage`를 공통 플랫폼 값에 맞춰 사용한다. 소개, 영상, UTMB®·CCC®·OCC 코스, 러닝 스톤과 UTMB 인덱스, 마무리 문구는 동일한 페이지에 배치한다. 코스 가이드는 PC에서 네 열, 모바일에서 두 열을 사용하고 탭 전환은 이미 전달받은 표시 데이터를 바꾼다. 출처는 작업 트리와 [컨텐츠 디자인의 Story / UTMB](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)다. 기록은 Codex에서 2026-12-11에 작성했다.
+
+페이지 제목은 PC 50px·Black(900)·130%, 모바일 25px·Black(900)·150%를 사용한다. ‘Come run the world’는 PC 36px, 모바일 30px에 Black(900)·120%를 적용한다. 2026-12-11 사용자 확인에 따라 UTMB 코스 탭의 선택 상태는 Figma 숫자 값인 The Future HOKA Medium(500), 미선택은 Regular(400)를 쓰며 PC 16px, 모바일 14px에 공통 행간 130%를 적용한다. 단일 흰 캡슐 안에서 투명한 각 탭의 선택 여부는 파란 하단선으로, 키보드 포커스는 텍스트 주변 윤곽선으로 표시한다.
+
+코스 보조 수치는 PC 20px, 모바일 16px, 행간 130%다. `106마일`, `8,420피트`, `1.1배`처럼 혼합된 표기에서 숫자 묶음은 소수점과 자릿수 구분 기호를 포함해 The Future HOKA Medium(500), 한글은 Pretendard SemiBold(600)를 사용한다. 데이터 문자열과 탭은 기존 코스 가이드가 관리한다. Chromium 1920px·375px·320px에서 UTMB·CCC·OCC를 각각 선택하여 굵기, 글자 크기와 캡슐 안의 탭 배치를 확인했다.
+
+UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_components/utmb.recipe.tsx`에서 관리한다. 각 컴포넌트는 담당하는 스타일 묶음을 가져와 기존 마크업에 적용한다.
+
+영상은 HOKA 공식 UTMB 페이지의 ‘Come Run the World’ 섹션에서 확인한 HOKA TV 영상으로 연결한다. YouTube 개인정보 보호 모드 임베드를 사용한다. 공식 페이지의 iframe ID와 YouTube 임베드 메타데이터를 대조했고 로컬 브라우저에서 영상 제목과 플레이어 표시를 확인했다. [HOKA UTMB](https://hoka.com.my/pages/utmb) · [HOKA x UTMB 영상](https://www.youtube.com/watch?v=DEm5Boi4lN8)
+
 ## HOKA x Collaborations (2026-12-11)
+
+### 백오피스 본문 HTML 등록 테스트
+
+두 Collaborations URL은 사이트 레이아웃과 `<head>`를 유지하며 본문에 [등록용 HTML](../../public/bo-html/collaborations.html)을 렌더링한다. 기존 React 화면과 표시 데이터는 비교용으로 보존한다. HTML 본문은 공통 폰트·색상·헤더 높이 변수와 같은 사이트 경로를 사용한다. 캠페인 사진·상품·Archive 첫 카드에 각각 제공된 CDN URL을 사용한다.
+
+백오피스 등록용 원본에는 HTML 본문만 담는다. 레이아웃과 타이포그래피는 사이트가 로드한 `panda.css`의 Collaborations 범위 규칙을 사용한다. 테스트 라우트는 저장소의 고정 HTML 파일을 읽고 `CollaborationsHtmlInteractions`가 본문의 데이터 속성에 동작을 연결한다. 본문 교체와 페이지 이탈 시 이벤트와 크기 감시를 정리한다.
+
+PC 1309px과 모바일 375px에서 등록용 원본에 `<style>`과 `<script>`가 없고 사이트 스타일시트가 Collaborations 규칙을 제공하는 것을 확인했다. 기존 폰트 스택, PC 3열·모바일 1열 배치, CDN 이미지 세 장, 링크 표시별 URL, 섹션 해시 이동, PC 상품·Archive 캐러셀을 확인했다. 이전 인라인 스타일 검증에서는 모바일 캠페인 사진이 375 × 420px 전폭으로 표시되었다.
+
+#### BO 등록 및 FO 연동 가이드
+
+**BO에 등록할 영역**은 [등록용 HTML](../../public/bo-html/collaborations.html)의 `<main class="hoka-bo-collaborations" data-collaborations-page …>` 시작 태그부터 대응하는 `</main>`까지다. `Collaborations` 제목, 섹션 탭, 캠페인 카피와 이미지, 상품 캐러셀, Archive 전체가 이 범위에 포함된다. 공통 헤더·푸터·폰트와 CSS는 FO 레이아웃에서 출력한다. BO 입력 값에는 `<html>`, `<head>`, `<body>`, `<script>`, `<style>`, 인라인 이벤트 핸들러를 넣지 않는다. BO가 `style` 속성을 제거하면 `--bo-copy-width`에 의한 캠페인 설명 최대 너비가 빠지므로 등록 후 줄바꿈을 확인한다.
+
+| 기능 | BO HTML에 넣는 속성 | FO에서 연결하는 동작 |
+| --- | --- | --- |
+| 섹션 탭 | 탐색 컨테이너에 `data-tab`, 각 링크에 `href="#marni"`처럼 섹션 ID 지정 | 클릭하면 해당 섹션으로 이동한다. 수동 스크롤 시 현재 섹션 링크에 `aria-current="location"`을 표시한다. |
+| 이미지 링크 | 각 캠페인 사진·상품·Archive 이미지의 `a.bo-image-link`에 확정된 `href`를 입력한다. | 목적지가 있는 이미지는 브라우저 링크로 동작한다. 주소가 비어 있는 항목은 이미지로 표시한다. |
+| 캐러셀 | 영역에 `data-carousel`, 스크롤 목록에 `data-carousel-track`, 버튼 그룹에 `data-carousel-controls`, 각 버튼에 `data-carousel-prev` 또는 `data-carousel-next` 지정 | 상품 및 Archive 캐러셀은 독립적으로 움직인다. PC에서 이전·다음 버튼을 제공하고 양끝에서 해당 버튼을 비활성화한다. 모바일은 가로 스와이프로 조작한다. |
+| 영역 바로가기 | 탭 아래에 `class="bo-jump" data-scroll-to href="#products"` 링크를 두고, 본문 최하단 상품목록 영역에 `id="products"`, `data-scroll-target`, `tabindex="-1"`을 지정 | 링크를 뷰포트 하단 중앙에 고정한다. 실행하면 URL 해시를 기록하고 상품목록 영역으로 스크롤과 포커스를 옮긴다. 상품목록의 시작점이 화면에 들어오거나 지나면 링크를 숨기고, 위로 돌아와 시작점이 화면 아래로 벗어나면 다시 표시한다. 동작 줄이기 설정에서는 즉시 이동하고 표시 상태도 즉시 바뀐다. |
+
+ID는 페이지에서 고유하게 유지한다. 각 캐러셀의 화살표는 `type="button"`과 `aria-label`을 유지하고, `aria-controls`에 해당 트랙의 ID를 적는다. 버튼 그룹의 `hidden`은 FO 초기화 후 해제된다. 캐러셀 트랙의 직계 자식이 카드이므로 카드 외부에 별도 래퍼를 추가할 때는 카드 이동 간격을 다시 확인한다. `bo-*` 클래스는 Panda 스타일이 사용하는 이름이다. 캠페인 이미지의 `<picture>`와 `<source srcset>`은 PC·모바일 이미지 분기를 담으므로 BO 저장 후 최종 HTML에 보존되는지 확인한다. 이미지 31개에 `a.bo-image-link`와 대체 텍스트를 제공한다. BO 콘텐츠 등록 담당자가 캠페인·상품·Archive 항목별로 목적지를 확인한 후 해당 태그에 `href`를 지정한다.
+
+`#products`는 Archive 다음, 등록 본문 `</main>` 직전에 두는 빈 상품목록 영역이다. 실제 상품목록을 연결할 때 FO 개발자는 이 요소 내부에 출력하고 `id`, `data-scroll-target`, `tabindex`를 유지한다. `#wtaps-products`는 WTAPS 캐러셀의 트랙 ID다.
+
+FO 개발자는 현재 저장소 파일을 읽는 [본문 로더](../../src/app/explore/partnerships/collaborations/_components/CollaborationsHtml.tsx)를 기준으로 BO에서 승인·검증된 본문을 연결한다. 호스트는 [동작 연결 컴포넌트](../../src/app/explore/partnerships/collaborations/_components/CollaborationsHtmlInteractions.tsx)와 [Panda 전역 규칙](../../src/styles/collaborationsHtml.ts)을 함께 적용한다. 실제 BO 데이터를 연결할 때는 서비스 연동 담당자가 본문 조회·갱신·실패 처리를 맡는다. 저장하고 다시 열었을 때 위 속성과 이미지 경로가 보존되는지 확인하고, FO에서 기본 화면과 컬렉션 링크 숨김 화면을 각각 열어 세 동작을 점검한다. 현재 등록용 HTML에서는 상품 바로가기 링크가 주석 처리되어 있다. 링크를 활성화하면 컬렉션 링크 숨김 여부와 별개로 표시된다.
+
+2026-12-15 로컬 확인에서는 PC 1378px의 탭 클릭과 수동 스크롤, 키보드 상품 바로가기, 상품·Archive 캐러셀의 독립 이동을 확인했다. 모바일 375px에서는 컬렉션 링크 숨김 상태의 상품 바로가기와 터치 스와이프를 확인했다. 등록 본문에 `<script>`와 `<style>`이 없고 브라우저의 동작 줄이기 설정을 반영한다. 실제 BO 저장 후의 마크업 보존 여부는 확인이 필요하다.
+
+하단 고정형 바로가기는 PC 1378px 기본 화면과 모바일 375px 컬렉션 링크 숨김 화면에서 스크롤 중에도 하단 중앙에 유지되는 것을 확인했다. PC 클릭과 모바일 뷰포트에서의 키보드 Enter로 빈 `#products`까지 이동하고 해당 영역에 포커스가 들어가는 것을 확인했다.
+
+PC 1378px과 모바일 375px에서 `#products`에 도달했을 때 페이드아웃하고 위로 돌아가면 다시 표시되는 것을 확인했다. 모바일에서는 동작 줄이기 설정의 즉시 숨김과 `#products`로 직접 열었을 때의 숨김도 확인했다.
 
 IA 268의 기본 화면은 `/explore/partnerships/collaborations`다. `/explore/partnerships/collaborations/preview-without-collection-button`은 같은 화면에 `showCollectionButton={false}`를 전달한다. GNB는 기본 화면으로 이동한다. 두 URL이 WTAPS·MARNI·BEAMS와 Archive의 데이터를 공유한다. ‘컬렉션 보러가기’는 캠페인의 `collectionHref`를 여는 링크다. 확인용 데이터는 공통 기획전 목록 `/collection`에 연결하며, 운영 연결 시 캠페인별 목적지를 전달한다. PC 1309px과 모바일 375px에서 세 캠페인의 링크, MARNI 링크의 키보드 진입과 링크 없음 화면을 확인했다.
 
@@ -574,7 +727,7 @@ CTA 유무별 PC 1920px·모바일 375px 프레임을 확인했다. PC의 콘텐
 | 캠페인 설명 | PC·모바일 16px/400/150%, 한글 Pretendard와 영문 The Future HOKA | 한영 B4 16px/400/24px |
 | 캠페인 탐색 탭 | PC Regular 모드와 숫자 500, 16px/130%. 모바일 12px/130%, 선택 700·미선택 400 | 영문 B4 16px/400/24px. 모바일 B8B·B8 12px/700·400/18px |
 | 컬렉션 보러가기 | PC 16px, 모바일 14px, Medium 모드와 숫자 600, 행간 130% | 한글 B4M 16px/500/24px, B6M 14px/500/21px |
-| 캠페인 상품 이름 | PC 18px, 모바일 14px, Heading Weights Black 모드와 숫자 500 | 영문 Wide H10B 22px/900/22px, Compact H8B 20px/900/20px |
+| 캠페인 상품 이름 | 2026-12-17 사용자 지정. PC 16px·500·21px, 모바일 14px·500·150%, 검정 | 영문 B4M과 PC 줄높이 21px, 모바일 B6M과 줄높이 150%. PC·모바일 `#000000`. |
 | Archive 카드 상품명 | The Future HOKA Regular 400. PC 18px, 모바일 14px. 카드 캡션의 Body 스타일을 기준으로 판정 | 영문 B3 18px/400/27px, B6 14px/400/21px |
 
 Archive 카드 상품명은 PC 1309px에서 16개, 모바일 375px에서 15개 모두 표의 크기·굵기·줄높이로 렌더링됐고 HOKA Regular 폰트가 로드되었다.
@@ -597,6 +750,7 @@ Archive 카드 상품명은 PC 1309px에서 16개, 모바일 375px에서 15개 �
 - `/mypage/orders`의 PC 상품 정보와 장바구니 담기 사이 간격은 [주문 목록의 장바구니 담기 간격](ui.md#주문-목록의-장바구니-담기-간격-2026-12-07)을 따른다.
 - 재입고 알림 상품 행은 `/mypage/restock-alerts`에서 확인한다.
 - 주문 목록과 상세는 `/mypage/orders`, `/mypage/orders/preview-detail`, `/mypage/orders/preview-cancel-detail`, `/mypage/orders/preview-return-detail`, `/mypage/orders/preview-tracking`에서 확인한다.
+- 주문 목록과 상세에 장바구니 담기가 표시될 때 상품 정보와 버튼 사이 간격은 PC 18px, 모바일 12px이다. [간격과 실측 결과](ui.md#주문-목록의-장바구니-담기-간격-2026-12-07)
 - 취소·반품내역 빈 화면은 `/mypage/returns/preview-empty`에서 PC 상단 여백과 구분선을 확인한다. [PC 빈 화면 규격](ui.md#취소반품내역-pc-빈-화면-2026-12-07).
 
 ## 루트 레이아웃의 폰트별 문자 범위 (2026-12-08)
@@ -1031,9 +1185,9 @@ src/app/explore/shoe-finder/page.tsx는 src/shared/Mockup/shoe-finder/ShoeFinder
 
 `/signup`은 가입 방법만 표시한다. 이메일 가입은 `/signup/verify`로 이동하고, 카카오·네이버 가입은 연결되지 않았다는 안내를 표시한다. 이전 카카오 약관 동의·정보 입력·가입 완료 화면은 운영 가입 흐름에서 분리해 `src/shared/Mockup/signup` 및 `Mockup/Signup` Storybook에 보존한다. 별도 앱 URL은 추가하지 않았다.
 
-`src/app/layout.tsx`는 User-Agent를 읽지 않는다. `<body className="platform-web">`로 시작하고, `src/context/platform.tsx`의 `PlatformProvider`가 화면 폭(`matchMedia('(max-width: 1024px)')`)으로 1024px 이하는 `mobile`, 초과는 `web`을 선택해 `<body>`의 `platform-*` 클래스를 바꾼다. `.app`의 클래스는 `ShopShell`의 `ShopFrame`이 같은 값으로 설정한다. 서버와 최초 hydration은 `web`이며 명시한 preview `platform`은 화면 폭보다 우선한다. 2026-10-28 [화면 폭 기반 플랫폼으로 전환](#화면-폭-기반-플랫폼으로-전환-2026-10-28)에서 UA 판별과 `src/lib/device.ts`를 제거했다.
+루트 레이아웃은 브라우저가 직전에 기록한 화면 모드의 세션 쿠키를 읽어 서버 HTML의 `body`와 `ShopShell.initialPlatform`에 같은 값을 사용한다. `mobile` 쿠키가 있으면 첫 서버 렌더와 첫 hydration을 모바일로 시작하며, 값이 없거나 유효하지 않으면 `web`으로 시작한다. [플랫폼 상태와 판별](state.md#shopshell)을 참고한다.
 
-루트 레이아웃은 공통 `ShopShell`에 페이지를 전달한다. `Suspense`는 화면 로딩 대체 콘텐츠를 제공하고, PC(`.app.platform-web`)에는 `--layout-web-min-width`가 적용된다.
+Next.js는 루트 레이아웃의 `cookies()` 사용에 따라 요청마다 페이지를 렌더링한다. 공통 셸은 루트 로딩 대체 화면을 거치지 않고 서버 HTML에 전달되며, 페이지가 소유한 로딩과 Suspense 경계는 각 화면에서 관리한다. PC 캔버스에는 `--layout-web-min-width`가 적용된다.
 
 ## 파일 기반 경로
 
@@ -1476,7 +1630,7 @@ Figma `2121:63862`의 팝업 `2121:64323` 기준으로 `OrderTrackingDialog` PC 
 
 Figma PC `2203:77591`, 모바일 `2203:76651`을 기준으로 568px PC 모달·모바일 하단 팝업에 상품 체크, 수량, 사유, 상세내용, 고정 금액을 배치했다. 입력은 로컬 초안이며 실제 취소 요청·금액 계산·완료 이동은 미연결이다. 데이터는 전달된 `order.items`를 사용한다. 출처: `OrdersPage.tsx`, `OrdersProducts.tsx`, `OrderClaimRequest.tsx`, `orders/[preview]/page.tsx` 작업 트리 및 사용자 Figma 섹션 `2203:76650`.
 
-주문 취소 신청의 사유 선택은 공통 `Dropdown`을 사용한다. `label="사유"`, `required`, `value={reason}`, `onValueChange={setReason}`으로 제목·필수 표시·선택 상태를 연결하고 중복 FormField와 native Select를 제거했다. 신청 진입 URL은 유지한다. 출처: `OrderClaimRequest.tsx`, `common/atoms/Dropdown.tsx` (2026-11-03).
+주문 취소 신청의 사유 선택은 공통 `Dropdown`을 사용한다. `label="사유"`, `required`, `value={reason}`, `onValueChange={setReason}`으로 제목·필수 속성·선택 상태를 연결하고 중복 FormField와 native Select를 제거했다. 신청 진입 URL은 유지한다. 출처: `OrderClaimRequest.tsx`, `common/atoms/Dropdown.tsx` (2026-11-03).
 
 공통 Dropdown의 `layer="modal"`은 포털 z-index를 120으로 지정해 ModalDialog(100) 위에서 옵션을 클릭할 수 있게 한다. 기본 layer는 기존 10을 유지한다. 취소 사유에만 modal 옵션을 적용했다.
 
@@ -2582,6 +2736,12 @@ origin/pub-psh-1015의 추가 커밋 a075b78d·b4b33434를 병합했다. MyPageF
 
 병합 보완: 이동된 MyPageProductHistory에서 최근 본 상품 PC 빈 안내의 기존 줄바꿈을 보존했다. 상태 경로는 변경하지 않았다. 해당 파일 ESLint 통과.
 
+## 더보기 현재 페이지와 전체 페이지 (2026-12-17)
+
+FAQ, 상품 상세 상품 문의, 1:1 문의 주문상품 조회의 더보기 카운터는 현재 페이지 번호와 전체 페이지 수를 표시한다. FAQ는 검색·카테고리를 적용한 결과를 10건 단위로 계산하고 조건을 바꾸면 첫 페이지로 돌아간다. 상품 문의는 첫 5건과 이후 16건을 각각 페이지로 세고, 비밀글 제외를 켜면 공개 문의로 전체 페이지를 다시 계산한다. 주문상품 조회는 첫 5건과 나머지를 한 번씩 표시하는 기존 동작에 맞춰 1/2로 표시한다. 마지막 추가 표시가 끝나면 더보기 버튼을 숨긴다. 출처는 사용자 첨부의 최신 댓글 및 `FaqContent.tsx`, `ProductDetailContent.tsx`, `InquiryOrderLookup.tsx` 작업 트리다.
+
+Chromium PC 1440px·모바일 375px에서 FAQ와 주문상품 조회의 1/2 및 마지막 버튼 제거, 상품 문의의 1/5부터 4/5까지의 진행과 비밀글 제외 후 첫 페이지 복귀를 확인했다. 쿠폰의 기존 페이지 진행도 확인했다.
+
 ## 공통 더보기 표시 규칙 (2026-11-18)
 
 사용자 요청으로 콜백 미연결만을 이유로 한 더보기 disabled를 러닝세션 신청내역·리뷰·쿠폰·공지·FAQ·상품문의·주문상품 조회·배송지의 8개 호출부에서 제거했다. 실제 pending/명시적 사용 불가 disabled는 보존한다. Button.loadMore의 별도 숫자 Typography는 weight=inherit를 사용한다. 기존 counter 모드의 inherit와 인라인 부모 상속은 유지한다. 미연결 fixture는 표시만 제공하며 조회를 구현하지 않았다. 강제 규칙은 AGENTS.md에 기록했다. 출처: 사용자 브라우저 검토·현재 Button과 호출부.
@@ -2886,6 +3046,16 @@ LoginContent 제목의 들여쓰기와 약관 페이지 tabs 객체 줄바꿈만
 
 변경 파일 ESLint·Prettier, 전체 TypeScript·Panda 생성 및 Next.js 프로덕션 빌드를 통과했다. OKF 작업 트리 매핑 검사에서 누락이 없었다. 전체 lint는 범위 밖 `tests/wh-file-summary.test.mjs`의 URL/Request/Response 전역에 대한 기존 no-undef8건으로 실패했다. 후속 탭 굵기 수정 후1920px PC·375px MO에서 리뷰 앵커를 선택해 미선택400·선택600을 계산 스타일로 확인했고 대상 ESLint와 전체 TypeScript도 통과했다. 명시적 고정 플랫폼 검증은 개발서버 reload/HMR 타임아웃으로 완료하지 못했으며 임시 Provider 변경은 원복했다. 서비스 요청·인증·저장·재시도는 이번 표시 배치 변경의 검증 범위가 아니다.
 
+## 모바일 PDP 고정 탭 높이 (2026-12-14)
+
+HKIT-3850 첨부 시안에 따라 신발과 의류의 모바일 상세 고정 탭에 44px 최소 높이를 적용한다. 탭 링크의 모바일 상하 패딩을 제거하고, 하단 구분선은 높이에 포함되지 않는 내부 그림자로 표시한다. 기존 스크롤 추적은 실제 탭 높이를 측정해 앵커 위치에 반영한다. 출처는 [HKIT-3850](https://hokakorea.atlassian.net/jira/browse/HKIT-3850) 첨부 시안과 `src/app/products/[id]/_components/pdp.recipe.tsx` 작업 트리다.
+
+Edge에서 신발 상세 320·375px과 의류 미리보기 375px의 고정 탭 및 각 링크가 44px임을 확인했다. 375px 신발 상세에서 세 앵커 이동과 선택 상태를 확인했다. PC 1440px의 탭 높이는 67px이었다.
+
+## 모바일 PDP 리뷰·상품문의 건수 (2026-12-14)
+
+HKIT-3851의 모바일 리뷰·상품문의 제목 옆 건수는 HOKA Medium(500) 20px(`b2M`)을 적용한다. PDP 호출부가 모바일 변형을 선택하며 PC에서는 `b1M` 24px을 사용한다. Edge의 375px 신발 상세와 문의 없음 예시에서 제목과 건수의 실제 크기가 모두 20px이었고, 건수 0도 표시되었다. 1440px PC에서는 건수 24px을 확인했다. 출처는 [HKIT-3851](https://hokakorea.atlassian.net/jira/browse/HKIT-3851) 첨부 시안과 `src/app/products/[id]/_components/ProductDetailContent.tsx` 작업 트리다.
+
 ## 상품정보 표시 데이터와 5줄 더보기 (2026-11-20)
 
 현재 스타일과 본문 접힘 기준은 [상품 정보 PC·모바일 타이포와 간격](#상품-정보-pc모바일-타이포와-간격-2026-11-27)을 따른다.
@@ -2924,7 +3094,7 @@ PC 신발의 Tech Specs와 특징 섹션 영문 제목은 28px/900/30.72px이다
 
 `ProductInformation`은 모바일 의류에서 본문을 최대 5줄, 나머지 PDP에서는 최대 4줄로 접는다. 현재 플랫폼과 상품 유형의 줄 수를 기준으로 본문이 넘칠 때 더 보기/닫기로 전환한다. 클리프턴에는 펼친 상태의 새로운 특징과 러닝 용도 행을 표시한다. PC 접힌 시안의 라벨은 ‘러닝 유형’, 그 외 상태는 ‘러닝 용도’이며 값은 현재 상품의 `runningType`을 사용한다.
 
-모바일 의류 미리보기는 초기 컬러명을 표시하고 사이즈 선택 없이 시작한다. PC 의류 미리보기의 M은 플랫폼별 표시 기본값이다. 사용자가 선택하거나 컬러 변경으로 선택이 초기화되면 해당 상태를 사용한다. 모바일 의류의 상품 상세 내비게이션은 화면 폭을 채우고 높이 49px이다. 375px에서 상품 정보 박스 아래부터 탭 끝까지 83px, 탭 아래부터 특징 섹션까지 40px이다. 출처는 위 Figma 모바일 의류 캡처, 사용자 첨부와 `ProductDetailContent.tsx`·`pdp.recipe.tsx` 작업 트리다. [옵션과 추천 활동 규격](ui.md#모바일-의류-pdp-간격-2026-11-30).
+모바일 의류 미리보기는 초기 컬러명을 표시하고 사이즈 선택 없이 시작한다. PC 의류 미리보기의 M은 플랫폼별 표시 기본값이다. 사용자가 선택하거나 컬러 변경으로 선택이 초기화되면 해당 상태를 사용한다. 당시 모바일 의류의 상품 상세 내비게이션은 화면 폭을 채우고 높이가 49px이었다. 현재 높이는 [모바일 PDP 고정 탭 높이](#모바일-pdp-고정-탭-높이-2026-12-14)를 따른다. 375px에서 상품 정보 박스 아래부터 탭 끝까지 83px, 탭 아래부터 특징 섹션까지 40px이다. 출처는 위 Figma 모바일 의류 캡처, 사용자 첨부와 `ProductDetailContent.tsx`·`pdp.recipe.tsx` 작업 트리다. [옵션과 추천 활동 규격](ui.md#모바일-의류-pdp-간격-2026-11-30).
 
 섹션 제목은 PC 22px/MO 20px Black(900), 소제목은 PC 16px/MO 15px Bold(700)와 130% 행간, 본문은 PC 16px/24px, MO 15px/23px Regular(400)다. 모바일 Figma 스타일의 명목 행간은 22.5px이며 내보낸 텍스트의 줄 간 실제 간격은 23px다. 소제목·본문·버튼 라벨·규격 행은 텍스트 상하 여백을 줄인다. 자간은 한글 Pretendard의 기존 −0.02em과 영문 `11 GTX`의 The Future HOKA 15px Regular 자간 0을 사용한다.
 
@@ -3317,6 +3487,12 @@ Codex는 2026-11-27 KST에 PC 1427px와 모바일 375px에서 HOKA Run Hat 사�
 
 장바구니·주문서와 쿠폰 팝업에는 `총 결제금액`을 사용한다. 주문 상세와 PC 취소 상세에는 `결제금액`을 사용한다. 취소·반품 관련 화면과 퍼블리싱 가이드의 `취소 사유`, `단순 변심`, `환불 수단` 띄어쓰기를 정리하고 환불 소요기간 안내의 별표를 제거했다. 출처는 사용자 포함 지시와 `CartOrderActions.tsx`, `CheckoutCouponDialog.tsx`, `CheckoutDiscountSummary.tsx`, `CheckoutForm.tsx`, `OrderClaimRequest.tsx`, `OrderDetails.tsx`, `descriptionListExamples.tsx` 작업 트리다. 공용 상태 문구는 [주문 취소·반품 표시](ui.md#주문-취소반품-상태-문구-2026-11-27)를 참고한다.
 
+## 주문 취소·반품 신청 필수 표시 (2026-12-15)
+
+HKIT-3816에 따라 취소·반품 신청에서 사유와 상세내용 라벨 앞의 별표를 제거한다. 사유의 기본 선택값과 필수 속성은 유지하며, 상세내용은 선택 항목이다. 기존 확인 경로는 `/mypage/orders/preview-cancel-request`와 `/mypage/orders/preview-return-request`다. 출처는 [HKIT-3816](https://hokakorea.atlassian.net/jira/browse/HKIT-3816)과 `src/app/mypage/orders/_components/OrderClaimRequest.tsx` 작업 트리다.
+
+Edge 375px·1440px에서 두 확인 경로의 라벨, 사유 필수 속성, 기본 선택값과 다른 사유 선택을 확인했다. 상세내용은 필수 속성 없이 표시된다.
+
 ## 주문 취소 신청의 반품비 표시 2026-11-27
 
 `OrderClaimRequest`의 반품비 안내와 금액 요약 행은 반품 신청에만 표시한다. 주문 취소 신청은 상품금액과 취소예정금액의 기존 고정 표시값을 사용한다. 출처는 사용자 브라우저 코멘트와 `src/app/mypage/orders/_components/OrderClaimRequest.tsx` 작업 트리다. Codex가 2026-11-27 KST에 PC 1333px·모바일 375px에서 두 신청 미리보기의 반품비 및 예정금액 표시를 확인했다.
@@ -3561,6 +3737,42 @@ PC 구매 패널의 상품명은 일반 줄바꿈을 적용하고, 공백 없이
 
 2026-12-10 KST에 Codex가 로컬 Chromium의 `/products/shoe-6`에서 제목에 공백 없는 영문을 포함한 116자 검증 문자열을 넣었다. 1440×900과 1200×450에서 제목이 각각 7줄과 8줄로 표시됐고 문서와 패널의 가로 넘침은 모두 0px였다. 1200×450에서는 긴 상품명을 유지한 상태로 휠을 내려 구매하기 버튼을 표시했고, Tab으로 장바구니와 구매하기에 도달했다. 모바일 390×844의 옵션 영역은 기존 페이지 스크롤과 제목 줄바꿈 설정을 유지했다.
 
+## PDP 옵션 컬러명 굵기 (2026-12-11)
+
+일반 상품 상세와 고정 상태 미리보기의 옵션 컬러명은 PC·모바일에 영문 B6M을 적용한다. 모바일 의류의 컬러명에 적용하는 기존 18.2px 줄높이는 유지한다. 출처는 이슈와 `ProductDetailContent.tsx`, `ProductColorSelector.tsx` 작업 트리다. [HKIT-3817](https://hokakorea.atlassian.net/jira/browse/HKIT-3817)
+
+Chromium 1440px·390px의 신발 상세와 의류 미리보기에서 컬러명 `Black`에 HOKA 글꼴, 14px, 굵기 500을 확인했다.
+
+## 러닝세션 세션 안내의 주의 사항 (2026-12-11)
+
+`/running/running-session/[sessionId]`의 세션 안내 하단에서 주의 사항 제목은 텍스트로 표시하고 본문 줄높이는 175%를 사용한다. [구현과 실측](running-session-design.md#세션-안내-하단-주의-사항-2026-12-11)
+
+## 러닝세션 세션 안내의 포스터 보조 제목 (2026-12-11)
+
+`/running/running-session/[sessionId]`의 세션 안내 왼쪽에서 PC `Hoka Run Club`을 44px로 표시하고 바로 아래 제목과 20px 간격을 사용한다. [타이포그래피 검증](running-session-design.md#pc-세션-안내-포스터-보조-제목-2026-12-11)
+
+## 러닝세션 상세의 안내 사항 본문 (2026-12-11)
+
+`/running/running-session/[sessionId]`의 안내 사항 본문은 PC·모바일에서 175% 줄높이로 표시한다. [스타일과 실측](running-session-design.md#상세-안내-사항-본문-행간-2026-12-11)
+
+## 러닝세션 상세의 안내 사항 제목 (2026-12-11)
+
+`/running/running-session/[sessionId]`의 상단 안내 사항 제목은 PC·모바일에서 정보 문자 없이 표시한다. [변경 범위](running-session-design.md#상세-안내-사항의-정보-문자-제거-2026-12-11)
+
+## 러닝세션 상세의 PC 카테고리 배지 (2026-12-11)
+
+`/running/running-session/[sessionId]`의 Road·Trail 배지는 목록과 같은 PC 27px 배경을 사용한다. 여의도와 우먼스 트레일 상세에서 배지 크기를 확인했다. [공통 스타일과 실측](running-session-design.md#pc-상세-카테고리-배지-높이-2026-12-11)
+
+## 퍼블리싱 가이드의 혼합 상품명 예시 (2026-12-11)
+
+`/publishing-guide?tab=product-tiles#tile-details-only`에서 `W 시엘로 70 DIESEL`의 PC·모바일 표시와 복사 코드를 확인할 수 있다. 가이드의 표시용 상품 데이터를 실제 상세와 같은 `ProductIdentity variant="detail"`에 전달한다. 출처는 사용자 첨부 화면과 `ProductCardGuide.tsx` 작업 트리다. [글꼴과 크기](ui.md#pdp-혼합-상품명-글자-크기-2026-12-11)
+
+## 상품 상세의 빈 상품정보 목록 여백 (2026-12-11)
+
+`pdp.recipe.tsx`의 상품정보 스펙 슬롯에서 빈 `dl`에 `:empty { display: none }`을 적용한다. 빈 목록을 부모 flex 레이아웃에서 제외해 설명 아래에 목록과의 40px 간격이 생기지 않도록 한다. 항목이 있는 목록은 grid로 표시한다.
+
+출처는 사용자 브라우저 코멘트와 `pdp.recipe.tsx` 작업 트리다. Chromium 1440px·390px의 `/products/shoe-1`에서 스펙 3개와 목록 안의 12px 열 간격을 확인했다. 같은 DOM의 `dl`을 비워 재현하니 레이아웃 박스가 사라졌고, 빈 박스를 표시한 경우보다 부모 높이가 40px 줄었다. [HKIT-3806](https://hokakorea.atlassian.net/jira/browse/HKIT-3806)
+
 ## 신발 상품 상세 스펙 툴팁 아이콘 정렬 (2026-12-10)
 
 PC·모바일 신발 상품 상세의 스펙 라벨 옆 툴팁 아이콘에 `translateY(1px)`을 적용한다. `pdp.recipe.tsx`의 `techSpecs.labelOffset`을 두 화면에서 공용으로 사용한다. 출처는 HKIT-3790 원본 커밋 `5313c586`이다.
@@ -3584,6 +3796,8 @@ PC·모바일 신발 상품 상세의 스펙 라벨 옆 툴팁 아이콘에 `tra
 주문 결제의 배송지 별칭은 PC 20px Medium과 모바일 16px Medium으로 표시한다. 보유 쿠폰 조회 하단은 취소, 변경하기 순서로 표시한다. [쿠폰 행과 할인 요약](ui.md#보유-쿠폰-조회-구분선과-할인-라벨-2026-11-30). 출처는 주문 결제 브라우저 코멘트와 결제 화면 작업 트리다.
 
 Codex가 2026-11-30 KST에 PC 1440px·모바일 390px에서 결제 배송지 별칭을 확인했다.
+
+2026-12-16 주문 결제의 배송지 추가에서 ‘다른 전화번호’를 선택 입력으로 표시한다. 출처는 사용자 첨부와 `CheckoutShipping.tsx` 작업 트리다. Chromium PC 1440px·모바일 390px에서 배송지변경 → 배송지 추가의 별표와 필수 속성 제거, 빈 값 유효성과 번호 입력을 확인했다. 배송지 수정의 필수 속성도 확인했다. 로컬 화면의 저장은 서비스 연동 범위에 있다.
 
 ## 주문완료 안내와 추천 상품 (2026-11-30)
 
@@ -3647,6 +3861,20 @@ Codex가 Chromium PC 1440px·모바일 390px에서 `/support/faq/preview-expande
 
 홈 `/`의 카테고리·Explore·신발 찾기와 `/publishing-guide?tab=carousel`의 카테고리 예제가 `MainContentCard`를 사용한다. `ProductListingPage`의 홍보 카드는 1차 개발 범위에서 주석 처리되어 있다. 홈과 가이드 모두 `home.recipe.tsx`에 둔 [카드 스타일](ui.md#메인-콘텐츠-카드-홈-레시피-통합-2026-12-01)을 참조한다.
 
+홈의 Find my HOKA는 섹션에서 모바일 이미지 영역을 정사각형으로 지정한다. [여백과 실측](home-product-design.md#모바일-find-my-hoka-이미지-여백-2026-12-14).
+
+## 모바일 홈 카테고리 카드 간격 (2026-12-14)
+
+홈 `/`의 Shop by category 카드에는 모바일에서 이미지와 제목 사이 16px, 제목과 버튼 영역 사이 12px을 적용한다. `home.recipe.tsx`의 `homeStyles.categoryCard`에서 공통 카드의 모바일 18px 간격을 덮어써 여백이 겹치지 않게 한다. 출처는 HKIT-3824의 비교 스크린샷과 `src/app/_components/home.recipe.tsx` 작업 트리다.
+
+Codex가 Chromium에서 홈을 열고 플랫폼 적용 후 카드 영역을 측정했다. 모바일 375px에서 이미지와 제목 사이 34px → 16px, 제목과 버튼 영역 사이 30.5px → 12px을 확인했다. PC 1440px에서는 각각 17px과 18px이었다.
+
+## 모바일 홈 Best sellers 카테고리 탭 (2026-12-14)
+
+HKIT-3826에 따라 홈 Best sellers 카테고리 탭의 모바일 스크롤 영역을 화면 오른쪽 끝까지 확장한다. `HomeContent.tsx`에서 `FilterTabs`의 뷰포트에 `home.recipe.tsx`의 화면 전용 스타일을 전달한다. 왼쪽 16px은 뷰포트 바깥에 두고, 오른쪽 16px은 스크롤되는 탭 목록 끝에 둔다. 공통 탭 스타일의 너비와 선택 처리에는 영향이 없다. 출처는 이슈 스크린샷과 두 소스 파일의 작업 트리다.
+
+Codex가 Chromium에서 모바일 320·375·391·406·768px의 뷰포트 우측 경계와 PC 1440px의 기존 경계를 확인했다. 가로 스크롤이 필요한 모바일 320·375·391·406px에서 끝까지 이동하면 마지막 탭 뒤에 약 16px이 남았고, 마지막 탭 선택과 상품 목록 갱신이 동작했다. 320px에서 문서 너비가 322px인 기존 상태도 변경 전후 동일했다.
+
 ## 홈 베스트셀러와 공통 카드 레시피 연결 2026-12-01
 
 홈 `/`의 `HomeContent`는 베스트셀러 카드에 `bodyPresentation="bestSeller"`를 전달한다. 홈의 제목·탭·캐러셀 폭은 `home.recipe.tsx`, 카드 내부 간격과 타이포는 [공통 레시피](ui.md#productcard-스타일-레시피-통합-2026-12-01)가 담당한다. 출처는 `HomeContent.tsx`, `home.recipe.tsx`와 PC·MO 전후 캡처다.
@@ -3655,9 +3883,15 @@ Codex가 Chromium PC 1440px·모바일 390px에서 `/support/faq/preview-expande
 
 `/cart`, `/cart/preview-empty`, `/checkout/preview-complete`의 추천 영역은 [주문 흐름 공통 레시피](ui.md#주문-흐름-추천상품의-공통-레시피-2026-12-01)를 사용한다. 빈 장바구니와 주문완료는 추천 레일에 전체 콘텐츠 폭을 제공하고, 안내 영역의 기존 좌우 여백은 안내 영역에서 적용한다. 출처는 `CartContent.tsx`, `CartEmptyContent.tsx`, `CheckoutComplete.tsx`, `CheckoutLayout.tsx`, `cart/preview-empty/page.tsx` 작업 트리와 해당 세 경로의 PC·MO 브라우저 비교다.
 
+## 상품 상세 함께 본 상품 (2026-12-15)
+
+PC·모바일 상품 상세에서 ‘추천 상품’과 ‘다른 고객이 함께 본 상품’을 기본으로 표시한다. 후자는 ‘추천 상품’ 바로 아래에 배치한다. 일반 상세는 현재 상품과 첫 추천 레일 상품을 제외한 카탈로그 예시를 최대 6개 표시한다. 의류 미리보기는 PC·모바일에서 시안의 전용 예시를 공유한다. 두 영역은 상품의 색상·사이즈·발볼 선택 및 품절 상태와 별개로 표시한다. 공통 `ProductRecommendations`에 준비된 목록을 넘긴다. 실제 함께 본 상품의 조회와 최신 결과 전달은 상품 상세 통합 소유자 책임이다. 출처는 사용자 요청과 `src/app/products/[id]/_components/ProductDetailContent.tsx` 작업 트리다.
+
+Edge 1440px에서 신발 두 상품과 의류 미리보기의 두 번째 레일을 확인했다. 신발 예시 6개는 현재 상품과 첫 레일에 표시된 상품을 제외하며, 의류 예시는 링크 없이 표시된다. 신발 상세에서 추천 영역의 계산된 `column-gap`과 `row-gap`, 두 섹션 사이 실측 간격은 모두 96px이었다. 모바일 620px 신발 상세와 375px 신발 상세·의류 미리보기에서 두 번째 레일과 섹션 사이 40px 간격을 확인했다. PC 1440px과 모바일 620px에서 전체 품절·일부 발볼 품절 미리보기에도 두 영역이 표시되었다. PC 신발 상세의 색상·발볼·사이즈 변경 후에도 두 영역이 유지되는 것을 확인했다.
+
 ## 러닝세션과 상품상세의 추천상품 연결 2026-12-01
 
-`/running/running-session/yeouido-night`, `/products/shoe-1`, `/products/pdp-preview/apparel`의 추천 영역은 [러닝세션 기준 공통 레시피](ui.md#러닝세션-기준-추천상품-공통-레시피-2026-12-01)를 사용한다. 의류 상품상세의 ‘다른 고객이 함께 본 상품’은 MO에서만 표시되며 준비된 표시 전용 상품의 `href: null`을 그대로 전달한다. Codex가 PC 미노출, MO 링크 부재, 공통 캐러셀의 탐색을 확인했다. 출처는 각 진입 화면과 `ProductRecommendations.tsx` 작업 트리다.
+`/running/running-session/yeouido-night`, `/products/shoe-1`, `/products/pdp-preview/apparel`의 추천 영역은 [러닝세션 기준 공통 레시피](ui.md#러닝세션-기준-추천상품-공통-레시피-2026-12-01)를 사용한다. 당시 의류 상품상세의 ‘다른 고객이 함께 본 상품’은 MO에서만 표시되었으며 준비된 표시 전용 상품의 `href: null`을 그대로 전달한다. Codex가 당시 PC 미노출, MO 링크 부재, 공통 캐러셀의 탐색을 확인했다. 현재 표시는 [상품 상세 함께 본 상품](#상품-상세-함께-본-상품-2026-12-15)을 따른다. 출처는 각 진입 화면과 `ProductRecommendations.tsx` 작업 트리다.
 
 ## 마이페이지와 SUPPORT 브레드크럼 계층 (2026-12-01)
 
@@ -3798,3 +4032,21 @@ IA 205 `배송지 수정`의 기존 기본 화면과 입력 오류 링크에 다
 출처는 배송지 수정 알럿 두 종의 [화면설계서](https://www.figma.com/design/4cJ1LkWUgme3lklyQ9U8qr/)와 두 preview 진입점, `AddressStatePreview.tsx`, `screenConnections.ts` 작업 트리다.
 
 Codex는 PC 1440px·모바일 390px에서 IA의 이름·URL 검색과 기존 수정 화면 링크, 두 확인창의 직접 진입·새로고침, 문구·버튼 순서, Escape 닫기·포커스 복귀와 확인 후 표시 상태를 확인했다.
+
+상품 상세 제목은 PC·모바일에서 공백 없는 긴 상품명도 영역 안에서 줄바꿈한다.
+
+상품 상세 모바일 컬러 썸네일 영역과 컬러명 사이의 별도 4px 간격을 제거한다.
+
+로드·트레일 러닝 가이드의 PC 러닝 목적 라벨은 공통 Typography h10(22px)을 사용한다.
+
+러닝 가이드 PC 유형명과 설명 사이 간격은 12px이다.
+
+로드 러닝 가이드 PC 상품 비교 영역의 상단 여백은 140px이다.
+
+러닝 가이드 PC 상품 유형 제목과 설명 사이 간격은 24px이다.
+
+러닝 가이드 모바일 비교표의 특징과 추천 고객 행만 최소 높이 60px을 적용한다.
+
+## 주문서 상품 썸네일 여백 (HKIT-3876)
+
+주문서 `/checkout` 상품 요약의 썸네일은 고른 이미지 가장자리의 색으로 여백을 채운다. Chromium의 PC 1440px와 모바일 375px에서 테스트 이미지를 사용해 세로형·가로형 샘플링, 불균일·투명 가장자리와 Canvas 읽기 차단 시의 투명 배경, 96px·80px 프레임 및 `contain`을 확인했다. [공통 썸네일 옵션](ui.md#주문서-썸네일-배경-hkit-3876)

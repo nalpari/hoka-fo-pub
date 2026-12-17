@@ -319,7 +319,7 @@ function InquiryBoardHeader({
       justifyContent="space-between"
       gap="4"
       pb={variant === 'product' ? '23px' : '5'}
-      className={dataListBoundaryRecipe({ bottom: 'subtle' })}
+      className={dataListBoundaryRecipe({ bottom: variant === 'product' ? 'strong' : 'subtle' })}
       _mobile={
         variant === 'product'
           ? {
@@ -336,7 +336,7 @@ function InquiryBoardHeader({
         titleAs="h3"
         title={variant === 'product' ? title : `${title}(${count})`}
         count={variant === 'product' ? count : undefined}
-        countProps={{ variant: 'b1M' }}
+        countProps={{ web: 'b1M', mo: 'b2M' }}
         variant={variant === 'product' ? 'productSection' : 'standard'}
         titleProps={{
           id: headingId,
@@ -360,7 +360,7 @@ function InquiryBoardHeader({
                     order: '2',
                     mt: '16px',
                     py: '16px',
-                    borderTop: '1px solid var(--color-black-20)',
+                    borderTop: '1px solid var(--color-black-100)',
                   }
                 : undefined
             }
@@ -451,6 +451,7 @@ function InquirySubject({
     <Grid
       as="span"
       data-list-columns
+      className={variant === 'product' ? pdpStyles.inquiries.productColumns : undefined}
       gridTemplateColumns="minmax(0, 1fr) 100px 100px 100px"
       alignItems="center"
       w="100%"
@@ -459,9 +460,10 @@ function InquirySubject({
       pr={variant === 'product' ? '0' : '5'}
       rowGap="0"
       _mobile={{
-        gridTemplateColumns: 'minmax(0, 1fr) auto auto',
-        rowGap: '3',
-        px: '3',
+        gridTemplateColumns: variant === 'product' ? 'minmax(0, 1fr) auto' : 'minmax(0, 1fr) auto auto',
+        rowGap: variant === 'product' ? '0' : '3',
+        pl: variant === 'product' ? '0' : '3',
+        pr: variant === 'product' ? '0' : '3',
         py: '4',
       }}
     >
@@ -472,7 +474,7 @@ function InquirySubject({
         minW="0"
         direction={variant === 'product' ? 'row-reverse' : 'row'}
         justifyContent={variant === 'product' ? 'flex-end' : undefined}
-        _mobile={{ gridColumn: '1 / -1' }}
+        _mobile={{ gridColumn: variant === 'product' ? '1' : '1 / -1' }}
       >
         <Typography variant="b6" className={pdpStyles.inquiries.title}>
           {item.visibility === 'restricted' ? '비공개 문의글입니다.' : item.title}
@@ -518,9 +520,12 @@ function InquiryBoard({
   const displayedItems = visibleItems.slice(0, limit);
   const nextCount = Math.min(loadMoreSize, visibleItems.length - limit);
   const more =
-    nextCount > 0
+    pageSize !== undefined && nextCount > 0
       ? {
-          counter: { current: displayedItems.length, total: visibleItems.length },
+          counter: {
+            current: 1 + Math.ceil((displayedItems.length - pageSize) / loadMoreSize),
+            total: 1 + Math.ceil((visibleItems.length - pageSize) / loadMoreSize),
+          },
           onLoadMore: () => setShownCount((count) => count + nextCount),
         }
       : undefined;
@@ -552,6 +557,7 @@ function InquiryBoard({
             }).root
           }
           triggerClassName={pdpStyles.inquiries.trigger}
+          itemClassName={variant === 'product' ? pdpStyles.inquiries.productItem : undefined}
           panelClassName={
             variant === 'product' ? pdpStyles.inquiries.productPanel : pdpStyles.inquiries.panel
           }
@@ -594,7 +600,7 @@ function ProductInquiryAction({ initialOpen = false }: { initialOpen?: boolean }
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   return (
-    <Box w="120px" flexShrink="0">
+    <Box w="120px" flexShrink="0" _mobile={{ w: '88px' }}>
       {!initialOpen ? (
         <Button
           ref={triggerRef}
@@ -603,7 +609,8 @@ function ProductInquiryAction({ initialOpen = false }: { initialOpen?: boolean }
           variant="secondary"
           size="short"
           fullWidth
-          style={{ '--button-height': '36px', '--button-label-weight': '400' } as CSSProperties}
+          className={pdpStyles.inquiries.action}
+          style={{ '--button-height': 'var(--pdp-inquiry-button-height, 36px)' } as CSSProperties}
         >
           문의하기
         </Button>
@@ -809,13 +816,13 @@ function ProductTechnicalScale({
       gap="3"
     >
       <ProductTechnicalScaleBar level={level} />
-      <Flex justifyContent="space-between" gap="2">
+      <Grid gridAutoFlow="column" gridAutoColumns="minmax(0, 1fr)" gap="2">
         {labels.map((label) => (
           <Typography key={label} variant="b4" className={pdpStyles.techSpecs.scaleLabel}>
             {label}
           </Typography>
         ))}
-      </Flex>
+      </Grid>
     </ContentSection>
   );
 }
@@ -955,14 +962,12 @@ type ProductDetailNavigationProps = {
   apparel: boolean;
 };
 /** The measured native nav keeps its HTMLElement ref contract. */
-function ProductDetailNavigation({ ref, items, activeId, apparel }: ProductDetailNavigationProps) {
+function ProductDetailNavigation({ ref, items, activeId }: ProductDetailNavigationProps) {
   return (
     <nav
       ref={ref}
       aria-label="상품 상세 정보"
-      className={[pdpStyles.navigation.root, apparel && pdpStyles.navigation.apparel]
-        .filter(Boolean)
-        .join(' ')}
+      className={pdpStyles.navigation.root}
       style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
     >
       {items.map((item) => (
@@ -1087,7 +1092,7 @@ function ProductDetailReviews({ count, id, className, children }: ProductDetailR
       headerProps={{
         titleAs: 'h2',
         count,
-        countProps: { variant: 'b1M' },
+        countProps: { web: 'b1M', mo: 'b2M' },
         variant: 'productSection',
         titleProps: { web: 'h10B', mo: 'h8' },
       }}
@@ -1196,12 +1201,18 @@ function ProductDetailNoticeTable({ items }: { items: readonly ProductDetailSpec
         id: label,
         term: (
           <>
-            <Typography variant="b6B">{label}</Typography>
-            {note ? <Typography variant="b6">{note}</Typography> : null}
+            <Typography variant="b6B" mo="b8">
+              {label}
+            </Typography>
+            {note ? (
+              <Typography variant="b6" className={pdpStyles.support.noticeNote}>
+                {note}
+              </Typography>
+            ) : null}
           </>
         ),
         description: (
-          <Typography variant="b6">
+          <Typography variant="b6" mo="b8">
             {Array.isArray(value)
               ? value.join(' | ')
               : typeof value === 'string' && label === '컬러'
@@ -1404,7 +1415,8 @@ function ProductDetailSections({
           ]
             .filter(Boolean)
             .join(' ')}
-          gap="24px"
+          gap="96px"
+          _mobile={{ gap: '72px' }}
         >
           <ProductDetailInquiryContent empty={inquiriesEmpty} expanded={inquiriesExpanded} />
           <ProductDetailSupportSections
@@ -1448,7 +1460,7 @@ function ProductDetailMedia({
       <Box position="relative">
         <ProductDetailGallery onOpenImage={onOpenImage} images={images} productName={productName} />
         {platform === 'mobile' && (
-          <Box position="absolute" top="16px" right="16px" zIndex="2">
+          <Box position="absolute" top="16px" right="9px" zIndex="2">
             {mobileActions}
           </Box>
         )}
@@ -1500,7 +1512,7 @@ function ProductColorSelector({
       onValueChange={onValueChange}
       selectedLabelProps={
         apparelMobile
-          ? { language: 'ko', className: pdpStyles.options.apparelColorLabel }
+          ? { className: pdpStyles.options.apparelColorLabel }
           : undefined
       }
     />
@@ -2345,12 +2357,13 @@ function ProductDetailHeaderActions({
   return (
     <>
       {platform === 'mobile' && (
-        <HStack gap="16px">
-          <ShareButton ref={shareTrigger} size="24px" onClick={() => setShareOpen(true)} />
+        <HStack gap="6px" minH="38px">
+          <ShareButton ref={shareTrigger} size="34px" onClick={() => setShareOpen(true)} />
           <Wishlist
             active={wish}
             ariaLabel="관심상품"
             iconSize="20px"
+            size="34px"
             onActiveChange={onWishChange}
           />
         </HStack>
@@ -2876,7 +2889,7 @@ function ProductDetailPanel({
     </Box>
   );
 }
-/** Owns the recommendation regions' leading space, common interval, and platform visibility. */
+/** Owns spacing for the recommendation regions and displays the supplied lists. */
 function ProductDetailRecommendations({
   platform,
   products,
@@ -2921,7 +2934,7 @@ function ProductDetailFooter({
       <ProductDetailRecommendations
         platform={platform}
         products={recommendations}
-        alsoViewed={platform === 'mobile' ? alsoViewed : undefined}
+        alsoViewed={alsoViewed}
       />
       {platform === 'mobile' && (
         <ProductPurchaseActions
@@ -3130,9 +3143,13 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
         ? [product.primaryImage, product.hoverImage]
         : [];
   const recommendationCandidates = catalogue.filter((item) => item.id !== product?.id);
-  const recommendations = recommendationCandidates.slice(0, 6);
-  // [ 개발팀 바인딩 ] 두 레일은 별도 표시 목록입니다. 의류 미리보기의 함께 본 상품은 시안의 전용 표시 데이터이며 상세 URL과 열람 이력을 연결하지 않습니다. 통합 소유자가 실제 상품 ID와 상세 URL을 포함한 조회 결과를 공급하고 로딩·오류·재시도와 서버 응답 교체를 처리합니다.
-  const alsoViewed = preview === 'apparel' ? apparelAlsoViewedProducts : undefined;
+  const recommendationCount = 6;
+  const recommendations = recommendationCandidates.slice(0, recommendationCount);
+  // [ 개발팀 바인딩 ] RouteContent는 두 레일의 표시 목록을 각각 준비합니다. 일반 상세는 카탈로그 예시를, 의류 미리보기는 시안의 링크 없는 예시를 사용합니다. 상품 상세 통합 소유자가 상품 ID를 기준으로 실제 추천 목록을 조회하고 상품 ID·상세 URL과 함께 공급하며, 로딩·실패·재시도 및 상품 변경 시 목록 교체를 담당합니다.
+  const alsoViewed =
+    preview === 'apparel'
+      ? apparelAlsoViewedProducts
+      : recommendationCandidates.slice(recommendationCount, recommendationCount * 2);
   // PC/MO는 문의 영역의 DOM 소유자가 달라 hydration 후 현재 fragment 대상을 찾습니다.
   useEffect(() => {
     if (preview && window.location.hash === '#product-inquiries') {
