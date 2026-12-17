@@ -696,10 +696,11 @@ PC 1309px과 모바일 375px에서 등록용 원본에 `<style>`과 `<script>`�
 | 기능 | BO HTML에 넣는 속성 | FO에서 연결하는 동작 |
 | --- | --- | --- |
 | 섹션 탭 | 탐색 컨테이너에 `data-tab`, 각 링크에 `href="#marni"`처럼 섹션 ID 지정 | 클릭하면 해당 섹션으로 이동한다. 수동 스크롤 시 현재 섹션 링크에 `aria-current="location"`을 표시한다. |
+| 이미지 링크 | 각 캠페인 사진·상품·Archive 이미지의 `a.bo-image-link`에 확정된 `href`를 입력한다. | 목적지가 있는 이미지는 브라우저 링크로 동작한다. 주소가 비어 있는 항목은 이미지로 표시한다. |
 | 캐러셀 | 영역에 `data-carousel`, 스크롤 목록에 `data-carousel-track`, 버튼 그룹에 `data-carousel-controls`, 각 버튼에 `data-carousel-prev` 또는 `data-carousel-next` 지정 | 상품 및 Archive 캐러셀은 독립적으로 움직인다. PC에서 이전·다음 버튼을 제공하고 양끝에서 해당 버튼을 비활성화한다. 모바일은 가로 스와이프로 조작한다. |
 | 영역 바로가기 | 탭 아래에 `class="bo-jump" data-scroll-to href="#products"` 링크를 두고, 본문 최하단 상품목록 영역에 `id="products"`, `data-scroll-target`, `tabindex="-1"`을 지정 | 링크를 뷰포트 하단 중앙에 고정한다. 실행하면 URL 해시를 기록하고 상품목록 영역으로 스크롤과 포커스를 옮긴다. 상품목록의 시작점이 화면에 들어오거나 지나면 링크를 숨기고, 위로 돌아와 시작점이 화면 아래로 벗어나면 다시 표시한다. 동작 줄이기 설정에서는 즉시 이동하고 표시 상태도 즉시 바뀐다. |
 
-ID는 페이지에서 고유하게 유지한다. 각 캐러셀의 화살표는 `type="button"`과 `aria-label`을 유지하고, `aria-controls`에 해당 트랙의 ID를 적는다. 버튼 그룹의 `hidden`은 FO 초기화 후 해제된다. 캐러셀 트랙의 직계 자식이 카드이므로 카드 외부에 별도 래퍼를 추가할 때는 카드 이동 간격을 다시 확인한다. `bo-*` 클래스는 Panda 스타일이 사용하는 이름이다. 캠페인 이미지의 `<picture>`와 `<source srcset>`은 PC·모바일 이미지 분기를 담으므로 BO 저장 후 최종 HTML에 보존되는지 확인한다.
+ID는 페이지에서 고유하게 유지한다. 각 캐러셀의 화살표는 `type="button"`과 `aria-label`을 유지하고, `aria-controls`에 해당 트랙의 ID를 적는다. 버튼 그룹의 `hidden`은 FO 초기화 후 해제된다. 캐러셀 트랙의 직계 자식이 카드이므로 카드 외부에 별도 래퍼를 추가할 때는 카드 이동 간격을 다시 확인한다. `bo-*` 클래스는 Panda 스타일이 사용하는 이름이다. 캠페인 이미지의 `<picture>`와 `<source srcset>`은 PC·모바일 이미지 분기를 담으므로 BO 저장 후 최종 HTML에 보존되는지 확인한다. 이미지 31개에 `a.bo-image-link`와 대체 텍스트를 제공한다. BO 콘텐츠 등록 담당자가 캠페인·상품·Archive 항목별로 목적지를 확인한 후 해당 태그에 `href`를 지정한다.
 
 `#products`는 Archive 다음, 등록 본문 `</main>` 직전에 두는 빈 상품목록 영역이다. 실제 상품목록을 연결할 때 FO 개발자는 이 요소 내부에 출력하고 `id`, `data-scroll-target`, `tabindex`를 유지한다. `#wtaps-products`는 WTAPS 캐러셀의 트랙 ID다.
 

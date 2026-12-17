@@ -1097,6 +1097,10 @@ sources:
 
 러닝세션 목록의 모바일 제목과 소개 사이 간격은 16px이며, 소개는 첫 문장 뒤에서 줄을 바꾼다. 출처는 HKIT-3864 사용자 첨부와 `RunningSessionPage.tsx`, `RunningSession.recipe.tsx` 작업 트리다. Chromium 375px에서 간격과 줄바꿈 요소를 확인했다.
 
+## Collaborations 이미지 링크와 캠페인 상품명 (2026-12-17)
+
+등록용 HTML에서 캠페인 사진·상품·Archive 이미지에 목적지를 입력할 앵커를 둔다. Panda 레시피는 이미지와 포커스 스타일을 관리한다. 출처는 사용자 브라우저 코멘트와 `public/bo-html/collaborations.html`, `src/styles/collaborationsHtml.ts` 작업 트리다. [등록과 연동](routing.md#bo-등록-및-fo-연동-가이드)
+
 ## Collaborations 섹션 탐색 스크롤 (2026-12-11)
 
 `global.scss`의 루트 스크롤 규칙은 Collaborations 본문이 렌더링되고 브라우저의 동작 줄이기 설정이 꺼진 경우에 적용한다. [탐색 동작과 확인 범위](routing.md#hoka-x-collaborations-2026-12-11)

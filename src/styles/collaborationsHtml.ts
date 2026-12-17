@@ -212,6 +212,15 @@ export const collaborationsHtmlStyles = defineGlobalStyles({
   ".hoka-bo-collaborations[data-collection-links='hidden'] .bo-collection": {
     display: 'none',
   },
+  '.hoka-bo-collaborations .bo-image-link': {
+    display: 'block',
+  },
+  '.hoka-bo-collaborations .bo-image-link[href]': {
+    _focusVisible: { outline: '2px solid var(--color-focus-ring)', outlineOffset: '-3px' },
+  },
+  '.hoka-bo-collaborations .bo-photo picture': {
+    display: 'block',
+  },
   '.hoka-bo-collaborations .bo-photo': {
     display: 'block',
     '@media (max-width: 1024px)': {
@@ -271,6 +280,11 @@ export const collaborationsHtmlStyles = defineGlobalStyles({
       width: 'min(253px, 100%)',
       paddingBottom: '0',
     },
+  },
+  '.hoka-bo-collaborations .bo-product .bo-image-link': {
+    display: 'grid',
+    width: '100%',
+    minHeight: '0',
   },
   '.hoka-bo-collaborations .bo-product picture': {
     display: 'grid',
