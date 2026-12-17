@@ -1098,6 +1098,10 @@ sources:
 
 러닝세션 목록의 모바일 제목과 소개 사이 간격은 16px이며, 소개는 첫 문장 뒤에서 줄을 바꾼다. 출처는 HKIT-3864 사용자 첨부와 `RunningSessionPage.tsx`, `RunningSession.recipe.tsx` 작업 트리다. Chromium 375px에서 간격과 줄바꿈 요소를 확인했다.
 
+## Collaborations 이미지 링크와 캠페인 상품명 (2026-12-17)
+
+등록용 HTML에서 캠페인 사진·상품·Archive 이미지에 목적지를 입력할 앵커를 둔다. Panda 레시피는 이미지와 포커스 스타일을 관리한다. 캠페인 상품명에는 PC 16px·500·21px, 모바일 14px·500·150%, 공통 검정을 적용한다. 출처는 사용자 브라우저 코멘트와 `public/bo-html/collaborations.html`, `src/styles/collaborationsHtml.ts` 작업 트리다. [등록과 연동](routing.md#bo-등록-및-fo-연동-가이드)
+
 ## Collaborations 섹션 탐색 스크롤 (2026-12-11)
 
 `global.scss`의 루트 스크롤 규칙은 Collaborations 본문이 렌더링되고 브라우저의 동작 줄이기 설정이 꺼진 경우에 적용한다. [탐색 동작과 확인 범위](routing.md#hoka-x-collaborations-2026-12-11)
@@ -1355,6 +1359,8 @@ PC·모바일 결과의 옵션명은 14px/400, 행 금액 숫자와 원 단위�
 고객센터 Figma의 모달 공통 수정 주석에 따라 `ModalDialog.recipe.tsx`의 제목 기본 굵기를 PC·모바일 Bold(700)로 지정했다. 주문 상품 조회와 사이즈 가이드도 공통 굵기를 사용한다. Chromium 1920px·375px에서 주문 상품 조회, 사이즈 가이드, 필수 입력 안내, 로그아웃 확인, 배송조회, 보유 쿠폰 조회 제목의 굵기 700과 크기 24px·20px를 확인했다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)
 
 ## 주문 목록의 장바구니 담기 간격 (2026-12-07)
+
+2026-12-17 사용자 요청에 따라 주문 목록과 상세의 PC 상품 정보–버튼 간격을 18px로 통일했다. 두 화면은 `OrderProductSummary.cartAction="compact"`를 사용하며 모바일 간격은 12px이다. 출처는 `OrdersProducts.tsx`, `OrderDetails.tsx`, `OrderProductSummary.tsx` 작업 트리다.
 
 `OrdersProducts.tsx`의 PC 주문 목록 상품 행에 `OrderProductSummary.cartAction="compact"`를 적용해 상품 정보와 장바구니 담기 사이 간격을 32px에서 8px로 줄였다. 간격 수치는 Figma의 축소 요청에 맞춰 선택한 구현값이다. Chromium에서 PC 1920px 주문 목록 8px과 주문 상세 32px, 모바일 375px 주문 목록 12px을 확인했다. 출처는 장바구니/주문하기 피드백과 `OrdersProducts.tsx`, `OrderProductSummary.tsx` 작업 트리다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)
 

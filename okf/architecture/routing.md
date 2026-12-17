@@ -712,10 +712,11 @@ PC 1309px과 모바일 375px에서 등록용 원본에 `<style>`과 `<script>`�
 | 기능 | BO HTML에 넣는 속성 | FO에서 연결하는 동작 |
 | --- | --- | --- |
 | 섹션 탭 | 탐색 컨테이너에 `data-tab`, 각 링크에 `href="#marni"`처럼 섹션 ID 지정 | 클릭하면 해당 섹션으로 이동한다. 수동 스크롤 시 현재 섹션 링크에 `aria-current="location"`을 표시한다. |
+| 이미지 링크 | 각 캠페인 사진·상품·Archive 이미지의 `a.bo-image-link`에 확정된 `href`를 입력한다. | 목적지가 있는 이미지는 브라우저 링크로 동작한다. 주소가 비어 있는 항목은 이미지로 표시한다. |
 | 캐러셀 | 영역에 `data-carousel`, 스크롤 목록에 `data-carousel-track`, 버튼 그룹에 `data-carousel-controls`, 각 버튼에 `data-carousel-prev` 또는 `data-carousel-next` 지정 | 상품 및 Archive 캐러셀은 독립적으로 움직인다. PC에서 이전·다음 버튼을 제공하고 양끝에서 해당 버튼을 비활성화한다. 모바일은 가로 스와이프로 조작한다. |
 | 영역 바로가기 | 탭 아래에 `class="bo-jump" data-scroll-to href="#products"` 링크를 두고, 본문 최하단 상품목록 영역에 `id="products"`, `data-scroll-target`, `tabindex="-1"`을 지정 | 링크를 뷰포트 하단 중앙에 고정한다. 실행하면 URL 해시를 기록하고 상품목록 영역으로 스크롤과 포커스를 옮긴다. 상품목록의 시작점이 화면에 들어오거나 지나면 링크를 숨기고, 위로 돌아와 시작점이 화면 아래로 벗어나면 다시 표시한다. 동작 줄이기 설정에서는 즉시 이동하고 표시 상태도 즉시 바뀐다. |
 
-ID는 페이지에서 고유하게 유지한다. 각 캐러셀의 화살표는 `type="button"`과 `aria-label`을 유지하고, `aria-controls`에 해당 트랙의 ID를 적는다. 버튼 그룹의 `hidden`은 FO 초기화 후 해제된다. 캐러셀 트랙의 직계 자식이 카드이므로 카드 외부에 별도 래퍼를 추가할 때는 카드 이동 간격을 다시 확인한다. `bo-*` 클래스는 Panda 스타일이 사용하는 이름이다. 캠페인 이미지의 `<picture>`와 `<source srcset>`은 PC·모바일 이미지 분기를 담으므로 BO 저장 후 최종 HTML에 보존되는지 확인한다.
+ID는 페이지에서 고유하게 유지한다. 각 캐러셀의 화살표는 `type="button"`과 `aria-label`을 유지하고, `aria-controls`에 해당 트랙의 ID를 적는다. 버튼 그룹의 `hidden`은 FO 초기화 후 해제된다. 캐러셀 트랙의 직계 자식이 카드이므로 카드 외부에 별도 래퍼를 추가할 때는 카드 이동 간격을 다시 확인한다. `bo-*` 클래스는 Panda 스타일이 사용하는 이름이다. 캠페인 이미지의 `<picture>`와 `<source srcset>`은 PC·모바일 이미지 분기를 담으므로 BO 저장 후 최종 HTML에 보존되는지 확인한다. 이미지 31개에 `a.bo-image-link`와 대체 텍스트를 제공한다. BO 콘텐츠 등록 담당자가 캠페인·상품·Archive 항목별로 목적지를 확인한 후 해당 태그에 `href`를 지정한다.
 
 `#products`는 Archive 다음, 등록 본문 `</main>` 직전에 두는 빈 상품목록 영역이다. 실제 상품목록을 연결할 때 FO 개발자는 이 요소 내부에 출력하고 `id`, `data-scroll-target`, `tabindex`를 유지한다. `#wtaps-products`는 WTAPS 캐러셀의 트랙 ID다.
 
@@ -742,7 +743,7 @@ CTA 유무별 PC 1920px·모바일 375px 프레임을 확인했다. PC의 콘텐
 | 캠페인 설명 | PC·모바일 16px/400/150%, 한글 Pretendard와 영문 The Future HOKA | 한영 B4 16px/400/24px |
 | 캠페인 탐색 탭 | PC Regular 모드와 숫자 500, 16px/130%. 모바일 12px/130%, 선택 700·미선택 400 | 영문 B4 16px/400/24px. 모바일 B8B·B8 12px/700·400/18px |
 | 컬렉션 보러가기 | PC 16px, 모바일 14px, Medium 모드와 숫자 600, 행간 130% | 한글 B4M 16px/500/24px, B6M 14px/500/21px |
-| 캠페인 상품 이름 | PC 18px, 모바일 14px, Heading Weights Black 모드와 숫자 500 | 영문 Wide H10B 22px/900/22px, Compact H8B 20px/900/20px |
+| 캠페인 상품 이름 | 2026-12-17 사용자 지정. PC 16px·500·21px, 모바일 14px·500·150%, 검정 | 영문 B4M과 PC 줄높이 21px, 모바일 B6M과 줄높이 150%. PC·모바일 `#000000`. |
 | Archive 카드 상품명 | The Future HOKA Regular 400. PC 18px, 모바일 14px. 카드 캡션의 Body 스타일을 기준으로 판정 | 영문 B3 18px/400/27px, B6 14px/400/21px |
 
 Archive 카드 상품명은 PC 1309px에서 16개, 모바일 375px에서 15개 모두 표의 크기·굵기·줄높이로 렌더링됐고 HOKA Regular 폰트가 로드되었다.
@@ -765,6 +766,7 @@ Archive 카드 상품명은 PC 1309px에서 16개, 모바일 375px에서 15개 �
 - `/mypage/orders`의 PC 상품 정보와 장바구니 담기 사이 간격은 [주문 목록의 장바구니 담기 간격](ui.md#주문-목록의-장바구니-담기-간격-2026-12-07)을 따른다.
 - 재입고 알림 상품 행은 `/mypage/restock-alerts`에서 확인한다.
 - 주문 목록과 상세는 `/mypage/orders`, `/mypage/orders/preview-detail`, `/mypage/orders/preview-cancel-detail`, `/mypage/orders/preview-return-detail`, `/mypage/orders/preview-tracking`에서 확인한다.
+- 주문 목록과 상세에 장바구니 담기가 표시될 때 상품 정보와 버튼 사이 간격은 PC 18px, 모바일 12px이다. [간격과 실측 결과](ui.md#주문-목록의-장바구니-담기-간격-2026-12-07)
 - 취소·반품내역 빈 화면은 `/mypage/returns/preview-empty`에서 PC 상단 여백과 구분선을 확인한다. [PC 빈 화면 규격](ui.md#취소반품내역-pc-빈-화면-2026-12-07).
 
 ## 루트 레이아웃의 폰트별 문자 범위 (2026-12-08)
@@ -2775,6 +2777,12 @@ origin/pub-psh-1015의 ReviewsContent 이동·리뷰 표시 구조와 현재 브
 origin/pub-psh-1015의 추가 커밋 a075b78d·b4b33434를 병합했다. MyPageFrame·MyPageProductHistory·메뉴 데이터의 마이페이지 소유 경로 이동과 회원정보·배송지·상품내역 정리를 반영하고, 현재 브랜치의 메인 주문 요약 제거 및 EmptyState layout 계약을 유지했다. 삭제된 주문 fixture import를 복원하지 않았으며 상품내역 안내는 상대 브랜치의 정리된 current.note를 사용한다. 소스 그래프는 생성기로 갱신했다. 출처: 두 브랜치와 해당 병합 소스. TypeScript 및 충돌 대상 ESLint 통과; 브라우저 시각 검증 미실시.
 
 병합 보완: 이동된 MyPageProductHistory에서 최근 본 상품 PC 빈 안내의 기존 줄바꿈을 보존했다. 상태 경로는 변경하지 않았다. 해당 파일 ESLint 통과.
+
+## 더보기 현재 페이지와 전체 페이지 (2026-12-17)
+
+FAQ, 상품 상세 상품 문의, 1:1 문의 주문상품 조회의 더보기 카운터는 현재 페이지 번호와 전체 페이지 수를 표시한다. FAQ는 검색·카테고리를 적용한 결과를 10건 단위로 계산하고 조건을 바꾸면 첫 페이지로 돌아간다. 상품 문의는 첫 5건과 이후 16건을 각각 페이지로 세고, 비밀글 제외를 켜면 공개 문의로 전체 페이지를 다시 계산한다. 주문상품 조회는 첫 5건과 나머지를 한 번씩 표시하는 기존 동작에 맞춰 1/2로 표시한다. 마지막 추가 표시가 끝나면 더보기 버튼을 숨긴다. 출처는 사용자 첨부의 최신 댓글 및 `FaqContent.tsx`, `ProductDetailContent.tsx`, `InquiryOrderLookup.tsx` 작업 트리다.
+
+Chromium PC 1440px·모바일 375px에서 FAQ와 주문상품 조회의 1/2 및 마지막 버튼 제거, 상품 문의의 1/5부터 4/5까지의 진행과 비밀글 제외 후 첫 페이지 복귀를 확인했다. 쿠폰의 기존 페이지 진행도 확인했다.
 
 ## 공통 더보기 표시 규칙 (2026-11-18)
 

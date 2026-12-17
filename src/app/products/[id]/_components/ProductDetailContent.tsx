@@ -520,9 +520,12 @@ function InquiryBoard({
   const displayedItems = visibleItems.slice(0, limit);
   const nextCount = Math.min(loadMoreSize, visibleItems.length - limit);
   const more =
-    nextCount > 0
+    pageSize !== undefined && nextCount > 0
       ? {
-          counter: { current: displayedItems.length, total: visibleItems.length },
+          counter: {
+            current: 1 + Math.ceil((displayedItems.length - pageSize) / loadMoreSize),
+            total: 1 + Math.ceil((visibleItems.length - pageSize) / loadMoreSize),
+          },
           onLoadMore: () => setShownCount((count) => count + nextCount),
         }
       : undefined;

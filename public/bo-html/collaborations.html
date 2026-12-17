@@ -1,4 +1,5 @@
 <!-- BO 등록 영역은 아래 main 태그 전체입니다. FO가 스타일과 data-tab, data-carousel, data-scroll-to 동작을 제공합니다. -->
+<!-- [ 개발팀 바인딩 ] BO 콘텐츠 등록 담당자가 목적지를 가진 이미지의 bo-image-link에 href를 입력합니다. href가 비어 있는 이미지는 일반 이미지로 표시됩니다. -->
 <main class="hoka-bo-collaborations" data-collaborations-page data-collection-links="visible">
   <div class="bo-inner bo-title"><h1 lang="en">Collaborations</h1></div>
   <nav class="bo-nav" data-tab aria-label="협업 컬렉션">
@@ -24,30 +25,34 @@
         </div>
         <a href="/collection" class="bo-collection"><span>컬렉션 보러가기</span></a>
       </div>
-      <picture class="bo-photo bo-first">
-        <img
-          src="https://hoka-qd-contents.innoplecloud.net/bo/explore/2026/12/11/e5d4c8bd-9e0e-4154-9c52-1fd52f1cfb67.webp"
-          width="500"
-          height="560"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
-      <picture class="bo-photo bo-second">
-        <source
-          media="(max-width: 1024px)"
-          srcset="/images/collaborations/wtaps-mobile-campaign-2.webp"
-        />
-        <img
-          src="/images/collaborations/wtaps-campaign-2.webp"
-          width="500"
-          height="560"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
+      <a class="bo-image-link bo-photo bo-first">
+        <picture>
+          <img
+            src="https://hoka-qd-contents.innoplecloud.net/bo/explore/2026/12/11/e5d4c8bd-9e0e-4154-9c52-1fd52f1cfb67.webp"
+            width="500"
+            height="560"
+            alt="HOKA x WTAPS 캠페인 사진 1"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </a>
+      <a class="bo-image-link bo-photo bo-second">
+        <picture>
+          <source
+            media="(max-width: 1024px)"
+            srcset="/images/collaborations/wtaps-mobile-campaign-2.webp"
+          />
+          <img
+            src="/images/collaborations/wtaps-campaign-2.webp"
+            width="500"
+            height="560"
+            alt="HOKA x WTAPS 캠페인 사진 2"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </a>
       <div class="bo-products" data-carousel>
         <div
           class="bo-rail"
@@ -58,55 +63,63 @@
           tabindex="0"
         >
           <figure class="bo-product">
-            <picture>
-              <img
-                src="https://hoka-qd-contents.innoplecloud.net/bo/explore/2026/12/11/606c9673-e008-4be1-8a4e-b275ff5aecce.webp"
-                width="441"
-                height="358"
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
+            <a class="bo-image-link">
+              <picture>
+                <img
+                  src="https://hoka-qd-contents.innoplecloud.net/bo/explore/2026/12/11/606c9673-e008-4be1-8a4e-b275ff5aecce.webp"
+                  width="441"
+                  height="358"
+                  alt="Speedgoat TS WTAPS"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </a>
             <figcaption lang="en">Speedgoat TS WTAPS</figcaption>
           </figure>
           <figure class="bo-product">
-            <picture>
-              <img
-                src="/images/collaborations/wtaps-product-2.webp"
-                width="441"
-                height="358"
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
+            <a class="bo-image-link">
+              <picture>
+                <img
+                  src="/images/collaborations/wtaps-product-2.webp"
+                  width="441"
+                  height="358"
+                  alt="Speedgoat TS WTAPS"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </a>
             <figcaption lang="en">Speedgoat TS WTAPS</figcaption>
           </figure>
           <figure class="bo-product">
-            <picture>
-              <img
-                src="/images/collaborations/wtaps-product-3.webp"
-                width="441"
-                height="358"
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
+            <a class="bo-image-link">
+              <picture>
+                <img
+                  src="/images/collaborations/wtaps-product-3.webp"
+                  width="441"
+                  height="358"
+                  alt="Trail Run Hat WTAPS"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </a>
             <figcaption lang="en">Trail Run Hat WTAPS</figcaption>
           </figure>
           <figure class="bo-product">
-            <picture>
-              <img
-                src="/images/collaborations/wtaps-product-4.webp"
-                width="441"
-                height="358"
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
+            <a class="bo-image-link">
+              <picture>
+                <img
+                  src="/images/collaborations/wtaps-product-4.webp"
+                  width="441"
+                  height="358"
+                  alt="Trail Run Vest 8L WTAPS"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </a>
             <figcaption lang="en">Trail Run Vest 8L WTAPS</figcaption>
           </figure>
         </div>
@@ -140,34 +153,38 @@
         </div>
         <a href="/collection" class="bo-collection"><span>컬렉션 보러가기</span></a>
       </div>
-      <picture class="bo-photo bo-first">
-        <source
-          media="(max-width: 1024px)"
-          srcset="/images/collaborations/marni-mobile-campaign-1.webp"
-        />
-        <img
-          src="/images/collaborations/marni-campaign-1.webp"
-          width="500"
-          height="560"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
-      <picture class="bo-photo bo-second">
-        <source
-          media="(max-width: 1024px)"
-          srcset="/images/collaborations/marni-mobile-campaign-2.webp"
-        />
-        <img
-          src="/images/collaborations/marni-campaign-2.webp"
-          width="500"
-          height="560"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
+      <a class="bo-image-link bo-photo bo-first">
+        <picture>
+          <source
+            media="(max-width: 1024px)"
+            srcset="/images/collaborations/marni-mobile-campaign-1.webp"
+          />
+          <img
+            src="/images/collaborations/marni-campaign-1.webp"
+            width="500"
+            height="560"
+            alt="HOKA x MARNI 캠페인 사진 1"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </a>
+      <a class="bo-image-link bo-photo bo-second">
+        <picture>
+          <source
+            media="(max-width: 1024px)"
+            srcset="/images/collaborations/marni-mobile-campaign-2.webp"
+          />
+          <img
+            src="/images/collaborations/marni-campaign-2.webp"
+            width="500"
+            height="560"
+            alt="HOKA x MARNI 캠페인 사진 2"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </a>
       <div class="bo-products" data-carousel>
         <div
           class="bo-rail"
@@ -178,42 +195,48 @@
           tabindex="0"
         >
           <figure class="bo-product">
-            <picture>
-              <img
-                src="/images/collaborations/marni-product-1.webp"
-                width="441"
-                height="358"
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
+            <a class="bo-image-link">
+              <picture>
+                <img
+                  src="/images/collaborations/marni-product-1.webp"
+                  width="441"
+                  height="358"
+                  alt="Clifton MARNI"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </a>
             <figcaption lang="en">Clifton MARNI</figcaption>
           </figure>
           <figure class="bo-product">
-            <picture>
-              <img
-                src="/images/collaborations/marni-product-2.webp"
-                width="441"
-                height="358"
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
+            <a class="bo-image-link">
+              <picture>
+                <img
+                  src="/images/collaborations/marni-product-2.webp"
+                  width="441"
+                  height="358"
+                  alt="Clifton MARNI"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </a>
             <figcaption lang="en">Clifton MARNI</figcaption>
           </figure>
           <figure class="bo-product">
-            <picture>
-              <img
-                src="/images/collaborations/marni-product-3.webp"
-                width="441"
-                height="358"
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
+            <a class="bo-image-link">
+              <picture>
+                <img
+                  src="/images/collaborations/marni-product-3.webp"
+                  width="441"
+                  height="358"
+                  alt="Clifton MARNI"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </a>
             <figcaption lang="en">Clifton MARNI</figcaption>
           </figure>
         </div>
@@ -246,34 +269,38 @@
         </div>
         <a href="/collection" class="bo-collection"><span>컬렉션 보러가기</span></a>
       </div>
-      <picture class="bo-photo bo-first">
-        <source
-          media="(max-width: 1024px)"
-          srcset="/images/collaborations/beams-mobile-campaign-1.webp"
-        />
-        <img
-          src="/images/collaborations/beams-campaign-1.webp"
-          width="500"
-          height="560"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
-      <picture class="bo-photo bo-second">
-        <source
-          media="(max-width: 1024px)"
-          srcset="/images/collaborations/beams-mobile-campaign-2.webp"
-        />
-        <img
-          src="/images/collaborations/beams-campaign-2.webp"
-          width="500"
-          height="560"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
+      <a class="bo-image-link bo-photo bo-first">
+        <picture>
+          <source
+            media="(max-width: 1024px)"
+            srcset="/images/collaborations/beams-mobile-campaign-1.webp"
+          />
+          <img
+            src="/images/collaborations/beams-campaign-1.webp"
+            width="500"
+            height="560"
+            alt="HOKA x BEAMS 캠페인 사진 1"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </a>
+      <a class="bo-image-link bo-photo bo-second">
+        <picture>
+          <source
+            media="(max-width: 1024px)"
+            srcset="/images/collaborations/beams-mobile-campaign-2.webp"
+          />
+          <img
+            src="/images/collaborations/beams-campaign-2.webp"
+            width="500"
+            height="560"
+            alt="HOKA x BEAMS 캠페인 사진 2"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </a>
       <div class="bo-products" data-carousel>
         <div
           class="bo-rail"
@@ -284,29 +311,33 @@
           tabindex="0"
         >
           <figure class="bo-product">
-            <picture>
-              <img
-                src="/images/collaborations/beams-product-1.webp"
-                width="441"
-                height="358"
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
+            <a class="bo-image-link">
+              <picture>
+                <img
+                  src="/images/collaborations/beams-product-1.webp"
+                  width="441"
+                  height="358"
+                  alt="Bondi 7 BEAMS"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </a>
             <figcaption lang="en">Bondi 7 BEAMS</figcaption>
           </figure>
           <figure class="bo-product">
-            <picture>
-              <img
-                src="/images/collaborations/beams-product-2.webp"
-                width="441"
-                height="358"
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
+            <a class="bo-image-link">
+              <picture>
+                <img
+                  src="/images/collaborations/beams-product-2.webp"
+                  width="441"
+                  height="358"
+                  alt="Bondi 7 BEAMS"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </a>
             <figcaption lang="en">Bondi 7 BEAMS</figcaption>
           </figure>
         </div>
@@ -355,211 +386,243 @@
         tabindex="0"
       >
         <figure>
-          <picture>
-            <img
-              src="https://hoka-qd-contents.innoplecloud.net/bo/explore/2026/12/11/36277631-efe8-4f83-8827-51d881ca54e9.webp"
-              width="500"
-              height="666"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <a class="bo-image-link">
+            <picture>
+              <img
+                src="https://hoka-qd-contents.innoplecloud.net/bo/explore/2026/12/11/36277631-efe8-4f83-8827-51d881ca54e9.webp"
+                width="500"
+                height="666"
+                alt="U Mafate Speed 2 TS XLIM"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </a>
           <figcaption lang="en">U Mafate Speed 2 TS XLIM</figcaption>
         </figure>
         <figure>
-          <picture>
-            <img
-              src="/images/collaborations/archive-2.webp"
-              width="500"
-              height="666"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <a class="bo-image-link">
+            <picture>
+              <img
+                src="/images/collaborations/archive-2.webp"
+                width="500"
+                height="666"
+                alt="U Mafate Speed 2 TS XLIM"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </a>
           <figcaption lang="en">U Mafate Speed 2 TS XLIM</figcaption>
         </figure>
         <figure>
-          <picture>
-            <img
-              src="/images/collaborations/archive-3.webp"
-              width="500"
-              height="666"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <a class="bo-image-link">
+            <picture>
+              <img
+                src="/images/collaborations/archive-3.webp"
+                width="500"
+                height="666"
+                alt="Mafate X _J.L - A.L_"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </a>
           <figcaption lang="en">Mafate X _J.L - A.L_</figcaption>
         </figure>
         <figure>
-          <picture>
-            <img
-              src="/images/collaborations/archive-4.webp"
-              width="500"
-              height="666"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <a class="bo-image-link">
+            <picture>
+              <img
+                src="/images/collaborations/archive-4.webp"
+                width="500"
+                height="666"
+                alt="Mafate X _J.L - A.L_"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </a>
           <figcaption lang="en">Mafate X _J.L - A.L_</figcaption>
         </figure>
         <figure>
-          <picture>
-            <img
-              src="/images/collaborations/archive-5.webp"
-              width="500"
-              height="666"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <a class="bo-image-link">
+            <picture>
+              <img
+                src="/images/collaborations/archive-5.webp"
+                width="500"
+                height="666"
+                alt="Rocket X3 John Elliot"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </a>
           <figcaption lang="en">Rocket X3 John Elliot</figcaption>
         </figure>
         <figure>
-          <picture>
-            <img
-              src="/images/collaborations/archive-6.webp"
-              width="500"
-              height="666"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <a class="bo-image-link">
+            <picture>
+              <img
+                src="/images/collaborations/archive-6.webp"
+                width="500"
+                height="666"
+                alt="Clifton One9 Supervsn"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </a>
           <figcaption lang="en">Clifton One9 Supervsn</figcaption>
         </figure>
         <figure>
-          <picture>
-            <img
-              src="/images/collaborations/archive-7.webp"
-              width="500"
-              height="666"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <a class="bo-image-link">
+            <picture>
+              <img
+                src="/images/collaborations/archive-7.webp"
+                width="500"
+                height="666"
+                alt="Clifton One9 Supervsn"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </a>
           <figcaption lang="en">Clifton One9 Supervsn</figcaption>
         </figure>
         <figure>
-          <picture>
-            <img
-              src="/images/collaborations/archive-8.webp"
-              width="500"
-              height="666"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <a class="bo-image-link">
+            <picture>
+              <img
+                src="/images/collaborations/archive-8.webp"
+                width="500"
+                height="666"
+                alt="Tecton X 2 MAAP"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </a>
           <figcaption lang="en">Tecton X 2 MAAP</figcaption>
         </figure>
         <figure data-bo-desktop-only>
-          <picture>
-            <img
-              src="/images/collaborations/archive-9.webp"
-              width="500"
-              height="666"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <a class="bo-image-link">
+            <picture>
+              <img
+                src="/images/collaborations/archive-9.webp"
+                width="500"
+                height="666"
+                alt="Kawana Mid Studio Proba"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </a>
           <figcaption lang="en">Kawana Mid Studio Proba</figcaption>
         </figure>
         <figure>
-          <picture>
-            <img
-              src="/images/collaborations/archive-10.webp"
-              width="500"
-              height="666"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <a class="bo-image-link">
+            <picture>
+              <img
+                src="/images/collaborations/archive-10.webp"
+                width="500"
+                height="666"
+                alt="Ora Primo Studio Proba"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </a>
           <figcaption lang="en">Ora Primo Studio Proba</figcaption>
         </figure>
         <figure>
-          <picture>
-            <img
-              src="/images/collaborations/archive-11.webp"
-              width="500"
-              height="666"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <a class="bo-image-link">
+            <picture>
+              <img
+                src="/images/collaborations/archive-11.webp"
+                width="500"
+                height="666"
+                alt="Speedgoat 6 Studio Proba"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </a>
           <figcaption lang="en">Speedgoat 6 Studio Proba</figcaption>
         </figure>
         <figure>
-          <picture>
-            <img
-              src="/images/collaborations/archive-12.webp"
-              width="500"
-              height="666"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <a class="bo-image-link">
+            <picture>
+              <img
+                src="/images/collaborations/archive-12.webp"
+                width="500"
+                height="666"
+                alt="Elevon x Spencer Badu"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </a>
           <figcaption lang="en">Elevon x Spencer Badu</figcaption>
         </figure>
         <figure>
-          <picture>
-            <img
-              src="/images/collaborations/archive-13.webp"
-              width="500"
-              height="666"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <a class="bo-image-link">
+            <picture>
+              <img
+                src="/images/collaborations/archive-13.webp"
+                width="500"
+                height="666"
+                alt="Elevon x Spencer Badu"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </a>
           <figcaption lang="en">Elevon x Spencer Badu</figcaption>
         </figure>
         <figure>
-          <picture>
-            <img
-              src="/images/collaborations/archive-14.webp"
-              width="500"
-              height="666"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <a class="bo-image-link">
+            <picture>
+              <img
+                src="/images/collaborations/archive-14.webp"
+                width="500"
+                height="666"
+                alt="Bondi B3LS MARNI"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </a>
           <figcaption lang="en">Bondi B3LS MARNI</figcaption>
         </figure>
         <figure>
-          <picture>
-            <img
-              src="/images/collaborations/archive-15.webp"
-              width="500"
-              height="666"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <a class="bo-image-link">
+            <picture>
+              <img
+                src="/images/collaborations/archive-15.webp"
+                width="500"
+                height="666"
+                alt="Bondi B3LS MARNI"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </a>
           <figcaption lang="en">Bondi B3LS MARNI</figcaption>
         </figure>
         <figure>
-          <picture>
-            <img
-              src="/images/collaborations/archive-16.webp"
-              width="500"
-              height="666"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+          <a class="bo-image-link">
+            <picture>
+              <img
+                src="/images/collaborations/archive-16.webp"
+                width="500"
+                height="666"
+                alt="Bondi B3LS MARNI"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </a>
           <figcaption lang="en">Bondi B3LS MARNI</figcaption>
         </figure>
       </div>
