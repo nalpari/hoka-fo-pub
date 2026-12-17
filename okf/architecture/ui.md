@@ -1298,6 +1298,8 @@ PC·모바일 결과의 옵션명은 14px/400, 행 금액 숫자와 원 단위�
 
 ## 주문 목록의 장바구니 담기 간격 (2026-12-07)
 
+2026-12-17 사용자 요청에 따라 주문 목록과 상세의 PC 상품 정보–버튼 간격을 18px로 통일했다. 두 화면은 `OrderProductSummary.cartAction="compact"`를 사용하며 모바일 간격은 12px이다. 출처는 `OrdersProducts.tsx`, `OrderDetails.tsx`, `OrderProductSummary.tsx` 작업 트리다.
+
 `OrdersProducts.tsx`의 PC 주문 목록 상품 행에 `OrderProductSummary.cartAction="compact"`를 적용해 상품 정보와 장바구니 담기 사이 간격을 32px에서 8px로 줄였다. 간격 수치는 Figma의 축소 요청에 맞춰 선택한 구현값이다. Chromium에서 PC 1920px 주문 목록 8px과 주문 상세 32px, 모바일 375px 주문 목록 12px을 확인했다. 출처는 장바구니/주문하기 피드백과 `OrdersProducts.tsx`, `OrderProductSummary.tsx` 작업 트리다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)
 
 ## 최근 본 상품 빈 화면의 안내 문구 (2026-12-07)

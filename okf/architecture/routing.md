@@ -749,6 +749,7 @@ Archive 카드 상품명은 PC 1309px에서 16개, 모바일 375px에서 15개 �
 - `/mypage/orders`의 PC 상품 정보와 장바구니 담기 사이 간격은 [주문 목록의 장바구니 담기 간격](ui.md#주문-목록의-장바구니-담기-간격-2026-12-07)을 따른다.
 - 재입고 알림 상품 행은 `/mypage/restock-alerts`에서 확인한다.
 - 주문 목록과 상세는 `/mypage/orders`, `/mypage/orders/preview-detail`, `/mypage/orders/preview-cancel-detail`, `/mypage/orders/preview-return-detail`, `/mypage/orders/preview-tracking`에서 확인한다.
+- 주문 목록과 상세에 장바구니 담기가 표시될 때 상품 정보와 버튼 사이 간격은 PC 18px, 모바일 12px이다. [간격과 실측 결과](ui.md#주문-목록의-장바구니-담기-간격-2026-12-07)
 - 취소·반품내역 빈 화면은 `/mypage/returns/preview-empty`에서 PC 상단 여백과 구분선을 확인한다. [PC 빈 화면 규격](ui.md#취소반품내역-pc-빈-화면-2026-12-07).
 
 ## 루트 레이아웃의 폰트별 문자 범위 (2026-12-08)

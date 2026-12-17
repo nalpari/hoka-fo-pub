@@ -107,7 +107,7 @@ function DetailProduct({ line }: { line: OrderLine }) {
           image={line.image}
           name={line.name}
           optionText={formatProductOptions(line)}
-          cartAction
+          cartAction="compact"
         />
       </Box>
       <Typography role="cell" variant="b6M" className={css({ textAlign: 'center' })}>
