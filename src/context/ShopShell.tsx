@@ -788,8 +788,8 @@ function FooterLegalLinks() {
         <Flex className={shellStyles.FooterLegalLinksStyles.row}>
           <Typography as="span">
             대표이메일 :{' '}
-            <Typography as="a" href="mailto:webmaster@hoka.com" variant="b8" tone="inverse">
-              webmaster@hoka.com
+            <Typography as="a" href="mailto:webmaster@hokakorea.co.kr" variant="b8" tone="inverse">
+              webmaster@hokakorea.co.kr
             </Typography>
           </Typography>
         </Flex>

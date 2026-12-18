@@ -4,13 +4,14 @@ title: '프로젝트 개요'
 description: '서비스 목적, 기술 버전과 구현 범위를 설명한다.'
 tags: [hoka, frontend, overview]
 status: draft
-updated: '2026-12-11'
+updated: '2026-12-18'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
 source_revision: c9e8b1a75bdd4a2d52308410b8ce77773464a9e6
 working_tree_sources:
   - src/data/legal/TermsOfUse.tsx
+  - src/data/legal/PrivacyPolicy.tsx
   - src/app/products/featured/[gender]/[listing]/featuredProductFixture.ts
   - src/app/cart/cart-preview.ts
   - src/app/checkout/checkout-summary.ts
@@ -424,6 +425,8 @@ EveryRun 프리뷰는 제공 시안의 6개 사이즈와 4개 항목을 고정 �
 상품상세 통합 소유자는 양말 가이드가 필요한 용품에 선택적 `Product.sizeGuide` 값 `socks`를 전달한다. 상세는 현재 상품의 값을 확인해 고객센터 사이즈가이드의 용품 공용 표를 표시한다. 고객센터와 상품상세가 `size-guide.data.ts`의 표를 읽는다. 구매 사이즈는 상품의 `sizes`에서 읽고, 본문 실측표는 `measurementChart`로 별도 공급한다. 화면에서는 모달 열기와 닫기를 로컬로 처리한다. 출처는 `src/mocks/products.ts`와 상품상세 표시 모델 작업 트리다. [IA와 화면](architecture/routing.md#양말-상품-상세와-사이즈-가이드-2026-11-27).
 
 ## 회원가입·푸터 약관 원문 (2026-12-02)
+
+2026-12-18 사용자 요청에 따라 개인정보처리방침의 개인정보 보호 문의용 전자우편을 `webmaster@hokakorea.co.kr`로 표시한다. 출처는 `src/data/legal/PrivacyPolicy.tsx` 작업 트리다. [공통 푸터 대표이메일](architecture/state.md#ia-검수-목록의-공통-셸-2026-11-27)에도 같은 주소를 사용한다.
 
 개인정보처리방침 표 8개와 회원가입 동의서 표 3개는 각각 해당 Word 원본의 열 너비 비율을 colgroup에 백분율로 지정한다.
 
