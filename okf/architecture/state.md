@@ -772,6 +772,12 @@ MyPageDataContext에 프로필·상품내역·쿠폰·요약/추천·결제수�
 
 PC 오류일 때 추천 영역을 숨기고 544px 패널에 오류만 표시하며 모바일은 기존 섹션을 유지한다. recentTopPadding은 기본 24px 또는 자동완성/오류 32px인 표시 옵션이다. 열린 상태에서 PC/MO 전환 시 입력값이 유지되는 것을 확인했다. 전체 수치와 검증 한계는 [전체 검색 Figma 적용](ui.md#전체-검색-figma-적용-2026-11-02)을 따른다. 기존 상태·서비스 계약은 이 표시 변경의 영향을 받지 않는다. 검토: codex/gpt-6, 2026-11-02T02:35:01.795Z; 위 두 파일은 미커밋 작업 트리 출처다.
 
+## 헤더 검색어 미입력 오류와 닫기 (HKIT-3890)
+
+헤더 돋보기로 검색창을 열고 빈 값이나 공백을 제출하면 현재 페이지에 머물며 입력 영역 아래에 `검색어를 입력해주세요.`를 표시한다. 오류 중에는 2px 빨간 테두리를 표시하고 PC는 544px 오류 패널, 모바일은 최근·추천·인기 검색어 섹션을 사용한다. 닫기·Escape·바깥 클릭과 PC 메뉴 전환은 공통 검색 숨김 경로에서 오류를 지운다. 다시 열면 새 제출까지 오류가 없다. 검색어 입력 시 기존 표시 오류를 지우며 정상 검색은 기존 결과 URL로 이동한다. 첨부의 금칙어 문구는 금칙어 시안에서 사용한 값이며 해당 판정은 서비스 연결 범위다.
+
+시크릿 Chrome PC 창에서 검색 열기, 빈 값 제출, 닫기 후 초기화를 확인했다. Chrome의 새 브라우저 컨텍스트에서 PC 1920px·모바일 375px의 돋보기 빈 값 제출, 공백 Enter, 닫기·Escape와 재진입, 정상 검색 URL을 확인했다. 출처는 `src/context/ShopShell.tsx`·`ShopShell.recipe.tsx` 작업 트리와 [테스트 케이스 HKIT-504](https://hokakorea.atlassian.net/browse/HKIT-504), [결함 HKIT-3890](https://hokakorea.atlassian.net/jira/browse/HKIT-3890)이다.
+
 ## GNB 표시와 상태 경계 검토 (2026-11-02)
 
 Navigation 시안 적용 범위의 ShopShell 메뉴·헤더·프로모션 표시를 검토했다. SiteHeader의 activeMenu/search 배타적 열림과 URL 활성 항목, MenuDrawer의 activeMenu·기본 Featured 열림·다른 그룹 전환·뒤로가기/닫기 포커스 소유권은 유지했다. 현재 앱의 로그인 상태도 바꾸지 않았다. 새 요청·인증·저장·서비스 콜백을 추가하지 않았다. MegaMenu.columns.activeItemEmphasis는 제목형 활성 강조를 고르는 표시 옵션이며 서버 카테고리 선택 정책이 아니다. [수치와 실제 확인](ui.md#gnb-figma-적용-2026-11-02)을 참고한다. 작업 트리 출처: src/context/ShopShell.tsx, src/data/megaMenu.ts. 검토: codex/gpt-6, 2026-11-02T03:53:14.763Z.
