@@ -132,7 +132,7 @@ IA 268은 프로젝트에 추가한 `EXPLORE > Partnerships > HOKA x Collaborati
 
 ## UTMB 메뉴와 기존 IA 연결 (2026-12-11)
 
-IA 158의 `EXPLORE > Partnerships > UTMB`와 GNB의 `스토리 > Partnerships > UTMB`에서 `/explore/partnerships/utmb`를 열 수 있다. 원본 FO 코드 `eland_hex_06`과 로그인 분류를 보존하고 PC·모바일 시안 수급 및 퍼블리싱 완료를 표시한다. 화면 경로와 소스는 `screenConnections.ts`에서, 수급과 진행 상태는 `screenProgress.ts`에서 관리한다. [라우팅과 플랫폼](architecture/routing.md#hoka-x-utmb-2026-12-11)
+IA 158의 `EXPLORE > Partnerships > UTMB`, GNB의 `스토리 > Partnerships > UTMB`, 푸터 `ABOUT US > UTMB`에서 `/story/utmb`를 열 수 있다. 원본 FO 코드 `eland_hex_06`과 로그인 분류를 보존하고 PC·모바일 시안 수급 및 퍼블리싱 완료를 표시한다. 화면 경로와 소스는 `screenConnections.ts`에서, 수급과 진행 상태는 `screenProgress.ts`에서 관리한다. [라우팅과 플랫폼](architecture/routing.md#hoka-x-utmb-2026-12-11)
 
 ## 주문서와 마이페이지의 배송지 예시 공유 (2026-11-12)
 
@@ -157,6 +157,13 @@ IA 158의 `EXPLORE > Partnerships > UTMB`와 GNB의 `스토리 > Partnerships > 
 `src/data/supportContacts.ts`의 supportContacts와 supportContactHours를 고객센터 메인과 ShopShell 푸터가 공유한다. 제품·매장 080-960-0456, 온라인 1551-0458, 평일 09:00~18:00·점심 12:00~13:00·토/일/공휴일 휴무는 사용자 지정 화면설계서 기준 고정 안내다. [출처와 실제 검증](architecture/support-design.md#푸터와-고객센터-운영정보-공유-2026-11-02)을 참고한다.
 
 `src/data/footerData.ts`의 Shop 그룹에서 매장 찾기 링크는 노출 보류로 주석 처리한다. [공통 메뉴 노출 범위](architecture/state.md#매장-찾기-공통-메뉴-숨김-2026-12-18)
+
+### 푸터 ABOUT US 메뉴 (2026-12-18)
+
+공통 푸터의 첫 그룹 `ABOUT US`는 로드 러닝 가이드, 트레일 러닝 가이드, GORE-TEX®, UTMB, HOKA X Collaborations 순서로 표시한다. 푸터 GORE-TEX®의 주소는 사용자 지정 `/story/gore-tex`이며 화면은 구현 대기 상태다. 나머지 네 항목은 스토리 메뉴와 같은 화면을 연다. 출처는 사용자 브라우저 코멘트, `src/data/footerData.ts`와 `src/data/megaMenu.ts` 작업 트리다.
+
+Chrome PC 1203px·모바일 375px에서 표시 순서와 목적지, 모바일 아코디언을 확인했다. 기존 스토리 화면 네 곳은 개발 서버에서 응답 200을 확인했다.
+
 
 ## 상품 리뷰·문의 표현 검토 (2026-10-23)
 

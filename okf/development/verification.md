@@ -177,6 +177,8 @@ Chromium 1920px·375px에서 로드 8개·트레일 4개 상품, 상품별 비�
 
 `tests/preview-links.test.mjs`는 기존 IA 158의 Partnerships 계층, 새 UTMB 경로와 페이지 소스를 확인하며 Featured의 러닝 세션 계층과 링크 검사도 유지한다. preview 링크·진행 상태·소스 그래프 검사 31개, TypeScript와 프로덕션 빌드가 통과했다. 빌드는 UTMB 경로를 정적으로 생성했다. PC·모바일 Chromium에서 GNB 링크로 진입했고 IA 구조도의 연결 경로와 페이지 소스를 확인했다.
 
+2026-12-18 IA 158의 기대 주소를 `/story/utmb`로 갱신했다. 소스 연결은 기존 `src/app/explore/partnerships/utmb/page.tsx`를 사용한다. 관련 Node 테스트 22개를 통과했다. Chrome PC 1203px·모바일 375px에서 푸터 진입과 스토리 메뉴 링크를 확인했다. 새 주소에 쿼리를 붙여 직접 열면 주소가 유지되며 기존 URL도 HTTP 200으로 열렸다.
+
 1920px·375px에서 배너 자산 선택과 세 코스 패널을 클릭·키보드로 확인했다. 1309px·375px·320px에서 캡슐 안에 세 탭이 들어가는지, 탭 배경이 투명한지, 선택 탭 밑줄이 파란색인지 확인했다. 320px 전체 문서의 가로 넘침은 기존 공통 푸터 사업자정보확인 링크에서도 같은 값으로 발생하며 Collaborations에서도 재현된다. 검증 출처는 Codex 브라우저와 코드 실행 결과다.
 
 ## 파일 요약 테스트의 Node API 참조 (2026-12-01)

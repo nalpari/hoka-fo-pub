@@ -17,6 +17,7 @@ working_tree_sources:
   - src/app/explore/guides/running-guides.data.ts
   - public/images/running-guides/
   - src/app/explore/partnerships/utmb/
+  - next.config.ts
   - public/images/utmb/
   - public/bo-html/collaborations.html
   - src/app/explore/partnerships/collaborations/
@@ -671,7 +672,9 @@ Chromium PC 1440px·모바일 375px에서 두 가이드의 카드 순서, 12개 
 
 ## HOKA x UTMB (2026-12-11)
 
-`/explore/partnerships/utmb`는 스토리의 Partnerships 메뉴와 IA 158에서 연다. 상단과 마지막 배너는 시안에서 추출한 PC·모바일 `desktopImage`와 `mobileImage`를 공통 플랫폼 값에 맞춰 사용한다. 소개, 영상, UTMB®·CCC®·OCC 코스, 러닝 스톤과 UTMB 인덱스, 마무리 문구는 동일한 페이지에 배치한다. 코스 가이드는 PC에서 네 열, 모바일에서 두 열을 사용하고 탭 전환은 이미 전달받은 표시 데이터를 바꾼다. 출처는 작업 트리와 [컨텐츠 디자인의 Story / UTMB](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)다. 기록은 Codex에서 2026-12-11에 작성했다.
+`/story/utmb`는 스토리의 Partnerships 메뉴, 푸터의 ABOUT US와 IA 158에서 연다. 상단과 마지막 배너는 시안에서 추출한 PC·모바일 `desktopImage`와 `mobileImage`를 공통 플랫폼 값에 맞춰 사용한다. 소개, 영상, UTMB®·CCC®·OCC 코스, 러닝 스톤과 UTMB 인덱스, 마무리 문구는 동일한 페이지에 배치한다. 코스 가이드는 PC에서 네 열, 모바일에서 두 열을 사용하고 탭 전환은 이미 전달받은 표시 데이터를 바꾼다. 출처는 작업 트리와 [컨텐츠 디자인의 Story / UTMB](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)다. 기록은 Codex에서 2026-12-11에 작성했다.
+
+2026-12-18 브라우저 코멘트에 따라 공개 메뉴 주소를 `/story/utmb`로 바꿨다. Next 구성의 `rewrite`가 기존 `src/app/explore/partnerships/utmb` 페이지에 연결하며 브라우저 주소는 `/story/utmb`로 표시된다. 기존 주소도 같은 페이지를 연다.
 
 페이지 제목은 PC 50px·Black(900)·130%, 모바일 25px·Black(900)·150%를 사용한다. ‘Come run the world’는 PC 36px, 모바일 30px에 Black(900)·120%를 적용한다. 2026-12-11 사용자 확인에 따라 UTMB 코스 탭의 선택 상태는 Figma 숫자 값인 The Future HOKA Medium(500), 미선택은 Regular(400)를 쓰며 PC 16px, 모바일 14px에 공통 행간 130%를 적용한다. 단일 흰 캡슐 안에서 투명한 각 탭의 선택 여부는 파란 하단선으로, 키보드 포커스는 텍스트 주변 윤곽선으로 표시한다.
 

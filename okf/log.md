@@ -1,3 +1,15 @@
+## 2026-12-18 푸터 GORE-TEX® 주소 변경
+
+ABOUT US의 GORE-TEX® 주소를 `/story/gore-tex`로 변경했다. 해당 스토리 화면은 구현 대기 상태다. [푸터 링크](project.md#푸터-about-us-메뉴-2026-12-18)
+
+## 2026-12-18 UTMB 진입 경로 변경
+
+GNB·푸터·IA 158의 UTMB 링크를 `/story/utmb`로 업데이트했다. Next 프레임워크의 rewrite로 기존 페이지 파일에 연결한다. [UTMB 진입 경로](architecture/routing.md#hoka-x-utmb-2026-12-11)
+
+## 2026-12-18 푸터 ABOUT US 메뉴 교체
+
+공통 푸터의 Company 그룹을 ABOUT US로 교체하고 기존 스토리 화면 네 곳을 연결했다. [표시 순서와 출처](project.md#푸터-about-us-메뉴-2026-12-18)
+
 ## 2026-12-18 매장 찾기 메뉴 숨김
 
 PC·모바일 푸터, 모바일 전체 메뉴, 고객센터 탐색의 매장 찾기 항목을 주석 처리했다. 직접 주소와 내부 IA는 검수에 사용한다. [노출 범위](architecture/routing.md#매장-찾기-메뉴-숨김-2026-12-18)

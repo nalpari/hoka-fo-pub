@@ -1021,6 +1021,10 @@ ShopShell의 AppLayout은 /screen-index와 /screen-review에서 공통 쇼핑 �
 
 PC 푸터의 네 메뉴 그룹 제목과 회사명은 굵기 700으로 표시한다. [모바일 푸터 카테고리 제목](#모바일-푸터-카테고리-제목-2026-12-14)에도 굵기 700을 적용한다.
 
+푸터의 PC 열과 모바일 아코디언은 같은 메뉴 데이터를 사용한다. GORE-TEX® 링크는 사용자 지정 주소 `/story/gore-tex`를 사용하며 해당 화면은 구현 대기 상태다. 출처는 사용자 브라우저 코멘트와 `src/context/ShopShell.tsx`, `src/data/footerData.ts` 작업 트리다. [푸터 ABOUT US 메뉴](../project.md#푸터-about-us-메뉴-2026-12-18)
+
+GNB에서 새 UTMB 주소 `/story/utmb`로 진입하면 스토리 메뉴가 현재 위치로 표시된다. [UTMB 진입 경로](routing.md#hoka-x-utmb-2026-12-11)
+
 PC 푸터의 고객센터 연락처·운영시간·휴무일은 서비스이용약관과 같은 14px 본문 서식을 사용하며 각 행 사이 간격은 PC 10px·모바일 12px이다.
 
 PC 회사명은 메뉴 제목과 같은 b3B 스타일과 20px 본문 간격을 사용한다.

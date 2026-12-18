@@ -156,7 +156,7 @@ export const megaMenus: MegaMenu[] = [
       {
         title: 'Partnerships',
         items: [
-          { label: 'UTMB', to: '/explore/partnerships/utmb' },
+          { label: 'UTMB', to: '/story/utmb' },
           { label: 'HOKA x Collaborations', to: '/explore/partnerships/collaborations' },
         ],
       },
