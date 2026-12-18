@@ -1396,6 +1396,12 @@ PC·모바일 상품 상세 제목은 접두어 없이 첫 번째 컬러명만 �
 
 출처는 사용자 첨부 및 후속 요청과 [ProductColorSelector 작업 트리](../../src/components/common/molecules/ProductOptionSelectors/ProductColorSelector.tsx)다. `/products/shoe-19`의 PC 1440px·모바일 390px에서 초기 제목 `Lilac Cream`, 두 번째 썸네일 선택 후 제목 `Black`, 선택된 썸네일의 전체 이름을 확인했다. `/products/pdp-preview/apparel` 모바일에서도 제목 `Black`을 확인했다.
 
+### 상품 상세 기본 이미지의 컬러 썸네일 배경 (2026-12-18)
+
+상품 상세 `ProductColorSelector`의 PC·모바일 컬러 썸네일에서 `:has()`로 이미지 주소에 `img_comming_soon`이 포함된 항목의 배경을 `#ECECEC`로 지정한다. 이 문자열은 Next 이미지 최적화 URL에서도 식별할 수 있다. 첨부의 `img_comming_soon_710x1050.jpg`에서 기본 이미지 배경 `#ECECEC`와 기존 프레임 `#F7F7F9`를 실측했다. 실제 상품 사진과 장바구니는 기존 배경 규격을 사용한다. 상세 썸네일의 `object-fit: contain`과 선택 밑줄은 공통 규격을 따른다.
+
+로컬 상품 상세의 썸네일 한 곳에 동일 파일명의 테스트 이미지를 주입해 Chrome PC 1440px·모바일 375px에서 조건부 배경색을 확인했다. 일반 썸네일 배경, PC 74px·모바일 76px 프레임, 이미지 배치와 선택 밑줄도 확인했다.
+
 ## 상품리뷰 목록의 작성·수정 버튼 (2026-12-01)
 
 상품리뷰 목록의 작성·수정 버튼은 기존 레이블, 공통 Button 외형과 행 배치를 사용한다. 팝업 열기와 입력 상태를 제거했으며 운영 버튼 연결 책임은 리뷰 통합 소유자에게 있다. 작성 가능·작성한 리뷰의 탭·정렬·건수·빈 상태를 유지한다. 두 목록은 PC와 모바일에서 96px 상품 썸네일 위 관심상품 토글을 표시하지 않는다. 출처는 사용자 브라우저 코멘트와 `ReviewsContent.tsx`, `reviewFixtures.ts` 작업 트리다.
