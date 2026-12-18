@@ -484,6 +484,10 @@ CartPage는 기존 선택·관심상품·옵션 편집 상태, 상품 조회와 
 
 `src/context/ShopShell.tsx`의 `HeaderAccount`는 로그인 상태에서 마이페이지 링크만 표시한다. 관심상품 개수와 가방 아이콘을 표시하던 `/mypage/wishlist` 링크를 제거했다. `HeaderCartLink`는 기존 장바구니 표시를 담당하며, `wishlistCount` 표시 데이터와 호출부 타입은 유지한다.
 
+## 매장 찾기 공통 메뉴 숨김 (2026-12-18)
+
+PC·모바일 푸터의 Shop 그룹과 모바일 전체 메뉴 하단에서 매장 찾기 항목을 주석 처리한다. 출처는 사용자 요청과 `src/data/footerData.ts`, `src/context/ShopShell.tsx` 작업 트리다. [고객센터 메뉴와 직접 주소](routing.md#매장-찾기-메뉴-숨김-2026-12-18)
+
 ## 모바일 메뉴 로그인 헤더 링크 (2026-11-10)
 
 `src/context/ShopShell.tsx`의 `MenuDrawerHeader`는 로그인 상태 예시에서 계정 아이콘 뒤에 `김호카님 마이페이지`를 표시한다. `/mypage` 링크는 `마이페이지` 글자에만 적용하고, 메뉴 닫기는 기본형 `xmark-regular` SVG를 18px로 표시한다. 로그인 여부를 전달하는 기존 표시 상태와 닫기 동작은 그대로 사용한다. 출처: 작업 트리의 `src/context/ShopShell.tsx`, Figma `Main / PLP / PDP`의 `Mobile / Top Nav - 로그인`.

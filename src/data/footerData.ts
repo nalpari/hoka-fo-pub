@@ -38,7 +38,8 @@ export const footerGroups: FooterGroup[] = [
   {
     title: 'Shop',
     links: [
-      { label: '매장 찾기', to: '/support/store' },
+      // 매장 찾기 노출 보류
+      // { label: '매장 찾기', to: '/support/store' },
       { label: '본디', to: '/products?collection=본디' },
       { label: '클리프톤', to: '/products?collection=클리프톤' },
       { label: '스피드고트', to: '/products?collection=스피드고트' },

@@ -156,6 +156,8 @@ IA 158의 `EXPLORE > Partnerships > UTMB`와 GNB의 `스토리 > Partnerships > 
 
 `src/data/supportContacts.ts`의 supportContacts와 supportContactHours를 고객센터 메인과 ShopShell 푸터가 공유한다. 제품·매장 080-960-0456, 온라인 1551-0458, 평일 09:00~18:00·점심 12:00~13:00·토/일/공휴일 휴무는 사용자 지정 화면설계서 기준 고정 안내다. [출처와 실제 검증](architecture/support-design.md#푸터와-고객센터-운영정보-공유-2026-11-02)을 참고한다.
 
+`src/data/footerData.ts`의 Shop 그룹에서 매장 찾기 링크는 노출 보류로 주석 처리한다. [공통 메뉴 노출 범위](architecture/state.md#매장-찾기-공통-메뉴-숨김-2026-12-18)
+
 ## 상품 리뷰·문의 표현 검토 (2026-10-23)
 
 리뷰 제목의 공통 Typography와 상품 문의 목록·답변·필터·더 보기 조합을 검토했다. productInquiries의 56건은 퍼블리싱 예시이며 실제 서버 연동·문의 등록 기능의 추가를 의미하지 않는다. ProductInquiryLink는 기존 /support/inquiries/new 경로를 사용한다. 프로젝트의 서비스 범위·라우팅·데모 경계에는 영향이 없다. 상세 API와 검증 범위는 [상품 문의 UI 기록](architecture/ui.md#상품-문의-시안과-필터-체크박스-2026-10-23)에 남겼다. 출처는 위 작업 트리의 productInquiries.ts·ProductDetailReviews.tsx·ProductDetailInquiryContent.tsx다.

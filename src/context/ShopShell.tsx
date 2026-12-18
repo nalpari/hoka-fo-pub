@@ -501,7 +501,8 @@ const utilityItems = [
   { label: '마이페이지', to: '/mypage', icon: 'user-solid' },
   { label: 'HOKA 멤버십', to: '/support/member-benefits', icon: 'circle-star-solid' },
   { label: '주문/배송 조회', to: '/mypage/orders', icon: 'box-solid' },
-  { label: '매장 찾기', to: '/support/store', icon: 'location-dot-solid' },
+  // 매장 찾기 노출 보류
+  // { label: '매장 찾기', to: '/support/store', icon: 'location-dot-solid' },
   { label: '고객센터', to: '/support', icon: 'comments-solid' },
 ] as const;
 

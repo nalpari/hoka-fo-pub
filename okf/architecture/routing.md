@@ -1159,6 +1159,12 @@ src/app/support/store/page.tsx와 고객센터 Storybook은 src/components/featu
 
 디자인이 반영된 매장 찾기는 Mockup 분류에서 제외하고 정식 feature와 organism 위치로 복귀시켰다.
 
+### 매장 찾기 메뉴 숨김 (2026-12-18)
+
+고객센터 공통 탐색의 매장 찾기 항목은 `src/app/support/support.navigation.ts`에서 주석 처리한다. 기존 `/support/store` 직접 주소와 내부 IA 212는 검수에 계속 사용한다. [공통 메뉴 노출 범위](state.md#매장-찾기-공통-메뉴-숨김-2026-12-18)
+
+Chrome PC 1440px·모바일 375px에서 고객센터와 푸터의 진입 링크가 숨겨진 상태, 모바일 전체 메뉴와 매장 찾기 직접 진입을 확인했다.
+
 ## running-hub 목업 라우트 연결 (2026-10-19)
 
 /running/shoe-finder·rewards·reviews·alerts·rotation·plans 및 /store/experience의 페이지는 src/shared/Mockup/running-hub/RunningExperiencePage를 import한다. 기존 URL과 kind 값, use client 경계는 유지한다. 라우트별 내용은 바꾸지 않았다.
