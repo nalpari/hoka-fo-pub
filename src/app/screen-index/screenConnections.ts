@@ -113,7 +113,20 @@ const connections: Record<number, ScreenConnection> = {
   },
   '257': {
     route: '/signup/verify/phone/preview-already-registered',
-    sourceFiles: ['src/app/signup/verify/phone/preview-already-registered/page.tsx'],
+    sourceFiles: [
+      'src/app/signup/verify/phone/preview-already-registered/page.tsx',
+      'src/app/signup/verify/phone/preview-existing-social-account/page.tsx',
+    ],
+    previewRoutes: [
+      {
+        label: '카카오 기존 회원',
+        href: '/signup/verify/phone/preview-existing-social-account',
+      },
+      {
+        label: '네이버 기존 회원',
+        href: '/signup/verify/phone/preview-existing-social-account?provider=naver',
+      },
+    ],
   },
   '205': {
     route: '/mypage/addresses/preview-edit',
@@ -1048,6 +1061,8 @@ const stateModalVariants: Readonly<Record<string, readonly ModalDialogVariant[]>
   '/login/account-locked/verification/preview-optional-terms': ['terms'],
   '/login/account-locked/verification/preview-previous-terms': ['selection'],
   '/signup/verify/phone/preview-already-registered': ['alert'],
+  '/signup/verify/phone/preview-existing-social-account': ['alert'],
+  '/signup/verify/phone/preview-existing-social-account?provider=naver': ['alert'],
   '/signup/terms/preview-detail': ['terms'],
   '/signup/information/preview-marketing-consent': ['alert'],
   // InquiryFormStatePreview and InquiryAttachmentPreview.

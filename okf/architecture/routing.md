@@ -11,6 +11,8 @@ generated:
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
   - src/context/platform-config.ts
+  - src/app/signup/verify/phone/preview-existing-social-account/_components/ExistingSocialAccountPreview.tsx
+  - src/app/signup/verify/phone/preview-existing-social-account/page.tsx
   - src/app/explore/guides/
   - src/app/explore/guides/running-guides.data.ts
   - public/images/running-guides/
@@ -2386,6 +2388,15 @@ IA159에 휴대폰 번호 입력 안내(/launch-calendar/clifton-11-gtx/preview-
 ## 아이디 확인 팝업 결과형 전환 (2026-11-16)
 
 /login/find-account/id-confirmation-modal의 STATE 유형을 detail에서 confirm으로 정정했다. 기존 직접 URL·PC 팝업/MO fullscreen을 유지하며 조회 안내·아이디·설명을 공통 result 슬롯에 전달한다. 현재 honggildong은 기존 표시 fixture다. 확인의 로그인 이동, 비밀번호 재설정 이동, 닫기/Escape의 아이디 찾기 이동을 보존하며 실제 조회·인증 API는 추가하지 않았다. 삭제된 IdConfirmationMessage 참조는 소스 그래프에서도 제거했다. 출처: 관련 작업 트리와 사용자 PC/MO 주석.
+
+## 회원가입 휴대폰 인증의 기존 소셜 회원 안내 (2026-12-18)
+
+IA 257의 기본 `/signup/verify/phone/preview-already-registered`는 기존 일반 회원 경고를 표시한다. 신규 소셜 계정 팝업은 별도 `/signup/verify/phone/preview-existing-social-account`에서 열 수 있다. `provider=kakao`와 `provider=naver`로 카카오·네이버 상태를 선택하며, 파라미터를 생략하면 카카오 상태가 열린다. 가입자 이름, 가입 제공자와 마스킹된 이메일, 로그인 화면의 해당 버튼 안내를 표시한다. 확인·닫기·Escape는 미리보기 팝업을 닫는다.
+
+회원가입 인증 연동 소유자가 실제 기존 계정 조회 결과에서 이름·가입 제공자·마스킹된 이메일을 전달한다. `/signup/verify/phone`에는 현재 인증 요청과 기존 회원 조회 연결이 없다. 안내 본문은 사용자 첨부 이미지의 내용을 따르며, PC·모바일의 외형과 확인 버튼은 기존 공통 `ModalDialog variant="alert"`를 사용한다. 출처는 사용자 요청, [이랜드 화면설계서](https://www.figma.com/design/4cJ1LkWUgme3lklyQ9U8qr) 및 위 작업 트리다. Figma 파일은 재인증이 필요해 직접 열람하지 못했다.
+
+Chromium PC 1440px·모바일 375px에서 기존 일반 경고와 신규 카카오·네이버 팝업을 각각 열어 확인했다. 신규 팝업은 새로고침과 확인·닫기·Escape 동작, PC 반경 10px·모바일 반경 8px과 공통 확인 버튼 크기를 검증했다.
+
 
 ## Terms 상세 스타일 사용처 (2026-11-16)
 
