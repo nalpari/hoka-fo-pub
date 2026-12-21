@@ -16,7 +16,7 @@ $soft: #f2f2f2;
 
 @layer base {
   @media (prefers-reduced-motion: no-preference) {
-    html:has(main[data-collaborations-page]) {
+    html:has(main:is([data-collaborations-page], .hoka-event)) {
       scroll-behavior: smooth;
     }
   }

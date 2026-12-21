@@ -4,12 +4,16 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-16T00:34:36Z'
+updated: '2026-12-21T03:31:42Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/events/
+  - public/bo-html/lets-fly-korea.html
+  - public/images/events/lets-fly-korea/
+  - src/components/common/layouts/RegisteredHtml.tsx
   - src/context/platform-config.ts
   - src/app/signup/verify/phone/preview-existing-social-account/_components/ExistingSocialAccountPreview.tsx
   - src/app/signup/verify/phone/preview-existing-social-account/page.tsx
@@ -684,13 +688,37 @@ UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_comp
 
 영상은 HOKA 공식 UTMB 페이지의 ‘Come Run the World’ 섹션에서 확인한 HOKA TV 영상으로 연결한다. YouTube 개인정보 보호 모드 임베드를 사용한다. 공식 페이지의 iframe ID와 YouTube 임베드 메타데이터를 대조했고 로컬 브라우저에서 영상 제목과 플레이어 표시를 확인했다. [HOKA UTMB](https://hoka.com.my/pages/utmb) · [HOKA x UTMB 영상](https://www.youtube.com/watch?v=DEm5Boi4lN8)
 
+## HTML 등록형 이벤트 (2026-12-21)
+
+`/events/lets-fly-korea`는 주소로 직접 여는 미리보기다. GNB, 홈 배너와 푸터에 진입 링크를 추가하지 않았으며 검색 엔진용 `noindex`를 설정했다. `/events`는 레이아웃 경계이고 이벤트 목록 화면은 없다. 등록되지 않은 이벤트 식별자는 404로 처리한다.
+
+[등록용 예시 HTML](../../public/bo-html/lets-fly-korea.html)의 `article`이 등록 범위다. 하위 제목, 캠페인 이미지, 혜택 설명과 Crew Week Day 1–5 카드가 이 본문에 들어간다. 공통 헤더·푸터와 폰트는 FO가 적용하고, 이벤트 범위 CSS는 Panda가 제공한다. `article`의 `event-campaign--lets-fly-korea` 클래스는 해당 캠페인의 전용 스타일을 연결하므로 등록 시 유지한다. 현재 [이벤트 로더](../../src/app/events/events.data.ts)가 등록된 식별자를 저장소의 승인된 예시 파일에 매핑하며, 실제 BO 조회·발행은 별도 연동 단계다.
+
+| 지원 동작 | 본문 계약 |
+| --- | --- |
+| 섹션 탭 | `data-tab` 컨테이너 아래에 본문 내 ID를 가리키는 해시 링크를 둔다. |
+| 캐러셀 | `data-carousel` 안에 `data-carousel-track`과 카드 직계 자식을 둔다. 화살표가 필요한 변형은 `data-carousel-controls`, `data-carousel-prev`, `data-carousel-next`를 추가한다. Crew Week는 모바일 가로 스크롤을 사용한다. |
+| 바로가기 | `data-scroll-to`를 붙인 해시 링크와 고유한 대상 ID를 둔다. 이동한 영역에 포커스를 보내려면 대상에 `tabindex="-1"`을 둔다. |
+
+[공통 HTML 런타임](../../src/components/common/layouts/RegisteredHtml.tsx)은 이 속성에만 동작을 연결한다. 이 이벤트는 Crew Week 캐러셀을 사용한다. 키비주얼, 인트로, 혜택 그래픽과 Crew Week 사진에는 시안에서 내보낸 개별 자산을 사용한다. 인트로와 카드 합성 이미지는 Figma의 색 보정 또는 크롭을 반영한 레이어에서 내보냈다. 무료 반품과 쇼핑백 그래픽은 같은 자산을 공유한다. 모바일은 확인된 PC 자산을 사용하며 Crew Week는 가로 스크롤로 표시한다. 회원가입 CTA는 기존 가입 화면에 연결했다. Crew Week의 알림 신청은 서비스 연결 전까지 표시 전용이다. [Let’s Fly Korea 디자인](https://www.figma.com/design/5bYPympO8k6BxgLFHumbwP/270101-%7C-Let%E2%80%99s-Fly-Korea)
+
+로컬에서 PC 1378px에 카드 5개가 한 줄에 배치되고, 모바일 375px에 페이지 가로 넘침 없이 첫 카드부터 마지막 카드까지 키보드로 이동하는 것을 확인했다. 1024px에서 모바일 목록과 가로 넘침 없음, 1025px·1199px에서 1200px PC 캔버스, 1200px에서 가로 넘침 없음을 확인했다. 직접 URL은 200, 미등록 주소와 이벤트 루트는 404를 반환했다. 기존 Collaborations의 상품 캐러셀 이동과 MARNI 탭 해시 및 현재 탭 표시도 확인했다.
+
+원본 이미지 반영 후 PC 본문 너비 1920px에서 시안 스크린샷과 키비주얼·인트로, 가입·구매 혜택 이미지와 Crew Week 카드의 크기와 구도를 대조했다. 모바일 375px에서는 이미지 13곳의 로딩, 페이지 가로 넘침 없음, Crew Week의 키보드 가로 이동을 확인했다.
+
+### 본디10 커밍순
+
+`/events/bondi-10-coming-soon`은 기존 이벤트 레이아웃과 `noindex` 설정을 사용하는 직접 주소다. [BO 등록용 HTML](../../public/bo-html/bondi-10-coming-soon.html)의 `article`을 등록하며 `event-campaign--bondi-10` 클래스가 캠페인 스타일을 연결한다. 히어로 영상의 `data-registered-video`를 읽어 FO가 `source[media]`와 기본 `source`를 화면 폭에 맞춰 선택한다. `poster`는 PC 표지, `data-mobile-poster`는 모바일 표지다. 브라우저 기본 재생·정지 기능을 제공하며 동작 줄이기 설정에서는 자동 재생하지 않는다. 오픈 알림 버튼은 알림 서비스 연동 전까지 비활성으로 표시한다. [본디10 커밍순 디자인](https://www.figma.com/design/Z0AoZtBMnfni5ceGMqKgxU/270101-%7C-%EB%B3%B8%EB%94%9410-%EC%BB%A4%EB%B0%8D%EC%88%9C)
+
+로컬에서 두 이벤트 주소는 200, 미등록 주소는 404를 반환했다. 1920px PC 콘텐츠 폭과 375px 모바일 콘텐츠 폭에서 영상 재생과 카드 이미지 로딩을 확인했다. 1024·1025px에서 영상 소스와 카드 열 전환을 확인했고 홈에 새 이벤트 진입 링크가 없는 것을 확인했다.
+
 ## HOKA x Collaborations (2026-12-11)
 
 ### 백오피스 본문 HTML 등록 테스트
 
 두 Collaborations URL은 사이트 레이아웃과 `<head>`를 유지하며 본문에 [등록용 HTML](../../public/bo-html/collaborations.html)을 렌더링한다. 기존 React 화면과 표시 데이터는 비교용으로 보존한다. HTML 본문은 공통 폰트·색상·헤더 높이 변수와 같은 사이트 경로를 사용한다. 캠페인 사진·상품·Archive 첫 카드에 각각 제공된 CDN URL을 사용한다.
 
-백오피스 등록용 원본에는 HTML 본문만 담는다. 레이아웃과 타이포그래피는 사이트가 로드한 `panda.css`의 Collaborations 범위 규칙을 사용한다. 테스트 라우트는 저장소의 고정 HTML 파일을 읽고 `CollaborationsHtmlInteractions`가 본문의 데이터 속성에 동작을 연결한다. 본문 교체와 페이지 이탈 시 이벤트와 크기 감시를 정리한다.
+백오피스 등록용 원본에는 HTML 본문만 담는다. 레이아웃과 타이포그래피는 사이트가 로드한 `panda.css`의 Collaborations 범위 규칙을 사용한다. 테스트 라우트는 저장소의 고정 HTML 파일을 읽고 `RegisteredHtml`이 본문의 데이터 속성에 동작을 연결한다. 본문 교체와 페이지 이탈 시 이벤트와 크기 감시를 정리한다.
 
 PC 1309px과 모바일 375px에서 등록용 원본에 `<style>`과 `<script>`가 없고 사이트 스타일시트가 Collaborations 규칙을 제공하는 것을 확인했다. 기존 폰트 스택, PC 3열·모바일 1열 배치, CDN 이미지 세 장, 링크 표시별 URL, 섹션 해시 이동, PC 상품·Archive 캐러셀을 확인했다. 이전 인라인 스타일 검증에서는 모바일 캠페인 사진이 375 × 420px 전폭으로 표시되었다.
 
@@ -709,7 +737,7 @@ ID는 페이지에서 고유하게 유지한다. 각 캐러셀의 화살표는 `
 
 `#products`는 Archive 다음, 등록 본문 `</main>` 직전에 두는 빈 상품목록 영역이다. 실제 상품목록을 연결할 때 FO 개발자는 이 요소 내부에 출력하고 `id`, `data-scroll-target`, `tabindex`를 유지한다. `#wtaps-products`는 WTAPS 캐러셀의 트랙 ID다.
 
-FO 개발자는 현재 저장소 파일을 읽는 [본문 로더](../../src/app/explore/partnerships/collaborations/_components/CollaborationsHtml.tsx)를 기준으로 BO에서 승인·검증된 본문을 연결한다. 호스트는 [동작 연결 컴포넌트](../../src/app/explore/partnerships/collaborations/_components/CollaborationsHtmlInteractions.tsx)와 [Panda 전역 규칙](../../src/styles/collaborationsHtml.ts)을 함께 적용한다. 실제 BO 데이터를 연결할 때는 서비스 연동 담당자가 본문 조회·갱신·실패 처리를 맡는다. 저장하고 다시 열었을 때 위 속성과 이미지 경로가 보존되는지 확인하고, FO에서 기본 화면과 컬렉션 링크 숨김 화면을 각각 열어 세 동작을 점검한다. 현재 등록용 HTML에서는 상품 바로가기 링크가 주석 처리되어 있다. 링크를 활성화하면 컬렉션 링크 숨김 여부와 별개로 표시된다.
+FO 개발자는 현재 저장소 파일을 읽는 [본문 로더](../../src/app/explore/partnerships/collaborations/_components/CollaborationsHtml.tsx)를 기준으로 BO에서 승인·검증된 본문을 연결한다. 호스트는 [동작 연결 컴포넌트](../../src/components/common/layouts/RegisteredHtml.tsx)와 [Panda 전역 규칙](../../src/styles/collaborationsHtml.ts)을 함께 적용한다. 실제 BO 데이터를 연결할 때는 서비스 연동 담당자가 본문 조회·갱신·실패 처리를 맡는다. 저장하고 다시 열었을 때 위 속성과 이미지 경로가 보존되는지 확인하고, FO에서 기본 화면과 컬렉션 링크 숨김 화면을 각각 열어 세 동작을 점검한다. 현재 등록용 HTML에서는 상품 바로가기 링크가 주석 처리되어 있다. 링크를 활성화하면 컬렉션 링크 숨김 여부와 별개로 표시된다.
 
 2026-12-15 로컬 확인에서는 PC 1378px의 탭 클릭과 수동 스크롤, 키보드 상품 바로가기, 상품·Archive 캐러셀의 독립 이동을 확인했다. 모바일 375px에서는 컬렉션 링크 숨김 상태의 상품 바로가기와 터치 스와이프를 확인했다. 등록 본문에 `<script>`와 `<style>`이 없고 브라우저의 동작 줄이기 설정을 반영한다. 실제 BO 저장 후의 마크업 보존 여부는 확인이 필요하다.
 

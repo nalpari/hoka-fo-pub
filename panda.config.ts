@@ -1,14 +1,64 @@
 import { defineConfig } from '@pandacss/dev';
 
+import { bondi10HtmlStyles } from './src/styles/bondi10Html';
 import { collaborationsHtmlStyles } from './src/styles/collaborationsHtml';
+import { eventHtmlStyles } from './src/styles/eventHtml';
+import { letsFlyKoreaHtmlStyles } from './src/styles/letsFlyKoreaHtml';
 import { typographyTextStyles, typographyTokens } from './src/styles/typography';
 
 export default defineConfig({
   // The existing global stylesheet already owns the project reset.
   preflight: false,
   include: ['./src/**/*.{ts,tsx,js,jsx}'],
-  globalCss: collaborationsHtmlStyles,
-  staticCss: { css: [{ properties: { textStyle: Object.keys(typographyTextStyles) } }] },
+  globalCss: {
+    ...collaborationsHtmlStyles,
+    ...eventHtmlStyles,
+    ...letsFlyKoreaHtmlStyles,
+    ...bondi10HtmlStyles,
+  },
+  staticCss: {
+    css: [
+      { properties: { textStyle: Object.keys(typographyTextStyles) } },
+      // BO HTML uses literal class names and is outside Panda's source extraction.
+      {
+        properties: {
+          alignContent: ['center', 'start'],
+          alignItems: ['baseline', 'center'],
+          aspectRatio: ['1'],
+          background: ['black.100', 'white.0'],
+          boxSizing: ['border-box'],
+          display: ['block', 'contents', 'flex', 'grid', 'inline-block'],
+          flexWrap: ['wrap'],
+          fontFamily: ['en', 'ko'],
+          fontWeight: ['400', '700', '900'],
+          gap: ['4px', '8px', '12px', '14px', '16px', '20px', '24px', '32px', '40px', '48px'],
+          height: ['auto'],
+          justifyContent: ['space-between'],
+          justifyItems: ['center'],
+          justifySelf: ['center'],
+          letterSpacing: ['0'],
+          listStyle: ['none'],
+          objectFit: ['cover'],
+          padding: ['0'],
+          paddingBlock: ['48px', '96px'],
+          paddingInline: ['16px'],
+          position: ['absolute', 'relative'],
+          textAlign: ['center'],
+          width: ['100%'],
+        },
+      },
+      {
+        conditions: ['mobile'],
+        properties: {
+          display: ['flex', 'grid'],
+          gap: ['16px', '20px', '32px'],
+          paddingBlock: ['72px'],
+          position: ['relative'],
+        },
+      },
+      { conditions: ['web'], properties: { display: ['contents', 'grid'] } },
+    ],
+  },
   patterns: {
     extend: {
       contentFrame: {

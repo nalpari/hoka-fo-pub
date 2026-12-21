@@ -4,12 +4,20 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-15T07:54:32Z'
+updated: '2026-12-21T03:31:42Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/styles/bondi10Html.ts
+  - public/bo-html/bondi-10-coming-soon.html
+  - src/styles/eventHtml.ts
+  - src/styles/letsFlyKoreaHtml.ts
+  - public/bo-html/lets-fly-korea.html
+  - public/images/events/lets-fly-korea/benefit-coupon-pc.webp
+  - public/images/events/lets-fly-korea/benefit-service-pc.webp
+  - src/components/common/layouts/RegisteredHtml.tsx
   - src/lib/getThumbnailEdgeColor.ts
   - src/styles/collaborationsHtml.ts
   - src/types/component-contracts/app-page.d.ts
@@ -1100,6 +1108,28 @@ sources:
 ## Collaborations 이미지 링크와 캠페인 상품명 (2026-12-17)
 
 등록용 HTML에서 캠페인 사진·상품·Archive 이미지에 목적지를 입력할 앵커를 둔다. Panda 레시피는 이미지와 포커스 스타일을 관리한다. 캠페인 상품명에는 PC 16px·500·21px, 모바일 14px·500·150%, 공통 검정을 적용한다. 출처는 사용자 브라우저 코멘트와 `public/bo-html/collaborations.html`, `src/styles/collaborationsHtml.ts` 작업 트리다. [등록과 연동](routing.md#bo-등록-및-fo-연동-가이드)
+
+## HTML 등록형 이벤트 스타일 (2026-12-21)
+
+`/events`의 HOKA 레이아웃은 등록 HTML에 공통 Panda 폰트와 색상 토큰을 제공한다. [공통 이벤트 스타일](../../src/styles/eventHtml.ts)은 `.hoka-event` 아래에서 본문 너비, 배경 사진의 기본 배치, CTA의 형태, 포커스와 해시 이동 여백을 정의한다. [Let’s Fly Korea 전용 스타일](../../src/styles/letsFlyKoreaHtml.ts)은 등록 HTML에 `event-campaign--lets-fly-korea`가 있을 때 캠페인 색상·크롭·타이포와 혜택·Crew Week 배치를 적용한다. 두 파일은 Panda 전역 설정에 함께 등록한다.
+
+Let’s Fly Korea와 본디10 커밍순의 등록용 HTML은 기존 Panda 클래스와 값이 같은 배치, 간격, 이미지 속성, 폰트 굵기를 `class`에 직접 지정한다. 두 HTML에 쓰는 유틸리티는 [Panda 설정](../../panda.config.ts)의 `staticCss`에서 생성한다. 각 캠페인 전용 TS는 고유한 색상, 타이포 치수, 반응형 비율과 배치를 관리한다. BO 등록과 발행 시 `mobile:`과 `web:`을 포함한 클래스 값을 보존한다.
+
+Crew Week의 Day 1–5 카드는 PC에서 5열 그리드, `.platform-mobile`에서는 스크롤 스냅 목록을 사용한다. 모바일의 가로 넘침은 카드 목록 안에서 처리하며 플랫폼 선택은 공통 `PlatformProvider`를 따른다. 스타일 분리 전후에 PC 1935px·1378px과 모바일 375px에서 이벤트 본문의 152개 요소에 대해 위치·크기와 계산 스타일을 비교했다. 비교 항목에 차이가 없었고 모바일 키보드 캐러셀 이동과 흰색 포커스 윤곽선도 확인했다. [등록 및 동작 계약](routing.md#html-등록형-이벤트-2026-12-21)
+
+PC 시안의 키비주얼은 1920 × 720px, 인트로는 1920 × 840px이다. 키비주얼 제목은 Black 900, 최대 108.15px, 행간 94%를 적용했으며 Crew Week 제목은 Black 900, 최대 78px, 행간 92%를 사용한다. 구매 혜택 이미지에는 495:415, Crew Week에는 1:1 비율을 적용한다. 모바일의 키비주얼은 같은 사진으로 구도를 다시 맞춘다.
+
+수정 PC 프레임의 1920px 기준으로 인트로 제목은 58px/Black 900/140%, 혜택 영문 제목은 58px/Black 900/100%, 한글 부제는 36px/Black 900/100%를 쓴다. 혜택 카드 제목은 32px/Black 900/120%, 본문은 24px/Regular 400/150%다. 상세 정보와 유의사항은 각각 20px와 18px에 행간 150%를 적용하고 레이블을 Bold 700으로 표시한다. [Let’s Fly Korea Figma](https://www.figma.com/design/5bYPympO8k6BxgLFHumbwP/270101-%7C-Let%E2%80%99s-Fly-Korea)
+
+Crew Week의 사전 안내 제목은 36px/Black 900/150%, 본문은 24px/Regular 400/150%다. 날짜 카드에는 제목 30px/Black 900/98%, 날짜 21px/Bold 700/150%, 브랜드명 14px/Bold 700/150%를 적용한다. 회원가입 링크와 오픈 알림 버튼은 각각 15.75px와 16px에 SemiBold 600과 행간 130%를 사용한다. PC 콘텐츠 폭 1920px에서 계산값을 확인했고, 1378px 뷰포트에서는 페이지와 마지막 카드의 가로 넘침이 없었다. 375px 뷰포트에서는 모바일 타이포와 Crew Week 가로 목록을 확인했다.
+
+수정 PC 프레임에서 멤버 가입 혜택 카드 두 개는 세로로 배치한다. 본문 너비 1532px에서 카드 사이 간격은 40px이고, 각 행은 왼쪽의 742 × 510px 시안 이미지와 오른쪽 본문 사이에 48px을 둔다. 오른쪽에서는 설명과 회원가입 버튼, 구분선과 적용 안내를 세로로 중앙 정렬한다. 등급 부스팅 쿠폰 혜택은 회원가입 버튼 위에 놓고, 적용기간과 유의사항은 구분선 아래에서 표시한다. 브라우저 콘텐츠 폭 1920px에서 시안과 개발 화면을 대조했다. 375px 뷰포트에서 모바일 카드 좌표와 타이포를 변경 전후 비교했으며 1024·1025px에서 이미지 전환과 1200px에서 페이지 가로 넘침이 없는 것을 확인했다.
+
+모바일에서는 각 혜택 카드 안에 정사각형 이미지, 설명과 회원가입 링크, 적용 안내를 한 열로 표시한다. 320px과 375px 뷰포트에서 두 카드의 이미지와 안내가 카드 너비 안에 배치되는 것을 확인했고 1920px PC 콘텐츠 폭에서는 이미지와 본문이 나란히 놓인다.
+
+모바일에서는 각 카드의 유의사항이 끝난 뒤 12px 아래에 구분선을 표시한다. 첫 구분선은 다음 혜택 카드 이미지 앞에, 두 번째 구분선은 구매 혜택 섹션 앞에 놓인다.
+
+본디10 커밍순은 [캠페인 전용 스타일](../../src/styles/bondi10Html.ts)에서 PC 16:9와 모바일 4:5 영상, 타이틀과 혜택 영역을 정의한다. 영문 메인 제목은 PC 80px·모바일 최대 44px, Black 900과 행간 96%다. 혜택 카드는 PC 3열과 모바일 1열이며 PC 60px·모바일 36px 기준의 영문 카드 제목을 Black 900과 행간 96%로 표시한다. [본디10 BO 등록 방식](routing.md#본디10-커밍순)
 
 ## Collaborations 섹션 탐색 스크롤 (2026-12-11)
 
