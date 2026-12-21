@@ -3,8 +3,14 @@
   class="event-campaign event-campaign--lets-fly-korea"
   aria-labelledby="lets-fly-korea-title"
 >
-  <header class="event-hero d_grid pos_relative ai_center py_48px">
-    <div class="event-cover">
+  <header class="event-hero d_grid pos_relative">
+    <picture class="event-cover">
+      <source
+        media="(max-width: 1024px)"
+        srcset="/images/events/lets-fly-korea/hero-mo.webp"
+        width="375"
+        height="400"
+      />
       <img
         src="/images/events/lets-fly-korea/hero.webp"
         width="1920"
@@ -12,8 +18,8 @@
         alt=""
         fetchpriority="high"
       />
-    </div>
-    <div class="event-frame d_flex ai_center jc_space-between gap_16px">
+    </picture>
+    <div class="event-frame d_flex jc_space-between gap_16px">
       <h1 class="fw_900" id="lets-fly-korea-title" lang="en">Let’s Fly<br />Korea</h1>
       <img
         class="event-hero-mark d_block h_auto"
@@ -26,32 +32,46 @@
   </header>
 
   <section
-    class="event-intro d_grid pos_relative ai_center py_48px ta_center"
-    aria-labelledby="event-intro-title"
+    class="event-intro d_grid pos_relative ai_center ta_center"
+    aria-label="Let’s Fly Korea 소개"
   >
-    <div class="event-cover">
+    <picture class="event-cover">
+      <source
+        media="(max-width: 1024px)"
+        srcset="/images/events/lets-fly-korea/intro-mo.webp"
+        width="375"
+        height="424"
+      />
       <img
         src="/images/events/lets-fly-korea/intro.webp"
         width="1920"
-        height="840"
+        height="720"
         alt=""
         loading="lazy"
       />
-    </div>
-    <div class="event-frame event-intro-copy d_grid justify-items_center gap_24px">
-      <h2 class="fw_900" id="event-intro-title" lang="en">Let’s Fly Korea</h2>
+    </picture>
+    <div class="event-frame event-intro-copy d_grid justify-items_center">
       <p>알프스에서 시작된 하나의 질문.<br />달리는 일이 나는 것처럼 느껴질 수 있을까?</p>
       <p>
-        더 높이, 더 멀리.<br />한계를 넘어온 <span lang="en">HOKA</span>가 한국에서 새로운 여정을
-        시작합니다.
+        더 높이, 더 멀리.<br />한계를 넘어온 <span lang="en">HOKA</span>가<br
+          class="event-mobile-break"
+        />
+        한국에서 새로운 여정을 시작합니다.
       </p>
       <p>
-        2027년 1월 1일, 새롭게 문을 여는 <span lang="en">HOKA</span> 공식 온라인 스토어.<br />
+        2027년 1월 1일,<br class="event-mobile-break" />
+        새롭게 문을 여는 <span lang="en">HOKA</span> 공식 온라인 스토어.<br />
         호카의 혁신적인 제품 라인업과 새로운 멤버십,<br />
         그리고 오픈을 기념하는 특별한 혜택을 만나보세요.
       </p>
     </div>
   </section>
+
+  <nav class="event-mobile-nav" data-tab aria-label="Let’s Fly Korea 섹션">
+    <a href="#crew-benefit-title" aria-current="location">가입 혜택</a>
+    <a href="#shopping-benefits-title">구매 혜택</a>
+    <a href="#crew-week-title">호카 크루 위크</a>
+  </nav>
 
   <div class="event-frame event-sections d_grid">
     <section class="event-section d_grid" aria-labelledby="crew-benefit-title">
@@ -70,37 +90,34 @@
             />
             <img
               class="d_block w_100% h_auto"
-              src="/images/events/lets-fly-korea/benefit-advanced.webp"
-              width="340"
-              height="340"
+              src="/images/events/lets-fly-korea/benefit-coupon-mo.webp"
+              width="343"
+              height="280"
               alt=""
               loading="lazy"
             />
           </picture>
-          <div class="event-benefit-content d_contents web:d_grid mobile:d_grid">
-            <div class="event-benefit-copy d_grid web:d_contents ac_start gap_14px">
+          <div class="event-benefit-content d_grid">
+            <div class="event-benefit-copy d_grid ac_start">
               <div class="event-benefit-description d_grid ac_start">
                 <h3 class="fw_900">등급 부스팅 혜택</h3>
                 <p>
-                  HOKA 공식 온라인 스토어 가입 즉시<br class="event-benefit-desktop-break" />
+                  호카 공식 온라인스토어 가입 즉시<br />
                   <span lang="en">ADVANCED</span> 등급을 부여해드립니다.
                 </p>
               </div>
+              <p class="event-benefit-reward">
+                <strong>혜택</strong> | 7% 할인 쿠폰, 무료 반품 쿠폰 2장 지급
+              </p>
               <a class="event-cta" href="/signup">회원가입 바로가기</a>
             </div>
-            <div class="event-benefit-note d_grid web:d_contents gap_16px mobile:pos_relative">
+            <div class="event-benefit-note d_grid">
+              <p><strong>적용기간</strong> | 27. 1. 1~27. 1. 31</p>
               <p>
-                <span class="event-benefit-reward">
-                  <strong>혜택</strong> | 7% 할인 쿠폰, 무료 반품 쿠폰 2장 지급
-                </span>
-                <br class="event-benefit-mobile-break" />
-                <span class="event-benefit-period"
-                  ><strong>적용기간</strong> | 27. 1. 1~27. 1. 31</span
-                >
-              </p>
-              <p>
-                <strong>유의사항</strong> 호카 멤버십 등급 유지 기간은 1년입니다. 1년 뒤 구매 금액
-                충족 미달 시 등급은 하향 조정됩니다.
+                <strong>유의사항 :</strong> 호카 멤버십 등급 유지 기간은 1년입니다.<br
+                  class="event-mobile-break"
+                />
+                1년 뒤 구매 금액 충족 미달 시 등급은 하향 조정됩니다.
               </p>
             </div>
           </div>
@@ -115,33 +132,36 @@
             />
             <img
               class="d_block w_100% h_auto"
-              src="/images/events/lets-fly-korea/benefit-service.webp"
-              width="340"
-              height="340"
+              src="/images/events/lets-fly-korea/benefit-service-mo.webp"
+              width="343"
+              height="280"
               alt=""
               loading="lazy"
             />
           </picture>
-          <div class="event-benefit-content d_contents web:d_grid mobile:d_grid">
-            <div class="event-benefit-copy d_grid web:d_contents ac_start gap_14px">
+          <div class="event-benefit-content d_grid">
+            <div class="event-benefit-copy d_grid ac_start">
               <div class="event-benefit-description d_grid ac_start">
                 <h3 class="fw_900"><span lang="en">A/S 1</span>만원 혜택</h3>
                 <p>
-                  HOKA 공식 온라인 스토어 가입 즉시<br class="event-benefit-desktop-break" />
+                  호카 공식 온라인스토어 가입 즉시<br />
                   <span lang="en">A/S 1</span>만원 혜택을 제공해드립니다.
                 </p>
               </div>
               <a class="event-cta" href="/signup">회원가입 바로가기</a>
             </div>
-            <div class="event-benefit-note d_grid web:d_contents gap_16px mobile:pos_relative">
+            <div class="event-benefit-note d_grid">
               <p>
                 <strong>사용방법</strong> | 1.1~1.31까지 A/S 접수 시, 유상 수선으로 판별 되면 자동
                 1만원 할인 적용 후<br class="event-benefit-desktop-break" />
                 추가 차액 A/S 센터 결제 진행
               </p>
               <p>
-                <strong>적용대상상품</strong> 호카 공식 온라인스토어 구매 건, 2027년 이전 구매한
-                호카 정품<br /><strong>유의사항</strong> 가품 및 병행수입은 혜택 적용 불가
+                <strong>적용대상상품 :</strong> 호카 공식 온라인스토어 구매 건,<br
+                  class="event-mobile-break"
+                />
+                2027년 이전 구매한 호카 정품<br /><strong>유의사항 :</strong> 가품 및 병행수입은
+                혜택 적용 불가
               </p>
             </div>
           </div>
@@ -232,7 +252,7 @@
         </div>
       </header>
       <ol
-        class="event-week-track d_grid mobile:d_flex li-s_none gap_24px"
+        class="event-week-track d_grid mobile:d_flex li-s_none gap_24px mobile:gap_16px"
         data-carousel-track
         tabindex="0"
         aria-label="크루 위크 날짜별 안내"

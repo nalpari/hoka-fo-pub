@@ -4,6 +4,8 @@ const campaign = '.hoka-event:where(:has(.event-campaign--lets-fly-korea))';
 
 const desktop = `.platform-web ${campaign}`;
 
+const mobile = `.platform-mobile ${campaign}`;
+
 export const letsFlyKoreaHtmlStyles = defineGlobalStyles({
   [campaign]: {
     '--event-highlight': '#e1ff04',
@@ -18,9 +20,10 @@ export const letsFlyKoreaHtmlStyles = defineGlobalStyles({
   [`${campaign} .event-hero, ${campaign} .event-intro`]: {
     isolation: 'isolate',
   },
-  [`${campaign} .event-hero`]: { minHeight: 'clamp(430px, 37.5vw, 720px)' },
-  [`${campaign} .event-intro`]: { minHeight: 'clamp(480px, 43.75vw, 840px)' },
+  [`${campaign} .event-hero`]: { minHeight: 'clamp(430px, 37.5vw, 720px)', alignItems: 'center' },
+  [`${campaign} .event-intro`]: { minHeight: 'clamp(480px, 37.5vw, 720px)', paddingBlock: '48px' },
   [`${campaign} .event-hero .event-frame`]: {
+    alignItems: 'center',
     width: 'auto',
     marginInline: 'max(6.35%, calc((100% - 1676px) / 2)) max(3.75%, calc((100% - 1776px) / 2))',
   },
@@ -32,11 +35,15 @@ export const letsFlyKoreaHtmlStyles = defineGlobalStyles({
     fontSize: 'clamp(56px, 5.6328vw, 108.15px)',
     lineHeight: '0.94',
   },
-  [`${campaign} .event-intro h2, ${campaign} .event-heading h2`]: {
+  [`${campaign} .event-heading h2`]: {
+    color: 'var(--event-blue)',
     fontSize: 'clamp(36px, 3.125vw, 60px)',
-    lineHeight: '1',
+    lineHeight: '1.1667',
   },
+  [`${campaign} .event-intro-copy`]: { gap: '36px', opacity: '0.95' },
   [`${campaign} .event-intro p`]: { textStyle: 'ko-common-b3' },
+  [`${campaign} .event-intro p:last-child`]: { fontWeight: '500' },
+  [`${campaign} .event-mobile-nav, ${campaign} .event-mobile-break`]: { display: 'none' },
   [`${campaign} .event-sections`]: {
     gap: 'clamp(64px, 8.333vw, 160px)',
     paddingBlock: 'clamp(64px, 8.333vw, 160px)',
@@ -45,23 +52,23 @@ export const letsFlyKoreaHtmlStyles = defineGlobalStyles({
   [`${campaign} .event-heading`]: {
     gap: '8px 16px',
   },
-  [`${campaign} .event-heading h2`]: { color: 'var(--event-blue)', lineHeight: '1.1667' },
   [`${campaign} .event-heading > p`]: { textStyle: 'ko-wide-h8B' },
   [`${campaign} .event-benefits`]: {
     gridTemplateColumns: 'minmax(0, 1fr)',
-    gap: '24px',
+    gap: '40px',
   },
   [`${campaign} .event-shopping`]: {
     gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
   },
-  [`${campaign} .event-benefit-description`]: { gap: '14px' },
+  [`${campaign} .event-benefit-description`]: { gap: '16px' },
+  [`${campaign} .event-benefit-content, ${campaign} .event-benefit-copy`]: { gap: '24px' },
   [`${campaign} .event-benefit`]: {
     gridTemplateColumns: 'minmax(0, 1fr)',
-    rowGap: '32px',
+    rowGap: '16px',
   },
   [`${campaign} .event-benefit-desktop-break`]: { display: 'none' },
   [`${campaign} .event-art img`]: {
-    aspectRatio: '1',
+    aspectRatio: '343 / 280',
   },
   [`${campaign} .event-benefit-copy h3, ${campaign} .event-shopping h3`]: {
     fontSize: 'clamp(22px, 1.6667vw, 32px)',
@@ -72,19 +79,20 @@ export const letsFlyKoreaHtmlStyles = defineGlobalStyles({
       fontSize: 'clamp(16px, 1.25vw, 24px)',
       lineHeight: '1.5',
     },
-  [`${campaign} .event-benefit-note`]: {
-    gridColumn: '1 / -1',
+  [`${campaign} .event-benefit-content > .event-benefit-note`]: {
     borderTop: '1px solid var(--color-black-60)',
     paddingTop: '32px',
+    gap: '16px',
   },
   [`${campaign} .event-benefit-note, ${campaign} .event-shopping-note`]: {
     fontSize: 'clamp(14px, 0.9375vw, 18px)',
     lineHeight: '1.5',
   },
-  [`${campaign} .event-benefit-note p:first-child, ${campaign} .event-shopping-note p`]: {
-    fontSize: 'clamp(16px, 1.0417vw, 20px)',
-    lineHeight: '1.5',
-  },
+  [`${campaign} .event-benefit-note p:first-child, ${campaign} .event-benefit-copy .event-benefit-reward, ${campaign} .event-shopping-note p`]:
+    {
+      fontSize: 'clamp(16px, 1.0417vw, 20px)',
+      lineHeight: '1.5',
+    },
   [`${campaign} .event-shopping-note ul`]: { paddingInlineStart: '1em', listStyleType: '"- "' },
   [`${campaign} .event-shopping-art`]: {
     aspectRatio: '495 / 415',
@@ -132,38 +140,16 @@ export const letsFlyKoreaHtmlStyles = defineGlobalStyles({
     columnGap: '24px',
     minHeight: '70px',
   },
-  [`${desktop} .event-benefits`]: { gap: '40px' },
   [`${desktop} .event-benefit`]: {
     gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
     columnGap: 'clamp(24px, 2.5vw, 48px)',
   },
   [`${desktop} .event-art img`]: { aspectRatio: '742 / 510' },
-  [`${desktop} .event-benefit-note p:has(> .event-benefit-reward)`]: {
-    display: 'contents',
-  },
-  [`${desktop} .event-benefit-description`]: {
-    order: '-2',
-    gap: '16px',
-    marginBottom: '24px',
-  },
-  [`${desktop} .event-benefit-reward`]: {
-    order: '-1',
-    marginBottom: '24px',
-  },
   [`${desktop} .event-benefit-desktop-break`]: { display: 'initial' },
-  [`${desktop} .event-benefit-mobile-break`]: { display: 'none' },
-  [`${desktop} .event-benefit-period, ${desktop} .event-benefit-note p:first-child:not(:has(> .event-benefit-reward))`]:
-    {
-      marginTop: '24px',
-      borderTop: '1px solid var(--color-black-60)',
-      paddingTop: '32px',
-    },
-  [`${desktop} .event-benefit-note p + p`]: { marginTop: '16px' },
-  [`${desktop} .event-intro h2, ${desktop} .event-section > .event-heading h2`]: {
+  [`${desktop} .event-section > .event-heading h2`]: {
     fontSize: 'clamp(36px, 3.0208vw, 58px)',
     lineHeight: '1',
   },
-  [`${desktop} .event-intro h2`]: { lineHeight: '1.4' },
   [`${desktop} .event-intro p`]: {
     textStyle: 'ko-common-b1',
     fontSize: 'clamp(16px, 1.25vw, 24px)',
@@ -186,7 +172,7 @@ export const letsFlyKoreaHtmlStyles = defineGlobalStyles({
     fontFamily: 'en',
     letterSpacing: '0',
   },
-  [`${desktop} .event-benefit-note strong, ${desktop} .event-shopping-note strong`]: {
+  [`${campaign} .event-benefit strong, ${campaign} .event-shopping-note strong`]: {
     fontWeight: '700',
   },
   [`${desktop} .event-week-body h3`]: {
@@ -207,39 +193,69 @@ export const letsFlyKoreaHtmlStyles = defineGlobalStyles({
     width: '197px',
     maxWidth: '100%',
   },
-  [`.platform-mobile ${campaign} .event-hero`]: { minHeight: '420px' },
-  [`.platform-mobile ${campaign} .event-hero .event-frame`]: {
-    width: 'calc(100% - 40px)',
+  [`${mobile} .event-hero`]: { minHeight: '400px', alignItems: 'end', paddingBottom: '23px' },
+  [`${mobile} .event-hero .event-frame`]: {
+    width: 'calc(100% - 32px)',
+    alignItems: 'end',
     marginInline: 'auto',
   },
-  [`.platform-mobile ${campaign} .event-hero .event-cover img`]: { objectPosition: '61% center' },
-  [`.platform-mobile ${campaign} .event-hero .event-cover::after`]: {
-    content: "''",
-    position: 'absolute',
-    inset: '0',
-    background: 'linear-gradient(90deg, rgb(0 0 0 / 55%), transparent 78%)',
+  [`${mobile} .event-frame`]: { width: 'calc(100% - 32px)' },
+  [`${mobile} .event-hero-mark`]: { width: 'min(26vw, 98px)' },
+  [`${mobile} .event-hero h1`]: { fontSize: 'clamp(44px, 14.3467vw, 53.8px)' },
+  [`${mobile} .event-intro`]: { minHeight: '424px' },
+  [`${mobile} .event-intro-copy`]: { gap: '24px' },
+  [`${mobile} .event-intro p`]: { textStyle: 'ko-common-b4' },
+  [`${mobile} .event-intro p:last-child`]: { textStyle: 'ko-common-b4M' },
+  [`${mobile} .event-mobile-break`]: { display: 'initial' },
+  [`${mobile} .event-mobile-nav`]: {
+    position: 'sticky',
+    top: 'var(--layout-site-header-height)',
+    zIndex: '2',
+    display: 'grid',
+    gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+    background: 'black',
+    boxShadow: 'inset 0 -1px var(--color-black-60)',
   },
-  [`.platform-mobile ${campaign} .event-intro`]: { minHeight: '430px' },
-  [`.platform-mobile ${campaign} .event-hero h1`]: { fontSize: 'clamp(48px, 12vw, 72px)' },
-  [`.platform-mobile ${campaign} .event-intro h2, .platform-mobile ${campaign} .event-heading h2`]:
-    {
-      textStyle: 'en-compact-h5B',
-    },
-  [`.platform-mobile ${campaign} .event-intro p`]: { textStyle: 'ko-common-b6' },
-  [`.platform-mobile ${campaign} .event-benefit-content`]: {
-    gap: '24px',
+  [`${mobile} .event-mobile-nav a`]: {
+    display: 'grid',
+    placeItems: 'center',
+    minHeight: '44px',
+    paddingInline: '4px',
+    borderBottom: '2px solid transparent',
+    color: '#777',
+    textStyle: 'ko-common-b6S',
+    textDecoration: 'none',
   },
-  [`.platform-mobile ${campaign} .event-benefit-note`]: {
-    borderTop: '0',
-    paddingTop: '17px',
-    _after: {
-      content: "''",
-      position: 'absolute',
-      insetBlockStart: 'calc(100% + 12px)',
-      insetInline: '0',
-      borderTop: '1px solid var(--color-black-40)',
-    },
+  [`${mobile} .event-mobile-nav a[aria-current='location']`]: {
+    color: 'var(--event-blue)',
+    borderBottomColor: 'currentColor',
+    fontWeight: '700',
   },
+  [`${mobile} .event-section h2[id]`]: {
+    scrollMarginTop: 'calc(var(--layout-site-header-height) + 44px + 12px)',
+  },
+  [`${mobile} .event-sections`]: { gap: '72px', paddingBlock: '72px' },
+  [`${mobile} .event-section`]: { gap: '24px' },
+  [`${mobile} .event-section > .event-heading`]: { flexDirection: 'column', gap: '8px' },
+  [`${mobile} .event-section > .event-heading h2`]: { textStyle: 'en-compact-h3B' },
+  [`${mobile} .event-heading > p`]: { textStyle: 'ko-compact-h7B' },
+  [`${mobile} .event-benefits`]: { gap: '72px' },
+  [`${mobile} .event-benefit-description`]: { gap: '12px' },
+  [`${mobile} .event-benefit-copy`]: { gap: '16px' },
+  [`${mobile} .event-benefit-content > .event-benefit-note`]: { gap: '12px', paddingTop: '24px' },
+  [`${mobile} .event-benefit-note p:first-child`]: { fontSize: '14px' },
+  [`${mobile} .event-benefit .event-cta`]: { minHeight: '44px', width: 'min(200px, 100%)' },
+  [`${mobile} .event-shopping`]: { rowGap: '16px' },
+  [`${mobile} .event-shopping-note`]: {
+    borderTop: '1px solid var(--color-black-60)',
+    paddingTop: '16px',
+  },
+  [`${mobile} .event-shopping-art`]: { aspectRatio: '343 / 280' },
+  [`${mobile} .event-week-heading h2`]: {
+    fontSize: 'clamp(30px, 10.1333vw, 38px)',
+    lineHeight: '0.96',
+  },
+  [`${mobile} .event-week-heading small`]: { fontSize: '20px', lineHeight: '0.96' },
   [`.platform-mobile ${campaign} .event-shopping, .platform-mobile ${campaign} .event-week-heading`]:
     {
       gridTemplateColumns: 'minmax(0, 1fr)',
@@ -253,9 +269,14 @@ export const letsFlyKoreaHtmlStyles = defineGlobalStyles({
     marginInline: '-4px',
   },
   [`.platform-mobile ${campaign} .event-week-card`]: {
-    flex: '0 0 min(76%, 260px)',
+    flex: '0 0 min(76%, 254px)',
     scrollSnapAlign: 'start',
     scrollMarginInline: '4px',
   },
-  [`.platform-mobile ${campaign} .event-week-card .event-cta`]: { minHeight: '44px' },
+  [`.platform-mobile ${campaign} .event-week-card .event-cta`]: {
+    width: 'min(200px, 100%)',
+    minHeight: '44px',
+    justifySelf: 'center',
+    marginInline: '0',
+  },
 });
