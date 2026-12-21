@@ -10,13 +10,16 @@ import { guideFactLabels, type RunningGuide } from '@/app/explore/guides/running
 import { runningGuideStyles as styles } from './running-guide.recipe';
 import { RunningGuideHeroImage } from './RunningGuideHeroImage';
 
-const genderLinks = [
-  { label: '여성 보러가기', gender: 'women' },
-  { label: '남성 보러가기', gender: 'men' },
-] as const;
+const defaultProductLinks = ['women', 'men'] as const;
+
+const productLinkLabels = {
+  women: '여성 보러가기',
+  men: '남성 보러가기',
+};
 
 /**
  * [ 개발팀 바인딩 ] 라우트가 가이드 문구·유형·상품별 비교 표시 자료를 전달합니다.
+ * 상품 데이터가 노출할 성별 링크를 관리하며, 빈 배열이면 이동 없이 표시합니다.
  * CTA는 퍼블리싱용 활동·성별 목록 링크입니다. 상품 연동 시 카탈로그 소유자가 상품별 실제 목적지를 전달합니다.
  */
 /** 로드·트레일 러닝화 가이드와 유형별 상품 비교를 표시합니다. (Displays a running shoe guide and comparisons by shoe type.) */
@@ -152,15 +155,11 @@ export function RunningGuideContent({ guide }: { guide: RunningGuide }) {
                 </header>
                 <div className={styles.carousel}>
                   {group.products.map((product) => (
-                    <article key={product.image} className={styles.product}>
+                    <article key={product.name} className={styles.product}>
                       <div className={styles.productCard}>
                         <div className={styles.productMedia}>
                           <Image
-                            src={
-                              product.comingSoon
-                                ? '/images/running-guides/bondi-10.webp'
-                                : `/images/running-guides/${product.image}`
-                            }
+                            src={`/images/running-guides/${product.image}`}
                             alt={product.comingSoon ? '출시 예정' : ''}
                             fill
                             sizes={
@@ -173,8 +172,21 @@ export function RunningGuideContent({ guide }: { guide: RunningGuide }) {
                               !product.comingSoon &&
                                 product.imageHasBackdrop &&
                                 styles.catalogImage,
+                              product.comingSoon === 'silhouette' && styles.productSilhouette,
                             )}
                           />
+                          {product.comingSoon === 'silhouette' && (
+                            <Typography
+                              as="span"
+                              language="en"
+                              web="h8B"
+                              mo="h8B"
+                              aria-hidden
+                              className={styles.comingSoonLabel}
+                            >
+                              COMING SOON
+                            </Typography>
+                          )}
                         </div>
                         <div className={styles.productSummary}>
                           <Typography as="h3" language="en" web="h8B" mo="h6B">
@@ -184,25 +196,17 @@ export function RunningGuideContent({ guide }: { guide: RunningGuide }) {
                             {product.description}
                           </Typography>
                           <div className={styles.productActions}>
-                            {product.unisex ? (
-                              <Link href={listingHref} className={styles.productLink}>
+                            {(product.links ?? defaultProductLinks).map((gender) => (
+                              <Link
+                                key={gender}
+                                href={`${listingHref}&gender=${gender}`}
+                                className={styles.productLink}
+                              >
                                 <Typography web="b4S" mo="b6S">
-                                  공용 보러가기
+                                  {productLinkLabels[gender]}
                                 </Typography>
                               </Link>
-                            ) : (
-                              genderLinks.map(({ label, gender }) => (
-                                <Link
-                                  key={gender}
-                                  href={`${listingHref}&gender=${gender}`}
-                                  className={styles.productLink}
-                                >
-                                  <Typography web="b4S" mo="b6S">
-                                    {label}
-                                  </Typography>
-                                </Link>
-                              ))
-                            )}
+                            ))}
                           </div>
                         </div>
                       </div>

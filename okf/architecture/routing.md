@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-16T00:34:36Z'
+updated: '2026-12-21T08:09:54Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -632,6 +632,14 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 ## 로드·트레일 러닝 가이드 (2026-12-11)
 
+이미지, 상품명, 설명, 링크를 담는 카드 프레임은 PC 398px, 모바일 400px이며 비교표는 카드 바깥에 별도로 배치한다. PC 로드 8개·트레일 4개는 저장된 Figma 프레임 치수와 현재 속성 패널의 표본으로 대조했다. 모바일 로드 8개·트레일 4개는 Figma 속성 패널에서 확인했다. 이번에 높이가 수정된 시안은 모바일에서 단독으로 노출되는 Mach 7과 Tecton X4 두 카드다. 플랫폼별 높이는 가이드 전용 `running-guide.recipe.tsx`에서 관리한다.
+
+로드 가이드의 Rocket X3와 Cielo X1 3.0 카드는 모델별 출시 예정 실루엣을 표시하고 상품 목록 링크를 제공하지 않는다. 사용자 브라우저 주석에 따라 기존 공통 이미지를 각 모델의 투명 상품 이미지와 공통 실루엣 스타일로 교체했다. Figma 원본은 조회 제한으로 대조하지 못했다.
+
+2026-12-21 사용자 첨부 시안에 따라 로드 가이드의 Bondi 10은 기존 출시 예정 이미지를 표시하고 성별 링크를 숨긴다. Clifton PRO는 남성 상품 목록 링크만 표시한다. 트레일 가이드의 데일리 트레일화 카드와 비교 정보는 Speedgoat 7 → Challenger 9 → Mafate 5 순이다. Speedgoat 7은 여성·남성 링크를 각각 제공한다. Challenger 9, Mafate 5, Tecton X4는 모델별 신발 이미지의 실루엣 위에 `COMING SOON`을 표시하며 이동 링크를 제공하지 않는다. PC와 모바일은 `running-guides.data.ts`의 동일한 순서, 이미지 및 링크 설정을 사용한다. 출시 후 링크를 열 때는 출시 상태와 목적지를 상품 데이터에 반영한다.
+
+출처는 사용자 첨부 시안과 가이드 작업 트리다. 실루엣은 저장소의 투명 상품 이미지로 구현했다. Chrome에서 PC 1536px·모바일 375px의 두 가이드를 열어 카드 순서, 상품 링크, 모델별 실루엣 및 비교 항목을 확인했다. 로컬 캡처는 Webpack의 Sass 오류를 피하기 위해 생성 CSS의 기존 `black.70` 값을 일시 보정한 상태에서 진행했다.
+
 2026-12-16 사용자 첨부 이미지에 따라 로드 러닝화 가이드의 레이스화 비교표에서 Rocket X3 무게를 `226g (UNI)`로 표시한다. PC와 모바일은 `running-guides.data.ts`의 같은 값을 사용한다. Codex는 Rocket X3 표시 데이터와 TypeScript 검사를 확인했다.
 
 스토리의 Featured 메뉴와 IA 153·154의 기본 화면 링크는 각각 `/explore/guides/road-running`, `/explore/guides/trail-running`을 연다. 두 경로는 공통 가이드 본문에 각 라우트가 준비한 소개·러닝 목적·상품 비교 데이터를 전달한다. PC·모바일 히어로 이미지는 `desktopImage`와 `mobileImage`로 선택한다. PC는 유형별 카드 열을 나란히 배치하고 모바일은 여러 모델의 카드와 비교 정보가 함께 가로로 움직이도록 구성한다. 단일 모델 유형은 가용 너비를 채운다. 디자인과 사진 출처는 [컨텐츠 디자인의 Story / 로드러닝화와 트레일러닝화](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)다. 사용자 제공 참고 사이트는 [미국 HOKA 로드 러닝 가이드](https://www.hoka.com/en/us/road-running-guide/)와 [미국 HOKA 트레일 러닝 가이드](https://www.hoka.com/en/us/trail-running-guide/)다.
@@ -653,15 +661,15 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 | 상품 설명 모바일 | 14 / 400 / 20 | B6 · 14 / 400 / 21 |
 | 상품 CTA PC / 모바일 | 16 / 600 / 20.8 · 14 / 600 / 18.2 | B4S · 16 / 600 / 24 · B6S · 14 / 600 / 21 |
 
-상품 CTA는 퍼블리싱에서 현재 제공되는 활동·성별 상품 목록으로 연결된다. 상품 서비스 연동 시 카탈로그 소유자가 모델별 목적지를 연결한다.
+노출된 상품 CTA는 퍼블리싱에서 현재 제공되는 활동·성별 상품 목록으로 연결된다. 상품 서비스 연동 시 카탈로그 소유자가 모델별 목적지를 연결한다.
 
 PC 상품 카드는 최소 283px을 사용하고 가용 너비에 따라 늘어난다. 한 줄에 상품군이 모두 들어가지 않으면 가장 넓은 줄을 기준으로 카드 묶음 전체를 가운데 배치하고 각 줄의 첫 카드를 같은 왼쪽 기준선에 맞춘다. 줄바꿈은 브라우저 폭이 아니라 상품 영역의 가용 너비로 판단한다. 로드 가이드는 1487px 미만에서 너비 897px, 트레일 가이드는 1192px 미만에서 너비 873px의 정렬 영역을 사용한다. 스크롤바가 있는 1206px Chromium에서 카드 너비 283px과 로드 x=147px, 트레일 x=159px의 공통 시작선을 확인했다.
 
 트레일 상품 영역 너비가 1192px 이상인 PC는 데일리 트레일화와 레이스화가 제목·설명 행을 공유한다. 설명이 여러 줄이 되어도 같은 줄의 카드 상단과 비교표 시작점이 일치한다. 데일리 트레일화 소개의 강조 문구는 PC 시안처럼 별도 줄에 표시한다. Chromium에서 상품 영역 1192px 전환점과 1920px 화면의 카드·비교표 정렬을 확인했다.
 
-모바일 상품 비교표는 행 사이와 마지막 행 아래에 1px 가로선을 표시한다. 2026-12-15 시안에 맞춰 PC는 항목명과 값을 좌우로 배치한다. 모바일은 항목명과 값 사이의 세로선을 제거하고 값이 여러 줄이어도 항목명을 첫 줄에 맞춘다. 로드 8개·트레일 4개 상품에 무게와 드롭을 추가했다. 로드 무게 자료는 W 8 / M 10 기준이다. 데일리 트레일 카드는 Challenger 9, Speedgoat 7, Mafate 5 순서이며, Bondi 10·Rocket X3·Cielo X1 3.0·Mafate 5는 Coming Soon 이미지를 공유한다.
+모바일 상품 비교표는 행 사이와 마지막 행 아래에 1px 가로선을 표시한다. 2026-12-15 시안에 맞춰 PC는 항목명과 값을 좌우로 배치한다. 모바일은 항목명과 값 사이의 세로선을 제거하고 값이 여러 줄이어도 항목명을 첫 줄에 맞춘다. 로드 8개·트레일 4개 상품에 무게와 드롭을 추가했다. 로드 무게 자료는 W 8 / M 10 기준이다.
 
-상품 컷은 Deckers 상품 이미지(Arahi 9 SSTC, Clifton PRO MRTS, Tecton X4 FNTN)와 지정 SKU의 판매 페이지 상품 이미지(Gaviota 6 ALKT, Clifton 11 ARSS, Speedgoat 7 BCKT)를 사용한다. [Gaviota 6](https://supersports.com.vn/en/products/giay-chay-bo-nu-hoka-gaviota-6-wide-1171935-alkt-alkt) · [Clifton 11](https://www.thegioichaybo.vn/products/giay-chay-bo-nam-hoka-clifton-11-wide-be) · [Speedgoat 7](https://supersports.com.vn/en/collections/hoka-speedgoat/products/giay-chay-trail-nam-hoka-speedgoat-7-wide-1171930-bckt-bckt)
+상품 컷은 Deckers 상품 이미지(Arahi 9 SSTC, Clifton PRO MRTS, Tecton X4 FNTN)와 지정 SKU의 판매 페이지 상품 이미지(Gaviota 6 ALKT, Clifton 11 ARSS)를 사용한다. Speedgoat 7은 Figma의 PC·모바일 레이어에 공통으로 연결된 흰색·검정 원본을 `speedgoat-7-figma.webp`로 적용한다. [Gaviota 6](https://supersports.com.vn/en/products/giay-chay-bo-nu-hoka-gaviota-6-wide-1171935-alkt-alkt) · [Clifton 11](https://www.thegioichaybo.vn/products/giay-chay-bo-nam-hoka-clifton-11-wide-be) · [컨텐츠 디자인](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)
 
 Chromium PC 1440px·모바일 375px에서 두 가이드의 카드 순서, 12개 상품의 무게·드롭, 이미지 로드, 비교 행의 상단 정렬 및 가로 넘침 여부를 확인했다.
 
