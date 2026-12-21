@@ -153,7 +153,7 @@ IA 158의 `EXPLORE > Partnerships > UTMB`와 GNB의 `스토리 > Partnerships > 
 
 ## 고객센터 공용 운영정보 (2026-11-02)
 
-`src/data/supportContacts.ts`의 supportContacts와 supportContactHours를 고객센터 메인과 ShopShell 푸터가 공유한다. 제품·매장 080-960-0456, 온라인 1551-0458, 평일 09:00~18:00·점심 12:00~13:00·토/일/공휴일 휴무는 사용자 지정 화면설계서 기준 고정 안내다. [출처와 실제 검증](architecture/support-design.md#푸터와-고객센터-운영정보-공유-2026-11-02)을 참고한다.
+`src/data/supportContacts.ts`의 supportContacts와 supportContactHours를 고객센터 메인과 ShopShell 푸터가 공유한다. 푸터는 온라인 문의와 평일 운영시간을 표시하고 제품·매장 문의 및 토·일요일·공휴일 휴무 문구는 표시하지 않는다. 고객센터 메인의 공유 데이터는 유지한다. [출처와 기존 검증](architecture/support-design.md#푸터와-고객센터-운영정보-공유-2026-11-02)을 참고한다.
 
 ## 상품 리뷰·문의 표현 검토 (2026-10-23)
 

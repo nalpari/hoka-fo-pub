@@ -252,6 +252,10 @@ sources:
     title: 'src/app/cart/page.tsx'
 ---
 
+## 푸터 고객센터 안내 표시
+
+사용자 요청에 따라 공통 푸터에서 제품·매장 문의 전화와 토·일요일 및 공휴일 휴무 문구를 표시하지 않는다. 온라인 스토어 문의와 평일 운영시간은 유지하며, 고객센터 화면에서 사용하는 공유 운영정보는 변경하지 않는다. 출처는 사용자 요청과 `src/context/ShopShell.tsx` 작업 트리다.
+
 ## 모바일 공통 상단 띠배너 높이 (2026-12-14)
 
 `HeaderPromotionBanner`는 플랫폼별 `--layout-promotion-banner-height`를 사용한다. 모바일은 44px, PC는 50px이다. 띠배너 아래 내비게이션에는 별도 헤더 높이 변수 52px·88px을 사용한다. 출처는 `ShopShell.tsx`와 `global.scss` 작업 트리다. [HKIT-3819](https://hokakorea.atlassian.net/jira/browse/HKIT-3819)
