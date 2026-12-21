@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-15T07:54:32Z'
+updated: '2026-12-21T08:23:44Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1399,6 +1399,12 @@ PC 기준 공통 목업의 주문 그룹은 3개이고 상품 수는 1·2·2개�
 PC·모바일 상품 상세 제목은 접두어 없이 첫 번째 컬러명만 표시한다. 예를 들어 `Lilac Cream / Tangerine Glow`는 `Lilac Cream`으로 보인다. 썸네일의 접근성 이름과 선택 이벤트에는 전체 값을 사용한다. 장바구니용 분기는 기존 `컬러:` 접두어와 전체 값을 표시한다.
 
 출처는 사용자 첨부 및 후속 요청과 [ProductColorSelector 작업 트리](../../src/components/common/molecules/ProductOptionSelectors/ProductColorSelector.tsx)다. `/products/shoe-19`의 PC 1440px·모바일 390px에서 초기 제목 `Lilac Cream`, 두 번째 썸네일 선택 후 제목 `Black`, 선택된 썸네일의 전체 이름을 확인했다. `/products/pdp-preview/apparel` 모바일에서도 제목 `Black`을 확인했다.
+
+## 상품 상세 컬러 선택 썸네일 프레임 (2026-12-21)
+
+상품 상세의 컬러 선택 썸네일은 PC 74×74px·모바일 76×76px 정사각형 프레임과 흰색(`#fff`) 배경을 사용한다. 이미지 너비를 100%로 맞추고 높이는 원본 비율을 따른다. 4:5 이미지처럼 정사각형보다 세로로 긴 컷은 가운데 정렬하고 프레임 밖의 상·하단을 자른다. 선택 밑줄은 프레임 하단에 표시한다. 출처는 사용자 브라우저 코멘트와 [ProductColorSelector 작업 트리](../../src/components/common/molecules/ProductOptionSelectors/ProductColorSelector.tsx)다.
+
+Chrome PC 1440px·모바일 375px에서 의류와 신발 상세 썸네일의 프레임, 배경, 이미지 비율, 선택 동작을 확인했다.
 
 ## 상품리뷰 목록의 작성·수정 버튼 (2026-12-01)
 
