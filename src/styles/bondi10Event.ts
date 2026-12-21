@@ -4,7 +4,7 @@ const bondi = '.hoka-event .event-campaign--bondi-10';
 
 const mobile = `.platform-mobile ${bondi}`;
 
-export const bondi10HtmlStyles = defineGlobalStyles({
+export const bondi10EventStyles = defineGlobalStyles({
   [bondi]: {
     '--bondi-lime': '#c1f500',
     '--event-cta-background': 'black',

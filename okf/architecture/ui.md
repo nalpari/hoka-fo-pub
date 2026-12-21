@@ -10,8 +10,9 @@ generated:
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
-  - src/styles/bondi10Html.ts
-  - public/bo-html/bondi-10-coming-soon.html
+  - src/styles/bondi10Event.ts
+  - src/app/events/[slug]/_components/Bondi10Event.tsx
+  - src/app/events/[slug]/_components/Bondi10Notification.tsx
   - src/styles/eventHtml.ts
   - src/styles/letsFlyKoreaHtml.ts
   - public/bo-html/lets-fly-korea.html
@@ -1113,7 +1114,7 @@ sources:
 
 `/events`의 HOKA 레이아웃은 등록 HTML에 공통 Panda 폰트와 색상 토큰을 제공한다. [공통 이벤트 스타일](../../src/styles/eventHtml.ts)은 `.hoka-event` 아래에서 본문 너비, 배경 사진의 기본 배치, CTA의 형태, 포커스와 해시 이동 여백을 정의한다. [Let’s Fly Korea 전용 스타일](../../src/styles/letsFlyKoreaHtml.ts)은 등록 HTML에 `event-campaign--lets-fly-korea`가 있을 때 캠페인 색상·크롭·타이포와 혜택·Crew Week 배치를 적용한다. 두 파일은 Panda 전역 설정에 함께 등록한다.
 
-Let’s Fly Korea와 본디10 커밍순의 등록용 HTML은 기존 Panda 클래스와 값이 같은 배치, 간격, 이미지 속성, 폰트 굵기를 `class`에 직접 지정한다. 두 HTML에 쓰는 유틸리티는 [Panda 설정](../../panda.config.ts)의 `staticCss`에서 생성한다. 각 캠페인 전용 TS는 고유한 색상, 타이포 치수, 반응형 비율과 배치를 관리한다. BO 등록과 발행 시 `mobile:`과 `web:`을 포함한 클래스 값을 보존한다.
+Let’s Fly Korea의 등록용 HTML과 본디10의 React 마크업은 기존 Panda 클래스와 값이 같은 배치, 간격, 이미지 속성, 폰트 굵기를 `class`에 직접 지정한다. 두 본문에 쓰는 유틸리티는 [Panda 설정](../../panda.config.ts)의 `staticCss`에서 생성한다. 각 캠페인 전용 TS는 고유한 색상, 타이포 치수, 반응형 비율과 배치를 관리한다. BO 등록과 발행 시 `mobile:`과 `web:`을 포함한 클래스 값을 보존한다.
 
 Crew Week의 Day 1–5 카드는 PC에서 5열 그리드, `.platform-mobile`에서는 스크롤 스냅 목록을 사용한다. 모바일의 가로 넘침은 카드 목록 안에서 처리하며 플랫폼 선택은 공통 `PlatformProvider`를 따른다. 스타일 분리 전후에 PC 1935px·1378px과 모바일 375px에서 이벤트 본문의 152개 요소에 대해 위치·크기와 계산 스타일을 비교했다. 비교 항목에 차이가 없었고 모바일 키보드 캐러셀 이동과 흰색 포커스 윤곽선도 확인했다. [등록 및 동작 계약](routing.md#html-등록형-이벤트-2026-12-21)
 
@@ -1129,7 +1130,7 @@ Crew Week의 사전 안내 제목은 36px/Black 900/150%, 본문은 24px/Regular
 
 모바일에서는 각 카드의 유의사항이 끝난 뒤 12px 아래에 구분선을 표시한다. 첫 구분선은 다음 혜택 카드 이미지 앞에, 두 번째 구분선은 구매 혜택 섹션 앞에 놓인다.
 
-본디10 커밍순은 [캠페인 전용 스타일](../../src/styles/bondi10Html.ts)에서 PC 16:9와 모바일 4:5 영상, 타이틀과 혜택 영역을 정의한다. 영문 메인 제목은 PC 80px·모바일 최대 44px, Black 900과 행간 96%다. 혜택 카드는 PC 3열과 모바일 1열이며 PC 60px·모바일 36px 기준의 영문 카드 제목을 Black 900과 행간 96%로 표시한다. [본디10 BO 등록 방식](routing.md#본디10-커밍순)
+본디10 커밍순은 [캠페인 전용 스타일](../../src/styles/bondi10Event.ts)에서 PC 16:9와 모바일 4:5 영상, 타이틀과 혜택 영역을 정의한다. 영문 메인 제목은 PC 80px·모바일 최대 44px, Black 900과 행간 96%다. 혜택 카드는 PC 3열과 모바일 1열이며 PC 60px·모바일 36px 기준의 영문 카드 제목을 Black 900과 행간 96%로 표시한다. [본디10 React 이벤트와 알림 신청](routing.md#본디10-커밍순)
 
 ## Collaborations 섹션 탐색 스크롤 (2026-12-11)
 

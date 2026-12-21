@@ -12,6 +12,8 @@ source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
   - src/app/events/
   - public/bo-html/lets-fly-korea.html
+  - src/app/events/[slug]/_components/Bondi10Event.tsx
+  - src/app/events/[slug]/_components/Bondi10Notification.tsx
   - public/images/events/lets-fly-korea/
   - src/components/common/layouts/RegisteredHtml.tsx
   - src/context/platform-config.ts
@@ -690,7 +692,7 @@ UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_comp
 
 ## HTML 등록형 이벤트 (2026-12-21)
 
-`/events/lets-fly-korea`는 주소로 직접 여는 미리보기다. GNB, 홈 배너와 푸터에 진입 링크를 추가하지 않았으며 검색 엔진용 `noindex`를 설정했다. `/events`는 레이아웃 경계이고 이벤트 목록 화면은 없다. 등록되지 않은 이벤트 식별자는 404로 처리한다.
+공통 `/events` 레이아웃에서 [이벤트 등록 목록](../../src/app/events/events.data.ts)의 `kind`에 맞춰 본문을 렌더링한다. Let’s Fly Korea는 BO HTML, 본디10 커밍순은 React를 사용한다. 두 이벤트는 기존 slug와 `noindex`를 유지한다. `/events` 루트와 미등록 slug는 404다.
 
 [등록용 예시 HTML](../../public/bo-html/lets-fly-korea.html)의 `article`이 등록 범위다. 하위 제목, 캠페인 이미지, 혜택 설명과 Crew Week Day 1–5 카드가 이 본문에 들어간다. 공통 헤더·푸터와 폰트는 FO가 적용하고, 이벤트 범위 CSS는 Panda가 제공한다. `article`의 `event-campaign--lets-fly-korea` 클래스는 해당 캠페인의 전용 스타일을 연결하므로 등록 시 유지한다. 현재 [이벤트 로더](../../src/app/events/events.data.ts)가 등록된 식별자를 저장소의 승인된 예시 파일에 매핑하며, 실제 BO 조회·발행은 별도 연동 단계다.
 
@@ -708,9 +710,11 @@ UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_comp
 
 ### 본디10 커밍순
 
-`/events/bondi-10-coming-soon`은 기존 이벤트 레이아웃과 `noindex` 설정을 사용하는 직접 주소다. [BO 등록용 HTML](../../public/bo-html/bondi-10-coming-soon.html)의 `article`을 등록하며 `event-campaign--bondi-10` 클래스가 캠페인 스타일을 연결한다. 히어로 영상의 `data-registered-video`를 읽어 FO가 `source[media]`와 기본 `source`를 화면 폭에 맞춰 선택한다. `poster`는 PC 표지, `data-mobile-poster`는 모바일 표지다. 브라우저 기본 재생·정지 기능을 제공하며 동작 줄이기 설정에서는 자동 재생하지 않는다. 오픈 알림 버튼은 알림 서비스 연동 전까지 비활성으로 표시한다. [본디10 커밍순 디자인](https://www.figma.com/design/Z0AoZtBMnfni5ceGMqKgxU/270101-%7C-%EB%B3%B8%EB%94%9410-%EC%BB%A4%EB%B0%8D%EC%88%9C)
+[본디10 React 본문](../../src/app/events/%5Bslug%5D/_components/Bondi10Event.tsx)은 기존 영상과 멤버십 혜택 카드 위에 공통 `ModalDialog`의 폼과 알림 상태를 연결한다. 동작 줄이기 설정에서는 티저 영상을 자동 재생하지 않는다. 게스트는 `/login`, 번호 등록·변경은 `/mypage/profile`로 이동한다. [본디10 커밍순 디자인](https://www.figma.com/design/Z0AoZtBMnfni5ceGMqKgxU/270101-%7C-%EB%B3%B8%EB%94%9410-%EC%BB%A4%EB%B0%8D%EC%88%9C) · [신규 알림 신청 기획](https://www.figma.com/design/ZgMxky3sE6KPGLNVyq8BwC/%EA%B8%B0%ED%9A%8D%EC%A0%84)
 
-로컬에서 두 이벤트 주소는 200, 미등록 주소는 404를 반환했다. 1920px PC 콘텐츠 폭과 375px 모바일 콘텐츠 폭에서 영상 재생과 카드 이미지 로딩을 확인했다. 1024·1025px에서 영상 소스와 카드 열 전환을 확인했고 홈에 새 이벤트 진입 링크가 없는 것을 확인했다.
+이벤트 통합 소유자가 현재 신청 상태와 마스킹된 등록 번호를 `eligibility`로 공급하고 `onApply({ campaignId })`를 연결한다. 서버가 인증, 등록 번호 확인, 발매 이후 신청 종료 및 ID당 1회를 판정한다. 요청 성공 후 완료 모달을 표시하며 확인 시 상태를 갱신한다. 실패는 같은 폼에서 재시도한다. 현재 서비스 연결은 없으며 휴대폰 등록·미등록·등록 안내, 중복 신청, 종료, 완료는 고정 `preview` 상태로 확인한다.
+
+최종 검증에서 두 기본 주소는 200, 이벤트 루트와 미등록 주소는 404를 반환했다. 본디10은 PC·모바일 영상 소스 전환, 미등록 번호 안내, 상태별 모달, 닫기 후 버튼 포커스 복귀와 게스트 로그인 이동을 확인했다.
 
 ## HOKA x Collaborations (2026-12-11)
 

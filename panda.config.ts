@@ -1,6 +1,6 @@
 import { defineConfig } from '@pandacss/dev';
 
-import { bondi10HtmlStyles } from './src/styles/bondi10Html';
+import { bondi10EventStyles } from './src/styles/bondi10Event';
 import { collaborationsHtmlStyles } from './src/styles/collaborationsHtml';
 import { eventHtmlStyles } from './src/styles/eventHtml';
 import { letsFlyKoreaHtmlStyles } from './src/styles/letsFlyKoreaHtml';
@@ -14,12 +14,12 @@ export default defineConfig({
     ...collaborationsHtmlStyles,
     ...eventHtmlStyles,
     ...letsFlyKoreaHtmlStyles,
-    ...bondi10HtmlStyles,
+    ...bondi10EventStyles,
   },
   staticCss: {
     css: [
       { properties: { textStyle: Object.keys(typographyTextStyles) } },
-      // BO HTML uses literal class names and is outside Panda's source extraction.
+      // Event markup references these existing utility classes by name.
       {
         properties: {
           alignContent: ['center', 'start'],

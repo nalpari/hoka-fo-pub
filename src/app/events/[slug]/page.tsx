@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 
 import { RegisteredHtml } from '@/components/common/layouts/RegisteredHtml';
 
-import { readEvent, registeredEventSlugs } from '@/app/events/events.data';
+import { getEvent, readEventHtml, registeredEventSlugs } from '@/app/events/events.data';
+
+import { Bondi10Event } from './_components/Bondi10Event';
 
 type EventPageProps = { params: Promise<{ slug: string }> };
 
@@ -14,13 +16,21 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: EventPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const { title, description } = await readEvent(slug);
+  const { title, description } = getEvent(slug);
   return { title: `${title} | HOKA`, description, robots: { index: false, follow: false } };
 }
 
-/** 경로에 등록된 이벤트의 HTML 본문을 표시합니다. (Displays the registered HTML for an event route.) */
+/** 이벤트 유형에 맞는 본문을 공통 레이아웃에 표시합니다. (Renders each event's content in the common layout.) */
 export default async function EventPage({ params }: EventPageProps) {
   const { slug } = await params;
-  const { html } = await readEvent(slug);
-  return <RegisteredHtml html={html} />;
+  const event = getEvent(slug);
+  if (event.kind === 'html') return <RegisteredHtml html={await readEventHtml(event.filename)} />;
+
+  return (
+    <Bondi10Event
+      campaignId={event.campaign}
+      releaseDate={event.releaseDate}
+      releaseLabel={event.releaseLabel}
+    />
+  );
 }
