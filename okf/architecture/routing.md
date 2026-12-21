@@ -14,6 +14,7 @@ working_tree_sources:
   - public/bo-html/lets-fly-korea.html
   - src/app/events/[slug]/_components/Bondi10Event.tsx
   - src/app/events/[slug]/_components/Bondi10Notification.tsx
+  - src/app/screen-index/screenConnections.ts
   - public/images/events/lets-fly-korea/
   - src/components/common/layouts/RegisteredHtml.tsx
   - src/context/platform-config.ts
@@ -692,7 +693,7 @@ UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_comp
 
 ## HTML 등록형 이벤트 (2026-12-21)
 
-공통 `/events` 레이아웃에서 [이벤트 등록 목록](../../src/app/events/events.data.ts)의 `kind`에 맞춰 본문을 렌더링한다. Let’s Fly Korea는 BO HTML, 본디10 커밍순은 React를 사용한다. 두 이벤트는 기존 slug와 `noindex`를 유지한다. `/events` 루트와 미등록 slug는 404다.
+공통 `/events` 레이아웃에서 [이벤트 등록 목록](../../src/app/events/events.data.ts)의 `kind`에 맞춰 본문을 렌더링한다. Let’s Fly Korea는 BO HTML, 본디10 커밍순은 React를 사용한다. 두 이벤트는 기존 slug와 `noindex`를 유지하고 IA 269·270에서 열 수 있다. `/events` 루트와 미등록 slug는 404다.
 
 [등록용 예시 HTML](../../public/bo-html/lets-fly-korea.html)의 `article`이 등록 범위다. 하위 제목, 캠페인 이미지, 혜택 설명과 Crew Week Day 1–5 카드가 이 본문에 들어간다. 공통 헤더·푸터와 폰트는 FO가 적용하고, 이벤트 범위 CSS는 Panda가 제공한다. `article`의 `event-campaign--lets-fly-korea` 클래스는 해당 캠페인의 전용 스타일을 연결하므로 등록 시 유지한다. 현재 [이벤트 로더](../../src/app/events/events.data.ts)가 등록된 식별자를 저장소의 승인된 예시 파일에 매핑하며, 실제 BO 조회·발행은 별도 연동 단계다.
 
@@ -712,9 +713,9 @@ UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_comp
 
 [본디10 React 본문](../../src/app/events/%5Bslug%5D/_components/Bondi10Event.tsx)은 기존 영상과 멤버십 혜택 카드 위에 공통 `ModalDialog`의 폼과 알림 상태를 연결한다. 동작 줄이기 설정에서는 티저 영상을 자동 재생하지 않는다. 게스트는 `/login`, 번호 등록·변경은 `/mypage/profile`로 이동한다. [본디10 커밍순 디자인](https://www.figma.com/design/Z0AoZtBMnfni5ceGMqKgxU/270101-%7C-%EB%B3%B8%EB%94%9410-%EC%BB%A4%EB%B0%8D%EC%88%9C) · [신규 알림 신청 기획](https://www.figma.com/design/ZgMxky3sE6KPGLNVyq8BwC/%EA%B8%B0%ED%9A%8D%EC%A0%84)
 
-이벤트 통합 소유자가 현재 신청 상태와 마스킹된 등록 번호를 `eligibility`로 공급하고 `onApply({ campaignId })`를 연결한다. 서버가 인증, 등록 번호 확인, 발매 이후 신청 종료 및 ID당 1회를 판정한다. 요청 성공 후 완료 모달을 표시하며 확인 시 상태를 갱신한다. 실패는 같은 폼에서 재시도한다. 현재 서비스 연결은 없으며 휴대폰 등록·미등록·등록 안내, 중복 신청, 종료, 완료는 고정 `preview` 상태로 확인한다.
+이벤트 통합 소유자가 현재 신청 상태와 마스킹된 등록 번호를 `eligibility`로 공급하고 `onApply({ campaignId })`를 연결한다. 서버가 인증, 등록 번호 확인, 발매 이후 신청 종료 및 ID당 1회를 판정한다. 요청 성공 후 완료 모달을 표시하며 확인 시 상태를 갱신한다. 실패는 같은 폼에서 재시도한다. 현재 서비스 연결은 없으며 IA 270에 휴대폰 등록·미등록·등록 안내, 중복 신청, 종료, 완료의 고정 `preview` 링크를 제공한다.
 
-최종 검증에서 두 기본 주소는 200, 이벤트 루트와 미등록 주소는 404를 반환했다. 모바일 스크롤스파이는 탭 클릭과 수동 스크롤 뒤 선택 표시를 갱신했으며 1024px에서 표시되고 1025px에서 숨겨졌다. 본디10은 PC·모바일 영상 소스 전환, 미등록 번호 안내, 상태별 모달, 닫기 후 버튼 포커스 복귀와 게스트 로그인 이동을 확인했다.
+최종 검증에서 두 기본 주소는 200, 이벤트 루트와 미등록 주소는 404를 반환했다. IA 기본 링크 2개와 본디10 상태 링크 6개를 확인했다. 모바일 스크롤스파이는 탭 클릭과 수동 스크롤 뒤 선택 표시를 갱신했으며 1024px에서 표시되고 1025px에서 숨겨졌다. 본디10은 PC·모바일 영상 소스 전환, 미등록 번호 안내, 상태별 모달, 닫기 후 버튼 포커스 복귀와 게스트 로그인 이동을 확인했다.
 
 ## HOKA x Collaborations (2026-12-11)
 
