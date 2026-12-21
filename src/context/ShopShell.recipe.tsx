@@ -320,6 +320,8 @@ export const searchFormLabel = css({ display: 'block', truncate: true });
 export const searchFormFieldRoot = (hasError: boolean, mobile: boolean) =>
   css.raw({
     borderColor: hasError ? 'red.80' : 'black.100',
+    borderWidth: hasError ? '2px' : undefined,
+    px: hasError ? '11px' : undefined,
     display: mobile ? 'flex' : 'none',
     '&:has(input:focus)': { borderWidth: '2px', px: '11px' },
   });

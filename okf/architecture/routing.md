@@ -10,6 +10,8 @@ generated:
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/signup/verify/phone/preview-existing-social-account/_components/ExistingSocialAccountPreview.tsx
+  - src/app/signup/verify/phone/preview-existing-social-account/page.tsx
   - src/app/explore/guides/
   - src/app/explore/guides/running-guides.data.ts
   - public/images/running-guides/
@@ -26,7 +28,21 @@ working_tree_sources:
   - src/context/platform-config.ts
   - src/app/explore/guides/
   - public/images/running-guides/
+  - src/app/our-impact/page.tsx
+  - src/app/our-impact/_components/OurImpactContent.tsx
+  - src/app/our-impact/ourImpact.data.ts
+  - public/images/our-impact/
+  - src/app/our-story/page.tsx
+  - src/app/our-story/_components/OurStoryContent.tsx
+  - src/app/our-story/ourStory.data.ts
+  - public/images/our-story/
   - src/app/explore/partnerships/utmb/
+  - public/images/utmb/
+  - src/context/platform-config.ts
+  - src/app/explore/guides/
+  - public/images/running-guides/
+  - src/app/explore/partnerships/utmb/
+  - next.config.ts
   - public/images/utmb/
   - public/bo-html/collaborations.html
   - src/app/explore/partnerships/collaborations/
@@ -580,7 +596,7 @@ Chromium PC 1440×900·모바일 390×844의 기본 상세 전후 캡처는 양�
 
 ## 기획전 상품 카드 표시 (2026-12-08)
 
-`/collection`의 `SpecialExhibitionContent`는 상품 격자에서 공통 `ProductCard`의 `bodyPresentation="exhibition"`을 선택한다. 카드 내부의 반응형 글자 스타일과 간격은 [공통 상품 카드 레시피](ui.md#기획전-상품-카드의-글자-스타일과-간격-2026-12-08)가 담당한다. Codex는 2026-12-08 KST에 이 경로를 PC·모바일 Chromium에서 확인했다. 작업 트리 출처는 `src/app/collection/_components/SpecialExhibitionContent.tsx`다.
+`/collection`의 `SpecialExhibitionContent`는 공통 `ProductCard`에 `thumbnailSpacing="exhibition"`을 전달해 이미지와 본문 사이 간격을 지정한다. 기획전과 남녀 Featured Best·New의 상품 카드 본문은 공통 정책을 적용한다. 기존 그리드, 상품 상세 링크와 준비된 상품 데이터는 각 라우트가 관리한다. 작업 트리 출처는 `SpecialExhibitionContent.tsx`와 `FeaturedProductResults.tsx`다. [상품 카드 본문 공통 정책](ui.md#상품-카드-본문-공통-정책-2026-12-17)
 
 ## 기획전 상품 카드 품절 상태 (2026-12-08)
 
@@ -654,20 +670,20 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 2026-12-11 사용자 확인에 따라 사내 Typography 등록값과 Figma 수치가 다른 항목은 용도와 가까운 등록값을 사용했다. 아래 수치는 크기(px)·굵기·줄높이(px) 순이다.
 
-| 텍스트와 플랫폼 | Figma 속성 | 적용 토큰과 실측 기준 |
-| --- | --- | --- |
-| 배너 영문 제목 PC | 56 / 900 / 67.2 | D3 · 58 / 900 / 58 |
-| 배너 영문 제목 모바일 | 30 / 900 / 43 | H4B · 30 / 900 / 30 |
-| 배너 한글 라벨 모바일 | 18 / 700 / 21.6 | B3B · 18 / 700 / 27 |
-| 유형 가이드 제목 PC | 44 / 900 / 54 | H1B · 44 / 900 / 52.8 |
-| 유형 가이드 제목 모바일 | 로드 28, 트레일 27 / 900 / 34 | H5B · 28 / 900 / 33.6 |
-| 유형 영역의 러닝 목적 PC / 모바일 | 22 / 700 / 30 · 16 / 700 / 22 | B2B · 20 / 700 / 30 · B4B · 16 / 700 / 24 |
-| 유형명 PC / 모바일 | 36 / 700 / 44 · 24 / 700 / 30 | H4 · 36 / 700 / 43.2 · H6 · 24 / 700 / 28.8 |
-| 상품군 영문 제목 PC / 모바일 | 44 / 900 / 48 · 32 / 900 / 36 | H1B · 44 / 900 / 44 · H3B · 32 / 900 / 32 |
-| 상품군 한글 설명 모바일 | 15 / 400·700 / 22 | B5·B5B · 15 / 400·700 / 22.5 |
-| 상품명 PC / 모바일 | 28 / 900 / 34 · 26 / 900 / 34 | H8B · 28 / 900 / 28 · H6B · 24 / 900 / 24 |
-| 상품 설명 모바일 | 14 / 400 / 20 | B6 · 14 / 400 / 21 |
-| 상품 CTA PC / 모바일 | 16 / 600 / 20.8 · 14 / 600 / 18.2 | B4S · 16 / 600 / 24 · B6S · 14 / 600 / 21 |
+| 텍스트와 플랫폼                   | Figma 속성                        | 적용 토큰과 실측 기준                       |
+| --------------------------------- | --------------------------------- | ------------------------------------------- |
+| 배너 영문 제목 PC                 | 56 / 900 / 67.2                   | D3 · 58 / 900 / 58                          |
+| 배너 영문 제목 모바일             | 30 / 900 / 43                     | H4B · 30 / 900 / 30                         |
+| 배너 한글 라벨 모바일             | 18 / 700 / 21.6                   | B3B · 18 / 700 / 27                         |
+| 유형 가이드 제목 PC               | 44 / 900 / 54                     | H1B · 44 / 900 / 52.8                       |
+| 유형 가이드 제목 모바일           | 로드 28, 트레일 27 / 900 / 34     | H5B · 28 / 900 / 33.6                       |
+| 유형 영역의 러닝 목적 PC / 모바일 | 22 / 700 / 30 · 16 / 700 / 22     | B2B · 20 / 700 / 30 · B4B · 16 / 700 / 24   |
+| 유형명 PC / 모바일                | 36 / 700 / 44 · 24 / 700 / 30     | H4 · 36 / 700 / 43.2 · H6 · 24 / 700 / 28.8 |
+| 상품군 영문 제목 PC / 모바일      | 44 / 900 / 48 · 32 / 900 / 36     | H1B · 44 / 900 / 44 · H3B · 32 / 900 / 32   |
+| 상품군 한글 설명 모바일           | 15 / 400·700 / 22                 | B5·B5B · 15 / 400·700 / 22.5                |
+| 상품명 PC / 모바일                | 28 / 900 / 34 · 26 / 900 / 34     | H8B · 28 / 900 / 28 · H6B · 24 / 900 / 24   |
+| 상품 설명 모바일                  | 14 / 400 / 20                     | B6 · 14 / 400 / 21                          |
+| 상품 CTA PC / 모바일              | 16 / 600 / 20.8 · 14 / 600 / 18.2 | B4S · 16 / 600 / 24 · B6S · 14 / 600 / 21   |
 
 상품 CTA는 퍼블리싱에서 현재 제공되는 활동·성별 상품 목록으로 연결된다. 상품 서비스 연동 시 카탈로그 소유자가 모델별 목적지를 연결한다.
 
@@ -685,7 +701,9 @@ Chromium PC 1440px·모바일 375px에서 두 가이드의 카드 순서, 12개 
 
 ## HOKA x UTMB (2026-12-11)
 
-`/explore/partnerships/utmb`는 스토리의 Partnerships 메뉴와 IA 158에서 연다. 상단과 마지막 배너는 시안에서 추출한 PC·모바일 `desktopImage`와 `mobileImage`를 공통 플랫폼 값에 맞춰 사용한다. 소개, 영상, UTMB®·CCC®·OCC 코스, 러닝 스톤과 UTMB 인덱스, 마무리 문구는 동일한 페이지에 배치한다. 코스 가이드는 PC에서 네 열, 모바일에서 두 열을 사용하고 탭 전환은 이미 전달받은 표시 데이터를 바꾼다. 출처는 작업 트리와 [컨텐츠 디자인의 Story / UTMB](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)다. 기록은 Codex에서 2026-12-11에 작성했다.
+`/story/utmb`는 스토리의 Partnerships 메뉴, 푸터의 ABOUT US와 IA 158에서 연다. 상단과 마지막 배너는 시안에서 추출한 PC·모바일 `desktopImage`와 `mobileImage`를 공통 플랫폼 값에 맞춰 사용한다. 소개, 영상, UTMB®·CCC®·OCC 코스, 러닝 스톤과 UTMB 인덱스, 마무리 문구는 동일한 페이지에 배치한다. 코스 가이드는 PC에서 네 열, 모바일에서 두 열을 사용하고 탭 전환은 이미 전달받은 표시 데이터를 바꾼다. 출처는 작업 트리와 [컨텐츠 디자인의 Story / UTMB](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)다. 기록은 Codex에서 2026-12-11에 작성했다.
+
+2026-12-18 브라우저 코멘트에 따라 공개 메뉴 주소를 `/story/utmb`로 바꿨다. Next 구성의 `rewrite`가 기존 `src/app/explore/partnerships/utmb` 페이지에 연결하며 브라우저 주소는 `/story/utmb`로 표시된다. 기존 주소도 같은 페이지를 연다.
 
 페이지 제목은 PC 50px·Black(900)·130%, 모바일 25px·Black(900)·150%를 사용한다. ‘Come run the world’는 PC 36px, 모바일 30px에 Black(900)·120%를 적용한다. 2026-12-11 사용자 확인에 따라 UTMB 코스 탭의 선택 상태는 Figma 숫자 값인 The Future HOKA Medium(500), 미선택은 Regular(400)를 쓰며 PC 16px, 모바일 14px에 공통 행간 130%를 적용한다. 단일 흰 캡슐 안에서 투명한 각 탭의 선택 여부는 파란 하단선으로, 키보드 포커스는 텍스트 주변 윤곽선으로 표시한다.
 
@@ -709,11 +727,11 @@ PC 1309px과 모바일 375px에서 등록용 원본에 `<style>`과 `<script>`�
 
 **BO에 등록할 영역**은 [등록용 HTML](../../public/bo-html/collaborations.html)의 `<main class="hoka-bo-collaborations" data-collaborations-page …>` 시작 태그부터 대응하는 `</main>`까지다. `Collaborations` 제목, 섹션 탭, 캠페인 카피와 이미지, 상품 캐러셀, Archive 전체가 이 범위에 포함된다. 공통 헤더·푸터·폰트와 CSS는 FO 레이아웃에서 출력한다. BO 입력 값에는 `<html>`, `<head>`, `<body>`, `<script>`, `<style>`, 인라인 이벤트 핸들러를 넣지 않는다. BO가 `style` 속성을 제거하면 `--bo-copy-width`에 의한 캠페인 설명 최대 너비가 빠지므로 등록 후 줄바꿈을 확인한다.
 
-| 기능 | BO HTML에 넣는 속성 | FO에서 연결하는 동작 |
-| --- | --- | --- |
-| 섹션 탭 | 탐색 컨테이너에 `data-tab`, 각 링크에 `href="#marni"`처럼 섹션 ID 지정 | 클릭하면 해당 섹션으로 이동한다. 수동 스크롤 시 현재 섹션 링크에 `aria-current="location"`을 표시한다. |
-| 이미지 링크 | 각 캠페인 사진·상품·Archive 이미지의 `a.bo-image-link`에 확정된 `href`를 입력한다. | 목적지가 있는 이미지는 브라우저 링크로 동작한다. 주소가 비어 있는 항목은 이미지로 표시한다. |
-| 캐러셀 | 영역에 `data-carousel`, 스크롤 목록에 `data-carousel-track`, 버튼 그룹에 `data-carousel-controls`, 각 버튼에 `data-carousel-prev` 또는 `data-carousel-next` 지정 | 상품 및 Archive 캐러셀은 독립적으로 움직인다. PC에서 이전·다음 버튼을 제공하고 양끝에서 해당 버튼을 비활성화한다. 모바일은 가로 스와이프로 조작한다. |
+| 기능          | BO HTML에 넣는 속성                                                                                                                                                | FO에서 연결하는 동작                                                                                                                                                                                                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 섹션 탭       | 탐색 컨테이너에 `data-tab`, 각 링크에 `href="#marni"`처럼 섹션 ID 지정                                                                                             | 클릭하면 해당 섹션으로 이동한다. 수동 스크롤 시 현재 섹션 링크에 `aria-current="location"`을 표시한다.                                                                                                                                                                                          |
+| 이미지 링크   | 각 캠페인 사진·상품·Archive 이미지의 `a.bo-image-link`에 확정된 `href`를 입력한다.                                                                                 | 목적지가 있는 이미지는 브라우저 링크로 동작한다. 주소가 비어 있는 항목은 이미지로 표시한다.                                                                                                                                                                                                     |
+| 캐러셀        | 영역에 `data-carousel`, 스크롤 목록에 `data-carousel-track`, 버튼 그룹에 `data-carousel-controls`, 각 버튼에 `data-carousel-prev` 또는 `data-carousel-next` 지정   | 상품 및 Archive 캐러셀은 독립적으로 움직인다. PC에서 이전·다음 버튼을 제공하고 양끝에서 해당 버튼을 비활성화한다. 모바일은 가로 스와이프로 조작한다.                                                                                                                                            |
 | 영역 바로가기 | 탭 아래에 `class="bo-jump" data-scroll-to href="#products"` 링크를 두고, 본문 최하단 상품목록 영역에 `id="products"`, `data-scroll-target`, `tabindex="-1"`을 지정 | 링크를 뷰포트 하단 중앙에 고정한다. 실행하면 URL 해시를 기록하고 상품목록 영역으로 스크롤과 포커스를 옮긴다. 상품목록의 시작점이 화면에 들어오거나 지나면 링크를 숨기고, 위로 돌아와 시작점이 화면 아래로 벗어나면 다시 표시한다. 동작 줄이기 설정에서는 즉시 이동하고 표시 상태도 즉시 바뀐다. |
 
 ID는 페이지에서 고유하게 유지한다. 각 캐러셀의 화살표는 `type="button"`과 `aria-label`을 유지하고, `aria-controls`에 해당 트랙의 ID를 적는다. 버튼 그룹의 `hidden`은 FO 초기화 후 해제된다. 캐러셀 트랙의 직계 자식이 카드이므로 카드 외부에 별도 래퍼를 추가할 때는 카드 이동 간격을 다시 확인한다. `bo-*` 클래스는 Panda 스타일이 사용하는 이름이다. 캠페인 이미지의 `<picture>`와 `<source srcset>`은 PC·모바일 이미지 분기를 담으므로 BO 저장 후 최종 HTML에 보존되는지 확인한다. 이미지 31개에 `a.bo-image-link`와 대체 텍스트를 제공한다. BO 콘텐츠 등록 담당자가 캠페인·상품·Archive 항목별로 목적지를 확인한 후 해당 태그에 `href`를 지정한다.
@@ -736,15 +754,15 @@ WTAPS·MARNI·BEAMS·Archive 탐색 링크는 기본 해시 이동을 사용한�
 
 CTA 유무별 PC 1920px·모바일 375px 프레임을 확인했다. PC의 콘텐츠 최대 너비는 1532px, 캠페인 사진·상품 프레임은 500 × 560px 3열이며 간격은 16px이다. 모바일의 캠페인 사진은 375 × 420px 전폭으로 두 장씩 배치하고, 그 뒤에 설명과 253px 가로 상품 목록을 표시한다. Archive는 PC 16개·모바일 15개이며 모바일 시안에는 Kawana Mid Studio Proba가 빠져 있다. [컨텐츠 디자인의 Story / Collaborations](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)
 
-| 텍스트 | Figma에서 확인한 값 | 프로젝트 Typography 적용값 |
-| --- | --- | --- |
-| 화면 제목 | PC 44px/900/130%, 모바일 28px/900/120% | 영문 Wide H1B 44px/900/44px, Compact H5B 28px/900/28px |
-| 캠페인 제목 · Archive 제목 | PC 44px/900, 모바일 22px/900 | 영문 Wide H1B 44px/900/44px, Compact H7B 22px/900/22px |
-| 캠페인 설명 | PC·모바일 16px/400/150%, 한글 Pretendard와 영문 The Future HOKA | 한영 B4 16px/400/24px |
-| 캠페인 탐색 탭 | PC Regular 모드와 숫자 500, 16px/130%. 모바일 12px/130%, 선택 700·미선택 400 | 영문 B4 16px/400/24px. 모바일 B8B·B8 12px/700·400/18px |
-| 컬렉션 보러가기 | PC 16px, 모바일 14px, Medium 모드와 숫자 600, 행간 130% | 한글 B4M 16px/500/24px, B6M 14px/500/21px |
-| 캠페인 상품 이름 | 2026-12-17 사용자 지정. PC 16px·500·21px, 모바일 14px·500·150%, 검정 | 영문 B4M과 PC 줄높이 21px, 모바일 B6M과 줄높이 150%. PC·모바일 `#000000`. |
-| Archive 카드 상품명 | The Future HOKA Regular 400. PC 18px, 모바일 14px. 카드 캡션의 Body 스타일을 기준으로 판정 | 영문 B3 18px/400/27px, B6 14px/400/21px |
+| 텍스트                     | Figma에서 확인한 값                                                                        | 프로젝트 Typography 적용값                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| 화면 제목                  | PC 44px/900/130%, 모바일 28px/900/120%                                                     | 영문 Wide H1B 44px/900/44px, Compact H5B 28px/900/28px                    |
+| 캠페인 제목 · Archive 제목 | PC 44px/900, 모바일 22px/900                                                               | 영문 Wide H1B 44px/900/44px, Compact H7B 22px/900/22px                    |
+| 캠페인 설명                | PC·모바일 16px/400/150%, 한글 Pretendard와 영문 The Future HOKA                            | 한영 B4 16px/400/24px                                                     |
+| 캠페인 탐색 탭             | PC Regular 모드와 숫자 500, 16px/130%. 모바일 12px/130%, 선택 700·미선택 400               | 영문 B4 16px/400/24px. 모바일 B8B·B8 12px/700·400/18px                    |
+| 컬렉션 보러가기            | PC 16px, 모바일 14px, Medium 모드와 숫자 600, 행간 130%                                    | 한글 B4M 16px/500/24px, B6M 14px/500/21px                                 |
+| 캠페인 상품 이름           | 2026-12-17 사용자 지정. PC 16px·500·21px, 모바일 14px·500·150%, 검정                       | 영문 B4M과 PC 줄높이 21px, 모바일 B6M과 줄높이 150%. PC·모바일 `#000000`. |
+| Archive 카드 상품명        | The Future HOKA Regular 400. PC 18px, 모바일 14px. 카드 캡션의 Body 스타일을 기준으로 판정 | 영문 B3 18px/400/27px, B6 14px/400/21px                                   |
 
 Archive 카드 상품명은 PC 1309px에서 16개, 모바일 375px에서 15개 모두 표의 크기·굵기·줄높이로 렌더링됐고 HOKA Regular 폰트가 로드되었다.
 
@@ -1198,6 +1216,12 @@ src/app/launch-calendar/page.tsx는 src/shared/Mockup/launch-calendar/LaunchCale
 src/app/support/store/page.tsx와 고객센터 Storybook은 src/components/features/store-finder/StoreFinderPage를 연결한다. /support/store URL과 use client 경계는 유지하며 페이지·데이터는 정식 organisms/StoreFinder/StoreResults를 참조한다.
 
 디자인이 반영된 매장 찾기는 Mockup 분류에서 제외하고 정식 feature와 organism 위치로 복귀시켰다.
+
+### 매장 찾기 메뉴 숨김 (2026-12-18)
+
+고객센터 공통 탐색의 매장 찾기 항목은 `src/app/support/support.navigation.ts`에서 주석 처리한다. 기존 `/support/store` 직접 주소와 내부 IA 212는 검수에 계속 사용한다. [공통 메뉴 노출 범위](state.md#매장-찾기-공통-메뉴-숨김-2026-12-18)
+
+Chrome PC 1440px·모바일 375px에서 고객센터와 푸터의 진입 링크가 숨겨진 상태, 모바일 전체 메뉴와 매장 찾기 직접 진입을 확인했다.
 
 ## running-hub 목업 라우트 연결 (2026-10-19)
 
@@ -1841,6 +1865,10 @@ HomeContent의 이미지 비율 강제 override를 제거하고 공통 ProductTh
 
 OrdersContent·OrdersPage·OrdersStatus와 주문 preview page 네 곳의 import 그룹·정렬만 정리했다. 경로·상태·표시 동작은 변경하지 않았다. 최종 작업 트리의 전체 ESLint와 typecheck가 통과했다. 출처: 해당 주문 라우트 파일 작업 트리.
 
+## 주문 상품 요약의 글자 규격 적용 화면 (2026-12-17)
+
+주문 상세·신청, 주문서·쿠폰, 상품리뷰, 재입고 알림과 문의 주문상품 조회의 화면별 콘텐츠는 기존 호출부가 소유한다. `OrderProductSummary`의 대체 콘텐츠는 상품명·옵션·가격과 단락 그룹의 역할 속성을 통해 공통 글자 규격과 간격을 적용한다. [주문 상품 요약의 글자 크기와 굵기](ui.md#주문-상품-요약의-글자-크기와-굵기)
+
 ## 상품 타일 재사용 화면과 가이드 추가 예시 (2026-11-03)
 
 기존 장바구니/주문완료 추천·PC 장바구니 행·마이페이지 주문 요약/리뷰/재입고·취소/반품 신청·문의 주문상품 조회에 공통 ProductCard/OrderProductSummary/OrderHistoryProduct를 연결했다. /products/[id]의 배지·메타·h1·가격은 ProductIdentity detail을 사용한다. 라우트 진입점·URL·준비된 데이터/ID·선택/액션 owner는 유지하며 API나 새 상태 URL을 추가하지 않았다. 관련 import graph는 정식 screen-files/build 명령으로 생성했다.
@@ -2424,6 +2452,14 @@ IA159에 휴대폰 번호 입력 안내(/launch-calendar/clifton-11-gtx/preview-
 ## 아이디 확인 팝업 결과형 전환 (2026-11-16)
 
 /login/find-account/id-confirmation-modal의 STATE 유형을 detail에서 confirm으로 정정했다. 기존 직접 URL·PC 팝업/MO fullscreen을 유지하며 조회 안내·아이디·설명을 공통 result 슬롯에 전달한다. 현재 honggildong은 기존 표시 fixture다. 확인의 로그인 이동, 비밀번호 재설정 이동, 닫기/Escape의 아이디 찾기 이동을 보존하며 실제 조회·인증 API는 추가하지 않았다. 삭제된 IdConfirmationMessage 참조는 소스 그래프에서도 제거했다. 출처: 관련 작업 트리와 사용자 PC/MO 주석.
+
+## 회원가입 휴대폰 인증의 기존 소셜 회원 안내 (2026-12-18)
+
+IA 257의 기본 `/signup/verify/phone/preview-already-registered`는 기존 일반 회원 경고를 표시한다. 신규 소셜 계정 팝업은 별도 `/signup/verify/phone/preview-existing-social-account`에서 열 수 있다. `provider=kakao`와 `provider=naver`로 카카오·네이버 상태를 선택하며, 파라미터를 생략하면 카카오 상태가 열린다. 가입자 이름, 가입 제공자와 마스킹된 이메일, 로그인 화면의 해당 버튼 안내를 표시한다. 확인·닫기·Escape는 미리보기 팝업을 닫는다.
+
+회원가입 인증 연동 소유자가 실제 기존 계정 조회 결과에서 이름·가입 제공자·마스킹된 이메일을 전달한다. `/signup/verify/phone`에는 현재 인증 요청과 기존 회원 조회 연결이 없다. 안내 본문은 사용자 첨부 이미지의 내용을 따르며, PC·모바일의 외형과 확인 버튼은 기존 공통 `ModalDialog variant="alert"`를 사용한다. 출처는 사용자 요청, [이랜드 화면설계서](https://www.figma.com/design/4cJ1LkWUgme3lklyQ9U8qr) 및 위 작업 트리다. Figma 파일은 재인증이 필요해 직접 열람하지 못했다.
+
+Chromium PC 1440px·모바일 375px에서 기존 일반 경고와 신규 카카오·네이버 팝업을 각각 열어 확인했다. 신규 팝업은 새로고침과 확인·닫기·Escape 동작, PC 반경 10px·모바일 반경 8px과 공통 확인 버튼 크기를 검증했다.
 
 ## Terms 상세 스타일 사용처 (2026-11-16)
 
@@ -3925,7 +3961,7 @@ Codex가 Chromium에서 모바일 320·375·391·406·768px의 뷰포트 우측 
 
 ## 홈 베스트셀러와 공통 카드 레시피 연결 2026-12-01
 
-홈 `/`의 `HomeContent`는 베스트셀러 카드에 `bodyPresentation="bestSeller"`를 전달한다. 홈의 제목·탭·캐러셀 폭은 `home.recipe.tsx`, 카드 내부 간격과 타이포는 [공통 레시피](ui.md#productcard-스타일-레시피-통합-2026-12-01)가 담당한다. 출처는 `HomeContent.tsx`, `home.recipe.tsx`와 PC·MO 전후 캡처다.
+홈 `/`의 `HomeContent`는 베스트셀러 카드의 썸네일과 본문 사이 간격을 `thumbnailSpacing="bestSeller"`로 지정한다. 홈의 제목·탭·캐러셀 폭은 `home.recipe.tsx`가 관리한다. 출처는 `HomeContent.tsx`, `home.recipe.tsx`와 PC·모바일 전후 캡처다. [상품 카드 본문 공통 정책](ui.md#상품-카드-본문-공통-정책-2026-12-17)
 
 ## 장바구니·주문완료 추천상품 공통 연결 2026-12-01
 

@@ -386,7 +386,7 @@ test('Featured owns Running Session while Partnerships links to UTMB', () => {
     ),
   );
   assert.deepEqual(utmb.depths.slice(0, 3), ['EXPLORE', 'Partnerships', 'UTMB']);
-  assert.equal(getScreenConnection(utmb).route, '/explore/partnerships/utmb');
+  assert.equal(getScreenConnection(utmb).route, '/story/utmb');
   assert.ok(
     getScreenConnection(utmb).sourceFiles.includes('src/app/explore/partnerships/utmb/page.tsx'),
   );

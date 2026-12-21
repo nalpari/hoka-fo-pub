@@ -140,7 +140,6 @@ export function FeaturedProductResults({
             {items.map(({ key, product, href, soldOut, liked, variantSummaryDisplay }) => (
               <ProductCard
                 key={key}
-                bodyPresentation="featured"
                 href={href}
                 liked={liked}
                 onLikedChange={

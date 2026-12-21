@@ -31,6 +31,7 @@ import { type Product } from '@/mocks/products';
 
 import {
   orderProductTypographyRecipe,
+  productBodyStyles,
   productCardActionRecipe,
   productCardBodyRecipe,
   productCardContentRecipe,
@@ -136,7 +137,7 @@ function ProductPrice({
     <VStack
       data-product-price
       data-product-card-variant={variant}
-      gap={detailPrice ? '14px' : '1'}
+      gap={detailPrice ? '14px' : 'var(--product-card-price-row-gap, var(--spacing-1))'}
       alignItems={align === 'end' ? 'flex-end' : 'flex-start'}
     >
       {(checkoutPrice ? Boolean(originalPrice) : hasDiscount) ? (
@@ -165,9 +166,10 @@ function ProductPrice({
           </Typography>
         </Typography>
       ) : null}
-      <HStack gap="2" alignItems="baseline">
+      <HStack gap="var(--product-card-discount-column-gap, var(--spacing-2))" alignItems="baseline">
         {(checkoutPrice ? Boolean(discountLabel) : hasDiscount) ? (
           <Typography
+            data-product-discount
             variant={historyPrice ? 'b4M' : 'b4'}
             web={web}
             mo={historyPrice ? 'b7M' : 'b6'}
@@ -180,7 +182,6 @@ function ProductPrice({
         ) : null}
         <Typography
           data-product-selling-price
-          data-product-regular-price={variant === 'listing' && !hasDiscount ? '' : undefined}
           language="en"
           variant={detailPrice ? 'b3M' : historyPrice ? 'b4M' : 'b4'}
           web={web}
@@ -191,6 +192,7 @@ function ProductPrice({
         >
           {won(price)}
           <Typography
+            data-product-price-unit
             variant={detailPrice ? 'b3B' : 'b4B'}
             web={web}
             weight={web ? 'bold' : undefined}
@@ -589,7 +591,7 @@ function ProductDetails({
   widthCount,
 }: ProductDetailsProps) {
   return (
-    <Card.Content className={productCardContentRecipe({ variant })}>
+    <Card.Content className={cx(productBodyStyles, productCardContentRecipe({ variant }))}>
       <VStack css={productCardBodyRecipe.raw({ variant }).details} data-product-details>
         <ProductIdentity
           discountLabel={discountLabel}
@@ -750,17 +752,8 @@ export type ProductCardOption =
   'promotion' | 'like' | 'colors' | 'color-count' | 'specifications' | 'cart';
 
 export type ProductCardProps = {
-  /**
-   * 카드 안쪽의 타이포와 간격을 선택합니다.
-   * 생략 또는 undefined는 default를 사용합니다.
-   * search, plp, featured는 검색, 일반 상품 목록, Best·New에 적용합니다.
-   * recommendation은 추천 캐러셀 상품 카드에 적용합니다.
-   * exhibition은 기획전 목록의 PC·모바일 글자 스타일과 간격을 적용합니다.
-   */
-  bodyPresentation?:
-    'default' | 'search' | 'plp' | 'bestSeller' | 'featured' | 'recommendation' | 'exhibition';
-  /** 생략 또는 undefined이면 기존 굵기를 유지하며 지정한 표시 부위에만 Medium을 적용합니다. */
-  textWeights?: { identity?: 'medium'; promotion?: 'medium'; cart?: 'medium' };
+  /** 썸네일과 본문 사이 간격을 선택합니다. 생략·undefined는 카드 variant의 기본 간격입니다. */
+  thumbnailSpacing?: 'default' | 'bestSeller' | 'recommendation' | 'exhibition';
   discountLabel?: string;
   soldOut?: boolean;
   /** 품절 라벨의 타이포를 선택합니다. tile은 B1B를 사용하며 생략 또는 undefined이면 기본 타이포를 사용합니다. */
@@ -811,8 +804,7 @@ export function ProductCard({
   thumbnailVariant,
   thumbnailInteraction = 'hover-image',
   thumbnailSizes,
-  bodyPresentation = 'default',
-  textWeights = {},
+  thumbnailSpacing = 'default',
 }: ProductCardProps) {
   const [internalLiked, setInternalLiked] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -848,10 +840,7 @@ export function ProductCard({
     <Card
       className={productCardRecipe({
         variant,
-        bodyPresentation,
-        identityMedium: textWeights.identity === 'medium',
-        promotionMedium: textWeights.promotion === 'medium',
-        cartMedium: textWeights.cart === 'medium',
+        thumbnailSpacing,
       })}
       data-color-preview-open={showColorPreview ? '' : undefined}
       onPointerEnter={displayColorChips ? undefined : openColorPreview}
@@ -956,7 +945,7 @@ export function ProductCard({
         variantSummaryDisplay={
           variantSummaryDisplay ?? (showColorCount || displayColorChips ? 'colors' : undefined)
         }
-        variant={bodyPresentation === 'plp' ? 'listing' : variant}
+        variant={variant}
         widthCount={productWidthCount(product)}
       />
 
@@ -971,7 +960,7 @@ export function ProductCard({
             iconSize={16}
             onClick={onAddToCart}
           >
-            <Typography data-product-cart-label web="b6" mo="b8" tone="primary">
+            <Typography web="b6M" mo="b8M" tone="primary">
               장바구니 담기
             </Typography>
           </Button>

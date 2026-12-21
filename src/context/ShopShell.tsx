@@ -501,7 +501,8 @@ const utilityItems = [
   { label: '마이페이지', to: '/mypage', icon: 'user-solid' },
   { label: 'HOKA 멤버십', to: '/support/member-benefits', icon: 'circle-star-solid' },
   { label: '주문/배송 조회', to: '/mypage/orders', icon: 'box-solid' },
-  { label: '매장 찾기', to: '/support/store', icon: 'location-dot-solid' },
+  // 매장 찾기 노출 보류
+  // { label: '매장 찾기', to: '/support/store', icon: 'location-dot-solid' },
   { label: '고객센터', to: '/support', icon: 'comments-solid' },
 ] as const;
 
@@ -788,8 +789,8 @@ function FooterLegalLinks() {
         <Flex className={shellStyles.FooterLegalLinksStyles.row}>
           <Typography as="span">
             대표이메일 :{' '}
-            <Typography as="a" href="mailto:webmaster@hoka.com" variant="b8" tone="inverse">
-              webmaster@hoka.com
+            <Typography as="a" href="mailto:webmaster@hokakorea.co.kr" variant="b8" tone="inverse">
+              webmaster@hokakorea.co.kr
             </Typography>
           </Typography>
         </Flex>
@@ -1078,7 +1079,6 @@ type SearchFormProps = {
   error?: string;
 };
 function SearchForm({ query, onQueryChange, onSearch, error = '' }: SearchFormProps) {
-  /** [ 개발팀 바인딩 ] 현재는 준비된 표시 데이터와 고정 상태의 마크업입니다. 입력·선택·열람·열기/닫기만 로컬로 처리하며 인증·조회·저장·삭제·결제·완료 전환은 실행하지 않습니다. 실제 공통 셸 연결 소유자가 표시 모델과 식별자·입력/선택 payload, 요청 중/실패/성공/재시도 및 응답 갱신을 별도로 구현해야 합니다. */
   const mobile = usePlatform() === 'mobile';
   return (
     <Box
@@ -1110,7 +1110,7 @@ function SearchForm({ query, onQueryChange, onSearch, error = '' }: SearchFormPr
       />
       <Button variant="unstyled" type="submit" hidden aria-label="검색 실행" />
       {error ? (
-        <Box p={{ base: '12px 32px 32px', _mobile: '8px 0 0' }}>
+        <Box p={{ base: '0 32px 32px', _mobile: '8px 0 0' }}>
           <StatusMessage tone="error" textProps={{ tone: 'accent' }} id="site-search-error">
             {error}
           </StatusMessage>
@@ -1339,6 +1339,7 @@ type SearchOverlayProps = {
   error?: string;
   onErrorChange?: (error: string) => void;
 };
+/** [ 개발팀 바인딩 ] SiteHeader가 검색어와 표시 오류를 소유합니다. SearchOverlay는 공백 입력을 막고 유효한 검색어를 q로 전달해 결과 화면을 엽니다. 금칙어 판정·검색 조회와 요청 중·실패·재시도·최신 응답 반영은 서비스 연결 소유자가 처리합니다. */
 /** 검색어 입력과 추천·결과 이동을 구성합니다 (Search suggestions use local preview data; submission preserves the search results route). */
 function SearchOverlay({
   onClose,
@@ -1968,6 +1969,7 @@ function HeaderSearch({
         px="12px"
         border="1px solid"
         borderColor={error ? 'red.80' : 'black.100'}
+        borderWidth={error ? '2px' : '1px'}
         borderRadius="999px"
         bg="white.0"
         _focusWithin={{ borderWidth: '2px' }}
@@ -2010,10 +2012,14 @@ function HeaderSearch({
         <Button
           variant="icon"
           size="20px"
-          aria-label="검색 실행"
-          type="submit"
-          form="site-search-form"
-          onClick={onSearch}
+          aria-label={open ? '검색 실행' : '검색 열기'}
+          type={open ? 'submit' : 'button'}
+          form={open ? 'site-search-form' : undefined}
+          onClick={(event) => {
+            if (open) return;
+            event.preventDefault();
+            onSearch();
+          }}
         >
           <Icon name="magnifying-glass-regular" size={18} />
         </Button>
@@ -2155,6 +2161,7 @@ function HeaderMegaMenuNavigation({
   const pathname = usePathname();
   const currentMenu =
     pathname.startsWith('/products/featured/') ||
+    pathname.startsWith('/story/') ||
     pathname.startsWith('/explore/partnerships/') ||
     pathname.startsWith('/explore/guides/')
       ? megaMenus.find((menu) =>
@@ -2386,12 +2393,16 @@ function SiteHeader({
     setSearchError('');
     setSearchQuery(query);
   };
+  const hideSearch = () => {
+    setSearch(false);
+    setSearchError('');
+  };
   const closeSearch = () => {
     const panel = document.getElementById('site-search-panel');
     if (platform === 'web' && panel?.contains(document.activeElement)) {
       document.getElementById('header-search-input')?.focus();
     }
-    setSearch(false);
+    hideSearch();
   };
   const activeMegaMenu = megaMenus.find((menu) => menu.id === activeMenu);
   useEffect(() => {
@@ -2412,11 +2423,11 @@ function SiteHeader({
     onFocusDestination(destination);
   };
   const openMegaMenu = (menuId: MegaMenu['id']) => {
-    setSearch(false);
+    hideSearch();
     setActiveMenu(menuId);
   };
   const toggleMegaMenu = (menuId: MegaMenu['id']) => {
-    setSearch(false);
+    hideSearch();
     setActiveMenu((current) => (current === menuId ? null : menuId));
   };
   const focusMegaMenuItem = (menuId: MegaMenu['id'], position: MenuFocusPosition) => {

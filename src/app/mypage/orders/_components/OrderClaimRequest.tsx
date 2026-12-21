@@ -88,10 +88,14 @@ export function OrderClaimRequest({
                 imageSize={{ web: 96, mobile: 64 }}
                 content={
                   <Stack css={styles.productText}>
-                    <Typography variant="b6M">{line.name}</Typography>
-                    <Typography variant="b6" tone="subtle">
-                      {formatProductOptions(line, 1)}
-                    </Typography>
+                    <Stack data-product-identity-details>
+                      <Typography data-product-name variant="b6M">
+                        {line.name}
+                      </Typography>
+                      <Typography data-product-option variant="b6" tone="subtle">
+                        {formatProductOptions(line, 1)}
+                      </Typography>
+                    </Stack>
                     <NumberStepper
                       value={quantities[line.key] ?? 1}
                       min={1}

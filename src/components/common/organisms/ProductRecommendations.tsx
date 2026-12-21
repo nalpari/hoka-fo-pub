@@ -41,7 +41,7 @@ export function ProductRecommendations({ platform, products, title }: ProductRec
     >
       {products.map((product) => (
         <ProductCard
-          bodyPresentation="recommendation"
+          thumbnailSpacing="recommendation"
           key={product.id}
           href={product.href}
           product={product}

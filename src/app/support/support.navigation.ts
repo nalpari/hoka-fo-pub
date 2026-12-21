@@ -39,7 +39,8 @@ export const supportNavigation: SidebarNavigationGroup[] = [
       { label: 'FAQs', to: '/support/faq' },
       { label: '공지사항', to: '/support/notices' },
       { label: '1:1 문의', to: '/support/inquiries' },
-      { label: '매장 찾기', to: '/support/store' },
+      // 매장 찾기 노출 보류
+      // { label: '매장 찾기', to: '/support/store' },
     ],
   },
   {

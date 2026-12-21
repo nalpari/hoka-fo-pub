@@ -150,11 +150,10 @@ function HomeBestSellerSection() {
     >
       {bestSellerProducts.map((product, index) => (
         <ProductCard
-          bodyPresentation="bestSeller"
+          thumbnailSpacing="bestSeller"
           href={isTrailPreview ? '/products?activity=trail-running' : undefined}
           key={`${product.id}-${index}`}
           product={product}
-          textWeights={{ identity: 'medium' }}
           thumbnailVariant="listing"
           variant="showcase"
         />

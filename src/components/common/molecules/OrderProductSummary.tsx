@@ -12,8 +12,10 @@ import { token } from 'styled-system/tokens';
 
 import { Button } from '@/components/common/atoms/Button';
 import { RatingStars } from '@/components/common/atoms/RatingStars';
-import { Typography, type TypographyWeight } from '@/components/common/atoms/Typography';
+import { Typography } from '@/components/common/atoms/Typography';
 import { Wishlist, type WishlistProps } from '@/components/common/atoms/Wishlist';
+
+import { productBodyStyles } from '@/components/common/molecules/ProductCard/ProductCard.recipe';
 
 type SummaryVariant = 'cart' | 'checkout' | 'coupon' | 'history' | 'inquiry' | 'review';
 
@@ -55,7 +57,7 @@ type OrderProductSummaryContentProps = {
   optionAction?: ReactNode;
   amount?: number | string;
   amountLanguage?: 'en';
-  /** Defaults to false. Compact amounts use 13px Medium and a 13px Bold currency suffix. */
+  /** Defaults to false and selects the compact amount markup. */
   compactAmount?: boolean;
   gender?: string;
   variant?: SummaryVariant;
@@ -66,8 +68,6 @@ type OrderProductSummaryContentProps = {
   children?: ReactNode;
   hideAmount?: boolean;
   optionTone?: 'primary' | 'subtle';
-  /** Defaults to Medium for history and the registered option style elsewhere. */
-  optionWeight?: TypographyWeight;
   rating?: number;
   review?: string;
 };
@@ -85,7 +85,6 @@ function OrderProductSummaryContent({
   children,
   hideAmount = false,
   optionTone,
-  optionWeight,
   orderDate,
   statusText,
   cartAction,
@@ -98,7 +97,12 @@ function OrderProductSummaryContent({
   const isInquiry = variant === 'inquiry';
   const columns = isReview && platform === 'web' && (rating !== undefined || Boolean(review));
   const numericAmount = typeof amount === 'number';
-  const formattedAmount = numericAmount ? amount.toLocaleString() : amount;
+  const stringHasWon = typeof amount === 'string' && /\d\s*원$/.test(amount);
+  const formattedAmount = numericAmount
+    ? amount.toLocaleString()
+    : stringHasWon
+      ? amount.slice(0, -1)
+      : amount;
   return (
     <Flex
       minW="0"
@@ -113,7 +117,7 @@ function OrderProductSummaryContent({
         gap={{ base: cartAction === 'compact' ? '18px' : '32px', _mobile: '12px' }}
         minH={isHistory ? '96px' : undefined}
       >
-        <Stack gap={isReview ? '6px' : '4px'}>
+        <Stack data-product-identity>
           {orderDate && (
             <HStack gap="2px">
               <Typography web="b4M" mo="b7M" language="en">
@@ -124,14 +128,15 @@ function OrderProductSummaryContent({
               </Typography>
             </HStack>
           )}
-          <Stack gap="4px">
-            <Stack gap="0.5">
+          <Stack data-product-identity-details>
+            <Stack data-product-identity-labels>
               {gender ? (
-                <Typography web="b8M" mo={variant === 'cart' ? 'b6M' : 'b8M'}>
+                <Typography data-product-gender web="b8M" mo={variant === 'cart' ? 'b6M' : 'b8M'}>
                   {gender}
                 </Typography>
               ) : null}
               <Typography
+                data-product-name
                 web={isInquiry ? 'b7M' : 'b4M'}
                 mo="b7M"
 
@@ -141,11 +146,11 @@ function OrderProductSummaryContent({
               </Typography>
             </Stack>
             {optionText !== undefined ? (
-              <HStack gap="2" alignItems="baseline" flexWrap="wrap">
+              <HStack data-product-option-row rowGap="2" alignItems="baseline" flexWrap="wrap">
                 <Typography
+                  data-product-option
                   web={isInquiry ? 'b8' : isHistory ? 'b4' : 'b6'}
                   mo={isInquiry ? 'b8' : 'b6'}
-                  weight={optionWeight ?? (isHistory ? 'medium' : undefined)}
                   tone={optionTone ?? (variant === 'coupon' ? 'primary' : 'subtle')}
                 >
                   {optionText}
@@ -155,24 +160,33 @@ function OrderProductSummaryContent({
             ) : null}
             {!hideAmount && amount !== undefined ? (
               <Typography
+                data-product-price
+                data-product-selling-price
                 variant={compactAmount ? 'b7M' : 'b6'}
                 weight={compactAmount || variant === 'coupon' ? undefined : 'medium'}
               >
                 {numericAmount && amountLanguage === 'en' ? (
-                  <Typography as="span" variant={compactAmount ? 'b7M' : 'b6M'} language="en">
+                  <Typography
+                    as="span"
+                    data-product-selling-price
+                    variant={compactAmount ? 'b7M' : 'b6M'}
+                    language="en"
+                  >
                     {formattedAmount}
                   </Typography>
                 ) : (
                   formattedAmount
                 )}
-                {numericAmount &&
-                  (compactAmount ? (
-                    <Typography as="span" variant="b7B" language="ko">
-                      원
-                    </Typography>
-                  ) : (
-                    '원'
-                  ))}
+                {(numericAmount || stringHasWon) && (
+                  <Typography
+                    as="span"
+                    data-product-price-unit
+                    variant={compactAmount ? 'b7B' : 'b6B'}
+                    language="ko"
+                  >
+                    원
+                  </Typography>
+                )}
               </Typography>
             ) : null}
           </Stack>
@@ -242,7 +256,6 @@ export type OrderProductSummaryProps = SummaryImageProps & {
         children?: never;
         hideAmount?: never;
         optionTone?: never;
-        optionWeight?: never;
         orderDate?: never;
         statusText?: never;
         cartAction?: never;
@@ -284,7 +297,6 @@ export function OrderProductSummary({
   children,
   hideAmount,
   optionTone,
-  optionWeight,
   orderDate,
   rating,
   review,
@@ -317,6 +329,7 @@ export function OrderProductSummary({
       type={onClick ? 'button' : undefined}
       onClick={onClick}
       className={cx(
+        productBodyStyles,
         hstack({
           minW: '0',
           w: 'full',
@@ -366,7 +379,6 @@ export function OrderProductSummary({
           variant={variant}
           hideAmount={hideAmount}
           optionTone={optionTone}
-          optionWeight={optionWeight}
           orderDate={orderDate}
           statusText={statusText}
           cartAction={cartAction}

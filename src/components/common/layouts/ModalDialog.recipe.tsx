@@ -749,7 +749,6 @@ export const modalOrderLookupContentRecipe = sva({
     productText: {
       display: 'flex',
       flexDirection: 'column',
-      gap: '4px',
       minW: '0',
       flex: '1',
       alignSelf: 'flex-start',
@@ -761,10 +760,7 @@ export const modalOrderLookupContentRecipe = sva({
     },
     productOptions: {
       '&&': {
-        fontSize: 'body.14',
         color: '#4D4D4D',
-        lineHeight: 'body!',
-        _mobile: { fontSize: 'body.12' },
       },
     },
     badge: {

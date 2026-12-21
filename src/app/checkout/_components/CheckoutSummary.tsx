@@ -67,9 +67,11 @@ export function CheckoutSummary({ rows }: { rows: readonly CheckoutRow[] }) {
               image={getCartImage(item, product.primaryImage ?? '/images/cart/speedgoat-black.png')}
               name={product.name}
               content={
-                <Stack gap="4px" minW="0">
-                  <Typography className={productTypography.name}>{product.name}</Typography>
-                  <Typography className={productTypography.options}>
+                <Stack data-product-identity-details minW="0">
+                  <Typography data-product-name className={productTypography.name}>
+                    {product.name}
+                  </Typography>
+                  <Typography data-product-option className={productTypography.options}>
                     {formatProductOptions(item, mobile ? item.quantity : undefined)}
                   </Typography>
                   {mobile && (

@@ -755,7 +755,6 @@ function CatalogResults({ children }: { children: ReactNode }) {
 const catalogProductCardOptions: readonly ProductCardOption[] = ['promotion', 'like', 'colors'];
 
 type ProductListingResultsProps = {
-  isSearchPage: boolean;
   showVariantSummaryExample: boolean;
   pending?: boolean;
   error?: string;
@@ -766,7 +765,6 @@ type ProductListingResultsProps = {
   onReset: () => void;
 };
 function ProductListingResults({
-  isSearchPage,
   showVariantSummaryExample,
   pending,
   error,
@@ -798,7 +796,6 @@ function ProductListingResults({
             {shown.map((product) => (
               <ProductCard
                 key={product.id}
-                bodyPresentation={isSearchPage ? 'search' : 'plp'}
                 options={catalogProductCardOptions}
                 product={product}
                 soldOut={product.listingSoldOut}
@@ -901,7 +898,6 @@ function ProductListingContent({
           </Box>
         )}
         <ProductListingResults
-          isSearchPage={isSearchPage}
           showVariantSummaryExample={showVariantSummaryExample}
           hasMore={hasMore ?? shown.length < result.length}
           pending={pending}

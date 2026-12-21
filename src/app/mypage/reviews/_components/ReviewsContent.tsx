@@ -66,13 +66,13 @@ function WrittenReviewItem({ entry: { product, purchasedAt, review } }: ReviewIt
           image={product.imageSrc}
           content={
             <Stack gap={{ base: '18px', _mobile: '14px' }} minW="0" flex="1">
-              <Stack gap="6px">
+              <Stack data-product-identity>
                 {mobile && date}
-                <Stack gap="4px">
-                  <Typography web="b4M" mo="b7M">
+                <Stack data-product-identity-details>
+                  <Typography data-product-name web="b4M" mo="b7M">
                     {product.name}
                   </Typography>
-                  <Typography web="b4" mo="b8" tone="subtle">
+                  <Typography data-product-option web="b4" mo="b8" tone="subtle">
                     {product.optionLabel}
                   </Typography>
                 </Stack>
@@ -157,13 +157,13 @@ function ReadyReviewItem({ entry: { product, purchasedAt } }: ReviewItemProps) {
           name={product.name}
           image={product.imageSrc}
           content={
-            <Stack flex="1" minW="0" gap="6px">
+            <Stack data-product-identity flex="1" minW="0">
               {mobile && date}
-              <Stack gap="4px">
-                <Typography web="b4M" mo="b7M">
+              <Stack data-product-identity-details>
+                <Typography data-product-name web="b4M" mo="b7M">
                   {product.name}
                 </Typography>
-                <Typography web="b4" mo="b8" tone="subtle">
+                <Typography data-product-option web="b4" mo="b8" tone="subtle">
                   {product.optionLabel}
                 </Typography>
               </Stack>
