@@ -151,6 +151,10 @@ IA 158의 `EXPLORE > Partnerships > UTMB`와 GNB의 `스토리 > Partnerships > 
 
 사용자가 선택한 내부 IA 258 러닝세션 목록의 `신규 러닝세션 모집 목록` 비고만 삭제했다. 화면·계층·기본/상태 URL과 담당자 연결은 유지한다. 출처: src/data/screenRegistry.ts 작업 트리와 사용자 브라우저 댓글. 기록: codex/gpt-6, 2026-11-04T02:14:31Z.
 
+## 푸터 소셜 링크
+
+공통 푸터는 Instagram과 YouTube를 표시하며 X 아이콘은 표시하지 않는다. YouTube는 `https://www.youtube.com/@hoka_korea`를 새 창에서 연다. 출처는 사용자 요청과 `src/data/footerData.ts` 작업 트리다.
+
 ## 고객센터 공용 운영정보 (2026-11-02)
 
 `src/data/supportContacts.ts`의 supportContacts와 supportContactHours를 고객센터 메인과 ShopShell 푸터가 공유한다. 푸터는 온라인 문의와 평일 운영시간을 표시하고 제품·매장 문의 및 토·일요일·공휴일 휴무 문구는 표시하지 않는다. 고객센터 메인의 공유 데이터는 유지한다. [출처와 기존 검증](architecture/support-design.md#푸터와-고객센터-운영정보-공유-2026-11-02)을 참고한다.
