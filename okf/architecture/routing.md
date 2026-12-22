@@ -742,15 +742,15 @@ PC 1309px과 모바일 375px에서 등록용 원본에 `<style>`과 `<script>`�
 | 기능 | BO HTML에 넣는 속성 | FO에서 연결하는 동작 |
 | --- | --- | --- |
 | 섹션 탭 | 탐색 컨테이너에 `data-tab`, 각 링크에 `href="#marni"`처럼 섹션 ID 지정 | 클릭하면 해당 섹션으로 이동한다. 수동 스크롤 시 현재 섹션 링크에 `aria-current="location"`을 표시한다. |
-| 이미지 링크 | 각 캠페인 사진·상품·Archive 이미지의 `a.bo-image-link`에 확정된 `href`를 입력한다. | 목적지가 있는 이미지는 브라우저 링크로 동작한다. 주소가 비어 있는 항목은 이미지로 표시한다. |
+| 썸네일 | 캠페인 사진·상품·Archive는 `<picture>`와 `<img>`로 등록한다. | 이미지만 표시한다. |
 | 캐러셀 | 영역에 `data-carousel`, 스크롤 목록에 `data-carousel-track`, 버튼 그룹에 `data-carousel-controls`, 각 버튼에 `data-carousel-prev` 또는 `data-carousel-next` 지정 | 상품 및 Archive 캐러셀은 독립적으로 움직인다. PC에서 이전·다음 버튼을 제공하고 양끝에서 해당 버튼을 비활성화한다. 모바일은 가로 스와이프로 조작한다. |
 | 영역 바로가기 | 탭 아래에 `class="bo-jump" data-scroll-to href="#products"` 링크를 두고, 본문 최하단 상품목록 영역에 `id="products"`, `data-scroll-target`, `tabindex="-1"`을 지정 | 링크를 뷰포트 하단 중앙에 고정한다. 실행하면 URL 해시를 기록하고 상품목록 영역으로 스크롤과 포커스를 옮긴다. 상품목록의 시작점이 화면에 들어오거나 지나면 링크를 숨기고, 위로 돌아와 시작점이 화면 아래로 벗어나면 다시 표시한다. 동작 줄이기 설정에서는 즉시 이동하고 표시 상태도 즉시 바뀐다. |
 
-ID는 페이지에서 고유하게 유지한다. 각 캐러셀의 화살표는 `type="button"`과 `aria-label`을 유지하고, `aria-controls`에 해당 트랙의 ID를 적는다. 버튼 그룹의 `hidden`은 FO 초기화 후 해제된다. 캐러셀 트랙의 직계 자식이 카드이므로 카드 외부에 별도 래퍼를 추가할 때는 카드 이동 간격을 다시 확인한다. `bo-*` 클래스는 Panda 스타일이 사용하는 이름이다. 캠페인 이미지의 `<picture>`와 `<source srcset>`은 PC·모바일 이미지 분기를 담으므로 BO 저장 후 최종 HTML에 보존되는지 확인한다. 이미지 31개에 `a.bo-image-link`와 대체 텍스트를 제공한다. BO 콘텐츠 등록 담당자가 캠페인·상품·Archive 항목별로 목적지를 확인한 후 해당 태그에 `href`를 지정한다.
+ID는 페이지에서 고유하게 유지한다. 각 캐러셀의 화살표는 `type="button"`과 `aria-label`을 유지하고, `aria-controls`에 해당 트랙의 ID를 적는다. 버튼 그룹의 `hidden`은 FO 초기화 후 해제된다. 캐러셀 트랙의 직계 자식이 카드이므로 카드 외부에 별도 래퍼를 추가할 때는 카드 이동 간격을 다시 확인한다. `bo-*` 클래스는 Panda 스타일이 사용하는 이름이다. 캠페인 이미지의 `<picture>`와 `<source srcset>`은 PC·모바일 이미지 분기를 담으므로 BO 저장 후 최종 HTML에 보존되는지 확인한다. 등록용 HTML에서 이미지 31개의 앵커를 제거하고 대체 텍스트를 유지했다.
 
 `#products`는 Archive 다음, 등록 본문 `</main>` 직전에 두는 빈 상품목록 영역이다. 실제 상품목록을 연결할 때 FO 개발자는 이 요소 내부에 출력하고 `id`, `data-scroll-target`, `tabindex`를 유지한다. `#wtaps-products`는 WTAPS 캐러셀의 트랙 ID다.
 
-FO 개발자는 현재 저장소 파일을 읽는 [본문 로더](../../src/app/explore/partnerships/collaborations/_components/CollaborationsHtml.tsx)를 기준으로 BO에서 승인·검증된 본문을 연결한다. 호스트는 [동작 연결 컴포넌트](../../src/components/common/layouts/RegisteredHtml.tsx)와 [Panda 전역 규칙](../../src/styles/collaborationsHtml.ts)을 함께 적용한다. 실제 BO 데이터를 연결할 때는 서비스 연동 담당자가 본문 조회·갱신·실패 처리를 맡는다. 저장하고 다시 열었을 때 위 속성과 이미지 경로가 보존되는지 확인하고, FO에서 기본 화면과 컬렉션 링크 숨김 화면을 각각 열어 세 동작을 점검한다. 현재 등록용 HTML에서는 상품 바로가기 링크가 주석 처리되어 있다. 링크를 활성화하면 컬렉션 링크 숨김 여부와 별개로 표시된다.
+FO 개발자는 현재 저장소 파일을 읽는 [본문 로더](../../src/app/explore/partnerships/collaborations/_components/CollaborationsHtml.tsx)를 기준으로 BO에서 승인·검증된 본문을 연결한다. 호스트는 [동작 연결 컴포넌트](../../src/components/common/layouts/RegisteredHtml.tsx)와 [Panda 전역 규칙](../../src/styles/collaborationsHtml.ts)을 함께 적용한다. 실제 BO 데이터를 연결할 때는 서비스 연동 담당자가 본문 조회·갱신·실패 처리를 맡는다. 저장하고 다시 열었을 때 위 속성과 이미지 경로가 보존되는지 확인하고, FO에서 섹션 탭과 캐러셀을 점검한다. 현재 등록용 HTML에서는 상품 바로가기 링크가 주석 처리되어 있다.
 
 2026-12-15 로컬 확인에서는 PC 1378px의 탭 클릭과 수동 스크롤, 키보드 상품 바로가기, 상품·Archive 캐러셀의 독립 이동을 확인했다. 모바일 375px에서는 컬렉션 링크 숨김 상태의 상품 바로가기와 터치 스와이프를 확인했다. 등록 본문에 `<script>`와 `<style>`이 없고 브라우저의 동작 줄이기 설정을 반영한다. 실제 BO 저장 후의 마크업 보존 여부는 확인이 필요하다.
 
@@ -758,7 +758,9 @@ FO 개발자는 현재 저장소 파일을 읽는 [본문 로더](../../src/app/
 
 PC 1378px과 모바일 375px에서 `#products`에 도달했을 때 페이드아웃하고 위로 돌아가면 다시 표시되는 것을 확인했다. 모바일에서는 동작 줄이기 설정의 즉시 숨김과 `#products`로 직접 열었을 때의 숨김도 확인했다.
 
-IA 268의 기본 화면은 `/explore/partnerships/collaborations`다. `/explore/partnerships/collaborations/preview-without-collection-button`은 같은 화면에 `showCollectionButton={false}`를 전달한다. GNB는 기본 화면으로 이동한다. 두 URL이 WTAPS·MARNI·BEAMS와 Archive의 데이터를 공유한다. ‘컬렉션 보러가기’는 캠페인의 `collectionHref`를 여는 링크다. 확인용 데이터는 공통 기획전 목록 `/collection`에 연결하며, 운영 연결 시 캠페인별 목적지를 전달한다. PC 1309px과 모바일 375px에서 세 캠페인의 링크, MARNI 링크의 키보드 진입과 링크 없음 화면을 확인했다.
+IA 268의 기본 화면은 `/explore/partnerships/collaborations`다. GNB는 기본 화면으로 이동한다. 기존 `/explore/partnerships/collaborations/preview-without-collection-button`도 동일한 등록용 HTML을 표시한다. 사용자 브라우저 코멘트에 따라 두 URL에서 WTAPS·MARNI·BEAMS의 ‘컬렉션 보러가기’와 캠페인·상품·Archive 이미지 앵커를 제거했다.
+
+Chromium PC 1403px과 모바일 375px에서 두 URL의 이미지 31개와 섹션 탭 링크 4개를 확인했다. MARNI 탭 선택과 상품·Archive 캐러셀의 독립 스크롤도 확인했다.
 
 WTAPS·MARNI·BEAMS·Archive 탐색 링크는 기본 해시 이동을 사용한다. Collaborations 화면에서 동작 줄이기 설정이 꺼져 있으면 섹션까지 부드럽게 스크롤한다. 선택 표시는 기존 해시 값을 따른다. PC 1309px 클릭과 모바일 375px 키보드 진입의 스크롤 진행, 뒤로 가기, 동작 줄이기 설정의 즉시 이동을 확인했다.
 
