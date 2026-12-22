@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 
 /** 컬렉션 링크가 없는 협업 화면을 표시합니다. (Previews collaborations without collection links.) */
 export default function Page() {
-  return <CollaborationsHtml showCollectionButton={false} />;
+  return <CollaborationsHtml />;
 }

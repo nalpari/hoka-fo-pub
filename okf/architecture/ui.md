@@ -1114,7 +1114,7 @@ sources:
 
 ## Collaborations 이미지 링크와 캠페인 상품명 (2026-12-17)
 
-등록용 HTML에서 캠페인 사진·상품·Archive 이미지에 목적지를 입력할 앵커를 둔다. Panda 레시피는 이미지와 포커스 스타일을 관리한다. 캠페인 상품명에는 PC 16px·500·21px, 모바일 14px·500·150%, 공통 검정을 적용한다. 출처는 사용자 브라우저 코멘트와 `public/bo-html/collaborations.html`, `src/styles/collaborationsHtml.ts` 작업 트리다. [등록과 연동](routing.md#bo-등록-및-fo-연동-가이드)
+등록용 HTML의 캠페인 사진·상품·Archive 이미지는 링크 없이 표시한다. Panda 규칙은 이미지 크기와 배치를 관리한다. 캠페인 상품명에는 PC 16px·500·21px, 모바일 14px·500·150%, 공통 검정을 적용한다. 출처는 사용자 브라우저 코멘트와 `public/bo-html/collaborations.html`, `src/styles/collaborationsHtml.ts` 작업 트리다. [등록과 연동](routing.md#bo-등록-및-fo-연동-가이드)
 
 ## HTML 등록형 이벤트 스타일 (2026-12-21)
 
