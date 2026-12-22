@@ -1260,6 +1260,8 @@ Next.js는 루트 레이아웃의 `cookies()` 사용에 따라 요청마다 페�
 | 249 · 시스템 점검 | `/maintenance` | `/maintenance/preview-full-screen` |
 | 250 · 서비스 이용 불가 | `/service-unavailable` | `/service-unavailable/preview-full-screen` |
 
+시스템 점검 전체 화면 경로는 지정된 점검 일시를 표시한다. [점검 안내 문구와 표시 항목](ui.md#systemstatuspage-공통-organisms-이동과-래퍼-제거-2026-10-28).
+
 `/maintenance`는 점검 안내, `/service-unavailable`는 일시적인 접속 불가 안내를 표시한다. `src/app/error.tsx`도 동일한 SystemStatusPage의 unavailable 구성을 사용해 App Router 하위 경로의 예외를 안내한다. 루트 layout 자체의 예외를 잡는 global-error까지 추가하지 않았다. 기존 not-found와 상품 상세의 미등록 ID는 NotFoundPage를 통해 같은 에러 표현을 공유한다. 실제 유지보수 모드를 활성화하거나 점검 시간을 가정하지 않는다. 점검 일정은 호출자 데이터이며 현재 라우트는 추후 안내 문구다.
 
 모바일 `/search`는 일반 헤더/푸터 없이 검색 전용 닫기/입력 프레임을 표시한다. 닫기는 `/products`로 이동하고 새 검색은 `/search?q=...`로 연결한다. PC 검색결과는 일반 헤더/푸터를 유지한다. [시안 반영 기록](storefront-design.md)을 참고한다.

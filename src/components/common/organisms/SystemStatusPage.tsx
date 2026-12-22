@@ -43,7 +43,7 @@ const messages = {
 
 export type SystemStatusPageProps = {
   status: keyof typeof messages;
-  maintenance?: { schedule: string; reason: string };
+  maintenance?: { schedule: string; reason?: string };
   /** 뷰포트 전체를 사용하는 독립 상태 화면입니다. 기본값은 false입니다. */
   fullScreen?: boolean;
 };
@@ -89,7 +89,7 @@ export function SystemStatusPage({
             title={message.title}
             titleProps={{ web: 'b2M', mo: 'b3M' }}
             description={message.description}
-            descriptionProps={{ variant: 'b6' }}
+            descriptionProps={{ variant: fullScreen && status === 'maintenance' ? 'b3' : 'b6' }}
             w="100%"
             maxW="520px"
           />
@@ -123,12 +123,16 @@ export function SystemStatusPage({
           <Typography as="dd" variant="b6">
             {maintenance.schedule}
           </Typography>
-          <Typography as="dt" variant="b6M">
-            내용
-          </Typography>
-          <Typography as="dd" variant="b6">
-            {maintenance.reason}
-          </Typography>
+          {maintenance.reason && (
+            <>
+              <Typography as="dt" variant="b6M">
+                내용
+              </Typography>
+              <Typography as="dd" variant="b6">
+                {maintenance.reason}
+              </Typography>
+            </>
+          )}
         </Grid>
       )}
     </ContentSection>
