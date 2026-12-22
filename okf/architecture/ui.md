@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-22T01:31:43Z'
+updated: '2026-12-22T04:13:06Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -4396,6 +4396,8 @@ AccountPageLayout을 src/components/account/AccountPageLayout.tsx에서 src/comp
 검증: 변경된 구현·소비처 11개 파일의 ESLint --fix와 Prettier 검사, 전체 tsc --noEmit --incremental false를 통과했다. 이동 전후 구현 파일 내용이 동일하고 기존 스테이징 인덱스가 유지됨을 확인했다. src·.storybook·scripts·tests에서 components/account/AccountPageLayout 참조가 남지 않았다. 경로 이동으로 렌더링 본문은 변경하지 않았으며 이번 이동에서는 브라우저·Next/Storybook 빌드를 실행하지 않았다.
 
 ## SystemStatusPage 공통 organisms 이동과 래퍼 제거 (2026-10-28)
+
+전체 화면 점검의 모바일 본문은 ‘보다 안정적인 환경을 제공하기 위해’와 ‘서비스를 점검 중입니다.’ 뒤에서 줄을 바꿔 세 줄로 표시한다. `SystemStatusPage.tsx` 작업 트리에서 전체 화면 점검에만 Panda의 모바일 조건으로 첫 줄바꿈을 표시한다. 2026-12-22 로컬 Edge에서 `/maintenance/preview-full-screen`의 375·494·1024px 세 줄과 1025·1280px 두 줄, `/maintenance`의 494px 두 줄을 확인했다.
 
 `SystemStatusPage.fullScreen`의 기본값은 `false`다. 점검 전용 화면은 최소 높이 `100svh`의 중앙에 안내와 호출자가 전달한 점검 정보를 표시한다. 전체 404와 서비스 이용 불가 화면은 헤더 아래 남는 화면을 채우며, 설계서의 두 줄 안내와 ‘메인 페이지로 가기’ 링크를 표시한다. 출처는 [이랜드 화면설계서](https://www.figma.com/design/4cJ1LkWUgme3lklyQ9U8qr)와 `SystemStatusPage.tsx` 작업 트리다.
 
