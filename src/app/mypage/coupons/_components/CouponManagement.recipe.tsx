@@ -78,6 +78,7 @@ export const couponStyles = {
     position: 'relative',
     '&::before': { content: '""', position: 'absolute', inset: '-8px' },
   }),
+  condition: css({ minH: '1lh' }),
   benefitNumber: css({ lineHeight: '1!' }),
   benefitUnit: css({ lineHeight: '1.2!' }),
   registrationButton: css({
