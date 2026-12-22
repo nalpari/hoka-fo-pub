@@ -4,7 +4,7 @@ title: '공통 상태와 데모 데이터'
 description: '로그인, 장바구니와 목 데이터의 수명 및 제약을 설명한다.'
 tags: [react, state, mock-data]
 status: draft
-updated: '2026-12-18'
+updated: '2026-12-22'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -1008,6 +1008,10 @@ PC와 모바일 검색 패널에서 최근 검색어를 한꺼번에 지우는 �
 ## IA 검수 목록의 공통 셸 2026-11-27
 
 ShopShell의 AppLayout은 /screen-index와 /screen-review에서 공통 쇼핑 헤더·푸터를 생략하고 독립 IA 목록을 표시한다. 두 경로 모두 기존 플랫폼 컨텍스트로 반응형 스타일을 적용한다. 출처는 src/context/ShopShell.tsx 작업 트리다.
+
+### 독립 시스템 상태 화면 (2026-12-22)
+
+`ShopShell`은 `/maintenance`와 `/service-unavailable`에서 플랫폼 컨텍스트와 반응형 설정을 제공하고 페이지 본문을 직접 렌더링한다. 두 경로는 공통 헤더, 상단 띠배너, 푸터, 맨 위로 이동 버튼과 쇼핑 화면의 PC 최소 너비를 생략한다. 주소가 바뀌면 현재 경로에 맞는 셸을 표시한다. 출처는 사용자 브라우저 코멘트와 `src/context/ShopShell.tsx`·`ShopShell.recipe.tsx` 작업 트리다.
 
 헤더 알림 개수 라벨은 ShopShell 레시피에서 body.10 크기와 줄높이 1을 적용한다.
 

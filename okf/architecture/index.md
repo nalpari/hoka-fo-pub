@@ -1,5 +1,7 @@
 # 아키텍처
 
+- [전체 화면 점검·서비스 이용 불가와 IA 249·250](routing.md#시안-기반-에러-진입점-2026-10-20) - 두 전용 경로의 안내와 IA 구조도 링크.
+
 - [푸터 ABOUT US 메뉴](../project.md#푸터-about-us-메뉴-2026-12-18) - 스토리 링크와 GORE-TEX® 예정 주소.
 
 - [UTMB 진입 경로](routing.md#hoka-x-utmb-2026-12-11) - GNB·푸터와 IA 158에서 `/story/utmb`로 연결.

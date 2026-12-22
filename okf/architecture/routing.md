@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-16T00:34:36Z'
+updated: '2026-12-22T00:33:41Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1251,6 +1251,8 @@ Next.js는 루트 레이아웃의 `cookies()` 사용에 따라 요청마다 페�
 미확정 Mockup 화면 제거에 따라 다음 앱 라우트 진입점을 삭제했다: `/explore`, `/explore/shoe-finder`, `/explore/[...slug]`, `/launch-calendar`, `/mypage/running-profile`, `/running/alerts`, `/running/plans`, `/running/reviews`, `/running/rewards`, `/running/rotation`, `/running/shoe-finder`, `/store/experience`. 해당 주소는 더 이상 이 화면을 제공하지 않는다. 정식 run-club·상품·고객센터·계정 페이지는 유지한다. MyPageRouteStory의 running-profile 구현 연결도 제거했다. 위쪽의 과거 라우트 목록·Mockup 이동 기록보다 이 변경 기록이 우선한다. Next production build 및 갱신된 앱 라우트 manifest 테스트 2개를 통과했다.
 
 ## 시안 기반 에러 진입점 (2026-10-20)
+
+2026-12-22 사용자 브라우저 코멘트에 따라 `/maintenance`와 `/service-unavailable`를 전체 화면으로 제공한다. IA 구조도의 기존 예외 화면 249번·250번에서 각각 ‘시스템 점검 (전체 화면)’과 ‘서비스 이용 불가 (전체 화면)’로 직접 열 수 있다. 두 화면의 공통 콘텐츠와 [셸 적용 범위](state.md#독립-시스템-상태-화면-2026-12-22)를 참고한다.
 
 `/maintenance`는 점검 안내, `/service-unavailable`는 일시적인 접속 불가 안내를 표시한다. `src/app/error.tsx`도 동일한 SystemStatusPage의 unavailable 구성을 사용해 App Router 하위 경로의 예외를 안내한다. 루트 layout 자체의 예외를 잡는 global-error까지 추가하지 않았다. 기존 not-found와 상품 상세의 미등록 ID는 NotFoundPage를 통해 같은 에러 표현을 공유한다. 실제 유지보수 모드를 활성화하거나 점검 시간을 가정하지 않는다. 점검 일정은 호출자 데이터이며 현재 라우트는 추후 안내 문구다.
 

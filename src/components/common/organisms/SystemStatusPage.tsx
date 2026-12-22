@@ -39,10 +39,16 @@ const messages = {
 export type SystemStatusPageProps = {
   status: keyof typeof messages;
   maintenance?: { schedule: string; reason: string };
+  /** 뷰포트 전체를 사용하는 독립 상태 화면입니다. 기본값은 false입니다. */
+  fullScreen?: boolean;
 };
 
 /** 서비스 오류와 점검 안내를 표시합니다 (Shared error presentation. Maintenance schedule data belongs to the caller). */
-export function SystemStatusPage({ status, maintenance }: SystemStatusPageProps) {
+export function SystemStatusPage({
+  status,
+  maintenance,
+  fullScreen = false,
+}: SystemStatusPageProps) {
   const message = messages[status];
   const notFound = status === 'not-found';
 
@@ -52,14 +58,16 @@ export function SystemStatusPage({ status, maintenance }: SystemStatusPageProps)
       gap={notFound ? { base: '8', _mobile: '6' } : '8'}
       css={notFound ? { '--line-heights-body': '1.5' } : undefined}
       alignItems="center"
-      minH="412px"
+      minH={fullScreen ? '100svh' : '412px'}
       justifyContent="center"
       py="16"
       px={notFound ? '4' : '3'}
       textAlign="center"
       color="black.100"
       _mobile={{
-        minH: 'calc(100svh - var(--layout-site-header-height) - var(--layout-promotion-banner-height))',
+        minH: fullScreen
+          ? '100svh'
+          : 'calc(100svh - var(--layout-site-header-height) - var(--layout-promotion-banner-height))',
         py: '8',
       }}
       header={

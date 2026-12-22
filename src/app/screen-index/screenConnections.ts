@@ -676,10 +676,12 @@ const connections: Record<number, ScreenConnection> = {
   },
   '249': {
     route: '/maintenance',
+    routeLabel: '시스템 점검 (전체 화면)',
     sourceFiles: ['src/app/maintenance/page.tsx'],
   },
   '250': {
     route: '/service-unavailable',
+    routeLabel: '서비스 이용 불가 (전체 화면)',
     sourceFiles: ['src/app/service-unavailable/page.tsx'],
   },
   '251': {
