@@ -4437,7 +4437,7 @@ AccountPageLayout을 src/components/account/AccountPageLayout.tsx에서 src/comp
 
 `SystemStatusPage.fullScreen`의 기본값은 `false`다. 점검 전용 화면은 최소 높이 `100svh`의 중앙에 안내와 호출자가 전달한 점검 정보를 표시한다. 전체 404와 서비스 이용 불가 화면은 헤더 아래 남는 화면을 채우며, 설계서의 두 줄 안내와 ‘메인 페이지로 가기’ 링크를 표시한다. 출처는 [이랜드 화면설계서](https://www.figma.com/design/4cJ1LkWUgme3lklyQ9U8qr)와 `SystemStatusPage.tsx` 작업 트리다.
 
-일반 셸을 사용하는 기본 화면과 전체 화면 미리보기는 같은 `SystemStatusPage`에서 표시한다. 점검 일정과 사유는 두 점검 경로에서 같은 표시 데이터를 사용한다. [IA 연결과 직접 확인 경로](routing.md#시안-기반-에러-진입점-2026-10-20).
+일반 셸을 사용하는 기본 화면과 전체 화면 미리보기는 같은 `SystemStatusPage`에서 표시하고, 각 점검 경로가 일정과 선택적 사유를 전달한다. 사용자 브라우저 코멘트에 따라 전체 화면 점검은 PC·모바일 안내 문구를 18px로 표시하고, `26.12.22 00시 00분 ~ 27.01.01 11시 00분` 일시 행만 제공한다. [IA 연결과 직접 확인 경로](routing.md#시안-기반-에러-진입점-2026-10-20).
 
 SystemStatusPage를 src/components/not-found에서 src/components/common/organisms/SystemStatusPage.tsx로 이동했다. 404·점검·서비스 오류가 함께 쓰는 아이콘·제목·설명·점검 정보·홈 버튼 구성을 공통 organisms에서 소유한다. 기존 status·maintenance props와 렌더링 본문은 유지한다. 고정 status만 전달하던 NotFoundPage 래퍼는 제거하고 상품·런클럽의 데이터 없음 분기, 404 라우트 및 스토리에서 SystemStatusPage status="not-found"를 직접 사용한다. src/app/not-found.tsx의 클라이언트 경계는 유지한다. 기존 스토리 파일·title·ID는 유지하며 404 시나리오의 기본 args에 status를 지정한다. IA 화면 연결의 소스 파일 경로도 현재 구현으로 갱신했다. 과거 기록의 경로는 당시 이력으로 유지한다. 작업 트리 출처는 공통 SystemStatusPage·src/app/not-found.tsx·src/app/screen-index/screenConnections.ts와 변경 소비처·스토리다.
 
