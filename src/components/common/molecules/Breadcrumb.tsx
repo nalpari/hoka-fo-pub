@@ -38,7 +38,7 @@ export type BreadcrumbProps = {
   items: BreadcrumbItem[];
   /** 현재 화면에서 링크를 처리했으면 true를 반환합니다. (Returns true when a link is handled locally.) */
   onNavigate?: (item: BreadcrumbItem) => boolean;
-  /** 기본값은 standard입니다. catalog는 모바일 13px, featured는 PC·모바일에서 같은 라벨을 사용합니다. */
+  /** 기본값은 standard입니다. catalog는 모바일 13px과 단계별 색상을 사용하고 featured는 PC·모바일에서 같은 라벨을 사용합니다. */
   variant?: 'standard' | 'catalog' | 'featured';
 };
 
@@ -89,7 +89,12 @@ export function Breadcrumb({ items, onNavigate, variant = 'standard' }: Breadcru
               <Typography
                 web="b6M"
                 mo={mobileLabel}
-                tone={variant === 'featured' && index < items.length - 1 ? 'primary' : 'tertiary'}
+                tone={
+                  (variant === 'catalog' && index < 2) ||
+                  (variant === 'featured' && index < items.length - 1)
+                    ? 'primary'
+                    : 'tertiary'
+                }
                 aria-current={index === items.length - 1 ? 'page' : undefined}
                 className={styles.label}
               >

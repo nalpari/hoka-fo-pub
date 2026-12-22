@@ -1193,6 +1193,10 @@ HKIT-3839의 모바일 일반 상품 목록은 브레드크럼 링크와 현재 
 
 Codex가 Chromium에서 신발 375px과 의류 320px의 링크·현재 위치를 13px로 측정했다. 브레드크럼 행 24px, 제목 행과의 간격 10px, 제목 행 32px도 확인했다. 일반 상품 목록 PC 1440px과 Featured 모바일 375px은 14px이었다.
 
+### 일반 상품 목록 브레드크럼 단계별 색상 (2026-12-22)
+
+일반 상품 목록의 `catalog` 브레드크럼은 PC·모바일에서 1·2단계를 검정, 3단계를 회색으로 표시한다. 2단계에 링크가 없거나 2단계가 현재 위치인 경우에도 검정을 사용한다. 출처는 사용자 브라우저 코멘트와 `src/components/common/molecules/Breadcrumb.tsx` 작업 트리다. [HKIT-3900](https://hokakorea.atlassian.net/jira/browse/HKIT-3900)
+
 ## 모바일 PLP 브레드크럼과 제목 간격 (2026-12-14)
 
 HKIT-3837의 모바일 일반 상품 목록에서 GNB 하단과 브레드크럼 행 사이 24px, 브레드크럼 행과 제목·필터 행 사이 10px, 제목·필터 행 높이 32px, 제목 행 아래 8px을 적용한다. 제목 행 높이는 후속 사용자 요청을 반영했다. `plp.recipe.tsx`의 상품 목록 레이아웃에서 중복 상단 패딩과 브레드크럼 하단 패딩을 제거하고, `ProductListingPage.tsx`의 모바일 상품 목록 필터 버튼에서 기존 높이 변수를 재정의한다. 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 모바일 신발·의류 시안과 작업 트리다.
