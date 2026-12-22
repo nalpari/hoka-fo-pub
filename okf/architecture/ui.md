@@ -10,6 +10,16 @@ generated:
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/styles/bondi10Event.ts
+  - src/app/events/[slug]/_components/Bondi10Event.tsx
+  - src/app/events/[slug]/_components/Bondi10Notification.tsx
+  - public/images/events/lets-fly-korea/
+  - src/styles/eventHtml.ts
+  - src/styles/letsFlyKoreaHtml.ts
+  - public/bo-html/lets-fly-korea.html
+  - public/images/events/lets-fly-korea/benefit-coupon-pc.webp
+  - public/images/events/lets-fly-korea/benefit-service-pc.webp
+  - src/components/common/layouts/RegisteredHtml.tsx
   - src/lib/getThumbnailEdgeColor.ts
   - src/styles/collaborationsHtml.ts
   - src/types/component-contracts/app-page.d.ts
@@ -1062,6 +1072,10 @@ sources:
 
 # 컴포넌트와 스타일
 
+## 상품 카드 상품명 언어별 굵기 (2026-12-18)
+
+상품 카드의 상품명은 영문 500, 한글 700으로 표시하며 혼합 상품명에서도 한글 부분을 구분한다. 판매가의 원 단위는 한글 700이다. 출처는 사용자 브라우저 코멘트와 `ProductCard.tsx`, `ProductCard.recipe.tsx` 작업 트리다. Chromium 상품목록 PC·모바일에서 영문과 원의 굵기, 관심상품의 한글 상품명 굵기를 확인했다.
+
 ## 모바일 러닝세션 세션안내 행 여백 (2026-12-15)
 
 러닝세션 상세의 세션안내 항목은 모바일 상하 16px 패딩을 사용한다. PC의 상하 18px과 상단 요약의 별도 간격은 유지한다. 출처는 HKIT-3870 사용자 요청과 `RunningSession.recipe.tsx` 작업 트리다. Chromium 390px·1440px에서 체크인 항목의 패딩을 확인했다.
@@ -1102,6 +1116,26 @@ sources:
 
 등록용 HTML에서 캠페인 사진·상품·Archive 이미지에 목적지를 입력할 앵커를 둔다. Panda 레시피는 이미지와 포커스 스타일을 관리한다. 캠페인 상품명에는 PC 16px·500·21px, 모바일 14px·500·150%, 공통 검정을 적용한다. 출처는 사용자 브라우저 코멘트와 `public/bo-html/collaborations.html`, `src/styles/collaborationsHtml.ts` 작업 트리다. [등록과 연동](routing.md#bo-등록-및-fo-연동-가이드)
 
+## HTML 등록형 이벤트 스타일 (2026-12-21)
+
+`/events`의 HOKA 레이아웃은 등록 HTML에 공통 Panda 폰트와 색상 토큰을 제공한다. [공통 이벤트 스타일](../../src/styles/eventHtml.ts)은 `.hoka-event` 아래에서 본문 너비, 배경 사진의 기본 배치, CTA의 형태, 포커스와 해시 이동 여백을 정의한다. [Let’s Fly Korea 전용 스타일](../../src/styles/letsFlyKoreaHtml.ts)은 등록 HTML에 `event-campaign--lets-fly-korea`가 있을 때 캠페인 색상·크롭·타이포와 혜택·Crew Week 배치를 적용한다. 두 파일은 Panda 전역 설정에 함께 등록한다.
+
+Let’s Fly Korea의 등록용 HTML과 본디10의 React 마크업은 기존 Panda 클래스와 값이 같은 배치, 간격, 이미지 속성, 폰트 굵기를 `class`에 직접 지정한다. 두 본문에 쓰는 유틸리티는 [Panda 설정](../../panda.config.ts)의 `staticCss`에서 생성한다. 각 캠페인 전용 TS는 고유한 색상, 타이포 치수, 반응형 비율과 배치를 관리한다. BO 등록과 발행 시 `mobile:`과 `web:`을 포함한 클래스 값을 보존한다.
+
+Crew Week의 Day 1–5 카드는 PC에서 5열 그리드, `.platform-mobile`에서는 스크롤 스냅 목록을 사용한다. 모바일의 가로 넘침은 카드 목록 안에서 처리하며 플랫폼 선택은 공통 `PlatformProvider`를 따른다. 스타일 분리 전후에 PC 1935px·1378px과 모바일 375px에서 이벤트 본문의 152개 요소에 대해 위치·크기와 계산 스타일을 비교했다. 비교 항목에 차이가 없었고 모바일 키보드 캐러셀 이동과 흰색 포커스 윤곽선도 확인했다. [등록 및 동작 계약](routing.md#html-등록형-이벤트-2026-12-21)
+
+최종 PC 시안의 키비주얼과 인트로는 각각 1920 × 720px이다. 키비주얼 제목은 Black 900, 최대 108.15px, 행간 94%를 적용했으며 Crew Week 제목은 Black 900, 최대 78px, 행간 92%를 사용한다. 구매 혜택 이미지에는 495:415, Crew Week에는 1:1 비율을 적용한다. 최종 모바일 키비주얼은 375 × 400px, 인트로는 375 × 424px이며 각각 구도가 확정된 원본 이미지 레이어를 적용했다.
+
+최종 PC 프레임의 1920px 기준으로 인트로에는 본문 세 문단을 배치하며 혜택 영문 제목은 58px/Black 900/100%, 한글 부제는 36px/Black 900/100%를 쓴다. 혜택 카드 제목은 32px/Black 900/120%, 본문은 24px/Regular 400/150%다. 상세 정보와 유의사항은 각각 20px와 18px에 행간 150%를 적용하고 레이블을 Bold 700으로 표시한다. [Let’s Fly Korea Figma](https://www.figma.com/design/5bYPympO8k6BxgLFHumbwP/270101-%7C-Let%E2%80%99s-Fly-Korea)
+
+Crew Week의 사전 안내 제목은 36px/Black 900/150%, 본문은 24px/Regular 400/150%다. 날짜 카드에는 제목 30px/Black 900/98%, 날짜 21px/Bold 700/150%, 브랜드명 14px/Bold 700/150%를 적용한다. 회원가입 링크와 오픈 알림 버튼은 각각 15.75px와 16px에 SemiBold 600과 행간 130%를 사용한다. PC 콘텐츠 폭 1920px에서 계산값을 확인했고, 1378px 뷰포트에서는 페이지와 마지막 카드의 가로 넘침이 없었다. 375px 뷰포트에서는 모바일 타이포와 Crew Week 가로 목록을 확인했다.
+
+수정 PC 프레임에서 멤버 가입 혜택 카드 두 개는 세로로 배치한다. 본문 너비 1532px에서 카드 사이 간격은 40px이고, 각 행은 왼쪽의 742 × 510px 시안 이미지와 오른쪽 본문 사이에 48px을 둔다. 오른쪽에서는 설명과 회원가입 버튼, 구분선과 적용 안내를 세로로 중앙 정렬한다. 등급 부스팅 쿠폰 혜택은 회원가입 버튼 위에 놓고, 적용기간과 유의사항은 구분선 아래에서 표시한다. 브라우저 콘텐츠 폭 1920px에서 시안과 개발 화면을 대조했다. 375px 뷰포트에서 모바일 카드 좌표와 타이포를 변경 전후 비교했으며 1024·1025px에서 이미지 전환과 1200px에서 페이지 가로 넘침이 없는 것을 확인했다.
+
+최종 모바일에서는 좌우 여백 16px, 가입 혜택 이미지 343 × 280px, 카드 간격 72px를 적용한다. 쿠폰 혜택은 가입 링크 위, 구분선은 가입 링크와 적용 안내 사이에 둔다. 44px 고정 탭 라벨은 14px/150%이며 선택 Bold 700와 파랑, 미선택 SemiBold 600와 #777777을 표시한다. 모바일 키비주얼은 53.8px/Black 900/94%, Crew Week 제목은 375px 기준 38px/Black 900/96%다.
+
+본디10 커밍순은 [캠페인 전용 스타일](../../src/styles/bondi10Event.ts)에서 PC 16:9와 모바일 4:5 영상, 타이틀과 혜택 영역을 정의한다. 영문 메인 제목은 PC 80px·모바일 최대 44px, Black 900과 행간 96%다. 혜택 카드는 PC 3열과 모바일 1열이며 PC 60px·모바일 36px 기준의 영문 카드 제목을 Black 900과 행간 96%로 표시한다. [본디10 React 이벤트와 알림 신청](routing.md#본디10-커밍순)
+
 ## Collaborations 섹션 탐색 스크롤 (2026-12-11)
 
 `global.scss`의 루트 스크롤 규칙은 Collaborations 본문이 렌더링되고 브라우저의 동작 줄이기 설정이 꺼진 경우에 적용한다. [탐색 동작과 확인 범위](routing.md#hoka-x-collaborations-2026-12-11)
@@ -1113,6 +1147,8 @@ sources:
 상품목록 시작점이 뷰포트 하단에 닿으면 바로가기 링크가 180ms에 걸쳐 사라지며, 비활성 상태에서는 포인터나 키보드로 접근할 수 없다. 시작점이 다시 뷰포트 아래로 벗어나면 링크가 나타난다. 동작 줄이기 설정에서는 투명도 전환을 생략한다.
 
 홈 카드 섹션의 타입 계약은 `src/types/component-contracts/app-page.d.ts`에서 각 섹션의 표시 목록과 플랫폼을 받는다. `MainContentCard`에는 섹션이 선택한 단일 이미지 경로를 전달한다. [홈 카드의 플랫폼별 썸네일](home-product-design.md#홈-카드의-플랫폼별-썸네일-2026-12-10).
+
+Find my HOKA의 설명 말줄임과 CTA 하단 여백은 `src/app/_components/home.recipe.tsx`의 `homeStyles.shoeFinderCard`에서 관리한다. `homeStyles.shoeFinderRail`은 가장 높은 카드에 맞춰 캐러셀의 모든 슬라이드를 늘린다. [설명과 하단 여백](home-product-design.md#find-my-hoka-설명과-하단-여백-2026-12-22)
 
 ## PC 상품 정렬 표시 옵션 (2026-12-09)
 
@@ -1157,6 +1193,10 @@ Codex가 Chromium에서 신발 375px과 의류 320px의 탭 높이 46px과 글�
 HKIT-3839의 모바일 일반 상품 목록은 브레드크럼 링크와 현재 위치를 13px Medium(500)으로 표시한다. `ProductListingPage.tsx`가 `ContentLayout`에 `catalog` 표현을 전달하고 `Breadcrumb.tsx`는 기존 일반 표현의 간격을 사용한다. 출처는 이슈에 첨부된 13px 규격과 세 파일의 작업 트리다.
 
 Codex가 Chromium에서 신발 375px과 의류 320px의 링크·현재 위치를 13px로 측정했다. 브레드크럼 행 24px, 제목 행과의 간격 10px, 제목 행 32px도 확인했다. 일반 상품 목록 PC 1440px과 Featured 모바일 375px은 14px이었다.
+
+### 일반 상품 목록 브레드크럼 단계별 색상 (2026-12-22)
+
+일반 상품 목록의 `catalog` 브레드크럼은 PC·모바일에서 1·2단계를 검정, 3단계를 회색으로 표시한다. 2단계에 링크가 없거나 2단계가 현재 위치인 경우에도 검정을 사용한다. 출처는 사용자 브라우저 코멘트와 `src/components/common/molecules/Breadcrumb.tsx` 작업 트리다. [HKIT-3900](https://hokakorea.atlassian.net/jira/browse/HKIT-3900)
 
 ## 모바일 PLP 브레드크럼과 제목 간격 (2026-12-14)
 
@@ -1454,11 +1494,15 @@ PC·모바일 상품 상세 제목은 접두어 없이 첫 번째 컬러명만 �
 
 출처는 사용자 첨부 및 후속 요청과 [ProductColorSelector 작업 트리](../../src/components/common/molecules/ProductOptionSelectors/ProductColorSelector.tsx)다. `/products/shoe-19`의 PC 1440px·모바일 390px에서 초기 제목 `Lilac Cream`, 두 번째 썸네일 선택 후 제목 `Black`, 선택된 썸네일의 전체 이름을 확인했다. `/products/pdp-preview/apparel` 모바일에서도 제목 `Black`을 확인했다.
 
+## 상품 상세 컬러 선택 썸네일 프레임 (2026-12-21)
+
+상품 상세의 컬러 선택 썸네일은 PC 74×74px·모바일 76×76px 정사각형 프레임과 흰색(`#fff`) 배경을 사용한다. 이미지 너비를 100%로 맞추고 높이는 원본 비율을 따른다. 4:5 이미지처럼 정사각형보다 세로로 긴 컷은 가운데 정렬하고 프레임 밖의 상·하단을 자른다. 선택 밑줄은 프레임 하단에 표시한다. 출처는 사용자 브라우저 코멘트와 [ProductColorSelector 작업 트리](../../src/components/common/molecules/ProductOptionSelectors/ProductColorSelector.tsx)다.
+
+Chrome PC 1440px·모바일 375px에서 의류와 신발 상세 썸네일의 프레임, 배경, 이미지 비율, 선택 동작을 확인했다.
+
 ### 상품 상세 기본 이미지의 컬러 썸네일 배경 (2026-12-18)
 
-상품 상세 `ProductColorSelector`의 PC·모바일 컬러 썸네일에서 `:has()`로 이미지 주소에 `img_comming_soon`이 포함된 항목의 배경을 `#ECECEC`로 지정한다. 이 문자열은 Next 이미지 최적화 URL에서도 식별할 수 있다. 첨부의 `img_comming_soon_710x1050.jpg`에서 기본 이미지 배경 `#ECECEC`와 기존 프레임 `#F7F7F9`를 실측했다. 실제 상품 사진과 장바구니는 기존 배경 규격을 사용한다. 상세 썸네일의 `object-fit: contain`과 선택 밑줄은 공통 규격을 따른다.
-
-로컬 상품 상세의 썸네일 한 곳에 동일 파일명의 테스트 이미지를 주입해 Chrome PC 1440px·모바일 375px에서 조건부 배경색을 확인했다. 일반 썸네일 배경, PC 74px·모바일 76px 프레임, 이미지 배치와 선택 밑줄도 확인했다.
+일반 상세 썸네일은 흰색 프레임을 사용한다. 이미지 주소에 `img_comming_soon`이 들어간 항목은 `:has()`로 찾아 기본 이미지와 같은 `#ECECEC`를 적용한다. 이 문자열은 Next 이미지 최적화 URL에서도 식별할 수 있다. 정사각형 프레임·가운데 크롭·선택 밑줄은 위 상세 규격을 따르며 장바구니에는 적용하지 않는다.
 
 ## 상품리뷰 목록의 작성·수정 버튼 (2026-12-01)
 

@@ -50,7 +50,7 @@ const styles = {
       h: '74px',
       _mobile: { flexBasis: '76px', w: '76px', h: '76px' },
       overflow: 'hidden',
-      bg: 'var(--color-black-10)',
+      bg: '#fff',
       cursor: 'pointer',
       _focusVisible: { outline: '2px solid var(--color-focus-ring)', outlineOffset: '-2px' },
       _after: {
@@ -77,6 +77,14 @@ const styles = {
       borderRadius: '999px',
       pointerEvents: 'none',
     },
+  }),
+  thumbnail: css({
+    position: 'absolute',
+    top: '50%',
+    left: 0,
+    w: '100%',
+    h: 'auto',
+    transform: 'translateY(-50%)',
   }),
 };
 
@@ -143,7 +151,7 @@ export function ProductColorSelector({
             value: option.id,
             label: (
               <Image
-                className={css({ w: '100%', h: '100%', objectFit: 'contain' })}
+                className={styles.thumbnail}
                 alt={option.label}
                 src={option.image}
                 width={74}

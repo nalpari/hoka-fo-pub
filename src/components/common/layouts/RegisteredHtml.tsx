@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 
+import { bindResponsiveVideo } from '@/lib/bindResponsiveVideo';
+
 function getFragmentTarget(root: HTMLElement, hash: string) {
   if (!hash.startsWith('#') || hash.length < 2) return null;
 
@@ -67,7 +69,12 @@ function bindCarousel(carousel: HTMLElement, reducedMotion: MediaQueryList, sign
   const controls = carousel.querySelector<HTMLElement>('[data-carousel-controls]');
   const previous = controls?.querySelector<HTMLButtonElement>('[data-carousel-prev]');
   const next = controls?.querySelector<HTMLButtonElement>('[data-carousel-next]');
-  if (!rail || !controls || !previous || !next) return;
+  if (!rail) return;
+
+  carousel.setAttribute('data-carousel-ready', '');
+  if (!controls || !previous || !next) {
+    return () => carousel.removeAttribute('data-carousel-ready');
+  }
 
   const updateControls = () => {
     previous.disabled = rail.scrollLeft <= 1;
@@ -91,7 +98,6 @@ function bindCarousel(carousel: HTMLElement, reducedMotion: MediaQueryList, sign
   };
 
   controls.hidden = false;
-  carousel.setAttribute('data-carousel-ready', '');
   previous.addEventListener('click', () => move(-1), { signal });
   next.addEventListener('click', () => move(1), { signal });
   rail.addEventListener('scroll', updateControls, { passive: true, signal });
@@ -165,12 +171,12 @@ function bindScrollLinks(root: HTMLElement, signal: AbortSignal) {
   };
 }
 
-/** 고정 HTML 본문의 탭, 캐러셀과 바로가기를 연결합니다. (Binds tabs, carousels and jump links for the HTML fragment.) */
-export function CollaborationsHtmlInteractions({ html }: { html: string }) {
+/** 등록용 HTML 본문의 탭, 캐러셀, 바로가기와 반응형 영상을 연결합니다. (Binds tabs, carousels, jump links and responsive videos for registered HTML.) */
+export function RegisteredHtml({ html }: { html: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const root = containerRef.current?.querySelector<HTMLElement>('[data-collaborations-page]');
+    const root = containerRef.current;
     if (!root) return;
 
     const controller = new AbortController();
@@ -182,12 +188,16 @@ export function CollaborationsHtmlInteractions({ html }: { html: string }) {
     const carouselCleanups = Array.from(root.querySelectorAll<HTMLElement>('[data-carousel]')).map(
       (carousel) => bindCarousel(carousel, reducedMotion, signal),
     );
+    const videoCleanups = Array.from(
+      root.querySelectorAll<HTMLVideoElement>('video[data-registered-video]'),
+    ).map((video) => bindResponsiveVideo(video, reducedMotion, signal));
     const scrollLinksCleanup = bindScrollLinks(root, signal);
 
     return () => {
       controller.abort();
       tabCleanups.forEach((cleanup) => cleanup());
       carouselCleanups.forEach((cleanup) => cleanup?.());
+      videoCleanups.forEach((cleanup) => cleanup?.());
       scrollLinksCleanup();
     };
   }, [html]);

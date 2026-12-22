@@ -63,6 +63,11 @@ export const footerGroups: FooterGroup[] = [
 
 export const socials = [
   { label: 'Instagram', file: 'instagram.svg' },
-  { label: 'YouTube', file: 'youtube.svg' },
-  { label: 'X', file: 'x.svg' },
+  {
+    label: 'YouTube',
+    file: 'youtube.svg',
+    href: 'https://www.youtube.com/@hoka_korea',
+    target: '_blank',
+    rel: 'noopener noreferrer',
+  },
 ] as const;
