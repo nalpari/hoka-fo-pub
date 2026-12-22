@@ -1,5 +1,9 @@
 # 아키텍처
 
+- [404·시스템 점검·서비스 이용 불가와 IA 248~250](routing.md#시안-기반-에러-진입점-2026-10-20) - 기본 화면과 전체 화면 선택 링크 및 화면별 공통 셸.
+
+- [전체 화면 점검 안내의 줄바꿈](ui.md#systemstatuspage-공통-organisms-이동과-래퍼-제거-2026-10-28) - 모바일 세 줄, PC 두 줄.
+
 - [푸터 ABOUT US 메뉴](../project.md#푸터-about-us-메뉴-2026-12-18) - 스토리 링크와 GORE-TEX® 예정 주소.
 
 - [UTMB 진입 경로](routing.md#hoka-x-utmb-2026-12-11) - GNB·푸터와 IA 158에서 `/story/utmb`로 연결.

@@ -559,6 +559,8 @@ export const menuButtonStyles = css({
 
 // Shell layout
 
+export const fullWidthFrame = css({ '--layout-web-min-width': '0px' });
+
 export const shopShellContent = css({
   '&:has(main[data-fill-available])': {
     minH: '100dvh',
