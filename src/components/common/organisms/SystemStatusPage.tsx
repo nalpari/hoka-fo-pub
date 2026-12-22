@@ -1,4 +1,3 @@
-import { css } from 'styled-system/css';
 import { Box, Grid, Stack } from 'styled-system/jsx';
 
 import { ButtonLink } from '@/components/common/atoms/Button';
@@ -14,8 +13,8 @@ const messages = {
     title: '요청하신 페이지를 찾을 수 없습니다.',
     description: (
       <>
-        존재하지 않거나, 사용할 수 없는 페이지입니다.{' '}
-        <br className={css({ display: 'none', _mobile: { display: 'initial' } })} />
+        존재하지 않거나, 사용할 수 없는 페이지입니다.
+        <br />
         주소가 정확한지 다시 확인해 주세요.
       </>
     ),
@@ -24,15 +23,21 @@ const messages = {
     title: '시스템 점검중입니다.',
     description: (
       <>
-        더 나은 서비스 제공을 위해 시스템 점검을 진행하고 있습니다.
+        보다 안정적인 환경을 제공하기 위해 서비스를 점검 중입니다.
         <br />
-        작업 시간 동안 서비스 이용이 일시 중단될 수 있으니, 이용에 불편을 드려 죄송합니다.
+        이용에 불편을 드려 죄송합니다.
       </>
     ),
   },
   unavailable: {
     title: '현재 서비스 제공 상태가 원활하지 않습니다.',
-    description: <>이용에 불편을 드려 죄송합니다. 잠시 후 다시 이용해 주세요.</>,
+    description: (
+      <>
+        이용에 불편을 드려 죄송합니다.
+        <br />
+        잠시 후 다시 이용해 주세요.
+      </>
+    ),
   },
 } as const;
 
@@ -51,14 +56,17 @@ export function SystemStatusPage({
 }: SystemStatusPageProps) {
   const message = messages[status];
   const notFound = status === 'not-found';
+  const fillBelowHeader = fullScreen && status !== 'maintenance';
 
   return (
     <ContentSection
       as="main"
+      data-fill-available={fillBelowHeader || undefined}
       gap={notFound ? { base: '8', _mobile: '6' } : '8'}
       css={notFound ? { '--line-heights-body': '1.5' } : undefined}
       alignItems="center"
-      minH={fullScreen ? '100svh' : '412px'}
+      flex={fillBelowHeader ? '1' : undefined}
+      minH={fullScreen && !fillBelowHeader ? '100svh' : '412px'}
       justifyContent="center"
       py="16"
       px={notFound ? '4' : '3'}
@@ -66,7 +74,9 @@ export function SystemStatusPage({
       color="black.100"
       _mobile={{
         minH: fullScreen
-          ? '100svh'
+          ? fillBelowHeader
+            ? 'auto'
+            : '100svh'
           : 'calc(100svh - var(--layout-site-header-height) - var(--layout-promotion-banner-height))',
         py: '8',
       }}
@@ -89,7 +99,7 @@ export function SystemStatusPage({
         status !== 'maintenance' ? (
           <Box w="100%" maxW="180px" _mobile={notFound ? { maxW: 'none' } : undefined}>
             <ButtonLink href="/" variant="primary" size={notFound ? 'tall' : 'short'} fullWidth>
-              홈으로
+              {fullScreen ? '메인 페이지로 가기' : '홈으로'}
             </ButtonLink>
           </Box>
         ) : undefined
