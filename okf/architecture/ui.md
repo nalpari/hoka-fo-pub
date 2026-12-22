@@ -4,12 +4,14 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-22T01:31:43Z'
+updated: '2026-12-22T09:17:05Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/app/events/layout.tsx
+  - public/fonts/TheFutureHOKAMono-Regular.woff2
   - src/styles/bondi10Event.ts
   - src/app/events/[slug]/_components/Bondi10Event.tsx
   - src/app/events/[slug]/_components/Bondi10Notification.tsx
@@ -1121,17 +1123,25 @@ sources:
 
 Let’s Fly Korea의 등록용 HTML과 본디10의 React 마크업은 기존 Panda 클래스와 값이 같은 배치, 간격, 이미지 속성, 폰트 굵기를 `class`에 직접 지정한다. 두 본문에 쓰는 유틸리티는 [Panda 설정](../../panda.config.ts)의 `staticCss`에서 생성한다. 각 캠페인 전용 TS는 고유한 색상, 타이포 치수, 반응형 비율과 배치를 관리한다. BO 등록과 발행 시 `mobile:`과 `web:`을 포함한 클래스 값을 보존한다.
 
-Crew Week의 Day 1–5 카드는 PC에서 5열 그리드, `.platform-mobile`에서는 스크롤 스냅 목록을 사용한다. 모바일의 가로 넘침은 카드 목록 안에서 처리하며 플랫폼 선택은 공통 `PlatformProvider`를 따른다. 스타일 분리 전후에 PC 1935px·1378px과 모바일 375px에서 이벤트 본문의 152개 요소에 대해 위치·크기와 계산 스타일을 비교했다. 비교 항목에 차이가 없었고 모바일 키보드 캐러셀 이동과 흰색 포커스 윤곽선도 확인했다. [등록 및 동작 계약](routing.md#html-등록형-이벤트-2026-12-21)
+[Let’s Fly Korea 최종 시안](https://www.figma.com/design/5bYPympO8k6BxgLFHumbwP/270101-%7C-Let%E2%80%99s-Fly-Korea)은 PC 1920px, 모바일 375px 기준이다. 키비주얼은 각각 1920 × 976px과 375 × 480px이다. 소개 문구는 PC 사진 오른쪽에 형광 노랑으로, 모바일에서는 사진 아래에 흰색으로 놓는다. [이벤트 레이아웃](../../src/app/events/layout.tsx)이 제공하는 The Future HOKA Mono Regular는 키비주얼의 개장일과 국가 표기에만 사용하며 미리 로드하지 않는다.
 
-최종 PC 시안의 키비주얼과 인트로는 각각 1920 × 720px이다. 키비주얼 제목은 Black 900, 최대 108.15px, 행간 94%를 적용했으며 Crew Week 제목은 Black 900, 최대 78px, 행간 92%를 사용한다. 구매 혜택 이미지에는 495:415, Crew Week에는 1:1 비율을 적용한다. 최종 모바일 키비주얼은 375 × 400px, 인트로는 375 × 424px이며 각각 구도가 확정된 원본 이미지 레이어를 적용했다.
+| 요소 | PC / 모바일 크기 | 굵기 | 행간 |
+| --- | --- | --- | --- |
+| 키비주얼 제목 | 150 / 59.59px | Black 900 | 94% |
+| 가입·구매 혜택 제목 | 58 / 34px | Black 900 | 100% |
+| 혜택 카드 제목 | 32 / 22px | Black 900 | 120% |
+| 혜택 카드 설명 | 20 / 16px | Regular 400 | 150% |
+| 안내 문구 | 16 / 14px | Regular 400, 강조 Bold 700 | 150% |
+| 가입·상품 링크와 알림 버튼 | 16 / 15px | SemiBold 600 | 130% |
+| Crew Week 제목 | 78 / 38px | Black 900 | 92% / 96% |
+| 날짜 카드 제목 | 30 / 27px | Black 900 | 98% |
+| 날짜 | 21 / 20px | Bold 700 | 150% |
 
-최종 PC 프레임의 1920px 기준으로 인트로에는 본문 세 문단을 배치하며 혜택 영문 제목은 58px/Black 900/100%, 한글 부제는 36px/Black 900/100%를 쓴다. 혜택 카드 제목은 32px/Black 900/120%, 본문은 24px/Regular 400/150%다. 상세 정보와 유의사항은 각각 20px와 18px에 행간 150%를 적용하고 레이블을 Bold 700으로 표시한다. [Let’s Fly Korea Figma](https://www.figma.com/design/5bYPympO8k6BxgLFHumbwP/270101-%7C-Let%E2%80%99s-Fly-Korea)
+PC의 본문 최대 너비는 1532px이다. 가입 혜택은 2열로 표시하고 각 카드 안에 340px 정사각형 이미지와 설명을 나란히 둔다. 구매 혜택은 정사각형 이미지가 있는 3열이다. 모바일은 좌우 여백 16px에 343 × 280px 이미지와 설명을 세로로 배치한다. 44px 고정 탭은 14px/150%로 표시하며 선택 항목은 흰색 Bold 700과 2px 밑줄, 나머지는 #777777 SemiBold 600이다.
 
-Crew Week의 사전 안내 제목은 36px/Black 900/150%, 본문은 24px/Regular 400/150%다. 날짜 카드에는 제목 30px/Black 900/98%, 날짜 21px/Bold 700/150%, 브랜드명 14px/Bold 700/150%를 적용한다. 회원가입 링크와 오픈 알림 버튼은 각각 15.75px와 16px에 SemiBold 600과 행간 130%를 사용한다. PC 콘텐츠 폭 1920px에서 계산값을 확인했고, 1378px 뷰포트에서는 페이지와 마지막 카드의 가로 넘침이 없었다. 375px 뷰포트에서는 모바일 타이포와 Crew Week 가로 목록을 확인했다.
+Crew Week 날짜 카드는 PC 5열, 모바일 Swiper 캐러셀이다. 모바일은 카드 너비 253px에 간격 16px을 둔다. 초기화 전에는 CSS 스크롤 스냅을 사용하고, 초기화 후에는 Swiper가 간격과 이동을 담당한다. [등록 및 동작 계약](routing.md#html-등록형-이벤트-2026-12-21)
 
-수정 PC 프레임에서 멤버 가입 혜택 카드 두 개는 세로로 배치한다. 본문 너비 1532px에서 카드 사이 간격은 40px이고, 각 행은 왼쪽의 742 × 510px 시안 이미지와 오른쪽 본문 사이에 48px을 둔다. 오른쪽에서는 설명과 회원가입 버튼, 구분선과 적용 안내를 세로로 중앙 정렬한다. 등급 부스팅 쿠폰 혜택은 회원가입 버튼 위에 놓고, 적용기간과 유의사항은 구분선 아래에서 표시한다. 브라우저 콘텐츠 폭 1920px에서 시안과 개발 화면을 대조했다. 375px 뷰포트에서 모바일 카드 좌표와 타이포를 변경 전후 비교했으며 1024·1025px에서 이미지 전환과 1200px에서 페이지 가로 넘침이 없는 것을 확인했다.
-
-최종 모바일에서는 좌우 여백 16px, 가입 혜택 이미지 343 × 280px, 카드 간격 72px를 적용한다. 쿠폰 혜택은 가입 링크 위, 구분선은 가입 링크와 적용 안내 사이에 둔다. 44px 고정 탭 라벨은 14px/150%이며 선택 Bold 700와 파랑, 미선택 SemiBold 600와 #777777을 표시한다. 모바일 키비주얼은 53.8px/Black 900/94%, Crew Week 제목은 375px 기준 38px/Black 900/96%다.
+PC와 모바일에서 Figma와 개발 화면 스크린샷을 대조하고 이미지 14개의 로딩과 타이포그래피 계산값을 확인했다. 개발 화면 본문 높이는 각각 4595.44px, 5130.14px로 시안과 약 2px 차이다. 320px에서 이벤트 영역은 화면 안에 들어가지만 공통 푸터의 사업자정보확인 링크가 약 2px 넘친다.
 
 본디10 커밍순은 [캠페인 전용 스타일](../../src/styles/bondi10Event.ts)에서 PC 16:9와 모바일 4:5 영상, 타이틀과 혜택 영역을 정의한다. 영문 메인 제목은 PC 80px·모바일 최대 44px, Black 900과 행간 96%다. 혜택 카드는 PC 3열과 모바일 1열이며 PC 60px·모바일 36px 기준의 영문 카드 제목을 Black 900과 행간 96%로 표시한다. [본디10 React 이벤트와 알림 신청](routing.md#본디10-커밍순)
 
