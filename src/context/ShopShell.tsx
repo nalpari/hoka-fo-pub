@@ -2596,6 +2596,7 @@ export function ShopShell({
   readonly children: ReactNode;
 }) {
   const pathname = usePathname();
+  const fullScreenStatus = pathname === '/maintenance' || pathname === '/service-unavailable';
   // [ 개발팀 바인딩 ] 퍼블리싱 로그아웃 확인은 Context를 통해 로그인 표시를 해제하며 고객센터 개인 등급 요약도 같은 상태를 읽습니다. 인증 요청·저장은 없으며 셸 재마운트 시 초기 state를 사용합니다.
   const [previewLoggedOut, setPreviewLoggedOut] = useState(false);
 
@@ -2606,22 +2607,36 @@ export function ShopShell({
   return (
     <ShopPreviewContext.Provider value={{ isLoggedIn, logout: () => setPreviewLoggedOut(true) }}>
       <PlatformProvider platform={platform} initialPlatform={initialPlatform}>
-        <ShopFrame automatic={platform === undefined}>
-          <AppLayout
-            cart={state?.cartCount ?? 12}
-            isLoggedIn={isLoggedIn}
-            wishlistCount={state?.wishlistCount ?? 3}
-            recentCount={state?.recentCount ?? 7}
-          >
-            {children}
-          </AppLayout>
-          <BackToTop />
+        <ShopFrame automatic={platform === undefined} fullWidth={fullScreenStatus}>
+          {fullScreenStatus ? (
+            children
+          ) : (
+            <>
+              <AppLayout
+                cart={state?.cartCount ?? 12}
+                isLoggedIn={isLoggedIn}
+                wishlistCount={state?.wishlistCount ?? 3}
+                recentCount={state?.recentCount ?? 7}
+              >
+                {children}
+              </AppLayout>
+              <BackToTop />
+            </>
+          )}
         </ShopFrame>
       </PlatformProvider>
     </ShopPreviewContext.Provider>
   );
 }
-function ShopFrame({ automatic, children }: { automatic: boolean; children: ReactNode }) {
+function ShopFrame({
+  automatic,
+  fullWidth,
+  children,
+}: {
+  automatic: boolean;
+  fullWidth: boolean;
+  children: ReactNode;
+}) {
   const platform = usePlatform();
   return (
     <div
@@ -2629,6 +2644,7 @@ function ShopFrame({ automatic, children }: { automatic: boolean; children: Reac
         'app',
         `platform-${platform}`,
         automatic && mismatchedFrameStyles[platform],
+        fullWidth && shellStyles.fullWidthFrame,
       )}
     >
       {children}
