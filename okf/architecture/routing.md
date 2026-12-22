@@ -790,6 +790,8 @@ Archive 카드 상품명은 PC 1309px에서 16개, 모바일 375px에서 15개 �
 
 홈 `/`와 홍보 팝업 미리보기는 `RouteContent`를 사용한다. 홈 통합 소유자는 BO 응답을 현재 `categories`, `explore`, `shoeFinder` 표시 목록으로 변환해 전달할 수 있다. 각 카드의 `desktopImage`와 `mobileImage`는 [플랫폼별 썸네일](home-product-design.md#홈-카드의-플랫폼별-썸네일-2026-12-10)에 연결된다. 전달한 빈 목록은 빈 목록으로 표시한다. 인자를 생략하면 퍼블리싱 예시를 사용하며 Find my HOKA의 12개 반복은 기본 예시에만 적용한다. 운영 요청, 오류·대기·재시도, 목록 갱신은 통합 소유자가 담당한다. 출처는 `HomeContent.tsx`와 `homeContent.ts` 작업 트리다.
 
+Find my HOKA의 플랫폼별 설명은 같은 [한 줄 말줄임 규칙](home-product-design.md#find-my-hoka-설명과-하단-여백-2026-12-22)으로 표시한다.
+
 ## UI 피드백 확인 경로 (2026-12-07)
 
 - 최근 본 상품 빈 화면의 제목과 설명은 `/mypage/recent/preview-empty`에서 확인한다. [안내 문구 규격](ui.md#최근-본-상품-빈-화면의-안내-문구-2026-12-07).

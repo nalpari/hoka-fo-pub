@@ -42,7 +42,7 @@
 
 - [모바일 홈 Best sellers 카테고리 탭](routing.md#모바일-홈-best-sellers-카테고리-탭-2026-12-14) - 오른쪽 화면 끝까지 가로 스크롤, 마지막 탭 뒤 여백 16px.
 
-- [모바일 Find my HOKA 이미지 여백](home-product-design.md#모바일-find-my-hoka-이미지-여백-2026-12-14) - 이미지 영역 1:1.
+- [모바일 Find my HOKA 이미지 여백](home-product-design.md#모바일-find-my-hoka-이미지-여백-2026-12-14) - 이미지 영역 1:1. [설명과 하단 여백](home-product-design.md#find-my-hoka-설명과-하단-여백-2026-12-22)
 
 - [모바일 홈 카테고리 카드 간격](routing.md#모바일-홈-카테고리-카드-간격-2026-12-14) - 이미지·제목 사이 16px, 제목·버튼 영역 사이 12px.
 

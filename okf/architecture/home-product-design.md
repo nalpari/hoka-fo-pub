@@ -84,6 +84,10 @@ Figma 원본과 브라우저를 2배로 캡처해 PC 1920px과 모바일 375px�
 
 보정 후 두 플랫폼의 제목·설명·링크 첫 글자 위치 차이는 5종 모두 0~0.5 CSS px다. 375px에서 설명이 모두 한 줄이고 카드 폭과 높이가 시안과 일치했다. 1200px PC와 320px 모바일에서는 설명 줄바꿈에 따라 카드가 높아지며 하단 링크 전체가 들어오는 것을 확인했다.
 
+#### Find my HOKA 설명과 하단 여백 (2026-12-22)
+
+PC·모바일의 Find my HOKA 카드 설명은 한 줄로 표시하고, 너비를 넘는 문구는 말줄임 처리한다. 1920px 운영 화면에서 확인한 CTA 하단 간격 34px을 PC 카드 안쪽 여백으로 적용한다. 모바일은 기존 30px을 사용한다. 콘텐츠가 카드 프레임보다 높으면 CTA와 여백을 담을 수 있도록 높이를 늘린다. 출처는 사용자 브라우저 코멘트와 `src/app/_components/home.recipe.tsx`다. [HKIT-3899](https://hokakorea.atlassian.net/jira/browse/HKIT-3899)
+
 #### 모바일 Find my HOKA 이미지 여백 (2026-12-14)
 
 HKIT-3825 비교 스크린샷에 맞춰 `src/app/_components/home.recipe.tsx`의 `homeStyles.shoeFinderCard`에서 모바일 이미지 영역도 1:1을 명시했다. 공통 모바일 이미지 비율이 카드를 세로로 늘리고 있었다. 기존 이미지의 `object-fit: contain`과 카드 너비, 제목 위치 보정을 유지한다.

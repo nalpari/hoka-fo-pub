@@ -205,7 +205,7 @@ export const homeStyles = {
     aspectRatio: '371 / 494',
     borderRadius: '10px',
     overflow: 'clip',
-    // Allow longer descriptions to increase the height of a narrow card.
+    // Keep the action and its bottom padding inside the card at narrow widths.
     '&&.card': { h: 'auto' },
     '& .card__content': { aspectRatio: '1 / 1', flexShrink: '0' },
     // The Figma text starts inside the square image frame on both platforms.
@@ -217,12 +217,12 @@ export const homeStyles = {
       flexShrink: '0',
     },
     '& h3': { textStyle: 'en-wide-h8B', lineHeight: '30.72px' },
-    '& .card__header p': { minH: '0' },
+    '& .card__header p': { minH: '0', lineClamp: '1' },
     '& .card__footer': { flexShrink: '0' },
     '& .card__action': {
       pt: '15.5px',
       px: 'var(--shoe-finder-text-inset)',
-      pb: '4px',
+      pb: '34px',
     },
     '& .card__action a > span > span': { textStyle: 'ko-common-b4S', lineHeight: '1.3' },
     _mobile: {

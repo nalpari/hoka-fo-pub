@@ -1147,6 +1147,8 @@ Crew Week의 사전 안내 제목은 36px/Black 900/150%, 본문은 24px/Regular
 
 홈 카드 섹션의 타입 계약은 `src/types/component-contracts/app-page.d.ts`에서 각 섹션의 표시 목록과 플랫폼을 받는다. `MainContentCard`에는 섹션이 선택한 단일 이미지 경로를 전달한다. [홈 카드의 플랫폼별 썸네일](home-product-design.md#홈-카드의-플랫폼별-썸네일-2026-12-10).
 
+Find my HOKA의 설명 말줄임과 CTA 하단 여백은 `src/app/_components/home.recipe.tsx`의 `homeStyles.shoeFinderCard`에서 관리한다. [설명과 하단 여백](home-product-design.md#find-my-hoka-설명과-하단-여백-2026-12-22)
+
 ## PC 상품 정렬 표시 옵션 (2026-12-09)
 
 `Dropdown variant="sort"`의 `sortAppearance` 기본값은 `default`다. 기본 트리거는 PC 16px Regular와 18px 화살표, 모바일 14px Regular와 14px 화살표를 사용한다. `compact`는 PC 트리거에 16px Medium, 1.3 줄높이와 11.5 × 5.8px 화살표를 사용한다. 화살표는 1.36px 획과 8px 라벨 간격을 적용하고, 메뉴를 열면 회전한다. 모바일 트리거와 선택 항목은 기존 공통 표시를 사용한다. `compact`는 자체 화살표를 제공하므로 커스텀 `indicator`와 함께 지정하지 않는다. 화살표 크기·색상 override는 지원한다.

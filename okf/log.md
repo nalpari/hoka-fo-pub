@@ -2,6 +2,10 @@
 
 - 전체 화면 점검 안내를 18px로 조정하고 지정된 점검 일시를 표시했다. 점검 사유가 없는 전체 화면은 내용 행을 생략한다. [점검 안내 표시](architecture/ui.md#systemstatuspage-공통-organisms-이동과-래퍼-제거-2026-10-28)
 
+## 2026-12-22 Find my HOKA 카드 설명과 하단 여백
+
+- PC·모바일 설명을 한 줄로 말줄임 처리하고, PC 카드의 CTA 아래에 34px 여백을 확보했다. [Find my HOKA 카드 규격](architecture/home-product-design.md#find-my-hoka-설명과-하단-여백-2026-12-22)
+
 ## 마이페이지 쿠폰 구매 조건 표시
 
 - 쿠폰 카드에서 구매 조건 문구가 없는 경우를 표시하고 미리보기 예시를 추가했다. [표시 규칙](architecture/routing.md#마이페이지-쿠폰-구매-조건-표시)
