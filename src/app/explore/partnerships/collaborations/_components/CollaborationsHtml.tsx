@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { CollaborationsHtmlInteractions } from './CollaborationsHtmlInteractions';
+import { RegisteredHtml } from '@/components/common/layouts/RegisteredHtml';
 
 const fragmentPath = join(process.cwd(), 'public/bo-html/collaborations.html');
 
@@ -22,5 +22,5 @@ export async function CollaborationsHtml({
     ? markup
     : markup.replace('data-collection-links="visible"', 'data-collection-links="hidden"');
 
-  return <CollaborationsHtmlInteractions html={html} />;
+  return <RegisteredHtml html={html} />;
 }

@@ -4,13 +4,14 @@ title: '프로젝트 개요'
 description: '서비스 목적, 기술 버전과 구현 범위를 설명한다.'
 tags: [hoka, frontend, overview]
 status: draft
-updated: '2026-12-11'
+updated: '2026-12-18'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
 source_revision: c9e8b1a75bdd4a2d52308410b8ce77773464a9e6
 working_tree_sources:
   - src/data/legal/TermsOfUse.tsx
+  - src/data/legal/PrivacyPolicy.tsx
   - src/app/products/featured/[gender]/[listing]/featuredProductFixture.ts
   - src/app/cart/cart-preview.ts
   - src/app/checkout/checkout-summary.ts
@@ -131,7 +132,7 @@ IA 268은 프로젝트에 추가한 `EXPLORE > Partnerships > HOKA x Collaborati
 
 ## UTMB 메뉴와 기존 IA 연결 (2026-12-11)
 
-IA 158의 `EXPLORE > Partnerships > UTMB`와 GNB의 `스토리 > Partnerships > UTMB`에서 `/explore/partnerships/utmb`를 열 수 있다. 원본 FO 코드 `eland_hex_06`과 로그인 분류를 보존하고 PC·모바일 시안 수급 및 퍼블리싱 완료를 표시한다. 화면 경로와 소스는 `screenConnections.ts`에서, 수급과 진행 상태는 `screenProgress.ts`에서 관리한다. [라우팅과 플랫폼](architecture/routing.md#hoka-x-utmb-2026-12-11)
+IA 158의 `EXPLORE > Partnerships > UTMB`, GNB의 `스토리 > Partnerships > UTMB`, 푸터 `ABOUT US > UTMB`에서 `/story/utmb`를 열 수 있다. 원본 FO 코드 `eland_hex_06`과 로그인 분류를 보존하고 PC·모바일 시안 수급 및 퍼블리싱 완료를 표시한다. 화면 경로와 소스는 `screenConnections.ts`에서, 수급과 진행 상태는 `screenProgress.ts`에서 관리한다. [라우팅과 플랫폼](architecture/routing.md#hoka-x-utmb-2026-12-11)
 
 ## 주문서와 마이페이지의 배송지 예시 공유 (2026-11-12)
 
@@ -158,6 +159,15 @@ IA 158의 `EXPLORE > Partnerships > UTMB`와 GNB의 `스토리 > Partnerships > 
 ## 고객센터 공용 운영정보 (2026-11-02)
 
 `src/data/supportContacts.ts`의 supportContacts와 supportContactHours를 고객센터 메인과 ShopShell 푸터가 공유한다. 푸터는 온라인 문의와 평일 운영시간을 표시하고 제품·매장 문의 및 토·일요일·공휴일 휴무 문구는 표시하지 않는다. 고객센터 메인의 공유 데이터는 유지한다. [출처와 기존 검증](architecture/support-design.md#푸터와-고객센터-운영정보-공유-2026-11-02)을 참고한다.
+
+`src/data/footerData.ts`의 Shop 그룹에서 매장 찾기 링크는 노출 보류로 주석 처리한다. [공통 메뉴 노출 범위](architecture/state.md#매장-찾기-공통-메뉴-숨김-2026-12-18)
+
+### 푸터 ABOUT US 메뉴 (2026-12-18)
+
+공통 푸터의 첫 그룹 `ABOUT US`는 로드 러닝 가이드, 트레일 러닝 가이드, GORE-TEX®, UTMB, HOKA X Collaborations 순서로 표시한다. 푸터 GORE-TEX®의 주소는 사용자 지정 `/story/gore-tex`이며 화면은 구현 대기 상태다. 나머지 네 항목은 스토리 메뉴와 같은 화면을 연다. 출처는 사용자 브라우저 코멘트, `src/data/footerData.ts`와 `src/data/megaMenu.ts` 작업 트리다.
+
+Chrome PC 1203px·모바일 375px에서 표시 순서와 목적지, 모바일 아코디언을 확인했다. 기존 스토리 화면 네 곳은 개발 서버에서 응답 200을 확인했다.
+
 
 ## 상품 리뷰·문의 표현 검토 (2026-10-23)
 
@@ -429,6 +439,8 @@ EveryRun 프리뷰는 제공 시안의 6개 사이즈와 4개 항목을 고정 �
 
 ## 회원가입·푸터 약관 원문 (2026-12-02)
 
+2026-12-18 사용자 요청에 따라 개인정보처리방침의 개인정보 보호 문의용 전자우편을 `webmaster@hokakorea.co.kr`로 표시한다. 출처는 `src/data/legal/PrivacyPolicy.tsx` 작업 트리다. [공통 푸터 대표이메일](architecture/state.md#ia-검수-목록의-공통-셸-2026-11-27)에도 같은 주소를 사용한다.
+
 개인정보처리방침 표 8개와 회원가입 동의서 표 3개는 각각 해당 Word 원본의 열 너비 비율을 colgroup에 백분율로 지정한다.
 
 2026년 12월 2일 전달된 호카 온라인 이용약관 ver3, 개인정보처리방침 ver1.3, 개인정보 수집 및 이용 안내·제3자 제공 동의·마케팅 목적 동의 ver1을 src/data/legal에 보관한다. Word의 변경 추적은 최종 표시 본문을 기준으로 읽으며 검토 메모는 제외한다.
@@ -440,3 +452,7 @@ EveryRun 프리뷰는 제공 시안의 6개 사이즈와 4개 항목을 고정 �
 신발 상품 상세의 300mm 옵션으로 PC·모바일에서 입고 알림 선택 상태를 확인할 수 있다.
 
 - 공통 푸터의 Customer Care 링크는 `FAQs`, 주소 검색 버튼과 팝업 제목은 `주소 찾기`로 표기한다.
+
+### 이벤트 IA 269·270 (2026-12-21)
+
+이벤트 그룹의 IA 269는 Let’s Fly Korea 기본 화면, IA 270은 본디10 커밍순 기본 화면과 알림 신청 확인 상태에 연결한다. 프로젝트 항목으로 등록한다. [이벤트 경로와 운영 연동](architecture/routing.md#html-등록형-이벤트-2026-12-21)

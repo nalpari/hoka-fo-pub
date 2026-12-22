@@ -33,7 +33,7 @@ const connections: Record<number, ScreenConnection> = {
     sourceFiles: ['src/app/explore/guides/trail-running/page.tsx'],
   },
   158: {
-    route: '/explore/partnerships/utmb',
+    route: '/story/utmb',
     sourceFiles: ['src/app/explore/partnerships/utmb/page.tsx'],
   },
   268: {
@@ -53,6 +53,26 @@ const connections: Record<number, ScreenConnection> = {
   166: {
     route: '/collection',
     sourceFiles: ['src/app/collection/page.tsx'],
+  },
+  269: {
+    route: '/events/lets-fly-korea',
+    sourceFiles: ['src/app/events/[slug]/page.tsx', 'src/app/events/events.data.ts'],
+  },
+  270: {
+    route: '/events/bondi-10-coming-soon',
+    previewRoutes: [
+      { label: '등록된 휴대폰 번호', href: '/events/bondi-10-coming-soon?preview=phone' },
+      { label: '휴대폰 번호 미등록', href: '/events/bondi-10-coming-soon?preview=no-phone' },
+      { label: '번호 등록 안내', href: '/events/bondi-10-coming-soon?preview=phone-error' },
+      { label: '중복 신청', href: '/events/bondi-10-coming-soon?preview=already-applied' },
+      { label: '신청 종료', href: '/events/bondi-10-coming-soon?preview=closed' },
+      { label: '신청 완료', href: '/events/bondi-10-coming-soon?preview=complete' },
+    ],
+    sourceFiles: [
+      'src/app/events/[slug]/page.tsx',
+      'src/app/events/[slug]/_components/Bondi10Event.tsx',
+      'src/app/events/[slug]/_components/Bondi10Notification.tsx',
+    ],
   },
   159: {
     route: '/launch-calendar',
@@ -113,7 +133,20 @@ const connections: Record<number, ScreenConnection> = {
   },
   '257': {
     route: '/signup/verify/phone/preview-already-registered',
-    sourceFiles: ['src/app/signup/verify/phone/preview-already-registered/page.tsx'],
+    sourceFiles: [
+      'src/app/signup/verify/phone/preview-already-registered/page.tsx',
+      'src/app/signup/verify/phone/preview-existing-social-account/page.tsx',
+    ],
+    previewRoutes: [
+      {
+        label: '카카오 기존 회원',
+        href: '/signup/verify/phone/preview-existing-social-account',
+      },
+      {
+        label: '네이버 기존 회원',
+        href: '/signup/verify/phone/preview-existing-social-account?provider=naver',
+      },
+    ],
   },
   '205': {
     route: '/mypage/addresses/preview-edit',
@@ -988,6 +1021,12 @@ export function getScreenStatePreviews(
 // Only dialogs opened by the route's prepared state are listed; shared imports and closed
 // interaction dialogs do not establish a modal state. Keep nested dialogs together.
 const stateModalVariants: Readonly<Record<string, readonly ModalDialogVariant[]>> = {
+  '/events/bondi-10-coming-soon?preview=phone': ['form'],
+  '/events/bondi-10-coming-soon?preview=no-phone': ['form'],
+  '/events/bondi-10-coming-soon?preview=phone-error': ['form'],
+  '/events/bondi-10-coming-soon?preview=already-applied': ['alert'],
+  '/events/bondi-10-coming-soon?preview=closed': ['alert'],
+  '/events/bondi-10-coming-soon?preview=complete': ['alert'],
   '/products/pdp-preview/inquiry-form': ['form'],
   '/products/pdp-preview/socks-size-guide': ['sizeGuide'],
   ...Object.fromEntries(
@@ -1050,6 +1089,8 @@ const stateModalVariants: Readonly<Record<string, readonly ModalDialogVariant[]>
   '/login/account-locked/verification/preview-optional-terms': ['terms'],
   '/login/account-locked/verification/preview-previous-terms': ['selection'],
   '/signup/verify/phone/preview-already-registered': ['alert'],
+  '/signup/verify/phone/preview-existing-social-account': ['alert'],
+  '/signup/verify/phone/preview-existing-social-account?provider=naver': ['alert'],
   '/signup/terms/preview-detail': ['terms'],
   '/signup/information/preview-marketing-consent': ['alert'],
   // InquiryFormStatePreview and InquiryAttachmentPreview.

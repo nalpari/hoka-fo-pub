@@ -145,7 +145,7 @@ export const collaborationsHtmlStyles = defineGlobalStyles({
   ".hoka-bo-collaborations .bo-copy [lang='en']": {
     letterSpacing: '0',
   },
-  '.hoka-bo-collaborations [data-scroll-to]': {
+  ':is(.hoka-bo-collaborations, .hoka-event) [data-scroll-to]': {
     '&[data-scroll-to-reached]': {
       opacity: '0',
       visibility: 'hidden',

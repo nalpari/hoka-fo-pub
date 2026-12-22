@@ -10,11 +10,21 @@ generated:
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/app/events/
+  - public/bo-html/lets-fly-korea.html
+  - src/app/events/[slug]/_components/Bondi10Event.tsx
+  - src/app/events/[slug]/_components/Bondi10Notification.tsx
+  - src/app/screen-index/screenConnections.ts
+  - public/images/events/lets-fly-korea/
+  - src/components/common/layouts/RegisteredHtml.tsx
   - src/context/platform-config.ts
+  - src/app/signup/verify/phone/preview-existing-social-account/_components/ExistingSocialAccountPreview.tsx
+  - src/app/signup/verify/phone/preview-existing-social-account/page.tsx
   - src/app/explore/guides/
   - src/app/explore/guides/running-guides.data.ts
   - public/images/running-guides/
   - src/app/explore/partnerships/utmb/
+  - next.config.ts
   - public/images/utmb/
   - public/bo-html/collaborations.html
   - src/app/explore/partnerships/collaborations/
@@ -677,7 +687,9 @@ Chromium PC 1440px·모바일 375px에서 두 가이드의 카드 순서, 12개 
 
 ## HOKA x UTMB (2026-12-11)
 
-`/explore/partnerships/utmb`는 스토리의 Partnerships 메뉴와 IA 158에서 연다. 상단과 마지막 배너는 시안에서 추출한 PC·모바일 `desktopImage`와 `mobileImage`를 공통 플랫폼 값에 맞춰 사용한다. 소개, 영상, UTMB®·CCC®·OCC 코스, 러닝 스톤과 UTMB 인덱스, 마무리 문구는 동일한 페이지에 배치한다. 코스 가이드는 PC에서 네 열, 모바일에서 두 열을 사용하고 탭 전환은 이미 전달받은 표시 데이터를 바꾼다. 출처는 작업 트리와 [컨텐츠 디자인의 Story / UTMB](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)다. 기록은 Codex에서 2026-12-11에 작성했다.
+`/story/utmb`는 스토리의 Partnerships 메뉴, 푸터의 ABOUT US와 IA 158에서 연다. 상단과 마지막 배너는 시안에서 추출한 PC·모바일 `desktopImage`와 `mobileImage`를 공통 플랫폼 값에 맞춰 사용한다. 소개, 영상, UTMB®·CCC®·OCC 코스, 러닝 스톤과 UTMB 인덱스, 마무리 문구는 동일한 페이지에 배치한다. 코스 가이드는 PC에서 네 열, 모바일에서 두 열을 사용하고 탭 전환은 이미 전달받은 표시 데이터를 바꾼다. 출처는 작업 트리와 [컨텐츠 디자인의 Story / UTMB](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)다. 기록은 Codex에서 2026-12-11에 작성했다.
+
+2026-12-18 브라우저 코멘트에 따라 공개 메뉴 주소를 `/story/utmb`로 바꿨다. Next 구성의 `rewrite`가 기존 `src/app/explore/partnerships/utmb` 페이지에 연결하며 브라우저 주소는 `/story/utmb`로 표시된다. 기존 주소도 같은 페이지를 연다.
 
 페이지 제목은 PC 50px·Black(900)·130%, 모바일 25px·Black(900)·150%를 사용한다. ‘Come run the world’는 PC 36px, 모바일 30px에 Black(900)·120%를 적용한다. 2026-12-11 사용자 확인에 따라 UTMB 코스 탭의 선택 상태는 Figma 숫자 값인 The Future HOKA Medium(500), 미선택은 Regular(400)를 쓰며 PC 16px, 모바일 14px에 공통 행간 130%를 적용한다. 단일 흰 캡슐 안에서 투명한 각 탭의 선택 여부는 파란 하단선으로, 키보드 포커스는 텍스트 주변 윤곽선으로 표시한다.
 
@@ -687,15 +699,41 @@ UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_comp
 
 영상은 HOKA 공식 UTMB 페이지의 ‘Come Run the World’ 섹션에서 확인한 HOKA TV 영상으로 연결한다. YouTube 개인정보 보호 모드 임베드를 사용한다. 공식 페이지의 iframe ID와 YouTube 임베드 메타데이터를 대조했고 로컬 브라우저에서 영상 제목과 플레이어 표시를 확인했다. [HOKA UTMB](https://hoka.com.my/pages/utmb) · [HOKA x UTMB 영상](https://www.youtube.com/watch?v=DEm5Boi4lN8)
 
+## HTML 등록형 이벤트 (2026-12-21)
+
+공통 `/events` 레이아웃에서 [이벤트 등록 목록](../../src/app/events/events.data.ts)의 `kind`에 맞춰 본문을 렌더링한다. Let’s Fly Korea는 BO HTML, 본디10 커밍순은 React를 사용한다. 두 이벤트는 기존 slug와 `noindex`를 유지하고 IA 269·270에서 열 수 있다. `/events` 루트와 미등록 slug는 404다.
+
+[등록용 예시 HTML](../../public/bo-html/lets-fly-korea.html)의 `article`이 등록 범위다. 하위 제목, 캠페인 이미지, 혜택 설명과 Crew Week Day 1–5 카드가 이 본문에 들어간다. 공통 헤더·푸터와 폰트는 FO가 적용하고, 이벤트 범위 CSS는 Panda가 제공한다. `article`의 `event-campaign--lets-fly-korea` 클래스는 해당 캠페인의 전용 스타일을 연결하므로 등록 시 유지한다. 현재 [이벤트 로더](../../src/app/events/events.data.ts)가 등록된 식별자를 저장소의 승인된 예시 파일에 매핑하며, 실제 BO 조회·발행은 별도 연동 단계다.
+
+| 지원 동작 | 본문 계약 |
+| --- | --- |
+| 섹션 탭 | `data-tab` 컨테이너 아래에 본문 내 ID를 가리키는 해시 링크를 둔다. |
+| 캐러셀 | `data-carousel` 안에 `data-carousel-track`과 카드 직계 자식을 둔다. 화살표가 필요한 변형은 `data-carousel-controls`, `data-carousel-prev`, `data-carousel-next`를 추가한다. Crew Week는 모바일 가로 스크롤을 사용한다. |
+| 바로가기 | `data-scroll-to`를 붙인 해시 링크와 고유한 대상 ID를 둔다. 이동한 영역에 포커스를 보내려면 대상에 `tabindex="-1"`을 둔다. |
+
+[공통 HTML 런타임](../../src/components/common/layouts/RegisteredHtml.tsx)은 이 속성에만 동작을 연결한다. Let’s Fly Korea는 모바일에서 가입 혜택·구매 혜택·호카 크루 위크 탭과 Crew Week 캐러셀을 사용한다. 44px 탭은 공통 헤더 아래에 고정되고 링크의 해시 대상과 스크롤 위치에 따라 `aria-current="location"`을 갱신한다. 키비주얼, 인트로, 혜택 그래픽과 Crew Week 사진에는 시안에서 내보낸 개별 자산을 사용한다. 인트로와 카드 합성 이미지는 Figma의 색 보정 또는 크롭을 반영한 레이어에서 내보냈다. 무료 반품과 쇼핑백 그래픽은 같은 자산을 공유한다. 모바일 키비주얼·인트로와 가입 혜택 카드에는 최종 프레임에서 내보낸 모바일 자산을 사용하며 Crew Week는 가로 스크롤로 표시한다. 회원가입 CTA는 기존 가입 화면에 연결했다. Crew Week의 알림 신청은 서비스 연결 전까지 표시 전용이다. [Let’s Fly Korea 디자인](https://www.figma.com/design/5bYPympO8k6BxgLFHumbwP/270101-%7C-Let%E2%80%99s-Fly-Korea)
+
+로컬에서 PC 1378px에 카드 5개가 한 줄에 배치되고, 모바일 375px에 페이지 가로 넘침 없이 첫 카드부터 마지막 카드까지 키보드로 이동하는 것을 확인했다. 1024px에서 모바일 목록과 가로 넘침 없음, 1025px·1199px에서 1200px PC 캔버스, 1200px에서 가로 넘침 없음을 확인했다. 직접 URL은 200, 미등록 주소와 이벤트 루트는 404를 반환했다. 기존 Collaborations의 상품 캐러셀 이동과 MARNI 탭 해시 및 현재 탭 표시도 확인했다.
+
+원본 이미지 반영 후 PC 본문 너비 1920px에서 시안 스크린샷과 키비주얼·인트로, 가입·구매 혜택 이미지와 Crew Week 카드의 크기와 구도를 대조했다. 모바일 375px에서는 이미지 13곳의 로딩, 페이지 가로 넘침 없음, Crew Week의 키보드 가로 이동을 확인했다.
+
+### 본디10 커밍순
+
+[본디10 React 본문](../../src/app/events/%5Bslug%5D/_components/Bondi10Event.tsx)은 기존 영상과 멤버십 혜택 카드 위에 공통 `ModalDialog`의 폼과 알림 상태를 연결한다. 동작 줄이기 설정에서는 티저 영상을 자동 재생하지 않는다. 게스트는 `/login`, 번호 등록·변경은 `/mypage/profile`로 이동한다. [본디10 커밍순 디자인](https://www.figma.com/design/Z0AoZtBMnfni5ceGMqKgxU/270101-%7C-%EB%B3%B8%EB%94%9410-%EC%BB%A4%EB%B0%8D%EC%88%9C) · [신규 알림 신청 기획](https://www.figma.com/design/ZgMxky3sE6KPGLNVyq8BwC/%EA%B8%B0%ED%9A%8D%EC%A0%84)
+
+이벤트 통합 소유자가 현재 신청 상태와 마스킹된 등록 번호를 `eligibility`로 공급하고 `onApply({ campaignId })`를 연결한다. 서버가 인증, 등록 번호 확인, 발매 이후 신청 종료 및 ID당 1회를 판정한다. 요청 성공 후 완료 모달을 표시하며 확인 시 상태를 갱신한다. 실패는 같은 폼에서 재시도한다. 현재 서비스 연결은 없으며 IA 270에 휴대폰 등록·미등록·등록 안내, 중복 신청, 종료, 완료의 고정 `preview` 링크를 제공한다.
+
+최종 검증에서 두 기본 주소는 200, 이벤트 루트와 미등록 주소는 404를 반환했다. IA 기본 링크 2개와 본디10 상태 링크 6개를 확인했다. 모바일 스크롤스파이는 탭 클릭과 수동 스크롤 뒤 선택 표시를 갱신했으며 1024px에서 표시되고 1025px에서 숨겨졌다. 본디10은 PC·모바일 영상 소스 전환, 미등록 번호 안내, 상태별 모달, 닫기 후 버튼 포커스 복귀와 게스트 로그인 이동을 확인했다.
+
 ## HOKA x Collaborations (2026-12-11)
 
 ### 백오피스 본문 HTML 등록 테스트
 
-두 Collaborations URL은 사이트 레이아웃과 `<head>`를 유지하며 본문에 [등록용 HTML](../../public/bo-html/collaborations.html)을 렌더링한다. 기존 React 화면과 표시 데이터는 비교용으로 보존한다. HTML 본문은 공통 폰트·색상·헤더 높이 변수와 같은 사이트 경로를 사용한다. 캠페인 사진·상품·Archive 첫 카드에 각각 제공된 CDN URL을 사용한다.
+두 Collaborations URL은 사이트 레이아웃과 `<head>`를 유지하며 본문에 [등록용 HTML](../../public/bo-html/collaborations.html)을 렌더링한다. 기존 React 화면과 표시 데이터는 비교용으로 보존한다. HTML 본문은 공통 폰트·색상·헤더 높이 변수와 같은 사이트 경로를 사용한다. WTAPS 첫 캠페인 사진과 첫 상품, Archive 첫 카드는 저장소의 `/images/collaborations/` 자산을 사용한다. WTAPS 첫 캠페인 사진은 1024px 이하에서 모바일 전용 자산을 선택한다.
 
-백오피스 등록용 원본에는 HTML 본문만 담는다. 레이아웃과 타이포그래피는 사이트가 로드한 `panda.css`의 Collaborations 범위 규칙을 사용한다. 테스트 라우트는 저장소의 고정 HTML 파일을 읽고 `CollaborationsHtmlInteractions`가 본문의 데이터 속성에 동작을 연결한다. 본문 교체와 페이지 이탈 시 이벤트와 크기 감시를 정리한다.
+백오피스 등록용 원본에는 HTML 본문만 담는다. 레이아웃과 타이포그래피는 사이트가 로드한 `panda.css`의 Collaborations 범위 규칙을 사용한다. 테스트 라우트는 저장소의 고정 HTML 파일을 읽고 `RegisteredHtml`이 본문의 데이터 속성에 동작을 연결한다. 본문 교체와 페이지 이탈 시 이벤트와 크기 감시를 정리한다.
 
-PC 1309px과 모바일 375px에서 등록용 원본에 `<style>`과 `<script>`가 없고 사이트 스타일시트가 Collaborations 규칙을 제공하는 것을 확인했다. 기존 폰트 스택, PC 3열·모바일 1열 배치, CDN 이미지 세 장, 링크 표시별 URL, 섹션 해시 이동, PC 상품·Archive 캐러셀을 확인했다. 이전 인라인 스타일 검증에서는 모바일 캠페인 사진이 375 × 420px 전폭으로 표시되었다.
+PC 1309px과 모바일 375px에서 등록용 원본에 `<style>`과 `<script>`가 없고 사이트 스타일시트가 Collaborations 규칙을 제공하는 것을 확인했다. 기존 폰트 스택, PC 3열·모바일 1열 배치, 링크 표시별 URL, 섹션 해시 이동, PC 상품·Archive 캐러셀을 확인했다. 이전 인라인 스타일 검증에서는 모바일 캠페인 사진이 375 × 420px 전폭으로 표시되었다.
 
 #### BO 등록 및 FO 연동 가이드
 
@@ -712,7 +750,7 @@ ID는 페이지에서 고유하게 유지한다. 각 캐러셀의 화살표는 `
 
 `#products`는 Archive 다음, 등록 본문 `</main>` 직전에 두는 빈 상품목록 영역이다. 실제 상품목록을 연결할 때 FO 개발자는 이 요소 내부에 출력하고 `id`, `data-scroll-target`, `tabindex`를 유지한다. `#wtaps-products`는 WTAPS 캐러셀의 트랙 ID다.
 
-FO 개발자는 현재 저장소 파일을 읽는 [본문 로더](../../src/app/explore/partnerships/collaborations/_components/CollaborationsHtml.tsx)를 기준으로 BO에서 승인·검증된 본문을 연결한다. 호스트는 [동작 연결 컴포넌트](../../src/app/explore/partnerships/collaborations/_components/CollaborationsHtmlInteractions.tsx)와 [Panda 전역 규칙](../../src/styles/collaborationsHtml.ts)을 함께 적용한다. 실제 BO 데이터를 연결할 때는 서비스 연동 담당자가 본문 조회·갱신·실패 처리를 맡는다. 저장하고 다시 열었을 때 위 속성과 이미지 경로가 보존되는지 확인하고, FO에서 기본 화면과 컬렉션 링크 숨김 화면을 각각 열어 세 동작을 점검한다. 현재 등록용 HTML에서는 상품 바로가기 링크가 주석 처리되어 있다. 링크를 활성화하면 컬렉션 링크 숨김 여부와 별개로 표시된다.
+FO 개발자는 현재 저장소 파일을 읽는 [본문 로더](../../src/app/explore/partnerships/collaborations/_components/CollaborationsHtml.tsx)를 기준으로 BO에서 승인·검증된 본문을 연결한다. 호스트는 [동작 연결 컴포넌트](../../src/components/common/layouts/RegisteredHtml.tsx)와 [Panda 전역 규칙](../../src/styles/collaborationsHtml.ts)을 함께 적용한다. 실제 BO 데이터를 연결할 때는 서비스 연동 담당자가 본문 조회·갱신·실패 처리를 맡는다. 저장하고 다시 열었을 때 위 속성과 이미지 경로가 보존되는지 확인하고, FO에서 기본 화면과 컬렉션 링크 숨김 화면을 각각 열어 세 동작을 점검한다. 현재 등록용 HTML에서는 상품 바로가기 링크가 주석 처리되어 있다. 링크를 활성화하면 컬렉션 링크 숨김 여부와 별개로 표시된다.
 
 2026-12-15 로컬 확인에서는 PC 1378px의 탭 클릭과 수동 스크롤, 키보드 상품 바로가기, 상품·Archive 캐러셀의 독립 이동을 확인했다. 모바일 375px에서는 컬렉션 링크 숨김 상태의 상품 바로가기와 터치 스와이프를 확인했다. 등록 본문에 `<script>`와 `<style>`이 없고 브라우저의 동작 줄이기 설정을 반영한다. 실제 BO 저장 후의 마크업 보존 여부는 확인이 필요하다.
 
@@ -1168,6 +1206,12 @@ src/app/launch-calendar/page.tsx는 src/shared/Mockup/launch-calendar/LaunchCale
 src/app/support/store/page.tsx와 고객센터 Storybook은 src/components/features/store-finder/StoreFinderPage를 연결한다. /support/store URL과 use client 경계는 유지하며 페이지·데이터는 정식 organisms/StoreFinder/StoreResults를 참조한다.
 
 디자인이 반영된 매장 찾기는 Mockup 분류에서 제외하고 정식 feature와 organism 위치로 복귀시켰다.
+
+### 매장 찾기 메뉴 숨김 (2026-12-18)
+
+고객센터 공통 탐색의 매장 찾기 항목은 `src/app/support/support.navigation.ts`에서 주석 처리한다. 기존 `/support/store` 직접 주소와 내부 IA 212는 검수에 계속 사용한다. [공통 메뉴 노출 범위](state.md#매장-찾기-공통-메뉴-숨김-2026-12-18)
+
+Chrome PC 1440px·모바일 375px에서 고객센터와 푸터의 진입 링크가 숨겨진 상태, 모바일 전체 메뉴와 매장 찾기 직접 진입을 확인했다.
 
 ## running-hub 목업 라우트 연결 (2026-10-19)
 
@@ -2400,6 +2444,15 @@ IA159에 휴대폰 번호 입력 안내(/launch-calendar/clifton-11-gtx/preview-
 ## 아이디 확인 팝업 결과형 전환 (2026-11-16)
 
 /login/find-account/id-confirmation-modal의 STATE 유형을 detail에서 confirm으로 정정했다. 기존 직접 URL·PC 팝업/MO fullscreen을 유지하며 조회 안내·아이디·설명을 공통 result 슬롯에 전달한다. 현재 honggildong은 기존 표시 fixture다. 확인의 로그인 이동, 비밀번호 재설정 이동, 닫기/Escape의 아이디 찾기 이동을 보존하며 실제 조회·인증 API는 추가하지 않았다. 삭제된 IdConfirmationMessage 참조는 소스 그래프에서도 제거했다. 출처: 관련 작업 트리와 사용자 PC/MO 주석.
+
+## 회원가입 휴대폰 인증의 기존 소셜 회원 안내 (2026-12-18)
+
+IA 257의 기본 `/signup/verify/phone/preview-already-registered`는 기존 일반 회원 경고를 표시한다. 신규 소셜 계정 팝업은 별도 `/signup/verify/phone/preview-existing-social-account`에서 열 수 있다. `provider=kakao`와 `provider=naver`로 카카오·네이버 상태를 선택하며, 파라미터를 생략하면 카카오 상태가 열린다. 가입자 이름, 가입 제공자와 마스킹된 이메일, 로그인 화면의 해당 버튼 안내를 표시한다. 확인·닫기·Escape는 미리보기 팝업을 닫는다.
+
+회원가입 인증 연동 소유자가 실제 기존 계정 조회 결과에서 이름·가입 제공자·마스킹된 이메일을 전달한다. `/signup/verify/phone`에는 현재 인증 요청과 기존 회원 조회 연결이 없다. 안내 본문은 사용자 첨부 이미지의 내용을 따르며, PC·모바일의 외형과 확인 버튼은 기존 공통 `ModalDialog variant="alert"`를 사용한다. 출처는 사용자 요청, [이랜드 화면설계서](https://www.figma.com/design/4cJ1LkWUgme3lklyQ9U8qr) 및 위 작업 트리다. Figma 파일은 재인증이 필요해 직접 열람하지 못했다.
+
+Chromium PC 1440px·모바일 375px에서 기존 일반 경고와 신규 카카오·네이버 팝업을 각각 열어 확인했다. 신규 팝업은 새로고침과 확인·닫기·Escape 동작, PC 반경 10px·모바일 반경 8px과 공통 확인 버튼 크기를 검증했다.
+
 
 ## Terms 상세 스타일 사용처 (2026-11-16)
 

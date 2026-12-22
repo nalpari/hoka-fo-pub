@@ -63,6 +63,9 @@ const styles = {
         bg: 'transparent',
       },
     },
+    '& [role="radio"]:has(> img[src*="img_comming_soon" i])': {
+      bg: '#ECECEC',
+    },
     '& [role="radio"][data-checked]::after': {
       content: '""',
       position: 'absolute',

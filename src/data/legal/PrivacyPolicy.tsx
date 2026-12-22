@@ -1036,7 +1036,7 @@ export function PrivacyPolicy() {
             </tr>
             <tr>
               <td>전자우편</td>
-              <td colSpan={3}>hoka.kr.admin@gmail.com</td>
+              <td colSpan={3}>webmaster@hokakorea.co.kr</td>
             </tr>
           </tbody>
         </table>
