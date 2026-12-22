@@ -1,3 +1,4 @@
+import { css } from 'styled-system/css';
 import { Box, Grid, Stack } from 'styled-system/jsx';
 
 import { ButtonLink } from '@/components/common/atoms/Button';
@@ -56,6 +57,7 @@ export function SystemStatusPage({
 }: SystemStatusPageProps) {
   const message = messages[status];
   const notFound = status === 'not-found';
+  const fullScreenMaintenance = fullScreen && status === 'maintenance';
   const fillBelowHeader = fullScreen && status !== 'maintenance';
 
   return (
@@ -89,7 +91,7 @@ export function SystemStatusPage({
             title={message.title}
             titleProps={{ web: 'b2M', mo: 'b3M' }}
             description={message.description}
-            descriptionProps={{ variant: fullScreen && status === 'maintenance' ? 'b3' : 'b6' }}
+            descriptionProps={{ variant: fullScreenMaintenance ? 'b3' : 'b6' }}
             w="100%"
             maxW="520px"
           />
@@ -105,7 +107,12 @@ export function SystemStatusPage({
         ) : undefined
       }
     >
-      {status === 'maintenance' && maintenance && (
+      {fullScreenMaintenance && maintenance && (
+        <Typography as="p" variant="b6" className={css({ mt: '10px' })}>
+          {maintenance.schedule}
+        </Typography>
+      )}
+      {status === 'maintenance' && !fullScreenMaintenance && maintenance && (
         <Grid
           as="dl"
           gridTemplateColumns="auto minmax(0, 1fr)"
