@@ -1,3 +1,4 @@
+import { css } from 'styled-system/css';
 import { Box, Grid, Stack } from 'styled-system/jsx';
 
 import { ButtonLink } from '@/components/common/atoms/Button';
@@ -7,6 +8,10 @@ import { Typography } from '@/components/common/atoms/Typography';
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
 
 import { ContentSection } from '@/components/common/layouts/ContentSection';
+
+const styles = {
+  mobileLineBreak: css({ display: 'none', _mobile: { display: 'block' } }),
+};
 
 const messages = {
   'not-found': {
@@ -21,9 +26,10 @@ const messages = {
   },
   maintenance: {
     title: '시스템 점검중입니다.',
-    description: (
+    description: (fullScreen: boolean) => (
       <>
-        보다 안정적인 환경을 제공하기 위해 서비스를 점검 중입니다.
+        보다 안정적인 환경을 제공하기 위해 {fullScreen && <br className={styles.mobileLineBreak} />}
+        서비스를 점검 중입니다.
         <br />
         이용에 불편을 드려 죄송합니다.
       </>
@@ -55,7 +61,12 @@ export function SystemStatusPage({
   fullScreen = false,
 }: SystemStatusPageProps) {
   const message = messages[status];
+  const description =
+    status === 'maintenance'
+      ? messages.maintenance.description(fullScreen)
+      : messages[status].description;
   const notFound = status === 'not-found';
+  const fullScreenMaintenance = fullScreen && status === 'maintenance';
   const fillBelowHeader = fullScreen && status !== 'maintenance';
 
   return (
@@ -88,8 +99,8 @@ export function SystemStatusPage({
             titleAs="h1"
             title={message.title}
             titleProps={{ web: 'b2M', mo: 'b3M' }}
-            description={message.description}
-            descriptionProps={{ variant: fullScreen && status === 'maintenance' ? 'b3' : 'b6' }}
+            description={description}
+            descriptionProps={{ variant: fullScreenMaintenance ? 'b3' : 'b6' }}
             w="100%"
             maxW="520px"
           />
@@ -105,7 +116,12 @@ export function SystemStatusPage({
         ) : undefined
       }
     >
-      {status === 'maintenance' && maintenance && (
+      {fullScreenMaintenance && maintenance && (
+        <Typography as="p" variant="b6" className={css({ mt: '10px' })}>
+          {maintenance.schedule}
+        </Typography>
+      )}
+      {status === 'maintenance' && !fullScreenMaintenance && maintenance && (
         <Grid
           as="dl"
           gridTemplateColumns="auto minmax(0, 1fr)"
