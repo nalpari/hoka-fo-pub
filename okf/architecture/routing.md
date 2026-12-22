@@ -721,11 +721,11 @@ UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_comp
 
 ### 백오피스 본문 HTML 등록 테스트
 
-두 Collaborations URL은 사이트 레이아웃과 `<head>`를 유지하며 본문에 [등록용 HTML](../../public/bo-html/collaborations.html)을 렌더링한다. 기존 React 화면과 표시 데이터는 비교용으로 보존한다. HTML 본문은 공통 폰트·색상·헤더 높이 변수와 같은 사이트 경로를 사용한다. 캠페인 사진·상품·Archive 첫 카드에 각각 제공된 CDN URL을 사용한다.
+두 Collaborations URL은 사이트 레이아웃과 `<head>`를 유지하며 본문에 [등록용 HTML](../../public/bo-html/collaborations.html)을 렌더링한다. 기존 React 화면과 표시 데이터는 비교용으로 보존한다. HTML 본문은 공통 폰트·색상·헤더 높이 변수와 같은 사이트 경로를 사용한다. WTAPS 첫 캠페인 사진과 첫 상품, Archive 첫 카드는 저장소의 `/images/collaborations/` 자산을 사용한다. WTAPS 첫 캠페인 사진은 1024px 이하에서 모바일 전용 자산을 선택한다.
 
 백오피스 등록용 원본에는 HTML 본문만 담는다. 레이아웃과 타이포그래피는 사이트가 로드한 `panda.css`의 Collaborations 범위 규칙을 사용한다. 테스트 라우트는 저장소의 고정 HTML 파일을 읽고 `RegisteredHtml`이 본문의 데이터 속성에 동작을 연결한다. 본문 교체와 페이지 이탈 시 이벤트와 크기 감시를 정리한다.
 
-PC 1309px과 모바일 375px에서 등록용 원본에 `<style>`과 `<script>`가 없고 사이트 스타일시트가 Collaborations 규칙을 제공하는 것을 확인했다. 기존 폰트 스택, PC 3열·모바일 1열 배치, CDN 이미지 세 장, 링크 표시별 URL, 섹션 해시 이동, PC 상품·Archive 캐러셀을 확인했다. 이전 인라인 스타일 검증에서는 모바일 캠페인 사진이 375 × 420px 전폭으로 표시되었다.
+PC 1309px과 모바일 375px에서 등록용 원본에 `<style>`과 `<script>`가 없고 사이트 스타일시트가 Collaborations 규칙을 제공하는 것을 확인했다. 기존 폰트 스택, PC 3열·모바일 1열 배치, 링크 표시별 URL, 섹션 해시 이동, PC 상품·Archive 캐러셀을 확인했다. 이전 인라인 스타일 검증에서는 모바일 캠페인 사진이 375 × 420px 전폭으로 표시되었다.
 
 #### BO 등록 및 FO 연동 가이드
 

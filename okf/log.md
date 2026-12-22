@@ -1,3 +1,7 @@
+## 2026-12-22 Collaborations 이미지 경로 복원
+
+WTAPS 첫 캠페인 사진의 PC·모바일 자산, WTAPS 첫 상품과 Archive 첫 카드 이미지를 로컬 경로로 복원했다. 컬렉션 링크 표시 여부에 따른 두 URL과 이미지 경로 네 개의 HTTP 200 응답을 확인했다. [Collaborations BO 등록](architecture/routing.md#hoka-x-collaborations-2026-12-11)
+
 ## 2026-12-21 이벤트 IA 링크
 
 IA 269·270에 Let’s Fly Korea와 본디10 기본 화면을 연결했다. 본디10에는 알림 상태 6개를 확인할 링크를 제공한다. [이벤트 경로와 운영 연동](architecture/routing.md#html-등록형-이벤트-2026-12-21)
