@@ -692,17 +692,30 @@ const connections: Record<number, ScreenConnection> = {
   },
   '248': {
     route: '/preview-not-found',
-    sourceFiles: ['src/app/not-found.tsx', 'src/app/preview-not-found/page.tsx'],
+    routeLabel: '404 (기본)',
+    previewRoutes: [{ label: '404 (전체 화면)', href: '/preview-not-found/preview-full-screen' }],
+    sourceFiles: [
+      'src/app/not-found.tsx',
+      'src/app/preview-not-found/page.tsx',
+      'src/app/preview-not-found/preview-full-screen/page.tsx',
+    ],
   },
   '249': {
     route: '/maintenance',
-    routeLabel: '시스템 점검 (전체 화면)',
-    sourceFiles: ['src/app/maintenance/page.tsx'],
+    routeLabel: '시스템 점검 (기본)',
+    previewRoutes: [{ label: '시스템 점검 (전체 화면)', href: '/maintenance/preview-full-screen' }],
+    sourceFiles: ['src/app/maintenance/page.tsx', 'src/app/maintenance/preview-full-screen/page.tsx'],
   },
   '250': {
     route: '/service-unavailable',
-    routeLabel: '서비스 이용 불가 (전체 화면)',
-    sourceFiles: ['src/app/service-unavailable/page.tsx'],
+    routeLabel: '서비스 이용 불가 (기본)',
+    previewRoutes: [
+      { label: '서비스 이용 불가 (전체 화면)', href: '/service-unavailable/preview-full-screen' },
+    ],
+    sourceFiles: [
+      'src/app/service-unavailable/page.tsx',
+      'src/app/service-unavailable/preview-full-screen/page.tsx',
+    ],
   },
   '251': {
     route: '/login/account-locked',

@@ -1015,7 +1015,7 @@ ShopShell의 AppLayout은 /screen-index와 /screen-review에서 공통 쇼핑 �
 
 ### 독립 시스템 상태 화면 (2026-12-22)
 
-`ShopShell`은 `/maintenance`와 `/service-unavailable`에서 플랫폼 컨텍스트와 반응형 설정을 제공하고 페이지 본문을 직접 렌더링한다. 두 경로는 공통 헤더, 상단 띠배너, 푸터, 맨 위로 이동 버튼과 쇼핑 화면의 PC 최소 너비를 생략한다. 주소가 바뀌면 현재 경로에 맞는 셸을 표시한다. 출처는 사용자 브라우저 코멘트와 `src/context/ShopShell.tsx`·`ShopShell.recipe.tsx` 작업 트리다.
+`ShopShell`은 시스템 점검의 전체 화면 경로에서 플랫폼 컨텍스트와 안내 본문을 렌더링하고 공통 헤더·띠배너·푸터를 생략한다. 404와 서비스 이용 불가의 전체 화면 경로는 공통 헤더를 표시하고 띠배너와 푸터를 생략한다. 기본 경로와 등록되지 않은 주소의 404에서는 일반 사이트 셸을 표시한다. 출처는 사용자 요청과 `src/context/ShopShell.tsx` 작업 트리다.
 
 헤더 알림 개수 라벨은 ShopShell 레시피에서 body.10 크기와 줄높이 1을 적용한다.
 

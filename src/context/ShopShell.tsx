@@ -2349,6 +2349,7 @@ function SiteHeaderFrame({
 }
 type SiteHeaderProps = {
   fixedOnScroll?: boolean;
+  showPromotion?: boolean;
   cart: number;
   onMenu: () => void;
   onFocusDestination: (pathname: string) => void;
@@ -2360,6 +2361,7 @@ type MenuFocusPosition = 'first' | 'last';
 /** 사이트 탐색·검색과 사용자 액션을 배치합니다 (Displays the site header composition). */
 function SiteHeader({
   fixedOnScroll = false,
+  showPromotion = true,
   cart,
   onMenu,
   onFocusDestination,
@@ -2472,7 +2474,7 @@ function SiteHeader({
   };
   return (
     <>
-      <HeaderPromotionBanner />
+      {showPromotion && <HeaderPromotionBanner />}
 
       <SiteHeaderFrame onLeave={closeMegaMenu} fixedOnScroll={fixedOnScroll}>
         <SiteHeaderContainer
@@ -2561,6 +2563,9 @@ function AppLayout({
 
   const searchPage =
     platform === 'mobile' && (pathname === '/search' || pathname === '/search/preview-no-results');
+  const headerOnlyStatus =
+    pathname === '/preview-not-found/preview-full-screen' ||
+    pathname === '/service-unavailable/preview-full-screen';
   if (platform === 'web' && menuOpen) {
     setMenuOpen(false);
   }
@@ -2570,6 +2575,7 @@ function AppLayout({
       <div ref={contentRef} className={shellStyles.shopShellContent}>
         <SiteHeader
           fixedOnScroll={platform === 'mobile' && pathname === '/products'}
+          showPromotion={!headerOnlyStatus}
           cart={cart}
           onMenu={() => setMenuOpen(true)}
           onFocusDestination={focusDestination}
@@ -2582,7 +2588,7 @@ function AppLayout({
         )}
         {children}
       </div>
-      {!searchPage && <SiteFooter />}
+      {!searchPage && !headerOnlyStatus && <SiteFooter />}
     </>
   );
 }
@@ -2607,7 +2613,7 @@ export function ShopShell({
   readonly children: ReactNode;
 }) {
   const pathname = usePathname();
-  const fullScreenStatus = pathname === '/maintenance' || pathname === '/service-unavailable';
+  const fullScreenStatus = pathname === '/maintenance/preview-full-screen';
   // [ 개발팀 바인딩 ] 퍼블리싱 로그아웃 확인은 Context를 통해 로그인 표시를 해제하며 고객센터 개인 등급 요약도 같은 상태를 읽습니다. 인증 요청·저장은 없으며 셸 재마운트 시 초기 state를 사용합니다.
   const [previewLoggedOut, setPreviewLoggedOut] = useState(false);
 
