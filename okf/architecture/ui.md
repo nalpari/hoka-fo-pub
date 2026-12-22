@@ -1147,7 +1147,7 @@ Crew Week의 사전 안내 제목은 36px/Black 900/150%, 본문은 24px/Regular
 
 홈 카드 섹션의 타입 계약은 `src/types/component-contracts/app-page.d.ts`에서 각 섹션의 표시 목록과 플랫폼을 받는다. `MainContentCard`에는 섹션이 선택한 단일 이미지 경로를 전달한다. [홈 카드의 플랫폼별 썸네일](home-product-design.md#홈-카드의-플랫폼별-썸네일-2026-12-10).
 
-Find my HOKA의 설명 말줄임과 CTA 하단 여백은 `src/app/_components/home.recipe.tsx`의 `homeStyles.shoeFinderCard`에서 관리한다. [설명과 하단 여백](home-product-design.md#find-my-hoka-설명과-하단-여백-2026-12-22)
+Find my HOKA의 설명 말줄임과 CTA 하단 여백은 `src/app/_components/home.recipe.tsx`의 `homeStyles.shoeFinderCard`에서 관리한다. `homeStyles.shoeFinderRail`은 가장 높은 카드에 맞춰 캐러셀의 모든 슬라이드를 늘린다. [설명과 하단 여백](home-product-design.md#find-my-hoka-설명과-하단-여백-2026-12-22)
 
 ## PC 상품 정렬 표시 옵션 (2026-12-09)
 

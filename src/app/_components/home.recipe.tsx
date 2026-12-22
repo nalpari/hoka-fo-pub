@@ -199,6 +199,11 @@ export const homeStyles = {
     '& > *': { w: '100%' },
   }),
 
+  shoeFinderRail: css({
+    '& .swiper-wrapper': { alignItems: 'stretch' },
+    '& .swiper-slide': { display: 'flex!', h: 'auto!' },
+  }),
+
   shoeFinderCard: css({
     '--shoe-finder-text-gap': '14px',
     '--shoe-finder-text-inset': '28px',
@@ -217,8 +222,8 @@ export const homeStyles = {
       flexShrink: '0',
     },
     '& h3': { textStyle: 'en-wide-h8B', lineHeight: '30.72px' },
-    '& .card__header p': { minH: '0', lineClamp: '1' },
-    '& .card__footer': { flexShrink: '0' },
+    '& .card__header p': { minH: '0', lineClamp: '2', overflowWrap: 'anywhere' },
+    '& .card__footer': { flexShrink: '0', mt: 'auto' },
     '& .card__action': {
       pt: '15.5px',
       px: 'var(--shoe-finder-text-inset)',

@@ -669,6 +669,7 @@ function HomeShoeFinderSection({ items, platform }: HomeShoeFinderSectionProps) 
       mobileItemGutter={8}
       platform={platform}
       mobileRail="bleed"
+      railClassName={homeStyles.shoeFinderRail}
       slideClassName={isWeb ? undefined : homeStyles.shoeFinderMobileSlide}
       title="Find my HOKA"
       titleVariant="h1B"

@@ -86,7 +86,7 @@ Figma 원본과 브라우저를 2배로 캡처해 PC 1920px과 모바일 375px�
 
 #### Find my HOKA 설명과 하단 여백 (2026-12-22)
 
-PC·모바일의 Find my HOKA 카드 설명은 한 줄로 표시하고, 너비를 넘는 문구는 말줄임 처리한다. 1920px 운영 화면에서 확인한 CTA 하단 간격 34px을 PC 카드 안쪽 여백으로 적용한다. 모바일은 기존 30px을 사용한다. 콘텐츠가 카드 프레임보다 높으면 CTA와 여백을 담을 수 있도록 높이를 늘린다. 출처는 사용자 브라우저 코멘트와 `src/app/_components/home.recipe.tsx`다. [HKIT-3899](https://hokakorea.atlassian.net/jira/browse/HKIT-3899)
+PC·모바일의 Find my HOKA 카드 설명은 실제 줄 수에 맞춰 높이를 잡고, 두 줄을 넘으면 말줄임 처리한다. 캐러셀 슬라이드는 가장 높은 카드에 맞춰 늘어나며 CTA를 카드 하단에 정렬한다. 모든 카드 설명이 한 줄이면 둘째 줄 공간을 남기지 않는다. 1920px 운영 화면에서 확인한 CTA 하단 간격 34px을 PC 카드 안쪽 여백으로 적용한다. 모바일은 기존 30px을 사용한다. 출처는 사용자 브라우저 코멘트와 `src/app/_components/home.recipe.tsx` 및 `src/app/_components/HomeContent.tsx`다. [HKIT-3899](https://hokakorea.atlassian.net/jira/browse/HKIT-3899)
 
 #### 모바일 Find my HOKA 이미지 여백 (2026-12-14)
 
