@@ -84,6 +84,7 @@ working_tree_sources:
   - src/app/support/care/care.data.ts
   - src/context/ShopShell.tsx
   - src/app/collection/page.tsx
+  - src/app/collection/_components/Collection.recipe.tsx
   - src/app/collection/_components/SpecialExhibitionContent.tsx
   - src/app/collection/_components/specialExhibition.data.ts
   - src/components/common/atoms/EmptyState.recipe.tsx
@@ -576,6 +577,14 @@ Chromium PC 1440×900·모바일 390×844의 기본 상세 전후 캡처는 양�
 
 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Launch Calendar Feed·기획전 프레임, 두 목록 컴포넌트와 전용 레시피 작업 트리다. Codex는 2026-11-30 KST에 PC·모바일 기본 목록을 실측하고 Feed 빈 상태와 Upcoming의 PC 격자·모바일 날짜별 목록을 확인했다. TypeScript와 Panda 생성, App Router·IA 링크·러닝 세션 이미지 관련 기존 검사 20개가 통과했다.
 
+## 기획전 대표 이미지 비율 (HKIT-3902)
+
+IA 166 `/collection`에서 기획전 통합 소유자가 `heroImage`로 PC·모바일 이미지 URL과 대체 텍스트를 전달하며, 모바일 URL을 생략하면 PC URL을 사용한다. 두 플랫폼 모두 절대 위치나 고정 비율 없이 너비 100%와 자동 높이로 표시한다. PC·모바일 모두 최소 높이 없이 섹션이 이미지 높이를 따른다. 로컬 기본 진입점은 이미지 데이터가 없는 퍼블리싱 준비 영역을 표시한다.
+
+2026-12-23 PC 수정 후 Chromium에서 생성된 Panda CSS와 대표 영역만 분리해 375·1024·1025·1200·1440·1920px 너비로 검증했다. 1440px 너비에서 1920×3000 이미지는 섹션이 2250px까지 늘었고 1920×600 이미지는 섹션 높이가 450px이었다. 모든 경우 다음 요소가 섹션 아래에서 시작했다.
+
+출처는 사용자 제공 운영 화면과 `Collection.recipe.tsx`·`SpecialExhibitionContent.tsx`의 작업 트리다. 2026-12-23 KST에 로컬 `/collection`에 테스트 이미지를 임시로 전달해 확인했다. 375px 뷰포트에서 원본 686×560 이미지는 360×294px로 표시되고 섹션도 높이 294px이었다. 테스트 이미지는 커밋에서 제외했으며, 운영 BO 연동과 배포는 이 검증 범위 밖이다. [HKIT-3902](https://hokakorea.atlassian.net/jira/browse/HKIT-3902)
+
 ## 기획전 상품 카드 표시 (2026-12-08)
 
 `/collection`의 `SpecialExhibitionContent`는 공통 `ProductCard`에 `thumbnailSpacing="exhibition"`을 전달해 이미지와 본문 사이 간격을 지정한다. 기획전과 남녀 Featured Best·New의 상품 카드 본문은 공통 정책을 적용한다. 기존 그리드, 상품 상세 링크와 준비된 상품 데이터는 각 라우트가 관리한다. 작업 트리 출처는 `SpecialExhibitionContent.tsx`와 `FeaturedProductResults.tsx`다. [상품 카드 본문 공통 정책](ui.md#상품-카드-본문-공통-정책-2026-12-17)
@@ -649,6 +658,10 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 ## 모바일 상품 상세 갤러리 아이콘 정렬 (2026-12-15)
 
 모바일 상품 이미지의 공유·관심상품 버튼은 헤더 장바구니·메뉴 버튼과 각각 가로 중심선을 맞춘다. `ProductDetailContent.tsx`의 모바일 액션에 34px 버튼, 6px 간격과 오른쪽 9px 여백을 적용하며 기존 아이콘 크기는 유지한다. 출처는 사용자 브라우저 코멘트와 작업 트리다. Chromium 390px에서 장바구니·공유 버튼의 중심은 324px, 메뉴·관심상품 버튼의 중심은 364px로 확인했다.
+
+## 모바일 상품 상세 구매 버튼 안전 영역
+
+모바일 상품 상세 고정 구매 바의 하단 여백은 32px에 기기의 하단 안전 영역을 더한다. 고정 바 아래로 흰 배경을 연장해 브라우저 화면 하단과의 틈에 푸터가 비치지 않도록 한다. 일반 구매와 품절·입고 알림에 같은 바를 사용한다. 푸터에는 기존 하단 패딩에 고정 바 높이 92px과 안전 영역을 더해 마지막 내용이 가려지지 않게 한다. 출처는 사용자 제보와 `src/app/products/[id]/_components/pdp.recipe.tsx`, `ProductDetailContent.tsx`, `src/context/ShopShell.recipe.tsx` 작업 트리다. iOS 실제 기기의 브라우저 UI 변화와 표시 결과는 별도 확인이 필요하다.
 
 ## 모바일 상품 상세 탭 하단선 (2026-12-14)
 

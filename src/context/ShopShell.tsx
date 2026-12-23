@@ -2660,6 +2660,7 @@ function ShopFrame({
       className={cx(
         'app',
         `platform-${platform}`,
+        shellStyles.shopFrameActions,
         automatic && mismatchedFrameStyles[platform],
         fullWidth && shellStyles.fullWidthFrame,
       )}

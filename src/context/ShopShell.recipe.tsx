@@ -561,7 +561,20 @@ export const menuButtonStyles = css({
 
 export const fullWidthFrame = css({ '--layout-web-min-width': '0px' });
 
+export const shopFrameActions = css({
+  _mobile: {
+    '&:has([data-pdp-fixed-purchase]) [data-back-to-top]': {
+      bottom: 'calc(108px + env(safe-area-inset-bottom, 0px))',
+    },
+  },
+});
+
 export const shopShellContent = css({
+  _mobile: {
+    '&:has([data-pdp-fixed-purchase]) + footer': {
+      paddingBottom: 'calc(128px + env(safe-area-inset-bottom, 0px))',
+    },
+  },
   '&:has(main[data-fill-available])': {
     minH: '100dvh',
     display: 'flex',

@@ -2158,6 +2158,7 @@ function ProductPurchaseActions({
   const platform = usePlatform();
   return (
     <Grid
+      data-pdp-fixed-purchase={placement === 'fixed' ? '' : undefined}
       className={pdpPurchaseActionsRecipe({ placement, withWishlist: Boolean(wishlist) })}
       gap="2"
     >

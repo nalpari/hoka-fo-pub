@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePlatform } from '@/context/platform';
 
 import { cx } from 'styled-system/css';
 import { Box, Flex, Grid, Stack } from 'styled-system/jsx';
@@ -17,10 +18,14 @@ import type { SpecialExhibitionCategory } from './specialExhibition.data';
 
 type SpecialExhibitionContentProps = {
   categories: readonly SpecialExhibitionCategory[];
+  heroImage?: { desktopSrc: string; mobileSrc?: string; alt: string };
 };
 
+// [ 개발팀 바인딩 ] 기획전 통합 소유자가 조회·갱신한 BO 대표 이미지 URL과 대체 텍스트를 heroImage로 전달합니다.
+// 모바일 전용 이미지가 없으면 PC URL을 사용하며, 미전달 시 퍼블리싱 준비 영역을 표시합니다.
 /** 기획전 카테고리와 상품의 판매 상태를 표시합니다. (Displays exhibition categories and product availability.) */
-export function SpecialExhibitionContent({ categories }: SpecialExhibitionContentProps) {
+export function SpecialExhibitionContent({ categories, heroImage }: SpecialExhibitionContentProps) {
+  const platform = usePlatform();
   const [activeCategory, setActiveCategory] = useState<string>();
   const selectedCategory = categories.some(({ id }) => id === activeCategory)
     ? activeCategory
@@ -51,9 +56,22 @@ export function SpecialExhibitionContent({ categories }: SpecialExhibitionConten
   return (
     <main>
       <section aria-label="기획전 대표 이미지" className={collectionStyles.hero}>
-        <Typography as="p" web="h10" mo="h8">
-          기획전 이미지 영역
-        </Typography>
+        {heroImage ? (
+          // BO supplies URLs without dimensions. Keep the image in flow on both platforms.
+          <img
+            alt={heroImage.alt}
+            className={collectionStyles.heroImage}
+            src={
+              platform === 'mobile'
+                ? (heroImage.mobileSrc ?? heroImage.desktopSrc)
+                : heroImage.desktopSrc
+            }
+          />
+        ) : (
+          <Typography as="p" web="h10" mo="h8">
+            기획전 이미지 영역
+          </Typography>
+        )}
       </section>
 
       <Stack css={collectionStyles.body}>

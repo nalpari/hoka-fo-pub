@@ -1074,6 +1074,14 @@ sources:
 
 `MainContentCard.tsx`의 `imagePill`은 이미지 로드 시 `naturalWidth`와 `naturalHeight`가 같은 양수일 때만 `data-square-image`를 표시한다. 여백은 [Find my HOKA 스타일](home-product-design.md#find-my-hoka-정사각형-이미지-2026-12-23)에서 지정한다.
 
+## 상품 상세 모바일 Top 버튼 위치
+
+상품 상세에 모바일 고정 구매 바가 있을 때 공통 Top 버튼을 바 위로 16px 띄운다. 바 높이 92px과 기기 하단 안전 영역을 기준으로 위치를 정하며 다른 화면과 PC에는 적용하지 않는다. 출처는 사용자 첨부 화면과 `src/components/common/atoms/BackToTop.tsx`, `src/context/ShopShell.recipe.tsx` 작업 트리다.
+
+## 관심상품 하트 색상
+
+공통 `Wishlist`의 선택·미선택 하트에는 검정 `black.100`을 명시해 브라우저 기본 버튼 색상에 영향을 받지 않도록 한다. 출처는 사용자 iOS 화면 제보와 `src/components/common/atoms/Wishlist.tsx` 작업 트리다. iOS 실기기 검증은 별도로 필요하다.
+
 ## 상품 카드 상품명 언어별 굵기 (2026-12-18)
 
 상품 카드의 상품명은 영문 500, 한글 700으로 표시하며 혼합 상품명에서도 한글 부분을 구분한다. 판매가의 원 단위는 한글 700이다. 출처는 사용자 브라우저 코멘트와 `ProductCard.tsx`, `ProductCard.recipe.tsx` 작업 트리다. Chromium 상품목록 PC·모바일에서 영문과 원의 굵기, 관심상품의 한글 상품명 굵기를 확인했다.

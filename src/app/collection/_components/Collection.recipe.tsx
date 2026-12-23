@@ -3,10 +3,14 @@ import { css } from 'styled-system/css';
 export const collectionStyles = {
   hero: css({
     display: 'grid',
-    minH: '1080px',
+    gridTemplateColumns: 'minmax(0, 1fr)',
     placeItems: 'center',
     bg: '#f7f7f9',
-    _mobile: { minH: '0', aspectRatio: '1' },
+  }),
+  heroImage: css({
+    display: 'block',
+    w: 'full',
+    h: 'auto',
   }),
   body: css.raw({ gap: '0', pb: '96px', _mobile: { pb: '72px' } }),
   titleRegion: css.raw({
