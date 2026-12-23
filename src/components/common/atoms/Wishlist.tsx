@@ -73,6 +73,7 @@ export function Wishlist({
     >
       <Icon
         name={active ? 'heart-solid' : 'heart-regular'}
+        color="black.100"
         size={iconSize ?? (platform === 'mobile' ? '22px' : '24px')}
         alt=""
         className={wishlist}

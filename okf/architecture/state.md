@@ -252,6 +252,10 @@ sources:
     title: 'src/app/cart/page.tsx'
 ---
 
+## 상품 상세 푸터 하단 여백
+
+상품 상세의 모바일 고정 구매 바가 있는 경우에만 공통 푸터의 하단 패딩에 고정 바 높이와 안전 영역을 더한다. 다른 화면의 푸터는 기존 여백을 유지한다. 출처는 사용자 요청과 `src/context/ShopShell.recipe.tsx`, `src/app/products/[id]/_components/ProductDetailContent.tsx` 작업 트리다.
+
 ## 푸터 고객센터 안내 표시
 
 사용자 요청에 따라 공통 푸터에서 제품·매장 문의 전화와 토·일요일 및 공휴일 휴무 문구를 표시하지 않는다. 온라인 스토어 문의와 평일 운영시간은 유지하며, 고객센터 화면에서 사용하는 공유 운영정보는 변경하지 않는다. 출처는 사용자 요청과 `src/context/ShopShell.tsx` 작업 트리다.
