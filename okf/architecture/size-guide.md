@@ -65,7 +65,7 @@ sources:
 
 ## 남성·공용 의류 측정 사진 (2026-12-23)
 
-박규진 기획자 요청 자료 2쪽의 [1144×858 사진](../../public/images/size-guide/support-size-apparel-men.jpg)을 사용한다. 고객센터의 `size-guide.data.ts`가 확장자를 포함한 경로를 제공한다. `SizeGuidePanel.tsx`는 4:3 비율을 유지하며 여성 의류와 신발에는 기존 PNG를 사용한다.
+박규진 기획자가 별도로 전달한 `S23-Mens-Guide-Model.jpg`를 [1144×858 원본 사진](../../public/images/size-guide/support-size-apparel-men.jpg)으로 사용한다. 고객센터의 `size-guide.data.ts`가 확장자를 포함한 경로를 제공한다. `SizeGuidePanel.tsx`는 4:3 비율을 유지하며 여성 의류와 신발에는 기존 PNG를 사용한다.
 
 ## 고객센터 선택 버튼 정렬과 측정 안내 제목 (2026-11-27)
 
