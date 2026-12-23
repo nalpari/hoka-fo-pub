@@ -16,7 +16,6 @@ import { ContentSection } from '@/components/common/layouts/ContentSection';
 
 import { type CheckoutRow } from '@/app/checkout/checkout-summary';
 import { formatProductOptions } from '@/lib/formatProductOptions';
-import { getThumbnailEdgeColor } from '@/lib/getThumbnailEdgeColor';
 import { getCartImage } from '@/mocks/cartDisplay';
 
 const productTypography = orderProductTypographyRecipe({ variant: 'checkout' });
@@ -60,10 +59,7 @@ export function CheckoutSummary({ rows }: { rows: readonly CheckoutRow[] }) {
             <OrderProductSummary
               variant="history"
               imageSize={{ web: 96, mobile: 80 }}
-              onImageLoad={({ currentTarget }) => {
-                currentTarget.style.backgroundColor =
-                  getThumbnailEdgeColor(currentTarget) ?? 'transparent';
-              }}
+              imageFit="cropVertical"
               image={getCartImage(item, product.primaryImage ?? '/images/cart/speedgoat-black.png')}
               name={product.name}
               content={

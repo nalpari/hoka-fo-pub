@@ -4,7 +4,7 @@ title: '사이즈 가이드'
 description: '품목별 측정 안내, 선택 상태와 미확정 데이터의 표시 범위를 설명한다.'
 tags: [support, size-guide, storybook]
 status: draft
-updated: '2026-11-27T18:00:30+09:00'
+updated: '2026-12-23'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T04:46:17Z'
@@ -62,6 +62,10 @@ sources:
 ---
 
 # 사이즈 가이드
+
+## 남성·공용 의류 측정 사진 (2026-12-23)
+
+박규진 기획자가 별도로 전달한 `S23-Mens-Guide-Model.jpg`를 [1144×858 원본 사진](../../public/images/size-guide/support-size-apparel-men.jpg)으로 사용한다. 고객센터의 `size-guide.data.ts`가 확장자를 포함한 경로를 제공한다. `SizeGuidePanel.tsx`는 4:3 비율을 유지하며 여성 의류와 신발에는 기존 PNG를 사용한다.
 
 ## 고객센터 선택 버튼 정렬과 측정 안내 제목 (2026-11-27)
 

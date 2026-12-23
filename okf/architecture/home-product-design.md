@@ -4,7 +4,7 @@ title: '메인과 상품 상세 Figma 적용'
 description: '메인과 상품 상세의 PC·모바일 디자인 수치, 기존 데이터 경계와 실제 검증을 기록한다.'
 tags: [figma, home, product, responsive, panda-css]
 status: draft
-updated: '2026-12-10T01:30:23Z'
+updated: '2026-12-23'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T05:18:16Z'
@@ -87,6 +87,12 @@ Figma 원본과 브라우저를 2배로 캡처해 PC 1920px과 모바일 375px�
 #### Find my HOKA 설명과 하단 여백 (2026-12-22)
 
 PC·모바일의 Find my HOKA 카드 설명은 실제 줄 수에 맞춰 높이를 잡고, 두 줄을 넘으면 말줄임 처리한다. 캐러셀 슬라이드는 가장 높은 카드에 맞춰 늘어나며 CTA를 카드 하단에 정렬한다. 모든 카드 설명이 한 줄이면 둘째 줄 공간을 남기지 않는다. 1920px 운영 화면에서 확인한 CTA 하단 간격 34px을 PC 카드 안쪽 여백으로 적용한다. 모바일은 기존 30px을 사용한다. 출처는 사용자 브라우저 코멘트와 `src/app/_components/home.recipe.tsx` 및 `src/app/_components/HomeContent.tsx`다. [HKIT-3899](https://hokakorea.atlassian.net/jira/browse/HKIT-3899)
+
+#### Find my HOKA 정사각형 이미지 (2026-12-23)
+
+사용자 요청에 따라 `MainContentCard.tsx`에서 이미지 로드 후 가로·세로가 같은지 확인하고 `home.recipe.tsx`의 Find my HOKA 카드에서 정사각형에만 위아래 각각 9.5% 여백을 적용한다. 프레임은 1:1을 유지한다.
+
+로컬 Chromium에서 운영 Arahi·Clifton·Mafate Speed 이미지를 임시로 연결했다. 1350px 화면에서 카드 폭 298px에 위아래 각각 28.3px, 375px 화면에서 폭 253px에 각각 24px을 확인했다. 가로형 Bondi는 0px이었다. PC에서 같은 이미지 요소의 소스를 세로형으로 교체하고 정사각형으로 복원하자 여백이 0px에서 28.3px로 돌아왔다.
 
 #### 모바일 Find my HOKA 이미지 여백 (2026-12-14)
 

@@ -6,7 +6,7 @@ const desktop = `.platform-web ${campaign}`;
 
 const mobile = `.platform-mobile ${campaign}`;
 
-export const letsFlyKoreaHtmlStyles = defineGlobalStyles({
+export const letsFlyKoreaEventStyles = defineGlobalStyles({
   [campaign]: {
     '--event-highlight': '#e1ff04',
     '--event-blue': 'var(--hoka-brand)',
@@ -166,6 +166,11 @@ export const letsFlyKoreaHtmlStyles = defineGlobalStyles({
   },
   [`${campaign} .event-week-card-meta small`]: { fontSize: 'clamp(10px, 0.72917vw, 14px)' },
   [`${campaign} .event-week-card .event-cta`]: { justifySelf: 'center' },
+  [`${campaign} .event-week-card .event-cta:is([data-notification-state="completed"], [data-notification-state="closed"])`]:
+    {
+      background: '#b3b3b3',
+      color: 'white',
+    },
   [`${desktop} .event-week-card .event-cta`]: { width: 'min(240px, 100%)' },
   [`${mobile} .event-cta`]: { minHeight: '44px', fontSize: '15px' },
   [`${mobile} .event-hero`]: { aspectRatio: '375 / 480' },
@@ -222,6 +227,7 @@ export const letsFlyKoreaHtmlStyles = defineGlobalStyles({
   [`${mobile} .event-benefit, ${mobile} .event-shopping article`]: {
     gridTemplateColumns: 'minmax(0, 1fr)',
   },
+  [`${mobile} .event-art img`]: { aspectRatio: '343 / 280' },
   [`${mobile} .event-note`]: { fontSize: '14px', gap: '10px' },
   [`${mobile} .event-week-heading h2`]: {
     fontSize: 'min(11.08cqw, 38px)',

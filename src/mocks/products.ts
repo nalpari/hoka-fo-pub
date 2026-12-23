@@ -33,6 +33,8 @@ export type Product = {
    * 상품 상세 응답을 교체할 때 통합 소유자가 최신 상품의 값만 전달합니다. 실측표 자체는 읽기 전용입니다.
    */
   measurementChart?: ProductMeasurementChart;
+  /** [ 개발팀 바인딩 ] 상품 상세 통합 소유자가 현재 상품 ID의 이미지세트와 원본 픽셀 크기를 표시 순서대로 전달합니다. 생략 시 퍼블 자리표시자, 빈 배열은 미노출입니다. */
+  detailImages?: readonly { src: string; alt: string; width: number; height: number }[];
   gender?: "Men's" | "Women's" | 'All Gender';
   price: number;
   originalPrice?: number;

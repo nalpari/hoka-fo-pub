@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-22T09:17:05Z'
+updated: '2026-12-23'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -17,12 +17,13 @@ working_tree_sources:
   - src/app/events/[slug]/_components/Bondi10Notification.tsx
   - public/images/events/lets-fly-korea/
   - src/styles/eventHtml.ts
-  - src/styles/letsFlyKoreaHtml.ts
-  - public/bo-html/lets-fly-korea.html
+  - src/styles/letsFlyKoreaEvent.ts
+  - src/app/events/[slug]/_components/LetsFlyKoreaEvent.tsx
+  - src/app/events/[slug]/_components/LetsFlyKoreaControls.tsx
+  - src/lib/campaignInteractions.ts
   - public/images/events/lets-fly-korea/benefit-coupon-pc.webp
   - public/images/events/lets-fly-korea/benefit-service-pc.webp
   - src/components/common/layouts/RegisteredHtml.tsx
-  - src/lib/getThumbnailEdgeColor.ts
   - src/styles/collaborationsHtml.ts
   - src/types/component-contracts/app-page.d.ts
   - src/components/common/molecules/LegalDocument.tsx
@@ -1073,6 +1074,12 @@ sources:
 
 # 컴포넌트와 스타일
 
+## 회원 공통 혜택 문구 (2026-12-23)
+
+[공통 혜택 데이터](../../src/components/membership/rewards-data.ts)의 신규 가입 항목은 고객센터와 마이페이지 모두 ‘신규 가입 5% 쿠폰’으로 표시한다. 분기별 등급 쿠폰과 실제 발급 정책은 변경하지 않았다. 출처는 박규진 기획자의 12.23 퍼블 수정사항 1쪽이다.
+
+`MainContentCard.tsx`의 `imagePill`은 이미지 로드 시 `naturalWidth`와 `naturalHeight`가 같은 양수일 때만 `data-square-image`를 표시한다. 여백은 [Find my HOKA 스타일](home-product-design.md#find-my-hoka-정사각형-이미지-2026-12-23)에서 지정한다.
+
 ## 상품 상세 모바일 Top 버튼 위치
 
 상품 상세에 모바일 고정 구매 바가 있을 때 공통 Top 버튼을 바 위로 16px 띄운다. 바 높이 92px과 기기 하단 안전 영역을 기준으로 위치를 정하며 다른 화면과 PC에는 적용하지 않는다. 출처는 사용자 첨부 화면과 `src/components/common/atoms/BackToTop.tsx`, `src/context/ShopShell.recipe.tsx` 작업 트리다.
@@ -1127,9 +1134,9 @@ sources:
 
 ## HTML 등록형 이벤트 스타일 (2026-12-21)
 
-`/events`의 HOKA 레이아웃은 등록 HTML에 공통 Panda 폰트와 색상 토큰을 제공한다. [공통 이벤트 스타일](../../src/styles/eventHtml.ts)은 `.hoka-event` 아래에서 본문 너비, 배경 사진의 기본 배치, CTA의 형태, 포커스와 해시 이동 여백을 정의한다. [Let’s Fly Korea 전용 스타일](../../src/styles/letsFlyKoreaHtml.ts)은 등록 HTML에 `event-campaign--lets-fly-korea`가 있을 때 캠페인 색상·크롭·타이포와 혜택·Crew Week 배치를 적용한다. 두 파일은 Panda 전역 설정에 함께 등록한다.
+[이벤트 레이아웃](../../src/app/events/layout.tsx)은 React 이벤트와 등록형 HTML에 같은 Panda 폰트와 색상 토큰을 제공한다. [공통 이벤트 스타일](../../src/styles/eventHtml.ts)은 `.hoka-event` 아래의 본문 너비, 배경 사진, CTA, 포커스와 해시 이동 여백을 정의한다. [Let’s Fly Korea 전용 스타일](../../src/styles/letsFlyKoreaEvent.ts)은 `event-campaign--lets-fly-korea`에만 적용한다. 두 이벤트의 React 마크업은 [Panda 설정](../../panda.config.ts)의 `staticCss`에 등록한 유틸리티 클래스를 함께 쓴다.
 
-Let’s Fly Korea의 등록용 HTML과 본디10의 React 마크업은 기존 Panda 클래스와 값이 같은 배치, 간격, 이미지 속성, 폰트 굵기를 `class`에 직접 지정한다. 두 본문에 쓰는 유틸리티는 [Panda 설정](../../panda.config.ts)의 `staticCss`에서 생성한다. 각 캠페인 전용 TS는 고유한 색상, 타이포 치수, 반응형 비율과 배치를 관리한다. BO 등록과 발행 시 `mobile:`과 `web:`을 포함한 클래스 값을 보존한다.
+Let’s Fly Korea는 PC·모바일을 구분하는 `picture`에 Next.js의 `getImageProps`와 `Image`를 사용한다. 모바일 혜택 이미지는 최적화한 이미지의 높이 반올림이 카드마다 누적되지 않도록 343:280 비율을 유지한다.
 
 [Let’s Fly Korea 최종 시안](https://www.figma.com/design/5bYPympO8k6BxgLFHumbwP/270101-%7C-Let%E2%80%99s-Fly-Korea)은 PC 1920px, 모바일 375px 기준이다. 키비주얼은 각각 1920 × 976px과 375 × 480px이다. 소개 문구는 PC 사진 오른쪽에 형광 노랑으로, 모바일에서는 사진 아래에 흰색으로 놓는다. [이벤트 레이아웃](../../src/app/events/layout.tsx)이 제공하는 The Future HOKA Mono Regular는 키비주얼의 개장일과 국가 표기에만 사용하며 미리 로드하지 않는다.
 
@@ -1149,7 +1156,11 @@ PC의 본문 최대 너비는 1532px이다. 가입 혜택은 2열로 표시하�
 
 Crew Week 날짜 카드는 PC 5열, 모바일 Swiper 캐러셀이다. 모바일은 카드 너비 253px에 간격 16px을 둔다. 초기화 전에는 CSS 스크롤 스냅을 사용하고, 초기화 후에는 Swiper가 간격과 이동을 담당한다. [등록 및 동작 계약](routing.md#html-등록형-이벤트-2026-12-21)
 
+2026-12-23 [Let’s Fly Korea 시안](https://www.figma.com/design/5bYPympO8k6BxgLFHumbwP/)의 PC 버튼 옵션을 기준으로 신청 완료와 마감에 회색 배경(`#B3B3B3`)과 흰 글자를 적용했다. 모바일도 같은 색상과 기존 크기를 사용한다. React 전환 전 등록 HTML에서 신청·완료·마감이 1920px 화면에서 각각 240×48px, 375px 화면에서 각각 200×44px로 표시되는 것을 확인했다.
+
 PC와 모바일에서 Figma와 개발 화면 스크린샷을 대조하고 이미지 14개의 로딩과 타이포그래피 계산값을 확인했다. 개발 화면 본문 높이는 각각 4595.44px, 5130.14px로 시안과 약 2px 차이다. 320px에서 이벤트 영역은 화면 안에 들어가지만 공통 푸터의 사업자정보확인 링크가 약 2px 넘친다.
+
+React 전환 전후 PC 1920px와 모바일 375px에서 각각 본문 요소 126개의 위치·크기, 글자 크기·굵기·줄높이와 페이지 제목, 문구, 링크를 비교해 일치함을 확인했다. 이미지 14개가 모두 로드됐다. Next.js 이미지 최적화로 사진의 픽셀값에는 차이가 있다. 375px에서 고정 탭·스크롤 연동, 터치로 Day 1~5 이동과 방향키·Home·End를 확인했다. 505px에서 마우스 드래그, 1024px과 1025px 사이에서 캐러셀과 PC 그리드 전환, 1199px과 1200px에서 1200px 캔버스를 확인했다. 세 알림 상태의 문구와 콜백 유무별 버튼 활성 여부는 별도 렌더링으로 확인했다.
 
 본디10 커밍순은 [캠페인 전용 스타일](../../src/styles/bondi10Event.ts)에서 PC 16:9와 모바일 4:5 영상, 타이틀과 혜택 영역을 정의한다. 영문 메인 제목은 PC 80px·모바일 최대 44px, Black 900과 행간 96%다. 혜택 카드는 PC 3열과 모바일 1열이며 PC 60px·모바일 36px 기준의 영문 카드 제목을 Black 900과 행간 96%로 표시한다. [본디10 React 이벤트와 알림 신청](routing.md#본디10-커밍순)
 
@@ -6639,7 +6650,7 @@ SupportTabs의 care/shipping-returns에만54/44px와 PC20/MO16px 탭 문구를 �
 
 ## 배송·반품 탭과 연락처 표시 보정 (2026-11-19)
 
-사용자 화면 코멘트를 우선해 shipping-returns의 선택 탭만700, 미선택400으로 표시한다. 지정 PC 탭의 구조화 데이터는 공통16px/400을 반환했으며 선택 굵기는 사용자 지정 보정값이다. STEP1~6 라벨·운영시간09:00~18:00·TEL.전화번호 전체는500이며 설명 본문400은 유지한다. 반품처 전화080-6666-7777는 usePlatform의 mobile일 때만 밑줄과tel:08066667777 링크를 제공하고 PC에서는 일반 텍스트로 표시한다. 데이터·쿼리·탭 상태 소유자는 유지한다.
+사용자 화면 코멘트를 우선해 shipping-returns의 선택 탭만700, 미선택400으로 표시한다. 지정 PC 탭의 구조화 데이터는 공통16px/400을 반환했으며 선택 굵기는 사용자 지정 보정값이다. STEP1~6 라벨·운영시간09:00~18:00·TEL.전화번호 전체는500이며 설명 본문400은 유지한다. 반품처 전화 1551-0458은 usePlatform의 mobile일 때만 밑줄과 tel:15510458 링크를 제공하고 PC에서는 일반 텍스트로 표시한다. 데이터·쿼리·탭 상태 소유자는 유지한다.
 
 PC1461/MO375에서 선택700·미선택400, 탭 전환 후 굵기 이동과 STEP6개500/본문400을 계산값으로 확인했다. 대상 ESLint/Prettier·TypeScript 검사를 수행했고 관련 Panda 스타일을 생성했다. hoka-markup-handoff 기준으로 기존 공통 옵션의 범위·Typography·플랫폼 소유권과 단일 표시 트리를 점검했다. 전체 build는 이번 보정 후 실행하지 않았다. 출처: 사용자 화면 코멘트, [배송·반품 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design), 작업 트리 src/components/common/molecules/SupportTabs.tsx와 src/app/support/after-sales/_components/AfterSalesContent.tsx.
 
@@ -7327,4 +7338,4 @@ LegalDocument는 푸터 약관 탭과 회원가입 약관 모달에서 문단·�
 
 ## 주문서 썸네일 배경 (HKIT-3876)
 
-공통 `OrderProductSummary`는 선택적 `onImageLoad`를 썸네일에 전달한다. 주문서만 이 콜백에 공용 `getThumbnailEdgeColor`를 연결해 고른 가장자리 색을 적용하며 색을 얻을 수 없으면 투명하게 표시한다. 유틸리티는 정사각형 이미지, 불균일하거나 투명한 가장자리, Canvas 읽기 실패 시 `null`을 반환한다. [HKIT-3876](https://hokakorea.atlassian.net/jira/browse/HKIT-3876)
+`OrderProductSummary.imageFit`의 기본값은 `contain`이다. 주문서 상품 요약은 `cropVertical`을 지정하고, 흰색 정사각형 프레임에서 `width: 100%`와 `height: auto`로 세로 중앙에 이미지를 배치한다. 프레임의 `overflow: hidden`으로 위아래 넘침을 자른다. 주문서의 기존 가장자리 색 추출은 제거했다. 출처는 `OrderProductSummary.tsx`·`CheckoutSummary.tsx` 작업 트리와 상품 상세 컬러칩을 기준으로 한 사용자 요청이다. [HKIT-3876](https://hokakorea.atlassian.net/jira/browse/HKIT-3876)

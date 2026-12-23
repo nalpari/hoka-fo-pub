@@ -1398,9 +1398,24 @@ function ProductDetailSections({
           {footwear && <ProductTechSpecs presentation={presentation} />}
           {features.length > 0 && <ProductDetailEditorial apparel={apparel} features={features} />}
         </Stack>
-        <ProductDetailPlaceholder className={apparel ? pdpStyles.editorial.apparelImc : undefined}>
-          상세페이지 영역 (이미지세트 &amp; IMC)
-        </ProductDetailPlaceholder>
+        {product.detailImages === undefined ? (
+          <ProductDetailPlaceholder className={apparel ? pdpStyles.editorial.apparelImc : undefined}>
+            상세페이지 영역 (이미지세트 &amp; IMC)
+          </ProductDetailPlaceholder>
+        ) : product.detailImages.length > 0 ? (
+          <Box className={apparel ? pdpStyles.editorial.apparelImc : undefined}>
+            {product.detailImages.map(({ src, alt, width, height }, index) => (
+              <Image
+                key={`${src}-${index}`}
+                src={src}
+                alt={alt}
+                width={width}
+                height={height}
+                className={pdpStyles.editorial.detailImage}
+              />
+            ))}
+          </Box>
+        ) : null}
         {measurementChart && <ProductMeasurementSection chart={measurementChart} />}
         <ProductDetailReviews
           id="product-reviews"

@@ -4,14 +4,16 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-22T09:17:05Z'
+updated: '2026-12-23'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
   - src/app/events/
-  - public/bo-html/lets-fly-korea.html
+  - src/app/events/[slug]/_components/LetsFlyKoreaEvent.tsx
+  - src/app/events/[slug]/_components/LetsFlyKoreaControls.tsx
+  - src/lib/campaignInteractions.ts
   - src/app/events/[slug]/_components/Bondi10Event.tsx
   - src/app/events/[slug]/_components/Bondi10Notification.tsx
   - src/app/screen-index/screenConnections.ts
@@ -605,6 +607,24 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 # 라우팅과 플랫폼
 
+## 회원 혜택과 고객센터 안내 (2026-12-23)
+
+박규진 기획자의 12.23 퍼블 수정사항을 기준으로 Chromium 1440px·375px에서 네 경로를 검증했다.
+
+- `/support/member-benefits`와 `/mypage/rewards`에서 [신규 가입 5% 쿠폰](ui.md#회원-공통-혜택-문구-2026-12-23)을 확인했다.
+- `/support/size-guide`의 [남성·공용 의류 측정 사진](size-guide.md#남성공용-의류-측정-사진-2026-12-23)은 PC 288×216px, 모바일 343×257px로 표시됐다. 여성과 신발로 전환하면 기존 이미지가 로드됐다.
+- `/support/after-sales?tab=return-cautions`에서 `AfterSalesContent.tsx`의 반품처 번호 1551-0458을 확인했다. 모바일에서만 `tel:15510458` 링크가 표시된다.
+
+## 상품 정보 이미지세트
+
+2026-12-23 사용자 요청에 따라 [상품 상세 본문](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)에서 이미지세트만 [상세 스타일](../../src/app/products/%5Bid%5D/_components/pdp.recipe.tsx)로 처리한다. PC와 모바일 모두 `width: auto`, `max-width: 100%`, `height: auto`로 원본을 중앙 정렬하고 본문보다 클 때만 비율을 유지하며 축소한다. 실측표, Tech Specs, USP의 폭은 유지한다.
+
+로컬 의류 미리보기에서 운영과 같이 HTML 너비와 높이를 1016으로 지정한 테스트 이미지도 확인했다. 1530px 화면에서 750px 원본은 그대로 유지되고 1500px 원본은 본문 폭인 약 940px로 줄었다. 390px 화면에서는 두 이미지 모두 약 358px로 표시됐다.
+
+통합 담당자가 현재 상품의 `detailImages`에 src, alt, 원본 width와 height를 순서대로 제공한다. 생략하면 기존 IMC 자리표시자, 빈 배열이면 미노출이다. 운영 이미지허브 연동은 포함하지 않는다.
+
+로컬 브라우저에서 임시 이미지로 확인했다. PC 1778px의 1016px 본문에서 750px와 1500px 원본은 각각 750px와 1016px로 중앙 정렬됐다. 1025·1199·1200px에서는 모두 본문 폭으로 축소됐다. 의류 미리보기에서 750px 원본은 390px 화면에서 358px로 축소되고 1024px 화면에서는 750px를 유지했다. 250px 원본은 두 화면 모두 250px로 중앙 정렬됐다.
+
 ## 러닝세션 상세 모바일 요약 간격 (2026-12-15)
 
 `/running/running-session/[sessionId]`의 모바일 요약과 구분선·주변 영역 간격은 24px, 요약 항목 사이는 16px이다. [적용 소유권과 검증](ui.md#모바일-러닝세션-상세-요약-간격-2026-12-15).
@@ -718,23 +738,25 @@ UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_comp
 
 ## HTML 등록형 이벤트 (2026-12-21)
 
-공통 `/events` 레이아웃에서 [이벤트 등록 목록](../../src/app/events/events.data.ts)의 `kind`에 맞춰 본문을 렌더링한다. Let’s Fly Korea는 BO HTML, 본디10 커밍순은 React를 사용한다. 두 이벤트는 기존 slug와 `noindex`를 유지하고 IA 269·270에서 열 수 있다. `/events` 루트와 미등록 slug는 404다.
+공통 `/events` 레이아웃에서 [이벤트 등록 목록](../../src/app/events/events.data.ts)의 `kind`와 `campaign`에 맞춰 본문을 렌더링한다. 현재 Let’s Fly Korea와 본디10 커밍순은 모두 React 이벤트다. 두 이벤트는 기존 slug와 `noindex`, IA 269·270 링크를 유지한다. `/events` 루트와 미등록 slug는 404다.
 
-[등록용 예시 HTML](../../public/bo-html/lets-fly-korea.html)의 `article`이 등록 범위다. 하위 제목, 캠페인 이미지, 혜택 설명과 Crew Week Day 1–5 카드가 이 본문에 들어간다. 공통 헤더·푸터와 폰트는 FO가 적용하고, 이벤트 범위 CSS는 Panda가 제공한다. `article`의 `event-campaign--lets-fly-korea` 클래스는 해당 캠페인의 전용 스타일을 연결하므로 등록 시 유지한다. 현재 [이벤트 로더](../../src/app/events/events.data.ts)가 등록된 식별자를 저장소의 승인된 예시 파일에 매핑하며, 실제 BO 조회·발행은 별도 연동 단계다.
+### Let’s Fly Korea
+
+`/events/lets-fly-korea`는 [React 본문](../../src/app/events/%5Bslug%5D/_components/LetsFlyKoreaEvent.tsx)에서 키비주얼, 인트로, 가입·구매 혜택과 크루 위크 일정을 렌더링한다. 별도의 BO 등록 파일이 없다. 회원가입은 `/signup`, 상품 바로가기는 미리보기용 모자 목록 `/products?category=hats`에 연결한다.
+
+[모바일 탭과 날짜 카드](../../src/app/events/%5Bslug%5D/_components/LetsFlyKoreaControls.tsx)는 [공통 동작](../../src/lib/campaignInteractions.ts)을 사용한다. 모바일 헤더 아래의 고정 탭은 해시와 스크롤 위치에 따라 `aria-current="location"`을 갱신한다. 크루 위크는 모바일에서만 Swiper를 초기화하며 PC로 전환하면 해제한다.
+
+`CrewWeekCarousel`은 `days`의 각 `notificationState`를 읽어 `open`(오픈 알림 신청하기), `completed`(알림 신청 완료), `closed`(알림 신청 마감)를 표시한다. 현재 다섯 날짜는 모두 `open`이며 콜백이 없어 버튼은 비활성이다. 실제 신청 화면은 클라이언트에서 `onOpenNotification(dayId)`에 연결한다. 신청 요청과 상태 갱신은 서비스 연동 범위다. [화면 규격과 검증](ui.md#html-등록형-이벤트-스타일-2026-12-21)
+
+### HTML 이벤트 등록 방식
+
+향후 `kind: 'html'` 이벤트는 등록 목록에 지정한 검토된 본문 파일을 서버에서 읽고 [RegisteredHtml](../../src/components/common/layouts/RegisteredHtml.tsx)이 아래 속성에 동작을 연결한다. 실제 BO 조회·발행은 별도 연동 범위다.
 
 | 지원 동작 | 본문 계약 |
 | --- | --- |
 | 섹션 탭 | `data-tab` 컨테이너 아래에 본문 내 ID를 가리키는 해시 링크를 둔다. |
-| 캐러셀 | `data-carousel` 안에 `data-carousel-track`과 카드 직계 자식을 둔다. 화살표가 필요한 변형은 `data-carousel-controls`, `data-carousel-prev`, `data-carousel-next`를 추가한다. Crew Week는 모바일 가로 스크롤을 사용한다. |
+| 캐러셀 | `data-carousel` 안에 `data-carousel-track`과 카드 직계 자식을 둔다. 화살표가 필요한 변형은 `data-carousel-controls`, `data-carousel-prev`, `data-carousel-next`를 추가한다. 모바일 전용은 `data-carousel="mobile"` 아래에 `bo-carousel-track` 목록과 `bo-carousel-slide` 카드를 쓴다. |
 | 바로가기 | `data-scroll-to`를 붙인 해시 링크와 고유한 대상 ID를 둔다. 이동한 영역에 포커스를 보내려면 대상에 `tabindex="-1"`을 둔다. |
-
-[공통 HTML 런타임](../../src/components/common/layouts/RegisteredHtml.tsx)은 BO 본문의 동작 속성을 읽는다. Let’s Fly Korea의 모바일 탭은 공통 헤더 아래에 고정된다. 가입 혜택·구매 혜택·호카 크루 위크의 해시와 현재 스크롤 위치에 따라 `aria-current="location"`을 갱신한다.
-
-Crew Week는 `data-carousel="mobile"` 영역 바로 아래에 `data-carousel-track`과 `bo-carousel-track` 클래스를 가진 목록을 두고 각 항목에 `bo-carousel-slide` 클래스를 붙인다. FO는 `usePlatform()`이 모바일일 때만 Swiper를 초기화한다. 터치, 마우스 드래그, 가로 휠과 포커스 상태의 방향키·Home·End를 지원한다. PC 전환과 본문 교체 시 인스턴스를 해제한다. 일반 `data-carousel`의 이전·다음 버튼 동작은 유지한다.
-
-키비주얼·인트로·가입 및 구매 혜택은 개별 PC·모바일 이미지를 `picture`로 구분한다. 무료 반품과 쇼핑백도 각각 전용 이미지를 쓴다. 회원가입 링크는 `/signup`이다. 상품 바로가기는 시안에 상세 목적지가 없어 미리보기에서 모자 목록 `/products?category=hats`로 연결했다. 발행 시 운영 담당자가 확정 URL을 지정해야 한다. Crew Week 오픈 알림 버튼은 서비스 미연결 상태로 비활성화되어 있다. [화면 규격과 검증](ui.md#html-등록형-이벤트-스타일-2026-12-21)
-
-375px에서 터치로 Day 1부터 5까지 이동하고 505px에서 마우스 드래그와 키보드 이동을 확인했다. 모바일 탭 선택과 스크롤에 따른 활성 표시, 1024px에서 1025px 전환 시 PC 5열 복원, 1199px에서 1200px 캔버스 유지와 1200px에서 가로 넘침 없음을 확인했다. Collaborations의 WTAPS 다음 버튼과 MARNI 탭도 동작했다.
 
 ### 본디10 커밍순
 
@@ -812,6 +834,7 @@ Archive 카드 상품명은 PC 1309px에서 16개, 모바일 375px에서 15개 �
 홈 `/`와 홍보 팝업 미리보기는 `RouteContent`를 사용한다. 홈 통합 소유자는 BO 응답을 현재 `categories`, `explore`, `shoeFinder` 표시 목록으로 변환해 전달할 수 있다. 각 카드의 `desktopImage`와 `mobileImage`는 [플랫폼별 썸네일](home-product-design.md#홈-카드의-플랫폼별-썸네일-2026-12-10)에 연결된다. 전달한 빈 목록은 빈 목록으로 표시한다. 인자를 생략하면 퍼블리싱 예시를 사용하며 Find my HOKA의 12개 반복은 기본 예시에만 적용한다. 운영 요청, 오류·대기·재시도, 목록 갱신은 통합 소유자가 담당한다. 출처는 `HomeContent.tsx`와 `homeContent.ts` 작업 트리다.
 
 Find my HOKA의 플랫폼별 설명은 같은 [두 줄 말줄임 규칙](home-product-design.md#find-my-hoka-설명과-하단-여백-2026-12-22)으로 표시한다.
+PC·모바일 모두 현재 이미지의 [정사각형 여부에 따라 여백을 적용한다](home-product-design.md#find-my-hoka-정사각형-이미지-2026-12-23). BO 데이터에 비율 필드를 추가할 필요는 없다.
 
 ## UI 피드백 확인 경로 (2026-12-07)
 
@@ -4151,4 +4174,4 @@ Codex는 PC 1440px·모바일 390px에서 IA의 이름·URL 검색과 기존 수
 
 ## 주문서 상품 썸네일 여백 (HKIT-3876)
 
-주문서 `/checkout` 상품 요약의 썸네일은 고른 이미지 가장자리의 색으로 여백을 채운다. Chromium의 PC 1440px와 모바일 375px에서 테스트 이미지를 사용해 세로형·가로형 샘플링, 불균일·투명 가장자리와 Canvas 읽기 차단 시의 투명 배경, 96px·80px 프레임 및 `contain`을 확인했다. [공통 썸네일 옵션](ui.md#주문서-썸네일-배경-hkit-3876)
+주문서 `/checkout` 상품 요약의 썸네일은 흰색 정사각형 프레임을 가로로 채우고, 세로 중앙에서 넘치는 부분을 자른다. `CheckoutSummary.tsx`에서 `imageFit="cropVertical"`을 지정한다. 2026-12-23 Chromium에서 4:5 테스트 이미지가 PC 1440px의 96px 프레임에서 96×120px, 모바일 375px의 80px 프레임에서 80×100px로 표시되는 것을 확인했다. 잘린 높이는 위아래 각각 12px·10px이었다. PC 정사각형 예시 이미지와 장바구니 기본 `contain`도 확인했다. 테스트 fixture는 복원했다. [공통 썸네일 옵션](ui.md#주문서-썸네일-배경-hkit-3876)
