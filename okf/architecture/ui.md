@@ -22,7 +22,6 @@ working_tree_sources:
   - public/images/events/lets-fly-korea/benefit-coupon-pc.webp
   - public/images/events/lets-fly-korea/benefit-service-pc.webp
   - src/components/common/layouts/RegisteredHtml.tsx
-  - src/lib/getThumbnailEdgeColor.ts
   - src/styles/collaborationsHtml.ts
   - src/types/component-contracts/app-page.d.ts
   - src/components/common/molecules/LegalDocument.tsx
@@ -7319,4 +7318,4 @@ LegalDocument는 푸터 약관 탭과 회원가입 약관 모달에서 문단·�
 
 ## 주문서 썸네일 배경 (HKIT-3876)
 
-공통 `OrderProductSummary`는 선택적 `onImageLoad`를 썸네일에 전달한다. 주문서만 이 콜백에 공용 `getThumbnailEdgeColor`를 연결해 고른 가장자리 색을 적용하며 색을 얻을 수 없으면 투명하게 표시한다. 유틸리티는 정사각형 이미지, 불균일하거나 투명한 가장자리, Canvas 읽기 실패 시 `null`을 반환한다. [HKIT-3876](https://hokakorea.atlassian.net/jira/browse/HKIT-3876)
+`OrderProductSummary.imageFit`의 기본값은 `contain`이다. 주문서 상품 요약은 `cropVertical`을 지정하고, 흰색 정사각형 프레임에서 `width: 100%`와 `height: auto`로 세로 중앙에 이미지를 배치한다. 프레임의 `overflow: hidden`으로 위아래 넘침을 자른다. 주문서의 기존 가장자리 색 추출은 제거했다. 출처는 `OrderProductSummary.tsx`·`CheckoutSummary.tsx` 작업 트리와 상품 상세 컬러칩을 기준으로 한 사용자 요청이다. [HKIT-3876](https://hokakorea.atlassian.net/jira/browse/HKIT-3876)
