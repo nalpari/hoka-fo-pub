@@ -84,6 +84,7 @@ working_tree_sources:
   - src/app/support/care/care.data.ts
   - src/context/ShopShell.tsx
   - src/app/collection/page.tsx
+  - src/app/collection/_components/Collection.recipe.tsx
   - src/app/collection/_components/SpecialExhibitionContent.tsx
   - src/app/collection/_components/specialExhibition.data.ts
   - src/components/common/atoms/EmptyState.recipe.tsx
@@ -575,6 +576,12 @@ Chromium PC 1440×900·모바일 390×844의 기본 상세 전후 캡처는 양�
 `/collection`의 대표 준비 영역, 고정 앵커 탭, 카테고리·상품 격자 스타일은 `Collection.recipe.tsx`에 둔다. 페이지 제목 스타일은 `catalogHeading.recipe.tsx`가 소유한다. PC·모바일 열 간격은 16px·8px이다. 페이지 제목은 각각 32px·900·41.6px과 24px·900·28.8px, 카테고리 제목은 24px·900·28.8px과 20px·900·30px이다. 콘텐츠 폭 1920px에서 PC 5열, 모바일 375px에서 2열과 기존 상품 구성을 확인했다.
 
 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Launch Calendar Feed·기획전 프레임, 두 목록 컴포넌트와 전용 레시피 작업 트리다. Codex는 2026-11-30 KST에 PC·모바일 기본 목록을 실측하고 Feed 빈 상태와 Upcoming의 PC 격자·모바일 날짜별 목록을 확인했다. TypeScript와 Panda 생성, App Router·IA 링크·러닝 세션 이미지 관련 기존 검사 20개가 통과했다.
+
+## 모바일 기획전 대표 이미지 비율 (HKIT-3902)
+
+IA 166 `/collection`의 모바일 대표 영역에서 정사각형 비율을 제거했다. 기획전 통합 소유자가 `heroImage`로 PC·모바일 이미지 URL과 대체 텍스트를 전달하며, 모바일 URL을 생략하면 PC URL을 사용한다. 모바일 이미지는 일반 문서 흐름에서 너비 100%와 자동 높이로 렌더링되어 섹션의 높이를 정한다. PC는 대표 영역의 최소 높이 1080px과 채우기 크롭을 유지한다. 로컬 기본 진입점은 이미지 데이터가 없는 퍼블리싱 준비 영역을 표시한다.
+
+출처는 사용자 제공 운영 화면과 `Collection.recipe.tsx`·`SpecialExhibitionContent.tsx`의 작업 트리다. 2026-12-23 KST에 로컬 `/collection`에 테스트 이미지를 임시로 전달해 확인했다. 375px 뷰포트에서 원본 686×560 이미지는 360×294px로 표시되고 섹션도 높이 294px이었다. 1440px 뷰포트에서 PC 섹션 높이는 1080px이었다. 테스트 이미지는 커밋에서 제외했으며, 운영 BO 연동과 배포는 이 검증 범위 밖이다. [HKIT-3902](https://hokakorea.atlassian.net/jira/browse/HKIT-3902)
 
 ## 기획전 상품 카드 표시 (2026-12-08)
 
