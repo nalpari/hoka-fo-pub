@@ -254,7 +254,7 @@ sources:
 
 ## 상품 상세 푸터 하단 여백
 
-상품 상세의 모바일 고정 구매 바가 있는 경우에만 공통 푸터의 하단 패딩에 고정 바 높이와 안전 영역을 더한다. 다른 화면의 푸터는 기존 여백을 유지한다. 출처는 사용자 요청과 `src/context/ShopShell.recipe.tsx`, `src/app/products/[id]/_components/ProductDetailContent.tsx` 작업 트리다.
+상품 상세의 모바일 고정 구매 바가 있는 경우에만 공통 푸터의 하단 패딩에 고정 바 높이와 안전 영역을 더한다. Top 버튼은 고정 바 위로 16px 띄우며 안전 영역을 함께 반영한다. 다른 화면의 푸터와 Top 버튼은 기존 위치를 유지한다. 출처는 사용자 요청과 `src/context/ShopShell.recipe.tsx`, `src/app/products/[id]/_components/ProductDetailContent.tsx` 작업 트리다.
 
 ## 푸터 고객센터 안내 표시
 

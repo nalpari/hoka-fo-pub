@@ -89,6 +89,7 @@ export function BackToTop() {
   return (
     <button
       type="button"
+      data-back-to-top=""
       aria-label="페이지 상단으로 이동"
       className={`${root} ${visible ? visibleRoot : ''}`}
       onClick={scrollToTop}
