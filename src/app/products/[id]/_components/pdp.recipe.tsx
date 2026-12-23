@@ -205,6 +205,13 @@ export const pdpStyles = {
       '&:last-child': { w: 'calc((100% - 32px) / 3)!', pr: '0' },
     }),
     apparelImc: css({ _mobile: { mt: '6' } }),
+    detailImage: css({
+      display: 'block',
+      w: 'auto',
+      maxW: '100%',
+      h: 'auto',
+      mx: 'auto',
+    }),
   },
 
   navigation: {
