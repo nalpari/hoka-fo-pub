@@ -1,3 +1,8 @@
+## 2026-12-22 Let’s Fly Korea 최종 시안과 모바일 Crew Week 캐러셀
+
+- BO HTML의 키비주얼, 혜택 카드, Crew Week 이미지와 타이포그래피를 PC·모바일 시안에 맞췄다. [이벤트 화면 규격](architecture/ui.md#html-등록형-이벤트-스타일-2026-12-21)
+- 모바일 전용 Swiper를 연결하고 터치·마우스·키보드 이동과 PC 전환을 확인했다. 상품 링크는 모자 목록으로 임시 연결했고 알림 신청은 표시 전용이다. [등록 및 검증 범위](architecture/routing.md#html-등록형-이벤트-2026-12-21)
+
 ## 2026-12-22 전체 화면 점검 모바일 줄바꿈
 
 - 전체 화면 점검 미리보기에서 모바일 안내 본문을 세 줄로 표시했다. [점검 안내 표시](architecture/ui.md#systemstatuspage-공통-organisms-이동과-래퍼-제거-2026-10-28)

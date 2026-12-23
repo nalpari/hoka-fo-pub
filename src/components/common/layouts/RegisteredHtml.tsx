@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Swiper from 'swiper';
+import { Mousewheel } from 'swiper/modules';
+import { usePlatform } from '@/context/platform';
 
 import { bindResponsiveVideo } from '@/lib/bindResponsiveVideo';
 
@@ -61,6 +64,67 @@ function bindTabs(root: HTMLElement, nav: HTMLElement, signal: AbortSignal) {
 
   return () => {
     if (frame !== undefined) cancelAnimationFrame(frame);
+  };
+}
+
+// BO의 모바일 전용 카드 목록은 PC로 바뀔 때 원래 그리드로 복원한다.
+function bindMobileCarousel(
+  viewport: HTMLElement,
+  reducedMotion: MediaQueryList,
+  signal: AbortSignal,
+) {
+  const track = viewport.querySelector<HTMLElement>(
+    ':scope > .bo-carousel-track[data-carousel-track]',
+  );
+  if (!track || track.querySelectorAll(':scope > .bo-carousel-slide').length < 2) return;
+
+  const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
+  viewport.setAttribute('data-carousel-ready', '');
+  viewport.setAttribute('aria-roledescription', '캐러셀');
+  viewport.tabIndex = 0;
+
+  const swiper = new Swiper(viewport, {
+    modules: [Mousewheel],
+    wrapperClass: 'bo-carousel-track',
+    slideClass: 'bo-carousel-slide',
+    slidesPerView: 'auto',
+    spaceBetween: gap,
+    speed: reducedMotion.matches ? 0 : 280,
+    grabCursor: true,
+    longSwipesRatio: 0.25,
+    mousewheel: { forceToAxis: true, releaseOnEdges: true },
+  });
+
+  viewport.addEventListener(
+    'keydown',
+    (event) => {
+      if (event.target !== viewport || event.altKey || event.ctrlKey || event.metaKey) return;
+      switch (event.key) {
+        case 'ArrowLeft':
+          swiper.slidePrev();
+          break;
+        case 'ArrowRight':
+          swiper.slideNext();
+          break;
+        case 'Home':
+          swiper.slideTo(0);
+          break;
+        case 'End':
+          swiper.slideTo(swiper.slides.length - 1);
+          break;
+        default:
+          return;
+      }
+      event.preventDefault();
+    },
+    { signal },
+  );
+
+  return () => {
+    swiper.destroy(true, true);
+    viewport.removeAttribute('data-carousel-ready');
+    viewport.removeAttribute('aria-roledescription');
+    viewport.removeAttribute('tabindex');
   };
 }
 
@@ -173,6 +237,7 @@ function bindScrollLinks(root: HTMLElement, signal: AbortSignal) {
 
 /** 등록용 HTML 본문의 탭, 캐러셀, 바로가기와 반응형 영상을 연결합니다. (Binds tabs, carousels, jump links and responsive videos for registered HTML.) */
 export function RegisteredHtml({ html }: { html: string }) {
+  const platform = usePlatform();
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -186,7 +251,14 @@ export function RegisteredHtml({ html }: { html: string }) {
       bindTabs(root, nav, signal),
     );
     const carouselCleanups = Array.from(root.querySelectorAll<HTMLElement>('[data-carousel]')).map(
-      (carousel) => bindCarousel(carousel, reducedMotion, signal),
+      (carousel) => {
+        if (carousel.dataset.carousel === 'mobile') {
+          return platform === 'mobile'
+            ? bindMobileCarousel(carousel, reducedMotion, signal)
+            : undefined;
+        }
+        return bindCarousel(carousel, reducedMotion, signal);
+      },
     );
     const videoCleanups = Array.from(
       root.querySelectorAll<HTMLVideoElement>('video[data-registered-video]'),
@@ -200,7 +272,7 @@ export function RegisteredHtml({ html }: { html: string }) {
       videoCleanups.forEach((cleanup) => cleanup?.());
       scrollLinksCleanup();
     };
-  }, [html]);
+  }, [html, platform]);
 
   return <div ref={containerRef} dangerouslySetInnerHTML={{ __html: html }} />;
 }

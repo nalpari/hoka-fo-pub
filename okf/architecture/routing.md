@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-22T01:31:43Z'
+updated: '2026-12-22T09:17:05Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -739,11 +739,13 @@ UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_comp
 | 캐러셀 | `data-carousel` 안에 `data-carousel-track`과 카드 직계 자식을 둔다. 화살표가 필요한 변형은 `data-carousel-controls`, `data-carousel-prev`, `data-carousel-next`를 추가한다. Crew Week는 모바일 가로 스크롤을 사용한다. |
 | 바로가기 | `data-scroll-to`를 붙인 해시 링크와 고유한 대상 ID를 둔다. 이동한 영역에 포커스를 보내려면 대상에 `tabindex="-1"`을 둔다. |
 
-[공통 HTML 런타임](../../src/components/common/layouts/RegisteredHtml.tsx)은 이 속성에만 동작을 연결한다. Let’s Fly Korea는 모바일에서 가입 혜택·구매 혜택·호카 크루 위크 탭과 Crew Week 캐러셀을 사용한다. 44px 탭은 공통 헤더 아래에 고정되고 링크의 해시 대상과 스크롤 위치에 따라 `aria-current="location"`을 갱신한다. 키비주얼, 인트로, 혜택 그래픽과 Crew Week 사진에는 시안에서 내보낸 개별 자산을 사용한다. 인트로와 카드 합성 이미지는 Figma의 색 보정 또는 크롭을 반영한 레이어에서 내보냈다. 무료 반품과 쇼핑백 그래픽은 같은 자산을 공유한다. 모바일 키비주얼·인트로와 가입 혜택 카드에는 최종 프레임에서 내보낸 모바일 자산을 사용하며 Crew Week는 가로 스크롤로 표시한다. 회원가입 CTA는 기존 가입 화면에 연결했다. Crew Week의 알림 신청은 서비스 연결 전까지 표시 전용이다. [Let’s Fly Korea 디자인](https://www.figma.com/design/5bYPympO8k6BxgLFHumbwP/270101-%7C-Let%E2%80%99s-Fly-Korea)
+[공통 HTML 런타임](../../src/components/common/layouts/RegisteredHtml.tsx)은 BO 본문의 동작 속성을 읽는다. Let’s Fly Korea의 모바일 탭은 공통 헤더 아래에 고정된다. 가입 혜택·구매 혜택·호카 크루 위크의 해시와 현재 스크롤 위치에 따라 `aria-current="location"`을 갱신한다.
 
-로컬에서 PC 1378px에 카드 5개가 한 줄에 배치되고, 모바일 375px에 페이지 가로 넘침 없이 첫 카드부터 마지막 카드까지 키보드로 이동하는 것을 확인했다. 1024px에서 모바일 목록과 가로 넘침 없음, 1025px·1199px에서 1200px PC 캔버스, 1200px에서 가로 넘침 없음을 확인했다. 직접 URL은 200, 미등록 주소와 이벤트 루트는 404를 반환했다. 기존 Collaborations의 상품 캐러셀 이동과 MARNI 탭 해시 및 현재 탭 표시도 확인했다.
+Crew Week는 `data-carousel="mobile"` 영역 바로 아래에 `data-carousel-track`과 `bo-carousel-track` 클래스를 가진 목록을 두고 각 항목에 `bo-carousel-slide` 클래스를 붙인다. FO는 `usePlatform()`이 모바일일 때만 Swiper를 초기화한다. 터치, 마우스 드래그, 가로 휠과 포커스 상태의 방향키·Home·End를 지원한다. PC 전환과 본문 교체 시 인스턴스를 해제한다. 일반 `data-carousel`의 이전·다음 버튼 동작은 유지한다.
 
-원본 이미지 반영 후 PC 본문 너비 1920px에서 시안 스크린샷과 키비주얼·인트로, 가입·구매 혜택 이미지와 Crew Week 카드의 크기와 구도를 대조했다. 모바일 375px에서는 이미지 13곳의 로딩, 페이지 가로 넘침 없음, Crew Week의 키보드 가로 이동을 확인했다.
+키비주얼·인트로·가입 및 구매 혜택은 개별 PC·모바일 이미지를 `picture`로 구분한다. 무료 반품과 쇼핑백도 각각 전용 이미지를 쓴다. 회원가입 링크는 `/signup`이다. 상품 바로가기는 시안에 상세 목적지가 없어 미리보기에서 모자 목록 `/products?category=hats`로 연결했다. 발행 시 운영 담당자가 확정 URL을 지정해야 한다. Crew Week 오픈 알림 버튼은 서비스 미연결 상태로 비활성화되어 있다. [화면 규격과 검증](ui.md#html-등록형-이벤트-스타일-2026-12-21)
+
+375px에서 터치로 Day 1부터 5까지 이동하고 505px에서 마우스 드래그와 키보드 이동을 확인했다. 모바일 탭 선택과 스크롤에 따른 활성 표시, 1024px에서 1025px 전환 시 PC 5열 복원, 1199px에서 1200px 캔버스 유지와 1200px에서 가로 넘침 없음을 확인했다. Collaborations의 WTAPS 다음 버튼과 MARNI 탭도 동작했다.
 
 ### 본디10 커밍순
 
