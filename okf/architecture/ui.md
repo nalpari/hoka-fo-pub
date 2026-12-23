@@ -17,8 +17,10 @@ working_tree_sources:
   - src/app/events/[slug]/_components/Bondi10Notification.tsx
   - public/images/events/lets-fly-korea/
   - src/styles/eventHtml.ts
-  - src/styles/letsFlyKoreaHtml.ts
-  - public/bo-html/lets-fly-korea.html
+  - src/styles/letsFlyKoreaEvent.ts
+  - src/app/events/[slug]/_components/LetsFlyKoreaEvent.tsx
+  - src/app/events/[slug]/_components/LetsFlyKoreaControls.tsx
+  - src/lib/campaignInteractions.ts
   - public/images/events/lets-fly-korea/benefit-coupon-pc.webp
   - public/images/events/lets-fly-korea/benefit-service-pc.webp
   - src/components/common/layouts/RegisteredHtml.tsx
@@ -1132,9 +1134,9 @@ sources:
 
 ## HTML 등록형 이벤트 스타일 (2026-12-21)
 
-`/events`의 HOKA 레이아웃은 등록 HTML에 공통 Panda 폰트와 색상 토큰을 제공한다. [공통 이벤트 스타일](../../src/styles/eventHtml.ts)은 `.hoka-event` 아래에서 본문 너비, 배경 사진의 기본 배치, CTA의 형태, 포커스와 해시 이동 여백을 정의한다. [Let’s Fly Korea 전용 스타일](../../src/styles/letsFlyKoreaHtml.ts)은 등록 HTML에 `event-campaign--lets-fly-korea`가 있을 때 캠페인 색상·크롭·타이포와 혜택·Crew Week 배치를 적용한다. 두 파일은 Panda 전역 설정에 함께 등록한다.
+[이벤트 레이아웃](../../src/app/events/layout.tsx)은 React 이벤트와 등록형 HTML에 같은 Panda 폰트와 색상 토큰을 제공한다. [공통 이벤트 스타일](../../src/styles/eventHtml.ts)은 `.hoka-event` 아래의 본문 너비, 배경 사진, CTA, 포커스와 해시 이동 여백을 정의한다. [Let’s Fly Korea 전용 스타일](../../src/styles/letsFlyKoreaEvent.ts)은 `event-campaign--lets-fly-korea`에만 적용한다. 두 이벤트의 React 마크업은 [Panda 설정](../../panda.config.ts)의 `staticCss`에 등록한 유틸리티 클래스를 함께 쓴다.
 
-Let’s Fly Korea의 등록용 HTML과 본디10의 React 마크업은 기존 Panda 클래스와 값이 같은 배치, 간격, 이미지 속성, 폰트 굵기를 `class`에 직접 지정한다. 두 본문에 쓰는 유틸리티는 [Panda 설정](../../panda.config.ts)의 `staticCss`에서 생성한다. 각 캠페인 전용 TS는 고유한 색상, 타이포 치수, 반응형 비율과 배치를 관리한다. BO 등록과 발행 시 `mobile:`과 `web:`을 포함한 클래스 값을 보존한다.
+Let’s Fly Korea는 PC·모바일을 구분하는 `picture`에 Next.js의 `getImageProps`와 `Image`를 사용한다. 모바일 혜택 이미지는 최적화한 이미지의 높이 반올림이 카드마다 누적되지 않도록 343:280 비율을 유지한다.
 
 [Let’s Fly Korea 최종 시안](https://www.figma.com/design/5bYPympO8k6BxgLFHumbwP/270101-%7C-Let%E2%80%99s-Fly-Korea)은 PC 1920px, 모바일 375px 기준이다. 키비주얼은 각각 1920 × 976px과 375 × 480px이다. 소개 문구는 PC 사진 오른쪽에 형광 노랑으로, 모바일에서는 사진 아래에 흰색으로 놓는다. [이벤트 레이아웃](../../src/app/events/layout.tsx)이 제공하는 The Future HOKA Mono Regular는 키비주얼의 개장일과 국가 표기에만 사용하며 미리 로드하지 않는다.
 
@@ -1154,9 +1156,11 @@ PC의 본문 최대 너비는 1532px이다. 가입 혜택은 2열로 표시하�
 
 Crew Week 날짜 카드는 PC 5열, 모바일 Swiper 캐러셀이다. 모바일은 카드 너비 253px에 간격 16px을 둔다. 초기화 전에는 CSS 스크롤 스냅을 사용하고, 초기화 후에는 Swiper가 간격과 이동을 담당한다. [등록 및 동작 계약](routing.md#html-등록형-이벤트-2026-12-21)
 
-2026-12-23 [Let’s Fly Korea 시안](https://www.figma.com/design/5bYPympO8k6BxgLFHumbwP/)의 PC 버튼 옵션을 기준으로 신청 완료와 마감에 회색 배경(`#B3B3B3`)과 흰 글자를 적용했다. 모바일도 같은 색상과 기존 크기를 사용한다. 로컬 Chromium에서 등록 HTML의 예시 버튼을 임시로 교체해 신청·완료·마감이 1920px 화면에서 각각 240×48px, 375px 화면에서 각각 200×44px로 표시되는 것을 확인했다.
+2026-12-23 [Let’s Fly Korea 시안](https://www.figma.com/design/5bYPympO8k6BxgLFHumbwP/)의 PC 버튼 옵션을 기준으로 신청 완료와 마감에 회색 배경(`#B3B3B3`)과 흰 글자를 적용했다. 모바일도 같은 색상과 기존 크기를 사용한다. React 전환 전 등록 HTML에서 신청·완료·마감이 1920px 화면에서 각각 240×48px, 375px 화면에서 각각 200×44px로 표시되는 것을 확인했다.
 
 PC와 모바일에서 Figma와 개발 화면 스크린샷을 대조하고 이미지 14개의 로딩과 타이포그래피 계산값을 확인했다. 개발 화면 본문 높이는 각각 4595.44px, 5130.14px로 시안과 약 2px 차이다. 320px에서 이벤트 영역은 화면 안에 들어가지만 공통 푸터의 사업자정보확인 링크가 약 2px 넘친다.
+
+React 전환 전후 PC 1920px와 모바일 375px에서 각각 본문 요소 126개의 위치·크기, 글자 크기·굵기·줄높이와 페이지 제목, 문구, 링크를 비교해 일치함을 확인했다. 이미지 14개가 모두 로드됐다. Next.js 이미지 최적화로 사진의 픽셀값에는 차이가 있다. 375px에서 고정 탭·스크롤 연동, 터치로 Day 1~5 이동과 방향키·Home·End를 확인했다. 505px에서 마우스 드래그, 1024px과 1025px 사이에서 캐러셀과 PC 그리드 전환, 1199px과 1200px에서 1200px 캔버스를 확인했다. 세 알림 상태의 문구와 콜백 유무별 버튼 활성 여부는 별도 렌더링으로 확인했다.
 
 본디10 커밍순은 [캠페인 전용 스타일](../../src/styles/bondi10Event.ts)에서 PC 16:9와 모바일 4:5 영상, 타이틀과 혜택 영역을 정의한다. 영문 메인 제목은 PC 80px·모바일 최대 44px, Black 900과 행간 96%다. 혜택 카드는 PC 3열과 모바일 1열이며 PC 60px·모바일 36px 기준의 영문 카드 제목을 Black 900과 행간 96%로 표시한다. [본디10 React 이벤트와 알림 신청](routing.md#본디10-커밍순)
 

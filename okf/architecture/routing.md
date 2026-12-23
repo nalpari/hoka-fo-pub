@@ -11,7 +11,9 @@ generated:
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
   - src/app/events/
-  - public/bo-html/lets-fly-korea.html
+  - src/app/events/[slug]/_components/LetsFlyKoreaEvent.tsx
+  - src/app/events/[slug]/_components/LetsFlyKoreaControls.tsx
+  - src/lib/campaignInteractions.ts
   - src/app/events/[slug]/_components/Bondi10Event.tsx
   - src/app/events/[slug]/_components/Bondi10Notification.tsx
   - src/app/screen-index/screenConnections.ts
@@ -736,25 +738,25 @@ UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_comp
 
 ## HTML 등록형 이벤트 (2026-12-21)
 
-공통 `/events` 레이아웃에서 [이벤트 등록 목록](../../src/app/events/events.data.ts)의 `kind`에 맞춰 본문을 렌더링한다. Let’s Fly Korea는 BO HTML, 본디10 커밍순은 React를 사용한다. 두 이벤트는 기존 slug와 `noindex`를 유지하고 IA 269·270에서 열 수 있다. `/events` 루트와 미등록 slug는 404다.
+공통 `/events` 레이아웃에서 [이벤트 등록 목록](../../src/app/events/events.data.ts)의 `kind`와 `campaign`에 맞춰 본문을 렌더링한다. 현재 Let’s Fly Korea와 본디10 커밍순은 모두 React 이벤트다. 두 이벤트는 기존 slug와 `noindex`, IA 269·270 링크를 유지한다. `/events` 루트와 미등록 slug는 404다.
 
-[등록용 예시 HTML](../../public/bo-html/lets-fly-korea.html)의 `article`이 등록 범위다. 하위 제목, 캠페인 이미지, 혜택 설명과 Crew Week Day 1–5 카드가 이 본문에 들어간다. 공통 헤더·푸터와 폰트는 FO가 적용하고, 이벤트 범위 CSS는 Panda가 제공한다. `article`의 `event-campaign--lets-fly-korea` 클래스는 해당 캠페인의 전용 스타일을 연결하므로 등록 시 유지한다. 현재 [이벤트 로더](../../src/app/events/events.data.ts)가 등록된 식별자를 저장소의 승인된 예시 파일에 매핑하며, 실제 BO 조회·발행은 별도 연동 단계다.
+### Let’s Fly Korea
+
+`/events/lets-fly-korea`는 [React 본문](../../src/app/events/%5Bslug%5D/_components/LetsFlyKoreaEvent.tsx)에서 키비주얼, 인트로, 가입·구매 혜택과 크루 위크 일정을 렌더링한다. 별도의 BO 등록 파일이 없다. 회원가입은 `/signup`, 상품 바로가기는 미리보기용 모자 목록 `/products?category=hats`에 연결한다.
+
+[모바일 탭과 날짜 카드](../../src/app/events/%5Bslug%5D/_components/LetsFlyKoreaControls.tsx)는 [공통 동작](../../src/lib/campaignInteractions.ts)을 사용한다. 모바일 헤더 아래의 고정 탭은 해시와 스크롤 위치에 따라 `aria-current="location"`을 갱신한다. 크루 위크는 모바일에서만 Swiper를 초기화하며 PC로 전환하면 해제한다.
+
+`CrewWeekCarousel`은 `days`의 각 `notificationState`를 읽어 `open`(오픈 알림 신청하기), `completed`(알림 신청 완료), `closed`(알림 신청 마감)를 표시한다. 현재 다섯 날짜는 모두 `open`이며 콜백이 없어 버튼은 비활성이다. 실제 신청 화면은 클라이언트에서 `onOpenNotification(dayId)`에 연결한다. 신청 요청과 상태 갱신은 서비스 연동 범위다. [화면 규격과 검증](ui.md#html-등록형-이벤트-스타일-2026-12-21)
+
+### HTML 이벤트 등록 방식
+
+향후 `kind: 'html'` 이벤트는 등록 목록에 지정한 검토된 본문 파일을 서버에서 읽고 [RegisteredHtml](../../src/components/common/layouts/RegisteredHtml.tsx)이 아래 속성에 동작을 연결한다. 실제 BO 조회·발행은 별도 연동 범위다.
 
 | 지원 동작 | 본문 계약 |
 | --- | --- |
 | 섹션 탭 | `data-tab` 컨테이너 아래에 본문 내 ID를 가리키는 해시 링크를 둔다. |
-| 캐러셀 | `data-carousel` 안에 `data-carousel-track`과 카드 직계 자식을 둔다. 화살표가 필요한 변형은 `data-carousel-controls`, `data-carousel-prev`, `data-carousel-next`를 추가한다. Crew Week는 모바일 가로 스크롤을 사용한다. |
+| 캐러셀 | `data-carousel` 안에 `data-carousel-track`과 카드 직계 자식을 둔다. 화살표가 필요한 변형은 `data-carousel-controls`, `data-carousel-prev`, `data-carousel-next`를 추가한다. 모바일 전용은 `data-carousel="mobile"` 아래에 `bo-carousel-track` 목록과 `bo-carousel-slide` 카드를 쓴다. |
 | 바로가기 | `data-scroll-to`를 붙인 해시 링크와 고유한 대상 ID를 둔다. 이동한 영역에 포커스를 보내려면 대상에 `tabindex="-1"`을 둔다. |
-
-[공통 HTML 런타임](../../src/components/common/layouts/RegisteredHtml.tsx)은 BO 본문의 동작 속성을 읽는다. Let’s Fly Korea의 모바일 탭은 공통 헤더 아래에 고정된다. 가입 혜택·구매 혜택·호카 크루 위크의 해시와 현재 스크롤 위치에 따라 `aria-current="location"`을 갱신한다.
-
-Crew Week는 `data-carousel="mobile"` 영역 바로 아래에 `data-carousel-track`과 `bo-carousel-track` 클래스를 가진 목록을 두고 각 항목에 `bo-carousel-slide` 클래스를 붙인다. FO는 `usePlatform()`이 모바일일 때만 Swiper를 초기화한다. 터치, 마우스 드래그, 가로 휠과 포커스 상태의 방향키·Home·End를 지원한다. PC 전환과 본문 교체 시 인스턴스를 해제한다. 일반 `data-carousel`의 이전·다음 버튼 동작은 유지한다.
-
-2026-12-23 [등록 HTML](../../public/bo-html/lets-fly-korea.html)의 Crew Week 날짜별 버튼은 `data-notification-state`와 본문 문구를 함께 지정한다. 기본값은 `open`(오픈 알림 신청하기)이다. DAY 1 앞의 주석에 있는 `completed`(알림 신청 완료), `closed`(알림 신청 마감) 예시로 해당 날짜의 버튼을 교체한다. 실제 신청 처리와 상태 결정은 서비스 연동 범위다.
-
-키비주얼·인트로·가입 및 구매 혜택은 개별 PC·모바일 이미지를 `picture`로 구분한다. 무료 반품과 쇼핑백도 각각 전용 이미지를 쓴다. 회원가입 링크는 `/signup`이다. 상품 바로가기는 시안에 상세 목적지가 없어 미리보기에서 모자 목록 `/products?category=hats`로 연결했다. 발행 시 운영 담당자가 확정 URL을 지정해야 한다. Crew Week 오픈 알림 버튼은 서비스 미연결 상태로 비활성화되어 있다. [화면 규격과 검증](ui.md#html-등록형-이벤트-스타일-2026-12-21)
-
-375px에서 터치로 Day 1부터 5까지 이동하고 505px에서 마우스 드래그와 키보드 이동을 확인했다. 모바일 탭 선택과 스크롤에 따른 활성 표시, 1024px에서 1025px 전환 시 PC 5열 복원, 1199px에서 1200px 캔버스 유지와 1200px에서 가로 넘침 없음을 확인했다. Collaborations의 WTAPS 다음 버튼과 MARNI 탭도 동작했다.
 
 ### 본디10 커밍순
 

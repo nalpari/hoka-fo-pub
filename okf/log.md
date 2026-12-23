@@ -1,3 +1,9 @@
+## 2026-12-23 Let’s Fly Korea React 전환
+
+- IA 269와 기존 주소를 유지하고 BO 파일을 React 본문으로 교체했다. 크루 위크의 날짜별 알림 표시 상태와 미연결 범위는 [이벤트 경로](architecture/routing.md#lets-fly-korea)에 정리했다.
+- PC·모바일 전환 전후 배치와 문구를 비교하고 탭·캐러셀, 본디10 알림 완료 화면과 Collaborations 탭·상품 이동을 확인했다. [화면 검증](architecture/ui.md#html-등록형-이벤트-스타일-2026-12-21)
+- Next.js 프로덕션 빌드, 변경 파일 ESLint와 OKF·IA 관련 테스트 30개를 통과했다.
+
 ## 2026-12-24 PC 상품 상세 상단
 
 - PC 상단의 상품명과 판매가를 각각 36px·22px로 적용하고, 성별·활동 행은 기존 상세 규칙에 따라 표시하지 않는다. [PC 상세 규격](architecture/ui.md#pc-상품-상세-상단-타이포그래피-2026-12-24)

@@ -56,7 +56,12 @@ const connections: Record<number, ScreenConnection> = {
   },
   269: {
     route: '/events/lets-fly-korea',
-    sourceFiles: ['src/app/events/[slug]/page.tsx', 'src/app/events/events.data.ts'],
+    sourceFiles: [
+      'src/app/events/[slug]/page.tsx',
+      'src/app/events/events.data.ts',
+      'src/app/events/[slug]/_components/LetsFlyKoreaEvent.tsx',
+      'src/app/events/[slug]/_components/LetsFlyKoreaControls.tsx',
+    ],
   },
   270: {
     route: '/events/bondi-10-coming-soon',

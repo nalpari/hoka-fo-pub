@@ -6,7 +6,7 @@ const desktop = `.platform-web ${campaign}`;
 
 const mobile = `.platform-mobile ${campaign}`;
 
-export const letsFlyKoreaHtmlStyles = defineGlobalStyles({
+export const letsFlyKoreaEventStyles = defineGlobalStyles({
   [campaign]: {
     '--event-highlight': '#e1ff04',
     '--event-blue': 'var(--hoka-brand)',
@@ -227,6 +227,7 @@ export const letsFlyKoreaHtmlStyles = defineGlobalStyles({
   [`${mobile} .event-benefit, ${mobile} .event-shopping article`]: {
     gridTemplateColumns: 'minmax(0, 1fr)',
   },
+  [`${mobile} .event-art img`]: { aspectRatio: '343 / 280' },
   [`${mobile} .event-note`]: { fontSize: '14px', gap: '10px' },
   [`${mobile} .event-week-heading h2`]: {
     fontSize: 'min(11.08cqw, 38px)',
