@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-22T09:17:05Z'
+updated: '2026-12-23'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1071,6 +1071,8 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+`MainContentCard.tsx`의 `imagePill`은 이미지 로드 시 `naturalWidth`와 `naturalHeight`가 같은 양수일 때만 `data-square-image`를 표시한다. 여백은 [Find my HOKA 스타일](home-product-design.md#find-my-hoka-정사각형-이미지-2026-12-23)에서 지정한다.
 
 ## 상품 카드 상품명 언어별 굵기 (2026-12-18)
 

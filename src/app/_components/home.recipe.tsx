@@ -213,6 +213,7 @@ export const homeStyles = {
     // Keep the action and its bottom padding inside the card at narrow widths.
     '&&.card': { h: 'auto' },
     '& .card__content': { aspectRatio: '1 / 1', flexShrink: '0' },
+    '& .card__content img[data-square-image]': { paddingBlock: '9.5%' },
     // The Figma text starts inside the square image frame on both platforms.
     '& .card__header': {
       mt: '-4.32%',
