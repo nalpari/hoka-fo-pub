@@ -467,6 +467,15 @@ export const pdpStyles = {
     identity: css({
       minW: '0',
       '& h1': { overflowWrap: 'anywhere' },
+      _web: {
+        '& > :first-child, & > :first-child > :has(> [data-product-price])': { gap: '3' },
+        // Override the shared detail title and price line heights only inside this PC header.
+        '& h1, & h1 span': { fontSize: '36px', lineHeight: '36px!' },
+        '& :is([data-product-selling-price], [data-product-price-unit])': {
+          fontSize: '22px',
+          lineHeight: '1.3!',
+        },
+      },
     }),
     resultsSheetContent: css({ '&&': { p: '24px 16px 0' } }),
     resultsSheetFooter: css({

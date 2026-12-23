@@ -1213,6 +1213,12 @@ HKIT-3837의 모바일 일반 상품 목록에서 GNB 하단과 브레드크럼 
 
 Codex가 Chromium 320px·375px에서 신발 및 의류 목록의 헤더를 측정했다. 간격은 24px·10px·8px, 제목·필터 행 높이는 32px이었다. 필터 열기와 Escape 닫기를 확인했다. 391px 트레일 러닝과 375px 의류에서 제목·상품 수 묶음과 필터 버튼을 수직 가운데 정렬하고 두 요소의 중심 좌표 차이가 0.01px 미만임을 측정했다. 의류는 로컬 예시 상품 0건 상태에서 확인했다.
 
+## PC 상품 상세 상단 타이포그래피 (2026-12-24)
+
+PC 상품 상세 상단은 `pdp.recipe.tsx`의 상세 예외를 사용한다. 상품명은 36px/900/36px, 판매가는 22px/130%로 표시한다. 판매가 숫자 500과 원 단위 700은 기존 상세 규격을 사용한다. 배지와 상품명 사이, 상품명과 가격 사이의 간격은 각각 12px이다. 제목과 가격의 크기는 사용자가 첨부한 484px 프레임을 기준으로 추정했다. [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP) · [상세 표시 데이터](routing.md#pc-상품-상세-상단-식별-정보-2026-12-24)
+
+Chromium에서 `/products/shoe-1`의 PC 1920px 전후를 비교해 성별·활동 행 제거와 상품명 36px·판매가 22px을 확인했다.
+
 ## 상품 카드 본문 공통 정책 (2026-12-17)
 
 일반 상품목록·검색 결과·기획전·Best/New·추천 상품·관심상품·최근 본 상품은 `ProductCard`의 공통 본문 레시피를 사용한다. 홈 베스트셀러, 상품 상세·러닝세션·장바구니·주문 완료의 추천, 퍼블리싱 가이드의 카드 예시에도 적용한다. 타이포그래피는 디자인 시스템의 **PC-Product Details**와 **Mo-Product Details**, 단락 간격은 HOKA Design의 PC·모바일 **Product Details 간격 가이드**를 기준으로 한다. [HOKA 디자인 시스템](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0) · [HOKA Design](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)
