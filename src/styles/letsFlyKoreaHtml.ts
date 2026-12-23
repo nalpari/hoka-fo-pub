@@ -166,6 +166,11 @@ export const letsFlyKoreaHtmlStyles = defineGlobalStyles({
   },
   [`${campaign} .event-week-card-meta small`]: { fontSize: 'clamp(10px, 0.72917vw, 14px)' },
   [`${campaign} .event-week-card .event-cta`]: { justifySelf: 'center' },
+  [`${campaign} .event-week-card .event-cta:is([data-notification-state="completed"], [data-notification-state="closed"])`]:
+    {
+      background: '#b3b3b3',
+      color: 'white',
+    },
   [`${desktop} .event-week-card .event-cta`]: { width: 'min(240px, 100%)' },
   [`${mobile} .event-cta`]: { minHeight: '44px', fontSize: '15px' },
   [`${mobile} .event-hero`]: { aspectRatio: '375 / 480' },

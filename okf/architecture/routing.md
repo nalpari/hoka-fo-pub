@@ -742,6 +742,8 @@ UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_comp
 
 Crew Week는 `data-carousel="mobile"` 영역 바로 아래에 `data-carousel-track`과 `bo-carousel-track` 클래스를 가진 목록을 두고 각 항목에 `bo-carousel-slide` 클래스를 붙인다. FO는 `usePlatform()`이 모바일일 때만 Swiper를 초기화한다. 터치, 마우스 드래그, 가로 휠과 포커스 상태의 방향키·Home·End를 지원한다. PC 전환과 본문 교체 시 인스턴스를 해제한다. 일반 `data-carousel`의 이전·다음 버튼 동작은 유지한다.
 
+2026-12-23 [등록 HTML](../../public/bo-html/lets-fly-korea.html)의 Crew Week 날짜별 버튼은 `data-notification-state`와 본문 문구를 함께 지정한다. 기본값은 `open`(오픈 알림 신청하기)이다. DAY 1 앞의 주석에 있는 `completed`(알림 신청 완료), `closed`(알림 신청 마감) 예시로 해당 날짜의 버튼을 교체한다. 실제 신청 처리와 상태 결정은 서비스 연동 범위다.
+
 키비주얼·인트로·가입 및 구매 혜택은 개별 PC·모바일 이미지를 `picture`로 구분한다. 무료 반품과 쇼핑백도 각각 전용 이미지를 쓴다. 회원가입 링크는 `/signup`이다. 상품 바로가기는 시안에 상세 목적지가 없어 미리보기에서 모자 목록 `/products?category=hats`로 연결했다. 발행 시 운영 담당자가 확정 URL을 지정해야 한다. Crew Week 오픈 알림 버튼은 서비스 미연결 상태로 비활성화되어 있다. [화면 규격과 검증](ui.md#html-등록형-이벤트-스타일-2026-12-21)
 
 375px에서 터치로 Day 1부터 5까지 이동하고 505px에서 마우스 드래그와 키보드 이동을 확인했다. 모바일 탭 선택과 스크롤에 따른 활성 표시, 1024px에서 1025px 전환 시 PC 5열 복원, 1199px에서 1200px 캔버스 유지와 1200px에서 가로 넘침 없음을 확인했다. Collaborations의 WTAPS 다음 버튼과 MARNI 탭도 동작했다.

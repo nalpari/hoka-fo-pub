@@ -2,6 +2,10 @@
 
 - PC 상단의 상품명과 판매가를 각각 36px·22px로 적용하고, 성별·활동 행은 기존 상세 규칙에 따라 표시하지 않는다. [PC 상세 규격](architecture/ui.md#pc-상품-상세-상단-타이포그래피-2026-12-24)
 
+## 2026-12-23 Let’s Fly Korea 알림 버튼
+
+- [Crew Week 날짜별 알림 버튼](architecture/routing.md#html-등록형-이벤트-2026-12-21)에 신청 완료와 마감 표시 예시를 추가하고 PC·모바일에서 세 상태의 크기와 색상을 확인했다.
+
 ## 2026-12-23 Find my HOKA 정사각형 이미지
 
 - [정사각형 이미지에만 상하 여백 9.5%](architecture/home-product-design.md#find-my-hoka-정사각형-이미지-2026-12-23)를 적용하고 운영 이미지 세 종으로 로컬 PC·모바일을 검증했다.
