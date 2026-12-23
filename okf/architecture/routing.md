@@ -605,6 +605,14 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 # 라우팅과 플랫폼
 
+## 회원 혜택과 고객센터 안내 (2026-12-23)
+
+박규진 기획자의 12.23 퍼블 수정사항을 기준으로 Chromium 1440px·375px에서 네 경로를 검증했다.
+
+- `/support/member-benefits`와 `/mypage/rewards`에서 [신규 가입 5% 쿠폰](ui.md#회원-공통-혜택-문구-2026-12-23)을 확인했다.
+- `/support/size-guide`의 [남성·공용 의류 측정 사진](size-guide.md#남성공용-의류-측정-사진-2026-12-23)은 PC 288×216px, 모바일 343×257px로 표시됐다. 여성과 신발로 전환하면 기존 이미지가 로드됐다.
+- `/support/after-sales?tab=return-cautions`에서 `AfterSalesContent.tsx`의 반품처 번호 1551-0458을 확인했다. 모바일에서만 `tel:15510458` 링크가 표시된다.
+
 ## 상품 정보 이미지세트
 
 2026-12-23 사용자 요청에 따라 [상품 상세 본문](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)에서 이미지세트만 [상세 스타일](../../src/app/products/%5Bid%5D/_components/pdp.recipe.tsx)로 처리한다. PC와 모바일 모두 `width: auto`, `max-width: 100%`, `height: auto`로 원본을 중앙 정렬하고 본문보다 클 때만 비율을 유지하며 축소한다. 실측표, Tech Specs, USP의 폭은 유지한다.

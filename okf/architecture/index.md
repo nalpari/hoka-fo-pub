@@ -46,6 +46,7 @@
 
 - [모바일 홈 Best sellers 카테고리 탭](routing.md#모바일-홈-best-sellers-카테고리-탭-2026-12-14) - 오른쪽 화면 끝까지 가로 스크롤, 마지막 탭 뒤 여백 16px.
 
+- [회원 혜택과 고객센터 안내](routing.md#회원-혜택과-고객센터-안내-2026-12-23) - 신규 가입 쿠폰, 의류 측정 사진과 반품처 연락처.
 - [Find my HOKA 정사각형 이미지](home-product-design.md#find-my-hoka-정사각형-이미지-2026-12-23) - PC·모바일의 원본 비율별 여백.
 - [모바일 Find my HOKA 이미지 여백](home-product-design.md#모바일-find-my-hoka-이미지-여백-2026-12-14) - 이미지 영역 1:1. [설명과 하단 여백](home-product-design.md#find-my-hoka-설명과-하단-여백-2026-12-22)
 

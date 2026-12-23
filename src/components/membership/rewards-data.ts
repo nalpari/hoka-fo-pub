@@ -81,7 +81,7 @@ export const tiers = [
 
 export const commonBenefits = [
   {
-    title: '신규 가입 쿠폰 10% 쿠폰',
+    title: '신규 가입 5% 쿠폰',
     description: '가입 즉시 발급, 유효 기간 1년 / 최초 1회 지급, 재가입 시 지급 불가',
     accountMobile: {
       description: '가입 즉시 발급 / 최초 1회 지급, 재가입 시 지급 불가',

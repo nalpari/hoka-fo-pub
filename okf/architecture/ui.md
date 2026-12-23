@@ -1072,6 +1072,10 @@ sources:
 
 # 컴포넌트와 스타일
 
+## 회원 공통 혜택 문구 (2026-12-23)
+
+[공통 혜택 데이터](../../src/components/membership/rewards-data.ts)의 신규 가입 항목은 고객센터와 마이페이지 모두 ‘신규 가입 5% 쿠폰’으로 표시한다. 분기별 등급 쿠폰과 실제 발급 정책은 변경하지 않았다. 출처는 박규진 기획자의 12.23 퍼블 수정사항 1쪽이다.
+
 `MainContentCard.tsx`의 `imagePill`은 이미지 로드 시 `naturalWidth`와 `naturalHeight`가 같은 양수일 때만 `data-square-image`를 표시한다. 여백은 [Find my HOKA 스타일](home-product-design.md#find-my-hoka-정사각형-이미지-2026-12-23)에서 지정한다.
 
 ## 상품 상세 모바일 Top 버튼 위치
@@ -6642,7 +6646,7 @@ SupportTabs의 care/shipping-returns에만54/44px와 PC20/MO16px 탭 문구를 �
 
 ## 배송·반품 탭과 연락처 표시 보정 (2026-11-19)
 
-사용자 화면 코멘트를 우선해 shipping-returns의 선택 탭만700, 미선택400으로 표시한다. 지정 PC 탭의 구조화 데이터는 공통16px/400을 반환했으며 선택 굵기는 사용자 지정 보정값이다. STEP1~6 라벨·운영시간09:00~18:00·TEL.전화번호 전체는500이며 설명 본문400은 유지한다. 반품처 전화080-6666-7777는 usePlatform의 mobile일 때만 밑줄과tel:08066667777 링크를 제공하고 PC에서는 일반 텍스트로 표시한다. 데이터·쿼리·탭 상태 소유자는 유지한다.
+사용자 화면 코멘트를 우선해 shipping-returns의 선택 탭만700, 미선택400으로 표시한다. 지정 PC 탭의 구조화 데이터는 공통16px/400을 반환했으며 선택 굵기는 사용자 지정 보정값이다. STEP1~6 라벨·운영시간09:00~18:00·TEL.전화번호 전체는500이며 설명 본문400은 유지한다. 반품처 전화 1551-0458은 usePlatform의 mobile일 때만 밑줄과 tel:15510458 링크를 제공하고 PC에서는 일반 텍스트로 표시한다. 데이터·쿼리·탭 상태 소유자는 유지한다.
 
 PC1461/MO375에서 선택700·미선택400, 탭 전환 후 굵기 이동과 STEP6개500/본문400을 계산값으로 확인했다. 대상 ESLint/Prettier·TypeScript 검사를 수행했고 관련 Panda 스타일을 생성했다. hoka-markup-handoff 기준으로 기존 공통 옵션의 범위·Typography·플랫폼 소유권과 단일 표시 트리를 점검했다. 전체 build는 이번 보정 후 실행하지 않았다. 출처: 사용자 화면 코멘트, [배송·반품 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design), 작업 트리 src/components/common/molecules/SupportTabs.tsx와 src/app/support/after-sales/_components/AfterSalesContent.tsx.
 
