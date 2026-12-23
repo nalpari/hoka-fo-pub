@@ -57,7 +57,7 @@ export function SpecialExhibitionContent({ categories, heroImage }: SpecialExhib
     <main>
       <section aria-label="기획전 대표 이미지" className={collectionStyles.hero}>
         {heroImage ? (
-          // BO supplies URLs without dimensions. The mobile image's intrinsic height sizes the section.
+          // BO supplies URLs without dimensions. Keep the image in flow on both platforms.
           <img
             alt={heroImage.alt}
             className={collectionStyles.heroImage}

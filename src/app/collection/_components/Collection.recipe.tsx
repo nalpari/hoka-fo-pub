@@ -2,21 +2,15 @@ import { css } from 'styled-system/css';
 
 export const collectionStyles = {
   hero: css({
-    position: 'relative',
     display: 'grid',
-    minH: '1080px',
+    gridTemplateColumns: 'minmax(0, 1fr)',
     placeItems: 'center',
     bg: '#f7f7f9',
-    _mobile: { minH: '0' },
   }),
   heroImage: css({
-    position: 'absolute',
-    inset: '0',
     display: 'block',
     w: 'full',
-    h: 'full',
-    objectFit: 'cover',
-    _mobile: { position: 'static', h: 'auto' },
+    h: 'auto',
   }),
   body: css.raw({ gap: '0', pb: '96px', _mobile: { pb: '72px' } }),
   titleRegion: css.raw({
