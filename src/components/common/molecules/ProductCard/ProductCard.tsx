@@ -86,6 +86,15 @@ type ProductNameProps = {
 };
 /** Product name styled for its card presentation context. */
 function ProductName({ name, href, variant = 'listing' }: ProductNameProps) {
+  const nameContent = name.split(/([가-힣ㄱ-ㅎㅏ-ㅣ]+)/g).map((part, index) =>
+    /[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(part) ? (
+      <span className={productCardStyles.koreanName} key={index}>
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
   return (
     <Typography
       as="p"
@@ -95,7 +104,7 @@ function ProductName({ name, href, variant = 'listing' }: ProductNameProps) {
       variant={variant === 'history' ? 'b4M' : 'b4'}
       mo={variant === 'history' ? 'b7M' : 'b6'}
     >
-      {href ? <Link href={href}>{name}</Link> : name}
+      {href ? <Link href={href}>{nameContent}</Link> : nameContent}
     </Typography>
   );
 }
@@ -193,6 +202,7 @@ function ProductPrice({
           {won(price)}
           <Typography
             data-product-price-unit
+            language="ko"
             variant={detailPrice ? 'b3B' : 'b4B'}
             web={web}
             weight={web ? 'bold' : undefined}

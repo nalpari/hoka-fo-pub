@@ -152,9 +152,13 @@ IA 158의 `EXPLORE > Partnerships > UTMB`, GNB의 `스토리 > Partnerships > UT
 
 사용자가 선택한 내부 IA 258 러닝세션 목록의 `신규 러닝세션 모집 목록` 비고만 삭제했다. 화면·계층·기본/상태 URL과 담당자 연결은 유지한다. 출처: src/data/screenRegistry.ts 작업 트리와 사용자 브라우저 댓글. 기록: codex/gpt-6, 2026-11-04T02:14:31Z.
 
+## 푸터 소셜 링크
+
+공통 푸터는 Instagram과 YouTube를 표시한다. YouTube는 `https://www.youtube.com/@hoka_korea`를 새 창에서 연다. X는 게시 보류 상태로 1월 1일 오픈 범위에서 제외한다. 출처는 박규진 기획자님의 공유 메시지와 `src/data/footerData.ts`의 변경 커밋 `a7b96e6f`다.
+
 ## 고객센터 공용 운영정보 (2026-11-02)
 
-`src/data/supportContacts.ts`의 supportContacts와 supportContactHours를 고객센터 메인과 ShopShell 푸터가 공유한다. 제품·매장 080-960-0456, 온라인 1551-0458, 평일 09:00~18:00·점심 12:00~13:00·토/일/공휴일 휴무는 사용자 지정 화면설계서 기준 고정 안내다. [출처와 실제 검증](architecture/support-design.md#푸터와-고객센터-운영정보-공유-2026-11-02)을 참고한다.
+`src/data/supportContacts.ts`의 supportContacts와 supportContactHours를 고객센터 메인과 ShopShell 푸터가 공유한다. 푸터는 온라인 문의와 평일 운영시간을 표시하고 제품·매장 문의 및 토·일요일·공휴일 휴무 문구는 표시하지 않는다. 고객센터 메인의 공유 데이터는 유지한다. [출처와 기존 검증](architecture/support-design.md#푸터와-고객센터-운영정보-공유-2026-11-02)을 참고한다.
 
 `src/data/footerData.ts`의 Shop 그룹에서 매장 찾기 링크는 노출 보류로 주석 처리한다. [공통 메뉴 노출 범위](architecture/state.md#매장-찾기-공통-메뉴-숨김-2026-12-18)
 
@@ -448,3 +452,7 @@ EveryRun 프리뷰는 제공 시안의 6개 사이즈와 4개 항목을 고정 �
 신발 상품 상세의 300mm 옵션으로 PC·모바일에서 입고 알림 선택 상태를 확인할 수 있다.
 
 - 공통 푸터의 Customer Care 링크는 `FAQs`, 주소 검색 버튼과 팝업 제목은 `주소 찾기`로 표기한다.
+
+### 이벤트 IA 269·270 (2026-12-21)
+
+이벤트 그룹의 IA 269는 Let’s Fly Korea 기본 화면, IA 270은 본디10 커밍순 기본 화면과 알림 신청 확인 상태에 연결한다. 프로젝트 항목으로 등록한다. [이벤트 경로와 운영 연동](architecture/routing.md#html-등록형-이벤트-2026-12-21)

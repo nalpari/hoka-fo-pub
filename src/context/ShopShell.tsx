@@ -738,17 +738,17 @@ function FooterLegalLinks() {
           </Link>
         </Flex>
         <Stack gap="inherit">
-          {supportContacts.map((contact) => (
-            <p key={contact.headingId}>
-              고객센터 ({contact.title}) :{' '}
-              <a href={contact.phoneHref}>{contact.phone}</a>
-            </p>
-          ))}
+          {supportContacts
+            .filter((contact) => contact.headingId !== 'support-contact-customer-title')
+            .map((contact) => (
+              <p key={contact.headingId}>
+                고객센터 ({contact.title}) : <a href={contact.phoneHref}>{contact.phone}</a>
+              </p>
+            ))}
           <p>
             {supportContactHours.operatingHoursTitle} {supportContactHours.operatingHours} (
             {supportContactHours.lunchBreak})
           </p>
-          <p>{supportContactHours.closedDays}</p>
         </Stack>
         <Flex className={shellStyles.FooterLegalLinksStyles.row}>
           <Typography as="span">

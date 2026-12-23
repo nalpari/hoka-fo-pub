@@ -145,7 +145,7 @@ export const collaborationsHtmlStyles = defineGlobalStyles({
   ".hoka-bo-collaborations .bo-copy [lang='en']": {
     letterSpacing: '0',
   },
-  '.hoka-bo-collaborations [data-scroll-to]': {
+  ':is(.hoka-bo-collaborations, .hoka-event) [data-scroll-to]': {
     '&[data-scroll-to-reached]': {
       opacity: '0',
       visibility: 'hidden',
@@ -199,24 +199,6 @@ export const collaborationsHtmlStyles = defineGlobalStyles({
       paddingInline: '18px',
       textStyle: 'ko-common-b6M',
     },
-  },
-  '.hoka-bo-collaborations .bo-collection': {
-    display: 'grid',
-    textDecoration: 'underline',
-    textUnderlineOffset: '2px',
-    '@media (max-width: 1024px)': {
-      textStyle: 'ko-common-b6M',
-    },
-    textStyle: 'ko-common-b4M',
-  },
-  ".hoka-bo-collaborations[data-collection-links='hidden'] .bo-collection": {
-    display: 'none',
-  },
-  '.hoka-bo-collaborations .bo-image-link': {
-    display: 'block',
-  },
-  '.hoka-bo-collaborations .bo-image-link[href]': {
-    _focusVisible: { outline: '2px solid var(--color-focus-ring)', outlineOffset: '-3px' },
   },
   '.hoka-bo-collaborations .bo-photo picture': {
     display: 'block',
@@ -280,11 +262,6 @@ export const collaborationsHtmlStyles = defineGlobalStyles({
       width: 'min(253px, 100%)',
       paddingBottom: '0',
     },
-  },
-  '.hoka-bo-collaborations .bo-product .bo-image-link': {
-    display: 'grid',
-    width: '100%',
-    minHeight: '0',
   },
   '.hoka-bo-collaborations .bo-product picture': {
     display: 'grid',
@@ -394,11 +371,6 @@ export const collaborationsHtmlStyles = defineGlobalStyles({
       textStyle: 'en-common-b6',
     },
     textStyle: 'en-common-b3',
-  },
-  '.hoka-bo-collaborations .bo-collection span': {
-    '@media (min-width: 1025px)': {
-      textBox: 'trim-both cap alphabetic',
-    },
   },
   '.hoka-bo-collaborations h1': {
     '@media (max-width: 1024px)': {

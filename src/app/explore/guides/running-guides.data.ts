@@ -15,8 +15,8 @@ type GuideProduct = {
   facts: readonly [type: string, bestFor: string, feature: string, runner: string];
   weight: string;
   drop: string;
-  unisex?: boolean;
-  comingSoon?: boolean;
+  links?: readonly ('women' | 'men')[];
+  comingSoon?: 'artwork' | 'silhouette';
 };
 
 type GuideGroup = {
@@ -113,7 +113,8 @@ export const roadRunningGuide = {
           ],
           weight: 'W 263g / M 312g',
           drop: '5mm',
-          comingSoon: true,
+          comingSoon: 'artwork',
+          links: [],
         },
         {
           name: 'Clifton 11',
@@ -141,6 +142,7 @@ export const roadRunningGuide = {
           ],
           weight: 'W 242g / M 296g',
           drop: '8mm',
+          links: ['men'],
         },
       ],
     },
@@ -185,8 +187,8 @@ export const roadRunningGuide = {
           ],
           weight: '226g (UNI)',
           drop: '7mm',
-          comingSoon: true,
-          unisex: true,
+          comingSoon: 'silhouette',
+          links: [],
         },
         {
           name: 'Cielo X1 3.0',
@@ -200,8 +202,8 @@ export const roadRunningGuide = {
           ],
           weight: 'W 175g / M 213g',
           drop: '7mm',
-          comingSoon: true,
-          unisex: true,
+          comingSoon: 'silhouette',
+          links: [],
         },
       ],
     },
@@ -231,6 +233,19 @@ export const trailRunningGuide = {
       description: '균형잡힌 쿠션과 안정적인 그립의',
       products: [
         {
+          name: 'Speedgoat 7',
+          image: 'speedgoat-7-figma.webp',
+          description: '빠른 반응성, 강력한 접지력, 트레일의 올라운더',
+          facts: [
+            '쿠션화',
+            '트레일 러닝/하이킹',
+            '뛰어난 접지력과 민첩성',
+            '트레일 입문부터 대회까지 한 켤레로 해결하고 싶은 러너',
+          ],
+          weight: 'M 275g / W 235g',
+          drop: '5mm',
+        },
+        {
           name: 'Challenger 9',
           image: 'challenger-9.webp',
           description: '로드부터 트레일까지 어디서든 편안한 쿠셔닝',
@@ -242,20 +257,8 @@ export const trailRunningGuide = {
           ],
           weight: 'M 280g / W 265g',
           drop: '8mm',
-        },
-        {
-          name: 'Speedgoat 7',
-          image: 'speedgoat-7-1171930-bckt.jpg',
-          imageHasBackdrop: true,
-          description: '빠른 반응성, 강력한 접지력, 트레일의 올라운더',
-          facts: [
-            '쿠션화',
-            '트레일 러닝/하이킹',
-            '뛰어난 접지력과 민첩성',
-            '트레일 입문부터 대회까지 한 켤레로 해결하고 싶은 러너',
-          ],
-          weight: 'M 275g / W 235g',
-          drop: '5mm',
+          comingSoon: 'silhouette',
+          links: [],
         },
         {
           name: 'Mafate 5',
@@ -269,7 +272,8 @@ export const trailRunningGuide = {
           ],
           weight: 'M 332g / W 286g',
           drop: '8mm',
-          comingSoon: true,
+          comingSoon: 'silhouette',
+          links: [],
         },
       ],
     },
@@ -283,7 +287,7 @@ export const trailRunningGuide = {
       products: [
         {
           name: 'Tecton X4',
-          image: 'tecton-x4-1176632-fntn.webp',
+          image: 'tecton-x4.webp',
           description: '트레일에서의 빠른 레이스를 위해 설계된 Tecton',
           facts: [
             '레이스화',
@@ -293,7 +297,8 @@ export const trailRunningGuide = {
           ],
           weight: 'M 275g / W 234g',
           drop: '5mm',
-          unisex: true,
+          comingSoon: 'silhouette',
+          links: [],
         },
       ],
     },

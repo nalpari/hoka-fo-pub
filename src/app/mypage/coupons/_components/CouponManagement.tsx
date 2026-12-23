@@ -119,7 +119,7 @@ type CouponItem = {
   id: string;
   name: string;
   benefit: string;
-  condition: string;
+  condition?: string;
   expiresAt: string;
   quantity: number;
   redemptionChannel: string;
@@ -178,7 +178,9 @@ function CouponCard({ coupon, onDetails }: CouponCardProps) {
           ) : null}
         </HStack>
         <Stack gap="6px" _mobile={{ gap: '4px' }}>
-          <Typography variant="b6">{coupon.condition}</Typography>
+          <Typography variant="b6" language="ko" className={couponStyles.condition}>
+            {coupon.condition}
+          </Typography>
           <Typography variant="b6" language="en" tone="tertiary">
             {coupon.expiresAt}
           </Typography>
@@ -341,7 +343,6 @@ const couponSamples: Pick<
   {
     name: '30% 할인 쿠폰',
     benefit: '10,000원',
-    condition: '50,000원 이상 구매 시',
     expiresAt: '2026.09.15 19:49 ~ 2026.10.15 23:59',
     category: '배송 할인',
   },
@@ -375,6 +376,7 @@ const detailPreviewCoupons = coupons.map((coupon, index) =>
 );
 /**
  * [ 개발팀 바인딩 ] RouteContent의 쿠폰 목록과 상세 표시 데이터는 미리보기 fixture입니다.
+ * condition은 선택적 표시 문구이며 값이 없어도 쿠폰 카드의 문구 영역은 유지합니다.
  * 더보기와 상세·임직원 등록 안내 열기/닫기는 로컬 조작이며, employee와 preview는 미리보기 seed입니다.
  * 임직원 안내를 닫으면 실제 열기 버튼으로 포커스를 복귀하며 발급 요청이나 목록 갱신은 수행하지 않습니다.
  * 실제 연동 소유자가 회원별 쿠폰 조회와 추가 조회, pending·실패·재시도·최신 응답 반영을 연결합니다.
