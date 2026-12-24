@@ -453,7 +453,7 @@ function MenuDrawerBackButton({ label, onBack, buttonRef }: MenuDrawerBackButton
           size="24px"
           aria-hidden="true"
         />
-        <Typography web="h2B" mo="h7B">
+        <Typography web="h2B" mo="h8B">
           {label}
         </Typography>
       </Flex>
