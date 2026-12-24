@@ -154,7 +154,7 @@ IA 158의 `EXPLORE > Partnerships > UTMB`, GNB의 `스토리 > Partnerships > UT
 
 ## 푸터 소셜 링크
 
-공통 푸터는 Instagram과 YouTube를 표시한다. YouTube는 `https://www.youtube.com/@hoka_korea`를 새 창에서 연다. X는 게시 보류 상태로 1월 1일 오픈 범위에서 제외한다. 출처는 박규진 기획자님의 공유 메시지와 `src/data/footerData.ts`의 변경 커밋 `a7b96e6f`다.
+공통 푸터는 Instagram과 YouTube를 표시한다. Instagram은 `https://www.instagram.com/hokakorea.official/`, YouTube는 `https://www.youtube.com/@hoka_korea`를 새 창에서 연다. X는 게시 보류 상태로 1월 1일 오픈 범위에서 제외한다. 출처는 사용자 요청과 `src/data/footerData.ts` 작업 트리, 기존 소셜 링크 변경 커밋 `a7b96e6f`다.
 
 ## 고객센터 공용 운영정보 (2026-11-02)
 
