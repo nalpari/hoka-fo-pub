@@ -113,7 +113,9 @@ import {
   productInformationPreviewLines,
 } from './pdp.recipe';
 
-const ProductDetailViewerContent = dynamic(() => import('./ProductDetailViewerContent'), {
+const loadViewerContent = () => import('./ProductDetailViewerContent');
+
+const ProductDetailViewerContent = dynamic(loadViewerContent, {
   loading: () => <Typography role="status">상품 이미지를 불러오는 중입니다.</Typography>,
 });
 class ViewerContentBoundary extends Component<
@@ -202,6 +204,8 @@ function ProductDetailImageViewer({
       as="section"
       position="relative"
       w="100%"
+      minH="calc(100svh - var(--layout-site-header-height))"
+      _mobile={{ minH: 'auto' }}
       maxW="var(--layout-web-content-max-width)"
       mx="auto"
       bg="var(--color-white-000)"
@@ -242,6 +246,10 @@ type ProductImageGridProps = {
   onOpenImage: (index: number) => void;
 };
 function ProductImageGrid({ images, productName, onOpenImage }: ProductImageGridProps) {
+  useEffect(() => {
+    loadViewerContent().catch(() => {});
+  }, []);
+
   return (
     <Grid aria-label="상품 이미지" gap="4" gridTemplateColumns="repeat(2, minmax(0, 1fr))">
       {images.map((image, index) => (
