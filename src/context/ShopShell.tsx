@@ -1682,7 +1682,7 @@ function MegaMenuContent({ menu, onClose }: MegaMenuContentProps) {
       gap="4"
       w="min(1558px, calc(100% - 110px))"
       mx="auto"
-      py="72px"
+      py="56px"
     >
       <MegaMenuList columns={menu.columns} onClose={onClose} />
       <MegaMenuAD {...menu.promo} onClick={onClose} />

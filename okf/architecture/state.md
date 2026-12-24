@@ -252,6 +252,10 @@ sources:
     title: 'src/app/cart/page.tsx'
 ---
 
+## PC 내비게이션 상하 여백
+
+PC 메가메뉴 콘텐츠의 상하 패딩은 각각 56px이다. 출처는 HKIT-3904 사용자 첨부와 `src/context/ShopShell.tsx` 작업 트리다.
+
 ## 모바일 메뉴 2depth 제목 크기
 
 모바일 메뉴 2depth 카테고리 제목은 20px의 `h8B`를 사용한다. 출처는 HKIT-3903 사용자 첨부와 `src/context/ShopShell.tsx` 작업 트리다.
