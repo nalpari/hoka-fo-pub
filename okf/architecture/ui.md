@@ -4605,6 +4605,10 @@ Typography 가이드 코드에도 Button 가이드와 같은 태그·속성·문
 
 기본 `TextInput`의 `:focus-visible` outline은 2px 굵기를 유지하고 offset을 -2px로 두어 기존 입력 테두리 위에 겹쳐 표시한다. 바깥 여백에 별도 테두리가 추가되지 않는다. boxed `FormField`의 inset box-shadow와 `SearchField` 내부 입력의 outline 제거 동작은 그대로 유지한다. 출처는 `src/components/common/atoms/TextInput.tsx`다. 브라우저 시각 검증은 수행하지 않았다.
 
+## 툴팁 호버 지연 옵션
+
+`HelpTooltip`의 선택적 `hoverDelay`는 마우스 호버로 여는 지연 시간을 밀리초로 지정한다. 생략 시 기존 라이브러리 기본값을 유지한다. 상품 상세 Tech Specs는 `0`을 전달한다. 출처는 사용자 요청과 `src/components/common/molecules/HelpTips.tsx` 작업 트리다.
+
 ## 툴팁·토글팁 공통 사용 기준 (2026-10-30)
 
 Figma의 [사용 기준](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0?node-id=274-7275&m=dev)과 [네 방향 컴포넌트](https://www.figma.com/design/0dCBZJvU7aacxImQTV843M/HOKA-design-system-v1.0?node-id=342-38101&m=dev)를 기준으로 `HelpTooltip`은 짧은 보조 설명에, `HelpToggletip`은 제목·설명과 선택적 확인 액션을 담는 도움말에 사용한다. 둘 다 상·하·좌·우 방향과 i/? 안내 아이콘을 지원하며 포털에서 렌더링한다. Figma의 흰 `color/bg/secondary` 배경은 프로젝트의 `surface.default`를 사용한다. 로그인 아이디 저장 안내는 현재 `HelpToggletip`으로 제목과 설명을 표시한다. 서비스 API 연결에는 변화가 없다.

@@ -511,6 +511,10 @@ PC 1920px에서 주문/배송조회 날짜 22px를 확인했다. PC 1920px·모�
 
 두 플랫폼의 기본 목업은 [PC 기준 공통 주문 그룹](../../src/components/orders/orders.data.ts)을 사용한다. 준비된 `line`에 `additionalLines`가 있으면 한 주문정보 아래 같은 상세 진입 식별자로 표시한다. 기존 단일 상품 데이터와 외부에서 제공한 현재 목록도 그대로 표시한다. PC·모바일에서 취소완료와 환불완료를 각각 눌러 대응하는 상세 제목이 표시되는 것을 확인했다.
 
+## 상품 상세 Tech Specs 툴팁 호버
+
+상품 상세 Tech Specs의 무게·드롭·척도 안내는 PC 마우스 호버 시 지연 없이 열린다. 모바일 터치와 키보드 조작은 기존 동작을 유지한다. 공통 `HelpTooltip`의 다른 호출은 기본 호버 지연을 유지한다. 출처는 사용자 요청과 `ProductDetailContent.tsx`, `HelpTips.tsx` 작업 트리다.
+
 ## 상품 상세 Tech Specs 그래프 라벨 정렬 (HKIT-3878)
 
 PC·모바일 공통 `ProductTechnicalScale`은 트랙 아래 라벨을 동일 너비 열로 배치한다. 가운데 문구는 트랙 전체 폭의 중앙에, 양 끝 문구는 각각 트랙의 시작과 끝에 맞춘다. 출처는 [HKIT-3878 첨부 화면](https://hokakorea.atlassian.net/jira/browse/HKIT-3878)과 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다.

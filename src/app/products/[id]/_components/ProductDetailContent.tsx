@@ -721,6 +721,7 @@ function ProductDetailSpecificationList({
                 maxWidth={item.helpMaxWidth}
                 side="bottom"
                 iconColor="black.50"
+                hoverDelay={0}
                 className={pdpStyles.techSpecs.labelOffset}
               />
             ) : null}
@@ -809,6 +810,7 @@ function ProductTechnicalScale({
             maxWidth={helpMaxWidth}
             side="bottom"
             iconColor="black.50"
+            hoverDelay={0}
             className={pdpStyles.techSpecs.labelOffset}
           />
         ) : undefined,
