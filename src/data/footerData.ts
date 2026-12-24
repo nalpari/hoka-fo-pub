@@ -18,7 +18,7 @@ export const footerGroups: FooterGroup[] = [
   //   ],
   // },
   {
-    title: 'ABOUT US',
+    title: 'About Us',
     links: [
       { label: '로드 러닝 가이드', to: '/explore/guides/road-running' },
       { label: '트레일 러닝 가이드', to: '/explore/guides/trail-running' },

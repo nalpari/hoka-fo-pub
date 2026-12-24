@@ -164,7 +164,7 @@ IA 158의 `EXPLORE > Partnerships > UTMB`, GNB의 `스토리 > Partnerships > UT
 
 ### 푸터 ABOUT US 메뉴 (2026-12-18)
 
-공통 푸터의 첫 그룹 `ABOUT US`는 로드 러닝 가이드, 트레일 러닝 가이드, GORE-TEX®, UTMB, HOKA X Collaborations 순서로 표시한다. 푸터 GORE-TEX®의 주소는 사용자 지정 `/story/gore-tex`이며 화면은 구현 대기 상태다. 나머지 네 항목은 스토리 메뉴와 같은 화면을 연다. 출처는 사용자 브라우저 코멘트, `src/data/footerData.ts`와 `src/data/megaMenu.ts` 작업 트리다.
+공통 푸터의 첫 그룹 `About Us`는 로드 러닝 가이드, 트레일 러닝 가이드, GORE-TEX®, UTMB, HOKA X Collaborations 순서로 표시한다. 제목의 대소문자는 PC·모바일에서 동일하다. 푸터 GORE-TEX®의 주소는 사용자 지정 `/story/gore-tex`이며 화면은 구현 대기 상태다. 나머지 네 항목은 스토리 메뉴와 같은 화면을 연다. 출처는 사용자 브라우저 코멘트, HKIT-3906 요청, `src/data/footerData.ts`와 `src/data/megaMenu.ts` 작업 트리다.
 
 Chrome PC 1203px·모바일 375px에서 표시 순서와 목적지, 모바일 아코디언을 확인했다. 기존 스토리 화면 네 곳은 개발 서버에서 응답 200을 확인했다.
 
