@@ -18,7 +18,7 @@ export const footerGroups: FooterGroup[] = [
   //   ],
   // },
   {
-    title: 'ABOUT US',
+    title: 'About Us',
     links: [
       { label: '로드 러닝 가이드', to: '/explore/guides/road-running' },
       { label: '트레일 러닝 가이드', to: '/explore/guides/trail-running' },
@@ -54,13 +54,19 @@ export const footerGroups: FooterGroup[] = [
       { label: '클리프톤', to: '/products?collection=클리프톤' },
       { label: '스피드고트', to: '/products?collection=스피드고트' },
       { label: '마파테', to: '/products?collection=마파테' },
-      { label: '호파라', to: '/products?collection=호파라' },
+      { label: '아라히', to: '/products?collection=아라히' },
     ],
   },
 ];
 
 export const socials = [
-  { label: 'Instagram', file: 'instagram.svg' },
+  {
+    label: 'Instagram',
+    file: 'instagram.svg',
+    href: 'https://www.instagram.com/hokakorea.official/',
+    target: '_blank',
+    rel: 'noopener noreferrer',
+  },
   {
     label: 'YouTube',
     file: 'youtube.svg',

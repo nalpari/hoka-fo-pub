@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-28'
+updated: '2026-12-28T01:06:37Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -513,6 +513,10 @@ PC 1920px에서 주문/배송조회 날짜 22px를 확인했다. PC 1920px·모�
 
 두 플랫폼의 기본 목업은 [PC 기준 공통 주문 그룹](../../src/components/orders/orders.data.ts)을 사용한다. 준비된 `line`에 `additionalLines`가 있으면 한 주문정보 아래 같은 상세 진입 식별자로 표시한다. 기존 단일 상품 데이터와 외부에서 제공한 현재 목록도 그대로 표시한다. PC·모바일에서 취소완료와 환불완료를 각각 눌러 대응하는 상세 제목이 표시되는 것을 확인했다.
 
+## 상품 상세 Tech Specs 툴팁 호버
+
+상품 상세 Tech Specs의 무게·드롭·척도 안내는 PC 마우스 호버 시 지연 없이 열린다. 모바일 터치와 키보드 조작은 기존 동작을 유지한다. 공통 `HelpTooltip`의 다른 호출은 기본 호버 지연을 유지한다. 출처는 사용자 요청과 `ProductDetailContent.tsx`, `HelpTips.tsx` 작업 트리다.
+
 ## 상품 상세 Tech Specs 그래프 라벨 정렬 (HKIT-3878)
 
 PC·모바일 공통 `ProductTechnicalScale`은 트랙 아래 라벨을 동일 너비 열로 배치한다. 가운데 문구는 트랙 전체 폭의 중앙에, 양 끝 문구는 각각 트랙의 시작과 끝에 맞춘다. 출처는 [HKIT-3878 첨부 화면](https://hokakorea.atlassian.net/jira/browse/HKIT-3878)과 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다.
@@ -606,6 +610,20 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 상품 상세 단일 이미지 확대 (2026-12-28)
+
+PC 상품 상세 뷰어는 선택한 색상의 이미지 목록으로 왼쪽 미리보기를 직접 그린다. 한 장일 때도 미리보기 열 100px과 간격 16px을 유지하고 오른쪽 남은 너비에 확대 이미지를 표시한다. 이때 미리보기는 선택된 상태로 비활성화하며 하단 점은 숨긴다. 여러 장일 때는 기존 캐러셀의 선택 위치와 이동 동작을 공유한다. 공통 페이지네이션과 모바일 캐러셀의 표시 규칙은 그대로다.
+
+뷰어를 닫을 때 PC에서는 처음 누른 이미지 버튼으로, 모바일로 전환된 경우에는 상품 이미지 영역으로 초점을 돌린다. 출처는 사용자 제보와 `src/app/products/[id]/_components/`의 `ProductDetailViewerContent.tsx`, `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다.
+
+Codex가 로컬 프로덕션 빌드의 `/products/pdp-preview/apparel`을 Chromium에서 확인했다. PC 1440px에서 Pink·Red·Blue는 미리보기 너비 100px, 확대 너비 1324px이다. 이 세 색상은 예제 원본이 74×74px이므로 선명한 확대에는 색상별 고해상도 이미지가 필요하다. Black 6장과 `/products/shoe-1` 8장에서는 이미지 전환, 닫기와 초점 복귀를 확인했다. 모바일 390·1024px의 캐러셀, PC 1025·1199·1200·1920px의 배치, 뷰어를 연 채 PC와 모바일을 오갈 때의 초점 복원도 확인했다.
+
+## 상품 상세 이미지 뷰어 높이와 사전 로딩 (2026-12-24)
+
+PC 상품 이미지 뷰어는 사이트 헤더를 제외한 화면 높이를 최소 높이로 확보해 로딩 중 푸터가 위로 올라오는 것을 방지한다. 모바일은 최소 높이를 자동으로 유지한다. PC 이미지 그리드가 마운트되면 뷰어 콘텐츠를 사전 로딩하고 실패 시 기존 동적 로딩과 오류 경계를 유지한다. 출처는 사용자 요청과 `src/app/products/[id]/_components/ProductDetailContent.tsx` 작업 트리다.
+
+Codex가 로컬 `/products/shoe-1`에서 PC 이미지 확대·닫기와 뷰어 최소 높이, 모바일 390px의 기존 캐러셀을 확인했다. 로딩 지연 상황과 사전 로딩의 성능 개선은 측정하지 않았다.
 
 ## 회원 혜택과 고객센터 안내 (2026-12-23)
 

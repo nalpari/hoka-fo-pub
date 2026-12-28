@@ -156,17 +156,17 @@ IA 158의 `EXPLORE > Partnerships > UTMB`, GNB의 `스토리 > Partnerships > UT
 
 ## 푸터 소셜 링크
 
-공통 푸터는 Instagram과 YouTube를 표시한다. YouTube는 `https://www.youtube.com/@hoka_korea`를 새 창에서 연다. X는 게시 보류 상태로 1월 1일 오픈 범위에서 제외한다. 출처는 박규진 기획자님의 공유 메시지와 `src/data/footerData.ts`의 변경 커밋 `a7b96e6f`다.
+공통 푸터는 Instagram과 YouTube를 표시한다. Instagram은 `https://www.instagram.com/hokakorea.official/`, YouTube는 `https://www.youtube.com/@hoka_korea`를 새 창에서 연다. X는 게시 보류 상태로 1월 1일 오픈 범위에서 제외한다. 출처는 사용자 요청과 `src/data/footerData.ts` 작업 트리, 기존 소셜 링크 변경 커밋 `a7b96e6f`다.
 
 ## 고객센터 공용 운영정보 (2026-11-02)
 
 `src/data/supportContacts.ts`의 supportContacts와 supportContactHours를 고객센터 메인과 ShopShell 푸터가 공유한다. 푸터는 온라인 문의와 평일 운영시간을 표시하고 제품·매장 문의 및 토·일요일·공휴일 휴무 문구는 표시하지 않는다. 고객센터 메인의 공유 데이터는 유지한다. [출처와 기존 검증](architecture/support-design.md#푸터와-고객센터-운영정보-공유-2026-11-02)을 참고한다.
 
-`src/data/footerData.ts`의 Shop 그룹에서 매장 찾기 링크는 노출 보류로 주석 처리한다. [공통 메뉴 노출 범위](architecture/state.md#매장-찾기-공통-메뉴-숨김-2026-12-18)
+`src/data/footerData.ts`의 Shop 그룹에서 매장 찾기 링크는 노출 보류로 주석 처리한다. 마지막 항목은 `아라히`로 표시하고 아라히 상품 목록으로 연결한다. [공통 메뉴 노출 범위](architecture/state.md#매장-찾기-공통-메뉴-숨김-2026-12-18)
 
 ### 푸터 ABOUT US 메뉴 (2026-12-18)
 
-공통 푸터의 첫 그룹 `ABOUT US`는 로드 러닝 가이드, 트레일 러닝 가이드, GORE-TEX®, UTMB, HOKA X Collaborations 순서로 표시한다. 푸터 GORE-TEX®의 주소는 사용자 지정 `/story/gore-tex`이며 화면은 구현 대기 상태다. 나머지 네 항목은 스토리 메뉴와 같은 화면을 연다. 출처는 사용자 브라우저 코멘트, `src/data/footerData.ts`와 `src/data/megaMenu.ts` 작업 트리다.
+공통 푸터의 첫 그룹 `About Us`는 로드 러닝 가이드, 트레일 러닝 가이드, GORE-TEX®, UTMB, HOKA X Collaborations 순서로 표시한다. 제목의 대소문자는 PC·모바일에서 동일하다. 푸터 GORE-TEX®의 주소는 사용자 지정 `/story/gore-tex`이며 화면은 구현 대기 상태다. 나머지 네 항목은 스토리 메뉴와 같은 화면을 연다. 출처는 사용자 브라우저 코멘트, HKIT-3906 요청, `src/data/footerData.ts`와 `src/data/megaMenu.ts` 작업 트리다.
 
 Chrome PC 1203px·모바일 375px에서 표시 순서와 목적지, 모바일 아코디언을 확인했다. 기존 스토리 화면 네 곳은 개발 서버에서 응답 200을 확인했다.
 

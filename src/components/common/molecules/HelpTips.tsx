@@ -24,6 +24,8 @@ type SignifierProps = {
 type TooltipProps = SignifierProps & {
   text: string;
   side?: HelpTipSide;
+  /** 마우스 호버 시 열기 지연 시간(ms)이며 생략하면 기본값을 사용합니다. */
+  hoverDelay?: number;
 } & ({ variant?: 'standard'; maxWidth?: never } | { variant: 'description'; maxWidth?: number });
 
 type ToggletipProps = SignifierProps & {
@@ -148,6 +150,7 @@ export function HelpTooltip({
   side = 'top',
   variant = 'standard',
   maxWidth,
+  hoverDelay,
 }: TooltipProps) {
   const [open, setOpen] = useState(false);
   const description = variant === 'description';
@@ -155,6 +158,7 @@ export function HelpTooltip({
   return (
     <BaseTooltip.Root open={open} onOpenChange={setOpen}>
       <BaseTooltip.Trigger
+        delay={hoverDelay}
         closeOnClick={false}
         render={renderSignifier({ label, icon, iconColor, className })}
         onClick={() => setOpen((current) => !current)}

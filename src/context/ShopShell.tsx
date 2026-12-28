@@ -453,7 +453,7 @@ function MenuDrawerBackButton({ label, onBack, buttonRef }: MenuDrawerBackButton
           size="24px"
           aria-hidden="true"
         />
-        <Typography web="h2B" mo="h7B">
+        <Typography web="h2B" mo="h8B">
           {label}
         </Typography>
       </Flex>
@@ -1682,7 +1682,7 @@ function MegaMenuContent({ menu, onClose }: MegaMenuContentProps) {
       gap="4"
       w="min(1558px, calc(100% - 110px))"
       mx="auto"
-      py="72px"
+      py="56px"
     >
       <MegaMenuList columns={menu.columns} onClose={onClose} />
       <MegaMenuAD {...menu.promo} onClick={onClose} />
