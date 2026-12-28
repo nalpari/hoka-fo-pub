@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-28T04:09:00Z'
+updated: '2026-12-28T04:39:32Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -883,7 +883,7 @@ PC·모바일 모두 현재 이미지의 [정사각형 여부에 따라 여백�
 
 ## 루트 레이아웃의 폰트별 문자 범위 (2026-12-08)
 
-`src/app/layout.tsx`의 기존 `next/font/local` 선언에 `declarations`로 `unicode-range`를 지정한다. The Future HOKA의 8개 face는 기본 라틴 인쇄 문자와 굽은 작은따옴표를, Pretendard의 9개 face는 한글 음절과 자모를 담당한다. 루트의 CSS 변수로 모든 앱 경로에 적용하며 각 face의 굵기·기울임, `display: 'swap'`, `preload: false`를 유지한다. 작업 트리 출처는 `src/app/layout.tsx`다. [공통 타이포그래피 연결](ui.md#영문숫자한글의-유니코드-글꼴-지정-2026-12-08).
+`src/app/layout.tsx`의 기존 `next/font/local` 선언에 `declarations`로 `unicode-range`를 지정한다. The Future HOKA의 8개 face는 기본 라틴 인쇄 문자와 굽은 작은따옴표를 지원한다. Pretendard의 9개 face는 한글 음절과 자모를 지원하고, 2026-12-28부터 기본 라틴 인쇄 문자도 포함한다. 기본 스택은 여전히 The Future HOKA가 먼저다. [멤버십 소개 PC](event-publishing.md#멤버십-소개-검증-기록-2026-12-28)의 안내문처럼 Pretendard를 먼저 지정한 곳에서만 해당 글꼴로 영문과 숫자를 표시한다. 각 face의 굵기·기울임, `display: 'swap'`, `preload: false`를 유지한다. 작업 트리 출처는 `src/app/layout.tsx`다. [공통 타이포그래피 연결](ui.md#영문숫자한글의-유니코드-글꼴-지정-2026-12-08).
 
 `/login/account-locked`, `/support/inquiries/new/preview-order-required`와 러닝세션 결과 Alert 미리보기는 [공통 Alert 본문 크기](ui.md#공통-alert-본문-크기-2026-12-01)를 사용한다.
 

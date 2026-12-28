@@ -4,12 +4,13 @@ title: '이벤트 퍼블리싱 정책'
 description: '이벤트 본문 유형 선택, 공통 동작, 화면 등록과 PC·모바일 검수 방법을 설명한다.'
 tags: [events, publishing, react, panda-css]
 status: draft
-updated: '2026-12-28'
+updated: '2026-12-28T04:39:32Z'
 generated:
   by: codex/gpt-6
-  at: '2026-12-28T04:06:00Z'
+  at: '2026-12-28T04:39:32Z'
 source_revision: d8ad7003cd304878a6eaa05093ab5a3488c929f2
 working_tree_sources:
+  - src/app/layout.tsx
   - src/app/events/events.data.ts
   - src/app/events/[slug]/page.tsx
   - src/app/events/[slug]/_components/MembershipEvent.tsx
@@ -114,6 +115,9 @@ sources:
 
 ## 멤버십 소개 검증 기록 (2026-12-28)
 
+- Codex가 피그마 1배율 PNG와 로컬 Chromium의 1920px 본문을 같은 좌표에서 비교했다. 기본형 1920 × 4374px과 세 안내문 펼침형 1920 × 5105px에서 공통 헤더·푸터를 제외했다. 피그마의 마지막 한 줄은 일부만 불투명하고 브라우저에는 푸터가 포함돼 두 상태 모두 해당 줄을 계산에서 뺐다.
+- 키비주얼과 혜택 카드는 기존 WebP를 재압축 없이 표시한다. PC에서 안내문과 오픈 소개 본문은 숫자와 영문까지 Pretendard를 사용하고, 카드의 ADVANCED와 A/S 1은 The Future HOKA의 자간 0을 적용한다. 쿠폰 금액과 한글 혜택의 기준선, 혜택 구분자 간격, 접수 상세 강조와 안내문 밑줄을 조정했다.
+- RGB 각 채널의 절대 차이를 전체 픽셀에 걸쳐 평균한 값은 0~255 범위에서 기본형 1.876 → 0.986, 펼침형 2.607 → 1.188이었다. 한 채널이라도 차이가 16을 넘는 픽셀은 각각 152,472 → 101,240개와 257,204 → 176,080개였다. 사진의 압축 흔적과 글자·도형의 가장자리 표현 차이가 남았다.
 - PC 1920px에서 헤더와 푸터를 제외한 본문 높이는 기본 4,373px, 모두 펼침 5,104px이었다. 두 시안의 높이와 정수 반올림 기준으로 일치했다. 열 간격 24·24·25px, 쿠폰 행 간격 60px과 위 표의 주요 타이포그래피를 계산 스타일로 대조했다. The Future HOKA Regular·Medium·Bold·Black과 Pretendard Regular·Medium·SemiBold·Bold·ExtraBold·Black 파일 로드를 확인했다.
 - 클릭·Enter·Space로 각 안내문을 독립적으로 여닫고 화면 폭을 바꿔도 열린 항목을 유지했다. 1024px 이하 모바일과 1025·1199px의 1200px PC 캔버스, 1200·1920px 화면을 확인했다. 375px에서 섹션 제목은 24px·900, 본문은 16px·400이다. 320px에서 이벤트 본문은 폭 안에 맞고 기존 공통 푸터의 사업자정보확인 링크가 약 2px 넘친다.
 - IA에서 화면명과 주소로 검색해 경로와 작업 파일을 확인했다. 세 이벤트는 HTTP 200, 미등록 slug는 404였다. 회원가입은 외부 주소와 쿼리까지만 검증했다. 위의 HTML 예시는 로컬 이벤트 본문에 넣어 확인했으며 실제 BO 저장·발행은 검증하지 않았다.

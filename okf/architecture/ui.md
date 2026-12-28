@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-28T04:09:00Z'
+updated: '2026-12-28T04:39:32Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1384,6 +1384,8 @@ Chromium 1440px·390px에서 신발과 의류 PDP의 간격을 실측했다. 퍼
 `ProductCard.recipe.tsx`의 `recommendation` 본문에서 할인율에 PC·모바일 모두 Medium(500)을 적용한다. 이 레시피는 상품 상세와 다른 추천 레일에서 공유한다. Chromium 1440px·390px의 `/products/shoe-1`에서 추천 카드의 `20%` 굵기가 500으로 계산됨을 확인했다. 출처는 사용자 브라우저 코멘트와 해당 레시피 작업 트리다. [HKIT-3789](https://hokakorea.atlassian.net/jira/browse/HKIT-3789)
 
 ## 영문·숫자·한글의 유니코드 글꼴 지정 (2026-12-08)
+
+2026-12-28 멤버십 소개 PC의 안내문과 오픈 소개 본문은 `--font-pretendard`를 우선한다. 루트의 기존 Pretendard 등록에 `U+0020-007E`를 포함하고 공통 스택 순서는 유지했다. Codex가 Chromium에서 안내문 본문의 Pretendard Regular와 보기·닫기의 SemiBold를 확인했다. Let’s Fly Korea는 본문 폭 1905px에서 문자 범위 변경 전후의 전체 본문 캡처가 일치했다. [멤버십 픽셀 검수](event-publishing.md#멤버십-소개-검증-기록-2026-12-28)
 
 HKIT-3759의 혼합 상품명과 가격을 위해 `--font-family-korean`도 공통 폰트 스택을 사용한다. RootLayout의 문자 범위에 따라 ‘W 마하 PRO’의 영문과 ‘219,000원’의 숫자·쉼표는 The Future HOKA로, ‘마하’와 ‘원’은 Pretendard로 표시한다. 두 폰트가 다루지 않는 문자는 Arial 및 시스템 폴백을 사용한다. Panda `ko` 토큰과 CSS 변수 직접 사용처에 같은 스택이 적용된다. `Typography.language`의 기존 크기·행간·자간·굵기 선택 규칙은 유지한다. 작업 트리 출처는 `src/styles/global.scss`와 `src/components/common/atoms/Typography.tsx`다. [루트 폰트 등록](routing.md#루트-레이아웃의-폰트별-문자-범위-2026-12-08).
 

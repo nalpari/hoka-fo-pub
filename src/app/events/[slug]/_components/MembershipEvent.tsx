@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 import type { ReactNode } from 'react';
 
-import { css } from 'styled-system/css';
+import { css, cx } from 'styled-system/css';
 import { Box, Flex, Stack } from 'styled-system/jsx';
 
 import { Typography } from '@/components/common/atoms/Typography';
@@ -13,6 +13,8 @@ import { ContentSection } from '@/components/common/layouts/ContentSection';
 
 const imageRoot = '/images/events/membership';
 
+const koreanCopy = 'var(--font-pretendard), var(--font-family-base)';
+
 // [ 개발팀 바인딩 ] 이벤트 담당자가 제공하는 고정 표시 자료다. 등급 판정과 쿠폰 지급은 이 화면에서 처리하지 않는다.
 const membership = {
   signupUrl: 'https://hokakorea.co.kr/signup?from=header',
@@ -22,13 +24,16 @@ const membership = {
     {
       title: '등급 부스팅 혜택',
       image: `${imageRoot}/welcome.webp`,
-      description: 'ADVANCED 등급을 부여해드립니다.',
+      descriptionPrefix: 'ADVANCED',
+      description: ' 등급을 부여해드립니다.',
       benefit: '7% 할인 쿠폰, 무료 반품 쿠폰 2장 지급',
     },
     {
-      title: 'A/S 1만원 혜택',
+      titlePrefix: 'A/S 1',
+      title: '만원 혜택',
       image: `${imageRoot}/service.webp`,
-      description: 'A/S 1만원 혜택을 제공해드립니다.',
+      descriptionPrefix: 'A/S 1',
+      description: '만원 혜택을 제공해드립니다.',
     },
   ],
   coupons: [
@@ -72,7 +77,7 @@ const membership = {
 
 const styles = {
   campaign: css({
-    '--section-space': 'clamp(96px, 8.3333vw, 160px)',
+    '--section-space': 'clamp(96px, 100vw / 12, 160px)',
     '--event-cta-background': 'var(--hoka-brand)',
     '--event-cta-color': 'black',
     '--event-cta-hover': '#5bbfff',
@@ -129,6 +134,8 @@ const styles = {
     letterSpacing: '-0.02em',
     _mobile: { fontSize: '16px' },
   }),
+  koreanCopy: css({ _web: { fontFamily: koreanCopy } }),
+  alignBaseline: css({ _web: { position: 'relative', bottom: '1px' } }),
   celebration: css({
     textStyle: 'en-wide-d3',
     minHeight: '70px',
@@ -181,18 +188,22 @@ const styles = {
     lineHeight: '1.2',
     _mobile: { fontSize: '22px' },
   }),
+  giftPrefix: css({ letterSpacing: '0' }),
   giftBody: css({
     fontSize: 'clamp(16px, 2.66cqw, 20px)',
     lineHeight: '1.5',
     letterSpacing: '-0.02em',
+    _web: { wordSpacing: '0.025em' },
     _mobile: { fontSize: '16px' },
   }),
   giftBenefit: css({
     fontSize: 'clamp(14px, 2.13cqw, 16px)',
     lineHeight: '1.5',
     letterSpacing: '-0.02em',
+    _web: { wordSpacing: '0.025em' },
     _mobile: { fontSize: '14px' },
   }),
+  benefitDivider: css({ paddingInline: '8px' }),
   signup: css({
     width: 'min(280px, 100%)',
     alignSelf: 'center',
@@ -217,11 +228,14 @@ const styles = {
     height: '0.6875em',
     textBoxTrim: 'trim-both',
     textBoxEdge: 'cap alphabetic',
+    _web: { fontFamily: koreanCopy, textUnderlineOffset: '3px', textDecorationSkipInk: 'none' },
   }),
+  giftNotes: css({ textStyle: 'ko-common-b6', _web: { fontFamily: koreanCopy } }),
   notes: css({
     textStyle: 'ko-common-b6',
     listStyle: 'none',
-    '& > li': { paddingLeft: '0.8em', textIndent: '-0.8em', _before: { content: '"- "' } },
+    _web: { fontFamily: koreanCopy },
+    '& > li': { paddingLeft: '10px', textIndent: '-10px', _before: { content: '"- "' } },
   }),
   coupons: css({
     display: 'flex',
@@ -263,11 +277,13 @@ const styles = {
     position: 'absolute',
     width: '100%',
     top: '51.89%',
+    _web: { top: '52.25%' },
     transform: 'translateY(-50%)',
     fontSize: 'min(14.33cqw, 66px)',
     fontWeight: '700',
     lineHeight: '1',
     '&[lang="ko"]': {
+      _web: { top: '50.93%' },
       fontSize: 'min(10.86cqw, 50px)',
       letterSpacing: '-0.02em',
       fontWeight: '800',
@@ -310,6 +326,7 @@ const styles = {
     lineHeight: '1.5',
     fontWeight: '700',
     letterSpacing: '-0.02em',
+    _web: { fontFamily: koreanCopy },
   }),
   reward: css({
     display: 'flex',
@@ -317,7 +334,7 @@ const styles = {
     justifyContent: 'space-between',
     gap: '8px',
     background: 'black.100',
-    minHeight: '21.05263cqw',
+    minHeight: 'calc(100cqw * 104 / 494)',
     px: '6.7265%',
     position: 'relative',
     fontSize: 'clamp(16px, 4.05cqw, 20px)',
@@ -335,12 +352,14 @@ const styles = {
     },
     _before: { left: '-8px' },
     _after: { right: '-8px' },
+    _web: { pb: '2px', wordSpacing: '0.015em' },
     _mobile: { minHeight: '72px', py: '12px', lineHeight: '1.2' },
   }),
   frequency: css({
     fontSize: 'clamp(12px,2.834cqw,14px)',
     fontWeight: '500',
     whiteSpace: 'nowrap',
+    _web: { fontFamily: koreanCopy, wordSpacing: 'normal', pt: '2px', pr: '1px' },
   }),
 };
 
@@ -358,19 +377,20 @@ function Notice({ titleId, children }: { titleId: string; children: ReactNode })
 
 const benefitHeading = { id: 'membership-gifts', className: styles.heading };
 
-const introCopy = { web: 'b2', mo: 'b4' } as const;
+const introCopy = { web: 'b2', mo: 'b4', className: styles.koreanCopy } as const;
 
 /** 신규 크루 가입 혜택과 멤버십 등급별 혜택을 소개합니다. (Introduces welcome offers and benefits by membership tier.) */
 export function MembershipEvent() {
   return (
     <article aria-labelledby="membership-title" className={styles.campaign}>
       <header className={styles.hero}>
+        {/* 키비주얼과 혜택 이미지는 미리 압축한 WebP를 그대로 사용해 재압축을 피한다. */}
         <Image
           src={membership.photo}
           alt=""
           fill
           loading="eager"
-          sizes="(max-width: 1024px) clamp(765px, 216vw, 1137px), (max-width: 1200px) 1200px, 100vw"
+          unoptimized
           className={styles.photo}
         />
         <Image
@@ -378,7 +398,7 @@ export function MembershipEvent() {
           alt=""
           width={532}
           height={152}
-          sizes="(max-width: 1024px) clamp(64px, 16vw, 120px), 10vw"
+          unoptimized
           className={styles.bird}
         />
         <ContentHeader
@@ -394,7 +414,9 @@ export function MembershipEvent() {
           }
           titleProps={{ id: 'membership-title', lang: 'en', className: styles.welcome }}
           description="1월에만 누릴 수 있는 특별한 가입 혜택"
-          descriptionProps={{ className: styles.welcomeDescription }}
+          descriptionProps={{
+            className: cx(styles.welcomeDescription, styles.koreanCopy, styles.alignBaseline),
+          }}
         />
       </header>
 
@@ -422,7 +444,7 @@ export function MembershipEvent() {
           <Typography as="p" {...introCopy}>
             호카 코리아 공식 온라인 스토어 오픈!
             <br />
-            <Typography web="b2S" mo="b4S">
+            <Typography web="b2S" mo="b4S" className={styles.koreanCopy}>
               1월 신규 크루만을 위한 특별한 선물
             </Typography>
           </Typography>
@@ -436,7 +458,7 @@ export function MembershipEvent() {
           headerProps={{ titleProps: benefitHeading }}
           footer={
             <Notice titleId={benefitHeading.id}>
-              <Stack gap="21px" textStyle="ko-common-b6">
+              <Stack gap="21px" className={styles.giftNotes}>
                 <div>
                   <strong>등급 부스팅 안내사항</strong>
                   <ul className={styles.notes}>
@@ -475,8 +497,8 @@ export function MembershipEvent() {
                     </li>
                     <li>가품 및 병행수입 제품은 A/S가 불가합니다.</li>
                     <li>
-                      접수 상세 : 1:1 문의 게시판에서 문의유형 [A/S 1만원 혜택 접수 전용] 선택 후
-                      구매 증빙 자료 첨부 시 접수 완료
+                      <strong>접수 상세 :</strong> 1:1 문의 게시판에서 문의유형 [A/S 1만원 혜택 접수
+                      전용] 선택 후 구매 증빙 자료 첨부 시 접수 완료
                       <br />
                       (구매 증빙은 1:1 문의 게시판 접수 시 첨부파일에 이미지 등록 필요(27년 이전
                       구매 내역 캡처본(ex.네이버 결제 내역 등) or 호카 정품워런티 캡처본)
@@ -496,26 +518,42 @@ export function MembershipEvent() {
                   height={680}
                   alt=""
                   className={styles.giftImage}
-                  sizes="(max-width: 559px) calc(100vw - 40px), (max-width: 1024px) min(calc((100vw - 40px) * 0.451), 307px), (max-width: 1200px) 244px, min(calc((100vw - 120px) * 0.2255), 340px)"
+                  unoptimized
                 />
                 <Stack gap="12px" padding={{ base: '20px 3% 20px 7.73%', _mobile: '20px' }}>
                   <ContentHeader
                     titleAs="h3"
-                    title={gift.title}
-                    titleProps={{ className: styles.giftTitle }}
+                    title={
+                      <>
+                        {gift.titlePrefix && (
+                          <span lang="en" className={styles.giftPrefix}>
+                            {gift.titlePrefix}
+                          </span>
+                        )}
+                        {gift.title}
+                      </>
+                    }
+                    titleProps={{
+                      className: cx(styles.giftTitle, !gift.titlePrefix && styles.alignBaseline),
+                    }}
                     gap="12px"
                     description={
                       <>
                         호카 공식 온라인스토어 가입 즉시
                         <br />
+                        <span lang="en" className={styles.giftPrefix}>
+                          {gift.descriptionPrefix}
+                        </span>
                         {gift.description}
                       </>
                     }
-                    descriptionProps={{ className: styles.giftBody }}
+                    descriptionProps={{ className: cx(styles.giftBody, styles.alignBaseline) }}
                   />
                   {gift.benefit && (
                     <Typography as="p" className={styles.giftBenefit}>
-                      <strong>혜택</strong> | {gift.benefit}
+                      <strong>혜택</strong>
+                      <span className={styles.benefitDivider}>|</span>
+                      {gift.benefit}
                     </Typography>
                   )}
                 </Stack>
@@ -610,7 +648,7 @@ export function MembershipEvent() {
         headerProps={{
           textAlign: 'center',
           gap: { base: '24px', _mobile: '16px' },
-          titleProps: { id: 'membership-tiers', className: styles.heading },
+          titleProps: { id: 'membership-tiers', className: cx(styles.heading, styles.koreanCopy) },
           description: (
             <>
               최근 1년간의 구매 내역을 반영하여

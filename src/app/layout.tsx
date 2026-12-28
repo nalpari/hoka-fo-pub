@@ -40,11 +40,11 @@ const pretendard = localFont({
     { path: '../../public/fonts/Pretendard-ExtraBold.woff2', weight: '800', style: 'normal' },
     { path: '../../public/fonts/Pretendard-Black.woff2', weight: '900', style: 'normal' },
   ],
-  // Hangul syllables, jamo, compatibility jamo and extended jamo.
+  // The default stack still selects HOKA first. Pretendard-first copy also needs ASCII.
   declarations: [
     {
       prop: 'unicode-range',
-      value: 'U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7FF, U+FFA0-FFDC',
+      value: 'U+0020-007E, U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7FF, U+FFA0-FFDC',
     },
   ],
   variable: '--font-pretendard',
