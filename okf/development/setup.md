@@ -4,12 +4,14 @@ title: '로컬 실행'
 description: '설치, Panda 생성과 앱 실행 명령을 안내한다.'
 tags: [development, npm]
 status: draft
-updated: '2026-11-03T23:26:59Z'
+updated: '2026-12-23'
 generated:
   by: codex/gpt-6
   at: '2026-10-29T02:11:18Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - panda.config.ts
+  - src/styles/letsFlyKoreaEvent.ts
   - scripts/screen-files.mjs
   - src/app/screen-index/screenConnections.ts
   - src/app/screen-index/_components/IaStructurePage.tsx
@@ -72,7 +74,7 @@ npm run build
 npm run start
 ```
 
-`prebuild`가 Panda 생성 명령을 실행하고 이어서 Next.js를 빌드한다.
+`prebuild`가 Panda 생성 명령을 실행하고 이어서 Next.js를 빌드한다. [Panda 설정](../../panda.config.ts)은 Let’s Fly Korea의 [React 이벤트 스타일](../../src/styles/letsFlyKoreaEvent.ts)을 공통 이벤트 스타일과 함께 등록한다.
 
 ## 생성 파일과 로컬 설정
 

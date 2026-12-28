@@ -5,6 +5,8 @@ import { RegisteredHtml } from '@/components/common/layouts/RegisteredHtml';
 import { getEvent, readEventHtml, registeredEventSlugs } from '@/app/events/events.data';
 
 import { Bondi10Event } from './_components/Bondi10Event';
+import { LetsFlyKoreaEvent } from './_components/LetsFlyKoreaEvent';
+import { MembershipEvent } from './_components/MembershipEvent';
 
 type EventPageProps = { params: Promise<{ slug: string }> };
 
@@ -25,6 +27,9 @@ export default async function EventPage({ params }: EventPageProps) {
   const { slug } = await params;
   const event = getEvent(slug);
   if (event.kind === 'html') return <RegisteredHtml html={await readEventHtml(event.filename)} />;
+
+  if (event.campaign === 'lets-fly-korea') return <LetsFlyKoreaEvent />;
+  if (event.campaign === 'membership') return <MembershipEvent />;
 
   return (
     <Bondi10Event

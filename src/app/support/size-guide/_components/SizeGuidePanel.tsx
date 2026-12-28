@@ -128,7 +128,7 @@ function SizeGuideMeasurements({ category, gender }: { category: GuideCategory; 
       >
         <Box pos="relative" w="100%" aspectRatio="4 / 3" bg="#E0E0E0">
           <Image
-            src={`/images/size-guide/${image}.png`}
+            src={image}
             alt={`${label} 치수 측정 위치`}
             fill
             sizes="(max-width: 1024px) calc(100vw - 32px), 288px"

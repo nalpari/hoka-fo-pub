@@ -166,9 +166,21 @@ export function MainContentCard({
     >
       <Card.Content className={mainContentCardStyles.categoryImage({ variant })} style={imageStyle}>
         <NextImage
+          key={variant === 'imagePill' ? image : undefined}
           src={image}
           alt=""
           fill
+          onLoad={
+            variant === 'imagePill'
+              ? ({ currentTarget }) => {
+                  const { naturalWidth, naturalHeight } = currentTarget;
+                  currentTarget.toggleAttribute(
+                    'data-square-image',
+                    naturalWidth > 0 && naturalWidth === naturalHeight,
+                  );
+                }
+              : undefined
+          }
           sizes={
             imageSizes ??
             (variant === 'titleLinks'

@@ -3,7 +3,7 @@ import { defineConfig } from '@pandacss/dev';
 import { bondi10EventStyles } from './src/styles/bondi10Event';
 import { collaborationsHtmlStyles } from './src/styles/collaborationsHtml';
 import { eventHtmlStyles } from './src/styles/eventHtml';
-import { letsFlyKoreaHtmlStyles } from './src/styles/letsFlyKoreaHtml';
+import { letsFlyKoreaEventStyles } from './src/styles/letsFlyKoreaEvent';
 import { typographyTextStyles, typographyTokens } from './src/styles/typography';
 
 export default defineConfig({
@@ -13,7 +13,7 @@ export default defineConfig({
   globalCss: {
     ...collaborationsHtmlStyles,
     ...eventHtmlStyles,
-    ...letsFlyKoreaHtmlStyles,
+    ...letsFlyKoreaEventStyles,
     ...bondi10EventStyles,
   },
   staticCss: {

@@ -2,10 +2,10 @@
 
 import Image from 'next/image';
 
-import { type ComponentProps, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { usePlatform } from '@/context/platform';
 
-import { css, cx } from 'styled-system/css';
+import { css, cva, cx } from 'styled-system/css';
 import { Box, Flex, HStack, Stack } from 'styled-system/jsx';
 import { hstack } from 'styled-system/patterns';
 import { token } from 'styled-system/tokens';
@@ -21,6 +21,23 @@ type SummaryVariant = 'cart' | 'checkout' | 'coupon' | 'history' | 'inquiry' | '
 
 const styles = {
   wishlist: css({ position: 'absolute', top: '0', right: '0' }),
+  thumbnail: cva({
+    base: { flexShrink: '0', display: 'block' },
+    variants: {
+      fit: {
+        contain: { objectFit: 'contain', bg: 'black.10' },
+        cropVertical: {
+          pos: 'absolute',
+          top: '50%',
+          left: '0',
+          w: 'full',
+          h: 'auto',
+          transform: 'translateY(-50%)',
+        },
+      },
+    },
+    defaultVariants: { fit: 'contain' },
+  }),
 };
 
 type SummaryImageSize = 64 | 76 | 80 | 88 | 96 | 144;
@@ -30,7 +47,8 @@ type SummaryImageProps = {
   name: string;
   variant?: SummaryVariant;
   imageSize?: { web: SummaryImageSize; mobile: SummaryImageSize };
-  onImageLoad?: ComponentProps<typeof Image>['onLoad'];
+  /** 기본값은 `contain`이며 `cropVertical`은 정사각형 안에서 너비에 맞추고 상하를 자릅니다. */
+  imageFit?: 'contain' | 'cropVertical';
 };
 
 const defaultImageSizes = {
@@ -283,6 +301,7 @@ export type OrderProductSummaryProps = SummaryImageProps & {
 /** 주문 상품 정보를 표시하고 선택과 금액 계산은 호출자가 담당합니다. (Displays prepared order product information.) */
 export function OrderProductSummary({
   image,
+  imageFit = 'contain',
   imageSize,
   alignStart = false,
   content,
@@ -303,24 +322,22 @@ export function OrderProductSummary({
   statusText,
   cartAction,
   onClick,
-  onImageLoad,
   wishlist,
 }: OrderProductSummaryProps) {
   const platform = usePlatform();
   const { web: webSize, mobile: mobileSize } = imageSize ?? defaultImageSizes[variant];
   const currentSize = platform === 'mobile' ? mobileSize : webSize;
   const size = summaryImageSizes[currentSize];
+  const cropVertical = imageFit === 'cropVertical';
   const thumbnail = (
     <Image
-      key={onImageLoad ? image : undefined}
       src={image}
       alt={name}
       width={webSize}
       height={webSize}
       sizes={`${currentSize}px`}
-      style={{ width: size, height: size }}
-      className={css({ flexShrink: '0', display: 'block', objectFit: 'contain', bg: 'black.10' })}
-      onLoad={onImageLoad}
+      style={cropVertical ? undefined : { width: size, height: size }}
+      className={styles.thumbnail({ fit: imageFit })}
     />
   );
   const Root = onClick ? 'button' : 'div';
@@ -351,16 +368,24 @@ export function OrderProductSummary({
           }),
       )}
     >
-      {wishlist ? (
-        <Box position="relative" flexShrink="0">
+      {cropVertical || wishlist ? (
+        <Box
+          position="relative"
+          flexShrink="0"
+          style={cropVertical ? { width: size, height: size } : undefined}
+          overflow={cropVertical ? 'hidden' : undefined}
+          bg={cropVertical ? '#fff' : undefined}
+        >
           {thumbnail}
-          <Wishlist
-            {...wishlist}
-            ariaLabel={`${name} 관심상품`}
-            size="32px"
-            iconSize="16px"
-            className={styles.wishlist}
-          />
+          {wishlist && (
+            <Wishlist
+              {...wishlist}
+              ariaLabel={`${name} 관심상품`}
+              size="32px"
+              iconSize="16px"
+              className={styles.wishlist}
+            />
+          )}
         </Box>
       ) : (
         thumbnail

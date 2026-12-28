@@ -42,7 +42,7 @@ export const shoeGuide = {
   value: 'shoes',
   label: '신발',
   measurement: {
-    image: 'support-size-shoes',
+    image: '/images/size-guide/support-size-shoes.png',
     stepTitles: ['윤곽 그리기', '길이 측정', '사이즈 선택'],
     steps: [
       '종이 위에 양발의 윤곽을 따라 그려주세요.',
@@ -172,8 +172,8 @@ export const guideCategories: readonly [GuideCategory, ...GuideCategory[]] = [
     value: 'apparel',
     label: '의류',
     measurement: {
-      image: 'support-size-apparel-men',
-      womenImage: 'support-size-apparel-women',
+      image: '/images/size-guide/support-size-apparel-men.jpg',
+      womenImage: '/images/size-guide/support-size-apparel-women.png',
       stepTitles: ['가슴 둘레', '허리 둘레', '엉덩이 둘레'],
       steps: [
         '가슴의 가장 넓은 부분을 따라 줄자를 수평으로 둘러 측정해 주세요.',
