@@ -2828,15 +2828,40 @@ function ProductDetailPanel({
   revised,
 }: ProductDetailPanelProps) {
   const platform = usePlatform();
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (platform !== 'web') return;
+
+    let frame = 0;
+    const updatePanelTop = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const panel = panelRef.current;
+        if (panel) panel.style.setProperty('--pdp-panel-top', `${panel.getBoundingClientRect().top}px`);
+      });
+    };
+
+    updatePanelTop();
+    window.addEventListener('scroll', updatePanelTop, { passive: true });
+    window.addEventListener('resize', updatePanelTop);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', updatePanelTop);
+      window.removeEventListener('resize', updatePanelTop);
+    };
+  }, [platform]);
+
   return (
     <Box
       as="article"
+      ref={panelRef}
       data-pdp-panel=""
       tabIndex={-1}
       pos="sticky"
       top="calc(var(--layout-site-header-height) + 32px)"
       alignSelf="start"
-      maxH="calc(100dvh - var(--layout-site-header-height) - 48px)"
+      maxH="calc(100dvh - max(var(--pdp-panel-top, 0px), var(--layout-site-header-height) + 32px) - 32px)"
       overflowY="auto"
       overscrollBehavior="contain"
       className={pdpStyles.purchase.panelScrollbar}
