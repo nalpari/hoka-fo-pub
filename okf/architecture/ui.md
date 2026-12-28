@@ -1223,7 +1223,7 @@ Codex가 Chromium 320px·375px에서 신발 및 의류 목록의 헤더를 측�
 
 ## PC 상품 상세 상단 타이포그래피 (2026-12-24)
 
-PC 상품 상세 상단은 `pdp.recipe.tsx`의 상세 예외를 사용한다. 상품명은 36px/900/36px, 판매가는 22px/130%로 표시한다. 판매가 숫자 500과 원 단위 700은 기존 상세 규격을 사용한다. 배지와 상품명 사이, 상품명과 가격 사이의 간격은 각각 12px이다. 제목과 가격의 크기는 사용자가 첨부한 484px 프레임을 기준으로 추정했다. [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP) · [상세 표시 데이터](routing.md#pc-상품-상세-상단-식별-정보-2026-12-24)
+PC 상품 상세 상단의 배지는 16px이며, `pdp.recipe.tsx`의 상세 예외로 상품명은 36px/900/36px, 판매가는 22px/130%로 표시한다. 판매가 숫자 500과 원 단위 700은 기존 상세 규격을 사용한다. 배지와 상품명 사이, 상품명과 가격 사이의 간격은 각각 12px이다. 제목과 가격의 크기는 사용자가 첨부한 484px 프레임을 기준으로 추정했으며, HKIT-3907 요청에서 배지 16px·상품명 36px·가격 22px을 확인했다. 로컬 Chromium 1280px에서 세 크기와 모바일 390px에서 배지 12px을 확인했다. 출처는 사용자 요청과 `ProductCard.tsx` 작업 트리다. [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP) · [상세 표시 데이터](routing.md#pc-상품-상세-상단-식별-정보-2026-12-24)
 
 Chromium에서 `/products/shoe-1`의 PC 1920px 전후를 비교해 성별·활동 행 제거와 상품명 36px·판매가 22px을 확인했다.
 

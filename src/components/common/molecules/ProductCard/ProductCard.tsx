@@ -256,7 +256,7 @@ export function ProductIdentity({
               <Badge
                 variant="plain"
                 weight="medium"
-                web="b6"
+                web="b4"
                 mo="b8"
                 tone="accent"
                 className={productDetailIdentityStyles.badges}
