@@ -98,7 +98,7 @@
 - [HOKA x UTMB와 IA 158](routing.md#hoka-x-utmb-2026-12-11) - PC·모바일 배너, 코스 탭의 폰트와 선택 표시, 공식 영상 연결.
 
 - [HOKA x Collaborations와 IA 268](routing.md#hoka-x-collaborations-2026-12-11) - PC·모바일 레이아웃, 버튼 표시별 직접 URL, 이미지 링크와 타이포그래피 규격. [BO 등록 및 FO 연동 가이드](routing.md#bo-등록-및-fo-연동-가이드)에서 본문 등록 범위와 동작 속성을 확인한다.
-- [이벤트 경로와 본문 유형](routing.md#html-등록형-이벤트-2026-12-21) - Let’s Fly Korea와 본디10의 React 본문, 모바일 캐러셀, 공통 이벤트 레이아웃, 알림 신청 상태 및 IA 링크.
+- [이벤트 경로와 본문 유형](routing.md#html-등록형-이벤트-2026-12-21) - Let’s Fly Korea의 구매 혜택 안내, 본디10과 공유하는 이벤트 레이아웃, React 본문, 모바일 캐러셀, 알림 신청 상태 및 IA 링크.
 - [이벤트 스타일](ui.md#html-등록형-이벤트-스타일-2026-12-21) - React와 BO HTML이 공유하는 Panda 클래스, 공통과 캠페인 전용 스타일 적용 범위, Let’s Fly Korea PC·모바일 타이포그래피와 혜택 배치, Crew Week 알림 버튼 상태.
 
 - [PC GNB 로그인·계정·장바구니 이동 후 포커스](state.md#pc-gnb-로그인계정장바구니-이동-후-포커스-2026-12-10) - 열린 메가메뉴를 닫고 목적지 본문에 포커스를 전달한다.

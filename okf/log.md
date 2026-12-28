@@ -1,3 +1,7 @@
+## 2026-12-28 Let’s Fly Korea 트레일 러닝 캡 증정 조건
+
+- [구매 혜택 안내](architecture/routing.md#lets-fly-korea)에 ‘실결제금액 기준’을 추가했다. 로컬 Chromium에서 PC 1920px와 모바일 375px 모두 안내 문구와 적용 기간이 가로 넘침 없이 표시되는 것을 확인했다.
+
 ## 2026-12-23 Let’s Fly Korea React 전환
 
 - IA 269와 기존 주소를 유지하고 BO 파일을 React 본문으로 교체했다. 크루 위크의 날짜별 알림 표시 상태와 미연결 범위는 [이벤트 경로](architecture/routing.md#lets-fly-korea)에 정리했다.

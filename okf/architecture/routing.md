@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-23'
+updated: '2026-12-28'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -743,6 +743,8 @@ UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_comp
 ### Let’s Fly Korea
 
 `/events/lets-fly-korea`는 [React 본문](../../src/app/events/%5Bslug%5D/_components/LetsFlyKoreaEvent.tsx)에서 키비주얼, 인트로, 가입·구매 혜택과 크루 위크 일정을 렌더링한다. 별도의 BO 등록 파일이 없다. 회원가입은 `/signup`, 상품 바로가기는 미리보기용 모자 목록 `/products?category=hats`에 연결한다.
+
+PC와 모바일은 트레일 러닝 캡 증정 안내를 공유한다. 사용자 제공 시안에 따라 구매 조건을 ‘실결제금액 기준 25만원 이상’으로 표시한다. 이 문구는 증정 대상 판정에 사용되지 않는다.
 
 [모바일 탭과 날짜 카드](../../src/app/events/%5Bslug%5D/_components/LetsFlyKoreaControls.tsx)는 [공통 동작](../../src/lib/campaignInteractions.ts)을 사용한다. 모바일 헤더 아래의 고정 탭은 해시와 스크롤 위치에 따라 `aria-current="location"`을 갱신한다. 크루 위크는 모바일에서만 Swiper를 초기화하며 PC로 전환하면 해제한다.
 

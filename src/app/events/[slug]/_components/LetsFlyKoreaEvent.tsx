@@ -326,7 +326,8 @@ export function LetsFlyKoreaEvent() {
                 </Link>
                 <div className="event-note">
                   <p>
-                    <strong>내용</strong> | 25만원 이상 구매 시 증정. 선착순 3,000명(컬러 랜덤)
+                    <strong>내용</strong> | 실결제금액 기준 25만원 이상 구매 시 증정. 선착순
+                    3,000명(컬러 랜덤)
                   </p>
                   <p>
                     <strong>적용기간</strong> | <span lang="en">27. 1. 1 - 27. 1. 13</span>
