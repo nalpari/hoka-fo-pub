@@ -7,10 +7,20 @@ import { cache } from 'react';
 type EventEntry = { title: string; description: string } & (
   | { kind: 'html'; filename: string }
   | { kind: 'react'; campaign: 'lets-fly-korea' }
+  | { kind: 'react'; campaign: 'membership' }
   | { kind: 'react'; campaign: 'bondi-10'; releaseDate: string; releaseLabel: string }
 );
 
 const events = new Map<string, EventEntry>([
+  [
+    'membership',
+    {
+      kind: 'react',
+      campaign: 'membership',
+      title: '멤버십 소개',
+      description: '1월 신규 크루를 위한 가입 혜택과 호카 멤버십 등급별 혜택을 만나보세요.',
+    },
+  ],
   [
     'lets-fly-korea',
     {

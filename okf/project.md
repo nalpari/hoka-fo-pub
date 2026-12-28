@@ -4,7 +4,7 @@ title: '프로젝트 개요'
 description: '서비스 목적, 기술 버전과 구현 범위를 설명한다.'
 tags: [hoka, frontend, overview]
 status: draft
-updated: '2026-12-23'
+updated: '2026-12-28T04:09:00Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -455,6 +455,6 @@ EveryRun 프리뷰는 제공 시안의 6개 사이즈와 4개 항목을 고정 �
 
 - 공통 푸터의 Customer Care 링크는 `FAQs`, 주소 검색 버튼과 팝업 제목은 `주소 찾기`로 표기한다.
 
-### 이벤트 IA 269·270 (2026-12-21)
+### 이벤트 IA 269·270·271 (2026-12-28)
 
-이벤트 그룹의 IA 269는 React로 전환한 Let’s Fly Korea 기본 화면과 전용 컴포넌트에, IA 270은 본디10 커밍순 기본 화면과 알림 신청 확인 상태에 연결한다. 프로젝트 항목으로 등록한다. [이벤트 경로와 운영 연동](architecture/routing.md#html-등록형-이벤트-2026-12-21)
+이벤트 그룹의 IA 269는 Let’s Fly Korea, IA 270은 본디10 커밍순과 알림 신청 확인 상태, IA 271은 멤버십 소개 기획전 `/events/membership`에 연결한다. 세 화면은 React로 제공한다. IA 271은 [화면 목록](../src/data/screenRegistry.ts)과 [화면 연결](../src/app/screen-index/screenConnections.ts)에 등록했다. [이벤트 퍼블리싱 정책](architecture/event-publishing.md)과 [이벤트 경로와 운영 연동](architecture/routing.md#html-등록형-이벤트-2026-12-21)을 참고한다.

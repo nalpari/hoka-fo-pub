@@ -4,13 +4,15 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-23'
+updated: '2026-12-28T04:09:00Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
   - src/app/events/layout.tsx
+  - src/app/events/[slug]/_components/MembershipEvent.tsx
+  - public/images/events/membership/
   - public/fonts/TheFutureHOKAMono-Regular.woff2
   - src/styles/bondi10Event.ts
   - src/app/events/[slug]/_components/Bondi10Event.tsx
@@ -1133,6 +1135,8 @@ sources:
 등록용 HTML의 캠페인 사진·상품·Archive 이미지는 링크 없이 표시한다. Panda 규칙은 이미지 크기와 배치를 관리한다. 캠페인 상품명에는 PC 16px·500·21px, 모바일 14px·500·150%, 공통 검정을 적용한다. 출처는 사용자 브라우저 코멘트와 `public/bo-html/collaborations.html`, `src/styles/collaborationsHtml.ts` 작업 트리다. [등록과 연동](routing.md#bo-등록-및-fo-연동-가이드)
 
 ## HTML 등록형 이벤트 스타일 (2026-12-21)
+
+2026-12-28에 추가한 [멤버십 소개](../../src/app/events/%5Bslug%5D/_components/MembershipEvent.tsx)는 이벤트 기본 클래스와 전용 Panda 스타일을 조합한다. 공통 `details[data-disclosure]`는 React와 BO HTML에서 같은 방식으로 동작한다. 브라우저가 열림 상태를 관리하고 `eventHtml.ts`가 문구 전환, 닫기 위치, 키보드 포커스와 클릭 영역을 맡는다. 구역별 색상, 구분선, 카드 배치와 글자 크기는 멤버십 화면에 한정한다. [이벤트 퍼블리싱 정책과 검증 기록](event-publishing.md)
 
 [이벤트 레이아웃](../../src/app/events/layout.tsx)은 React 이벤트와 등록형 HTML에 같은 Panda 폰트와 색상 토큰을 제공한다. [공통 이벤트 스타일](../../src/styles/eventHtml.ts)은 `.hoka-event` 아래의 본문 너비, 배경 사진, CTA, 포커스와 해시 이동 여백을 정의한다. [Let’s Fly Korea 전용 스타일](../../src/styles/letsFlyKoreaEvent.ts)은 `event-campaign--lets-fly-korea`에만 적용한다. 두 이벤트의 React 마크업은 [Panda 설정](../../panda.config.ts)의 `staticCss`에 등록한 유틸리티 클래스를 함께 쓴다.
 

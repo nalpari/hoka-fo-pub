@@ -4,13 +4,15 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-28T01:06:37Z'
+updated: '2026-12-28T04:09:00Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
   - src/app/events/
+  - src/app/events/[slug]/_components/MembershipEvent.tsx
+  - public/images/events/membership/
   - src/app/events/[slug]/_components/LetsFlyKoreaEvent.tsx
   - src/app/events/[slug]/_components/LetsFlyKoreaControls.tsx
   - src/lib/campaignInteractions.ts
@@ -756,7 +758,11 @@ UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_comp
 
 ## HTML 등록형 이벤트 (2026-12-21)
 
-공통 `/events` 레이아웃에서 [이벤트 등록 목록](../../src/app/events/events.data.ts)의 `kind`와 `campaign`에 맞춰 본문을 렌더링한다. 현재 Let’s Fly Korea와 본디10 커밍순은 모두 React 이벤트다. 두 이벤트는 기존 slug와 `noindex`, IA 269·270 링크를 유지한다. `/events` 루트와 미등록 slug는 404다.
+공통 `/events` 레이아웃에서 [이벤트 등록 목록](../../src/app/events/events.data.ts)의 `kind`와 `campaign`에 맞춰 본문을 렌더링한다. Let’s Fly Korea, 본디10 커밍순, 멤버십 소개는 각각 IA 269·270·271에서 연결되는 React 이벤트다. 이벤트는 `noindex`를 사용하며 `/events` 루트와 미등록 slug는 404다. [이벤트 퍼블리싱 정책](event-publishing.md)에 등록 절차와 사용 예시를 정리했다.
+
+### 멤버십 소개
+
+`/events/membership`은 [회원가입 유도 기획전](../../src/app/events/%5Bslug%5D/_components/MembershipEvent.tsx)이다. [PBHP-35](https://hokakorea.atlassian.net/browse/PBHP-35)와 사용자 지정에 따라 [회원가입 바로가기](https://hokakorea.co.kr/signup?from=header)는 외부 주소의 쿼리를 그대로 유지한다. 신규 가입 혜택, 가입 쿠폰, 등급별 혜택의 안내문은 같은 주소에서 독립적으로 펼친다. 메인 배너 게시와 등급 판정, 쿠폰 지급은 이 경로에서 처리하지 않는다.
 
 ### Let’s Fly Korea
 
@@ -770,13 +776,14 @@ PC와 모바일은 트레일 러닝 캡 증정 안내를 공유한다. 사용자
 
 ### HTML 이벤트 등록 방식
 
-향후 `kind: 'html'` 이벤트는 등록 목록에 지정한 검토된 본문 파일을 서버에서 읽고 [RegisteredHtml](../../src/components/common/layouts/RegisteredHtml.tsx)이 아래 속성에 동작을 연결한다. 실제 BO 조회·발행은 별도 연동 범위다.
+향후 `kind: 'html'` 이벤트는 등록 목록에 지정한 검토된 본문 파일을 서버에서 읽고 [RegisteredHtml](../../src/components/common/layouts/RegisteredHtml.tsx)이 탭, 캐러셀, 바로가기와 반응형 영상에 동작을 연결한다. 안내사항은 브라우저의 기본 동작을 쓴다. 실제 BO 조회·발행은 별도 연동 범위다.
 
 | 지원 동작 | 본문 계약 |
 | --- | --- |
 | 섹션 탭 | `data-tab` 컨테이너 아래에 본문 내 ID를 가리키는 해시 링크를 둔다. |
 | 캐러셀 | `data-carousel` 안에 `data-carousel-track`과 카드 직계 자식을 둔다. 화살표가 필요한 변형은 `data-carousel-controls`, `data-carousel-prev`, `data-carousel-next`를 추가한다. 모바일 전용은 `data-carousel="mobile"` 아래에 `bo-carousel-track` 목록과 `bo-carousel-slide` 카드를 쓴다. |
 | 바로가기 | `data-scroll-to`를 붙인 해시 링크와 고유한 대상 ID를 둔다. 이동한 영역에 포커스를 보내려면 대상에 `tabindex="-1"`을 둔다. |
+| 안내사항 | `details[data-disclosure]`의 첫 자식에 `summary[data-disclosure-toggle]`, 그 뒤에 `data-disclosure-panel`을 둔다. [열림·닫힘 문구 예시](event-publishing.md#안내사항-보기와-닫기)를 참고한다. |
 
 ### 본디10 커밍순
 

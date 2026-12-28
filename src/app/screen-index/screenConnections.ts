@@ -79,6 +79,15 @@ const connections: Record<number, ScreenConnection> = {
       'src/app/events/[slug]/_components/Bondi10Notification.tsx',
     ],
   },
+  271: {
+    route: '/events/membership',
+    sourceFiles: [
+      'src/app/events/[slug]/page.tsx',
+      'src/app/events/events.data.ts',
+      'src/app/events/[slug]/_components/MembershipEvent.tsx',
+      'src/styles/eventHtml.ts',
+    ],
+  },
   159: {
     route: '/launch-calendar',
     previewRoutes: [
