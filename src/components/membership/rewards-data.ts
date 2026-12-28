@@ -101,14 +101,7 @@ export const commonBenefits = [
     description: '생일 당일 발급, 유효 기간 6개월',
     accountMobile: { description: '생일 당일 발급', validity: '유효 기간 6개월' },
   },
-  {
-    title: '카카오 친구 5천원 쿠폰',
-    description: 'HOKA 카카오 친구 추가 시 발급, 유효 기간 6개월 / 최초 1회 지급',
-    accountMobile: {
-      description: 'HOKA 카카오 친구 추가 시 발급 / 최초 1회 지급',
-      validity: '유효 기간 6개월',
-    },
-  },
+  // 카카오 친구 5천원 쿠폰 노출 보류
 ] as const;
 
 export const membershipBenefitsPreview: MembershipBenefitsDisplay = {
