@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import Link from 'next/link';
 
 import { cx } from 'styled-system/css';
 
@@ -10,8 +9,6 @@ import { guideFactLabels, type RunningGuide } from '@/app/explore/guides/running
 import { runningGuideStyles as styles } from './running-guide.recipe';
 import { RunningGuideHeroImage } from './RunningGuideHeroImage';
 
-const defaultProductLinks = ['women', 'men'] as const;
-
 const productLinkLabels = {
   women: '여성 보러가기',
   men: '남성 보러가기',
@@ -19,15 +16,14 @@ const productLinkLabels = {
 
 /**
  * [ 개발팀 바인딩 ] 라우트가 가이드 문구·유형·상품별 비교 표시 자료를 전달합니다.
- * 상품 데이터가 노출할 성별 링크를 관리하며, 빈 배열이면 이동 없이 표시합니다.
- * CTA는 퍼블리싱용 활동·성별 목록 링크입니다. 상품 연동 시 카탈로그 소유자가 상품별 실제 목적지를 전달합니다.
+ * 라우트의 상품별 links에서 gender는 문구를, href는 공홈 검색 주소를 정합니다. 빈 배열이면 링크를 숨깁니다.
+ * 검색 결과와 상품 등록 상태는 공홈에서 관리하며 가이드에서 별도로 조회하지 않습니다.
  */
 /** 로드·트레일 러닝화 가이드와 유형별 상품 비교를 표시합니다. (Displays a running shoe guide and comparisons by shoe type.) */
 export function RunningGuideContent({ guide }: { guide: RunningGuide }) {
   const { activity, groups } = guide;
   const trail = activity === 'trail-running';
   const catalogRows = [groups.slice(0, 2), groups.slice(2)].filter((row) => row.length > 0);
-  const listingHref = `/products?activity=${activity}`;
 
   return (
     <main className={styles.main}>
@@ -196,16 +192,12 @@ export function RunningGuideContent({ guide }: { guide: RunningGuide }) {
                             {product.description}
                           </Typography>
                           <div className={styles.productActions}>
-                            {(product.links ?? defaultProductLinks).map((gender) => (
-                              <Link
-                                key={gender}
-                                href={`${listingHref}&gender=${gender}`}
-                                className={styles.productLink}
-                              >
+                            {product.links.map(({ gender, href }) => (
+                              <a key={gender} href={href} className={styles.productLink}>
                                 <Typography web="b4S" mo="b6S">
                                   {productLinkLabels[gender]}
                                 </Typography>
-                              </Link>
+                              </a>
                             ))}
                           </div>
                         </div>

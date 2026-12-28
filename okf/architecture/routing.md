@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-28T00:26:18Z'
+updated: '2026-12-28T01:55:45Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -22,6 +22,7 @@ working_tree_sources:
   - src/app/signup/verify/phone/preview-existing-social-account/page.tsx
   - src/app/explore/guides/
   - src/app/explore/guides/running-guides.data.ts
+  - src/app/explore/guides/_components/RunningGuideContent.tsx
   - public/images/running-guides/
   - src/app/explore/partnerships/utmb/
   - next.config.ts
@@ -710,7 +711,11 @@ Codex가 로컬 `/products/shoe-1`에서 PC 이미지 확대·닫기와 뷰어 �
 | 상품 설명 모바일 | 14 / 400 / 20 | B6 · 14 / 400 / 21 |
 | 상품 CTA PC / 모바일 | 16 / 600 / 20.8 · 14 / 600 / 18.2 | B4S · 16 / 600 / 24 · B6S · 14 / 600 / 21 |
 
-노출된 상품 CTA는 퍼블리싱에서 현재 제공되는 활동·성별 상품 목록으로 연결된다. 상품 서비스 연동 시 카탈로그 소유자가 모델별 목적지를 연결한다.
+2026-12-28 [러닝가이드 url 시트](https://docs.google.com/spreadsheets/d/11asEYH7cNB0ryb3YYdQIaWNJ57izKgL7849RSB2UQKE/edit#gid=2112422179) 8~26행에 따라 로드 9개·트레일 2개 링크는 `https://hokakorea.co.kr/search`로 이동한다. `running-guides.data.ts`의 상품별 `links`에서 `gender`는 표시 문구를 결정하고 `RunningGuideContent`는 전달받은 `href`를 그대로 사용한다. 출시 예정 6개 모델은 빈 배열을 유지한다.
+
+아라히9·가비오타6·클리프톤11·마하7·스피드고트7은 모델명과 숫자 사이에 공백 없이 `q`를 지정하고 여성·남성에 따라 `gender=women` 또는 `gender=men`을 붙인다. 클리프톤 프로는 남성 링크 하나만 표시하고 주소에는 `q=클리프톤pro`만 넣는다. 시트에서 상품 등록 전으로 표시한 가비오타 6·클리프톤 프로·마하 7은 C열 검색 주소에 HTTPS를 적용했다.
+
+2026-12-28 Codex가 프로덕션 빌드의 Chromium PC 1440px·모바일 375px에서 상품별 문구와 링크, 클릭·탭으로 발생한 이동 요청 22건을 시트와 대조했다. 출시 예정 6개 모델에는 링크가 없었다. 외부 요청은 로컬에서 가로채 주소만 검사했으며 공홈의 상품 등록·검색 결과는 확인하지 않았다. 변경 파일 ESLint·Prettier, TypeScript, IA 153·154 경로 테스트와 Next.js 빌드를 통과했다.
 
 PC 상품 카드는 최소 283px을 사용하고 가용 너비에 따라 늘어난다. 한 줄에 상품군이 모두 들어가지 않으면 가장 넓은 줄을 기준으로 카드 묶음 전체를 가운데 배치하고 각 줄의 첫 카드를 같은 왼쪽 기준선에 맞춘다. 줄바꿈은 브라우저 폭이 아니라 상품 영역의 가용 너비로 판단한다. 로드 가이드는 1487px 미만에서 너비 897px, 트레일 가이드는 1192px 미만에서 너비 873px의 정렬 영역을 사용한다. 스크롤바가 있는 1206px Chromium에서 카드 너비 283px과 로드 x=147px, 트레일 x=159px의 공통 시작선을 확인했다.
 
