@@ -15,7 +15,7 @@ type GuideProduct = {
   facts: readonly [type: string, bestFor: string, feature: string, runner: string];
   weight: string;
   drop: string;
-  links?: readonly ('women' | 'men')[];
+  links: readonly { gender: 'women' | 'men'; href: string }[];
   comingSoon?: 'artwork' | 'silhouette';
 };
 
@@ -41,6 +41,17 @@ export type RunningGuide = {
   purposes: readonly { label: string; groups: readonly string[] }[];
   groups: readonly GuideGroup[];
 };
+
+function searchHref(query: string) {
+  return `https://hokakorea.co.kr/search?q=${encodeURIComponent(query)}`;
+}
+
+function genderSearchLinks(query: string) {
+  return (['women', 'men'] as const).map((gender) => ({
+    gender,
+    href: `${searchHref(query)}&gender=${gender}`,
+  }));
+}
 
 export const roadRunningGuide = {
   activity: 'road-running',
@@ -77,6 +88,7 @@ export const roadRunningGuide = {
           ],
           weight: 'W 232g / M 283g',
           drop: '8mm',
+          links: genderSearchLinks('아라히9'),
         },
         {
           name: 'Gaviota 6',
@@ -91,6 +103,7 @@ export const roadRunningGuide = {
           ],
           weight: 'W 245g / M 291g',
           drop: '6mm',
+          links: genderSearchLinks('가비오타6'),
         },
       ],
     },
@@ -129,6 +142,7 @@ export const roadRunningGuide = {
           ],
           weight: 'W 236g / M 282g',
           drop: '8mm',
+          links: genderSearchLinks('클리프톤11'),
         },
         {
           name: 'Clifton PRO',
@@ -142,7 +156,7 @@ export const roadRunningGuide = {
           ],
           weight: 'W 242g / M 296g',
           drop: '8mm',
-          links: ['men'],
+          links: [{ gender: 'men', href: searchHref('클리프톤pro') }],
         },
       ],
     },
@@ -165,6 +179,7 @@ export const roadRunningGuide = {
           ],
           weight: 'W 203g / M 238g',
           drop: '5mm',
+          links: genderSearchLinks('마하7'),
         },
       ],
     },
@@ -244,6 +259,7 @@ export const trailRunningGuide = {
           ],
           weight: 'M 275g / W 235g',
           drop: '5mm',
+          links: genderSearchLinks('스피드고트7'),
         },
         {
           name: 'Challenger 9',
