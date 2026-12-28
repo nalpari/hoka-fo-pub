@@ -100,7 +100,7 @@
 - [HOKA x UTMB와 IA 158](routing.md#hoka-x-utmb-2026-12-11) - PC·모바일 배너, 코스 탭의 폰트와 선택 표시, 공식 영상 연결.
 
 - [HOKA x Collaborations와 IA 268](routing.md#hoka-x-collaborations-2026-12-11) - PC·모바일 레이아웃, 버튼 표시별 직접 URL, 이미지 링크와 타이포그래피 규격. [BO 등록 및 FO 연동 가이드](routing.md#bo-등록-및-fo-연동-가이드)에서 본문 등록 범위와 동작 속성을 확인한다.
-- [이벤트 퍼블리싱 정책](event-publishing.md) - React와 BO HTML 선택 기준, 안내사항 보기·닫기 마크업, 공통 동작, IA 등록 절차, 멤버십 소개 PC 기본형·펼침형 픽셀 비교와 모바일 검수 기준.
+- [이벤트 퍼블리싱 정책](event-publishing.md) - React와 BO HTML 선택 기준, 안내사항 보기·닫기 마크업, 공통 동작, IA 등록 절차, 멤버십 소개 PC·모바일 기본형과 펼침형 픽셀 비교.
 - [이벤트 경로와 본문 유형](routing.md#html-등록형-이벤트-2026-12-21) - Let’s Fly Korea, 본디10 커밍순, 멤버십 소개의 공통 레이아웃과 전용 동작, 연동 범위 및 IA 링크.
 - [이벤트 스타일](ui.md#html-등록형-이벤트-스타일-2026-12-21) - React와 BO HTML이 공유하는 Panda 클래스, 공통과 캠페인 전용 스타일 적용 범위, Let’s Fly Korea PC·모바일 타이포그래피와 혜택 배치, Crew Week 알림 버튼 상태.
 

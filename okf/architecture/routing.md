@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-28T04:39:32Z'
+updated: '2026-12-28T05:39:40Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -770,6 +770,8 @@ UTMB 본문, 코스 안내, 배너의 Panda 스타일은 라우트 전용 `_comp
 공통 `/events` 레이아웃에서 [이벤트 등록 목록](../../src/app/events/events.data.ts)의 `kind`와 `campaign`에 맞춰 본문을 렌더링한다. Let’s Fly Korea, 본디10 커밍순, 멤버십 소개는 각각 IA 269·270·271에서 연결되는 React 이벤트다. 이벤트는 `noindex`를 사용하며 `/events` 루트와 미등록 slug는 404다. [이벤트 퍼블리싱 정책](event-publishing.md)에 등록 절차와 사용 예시를 정리했다.
 
 ### 멤버십 소개
+
+IA 271의 PC와 모바일은 같은 React 본문과 주소를 사용한다. 1024px 이하에서 키비주얼과 로고, 혜택 카드 이미지를 교체하고 카드 목록을 한 열로 배치한다. 플랫폼 전환 중에도 세 안내문의 열림 상태는 유지된다. [모바일 디자인과 검증 기준](event-publishing.md#멤버십-소개-모바일)
 
 `/events/membership`은 [회원가입 유도 기획전](../../src/app/events/%5Bslug%5D/_components/MembershipEvent.tsx)이다. [PBHP-35](https://hokakorea.atlassian.net/browse/PBHP-35)와 사용자 지정에 따라 [회원가입 바로가기](https://hokakorea.co.kr/signup?from=header)는 외부 주소의 쿼리를 그대로 유지한다. 신규 가입 혜택, 가입 쿠폰, 등급별 혜택의 안내문은 같은 주소에서 독립적으로 펼친다. 메인 배너 게시와 등급 판정, 쿠폰 지급은 이 경로에서 처리하지 않는다.
 
