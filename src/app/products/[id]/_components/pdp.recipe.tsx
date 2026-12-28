@@ -73,6 +73,7 @@ export const pdpStyles = {
       border: 'none',
       bg: 'var(--color-black-10)',
       cursor: 'pointer',
+      _disabled: { cursor: 'default' },
       '&[aria-pressed="true"]': {
         _after: {
           content: '""',

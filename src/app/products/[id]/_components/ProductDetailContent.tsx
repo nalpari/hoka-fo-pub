@@ -251,7 +251,12 @@ function ProductImageGrid({ images, productName, onOpenImage }: ProductImageGrid
   }, []);
 
   return (
-    <Grid aria-label="상품 이미지" gap="4" gridTemplateColumns="repeat(2, minmax(0, 1fr))">
+    <Grid
+      data-pdp-gallery
+      aria-label="상품 이미지"
+      gap="4"
+      gridTemplateColumns="repeat(2, minmax(0, 1fr))"
+    >
       {images.map((image, index) => (
         <ProductDetailImage
           eager={index === 0}
@@ -270,7 +275,13 @@ type ProductImageCarouselProps = {
 };
 function ProductImageCarousel({ images, productName }: ProductImageCarouselProps) {
   return (
-    <Box as="section" aria-label="상품 이미지" bg="var(--color-black-10)">
+    <Box
+      as="section"
+      data-pdp-gallery
+      tabIndex={-1}
+      aria-label="상품 이미지"
+      bg="var(--color-black-10)"
+    >
       <Carousel itemCount={images.length} loop>
         <CarouselViewport freeMode={false} mobileItemGutter={0} mode="mobile" showScrollbar={false}>
           {images.map((image, index) => (
@@ -3137,10 +3148,7 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
   const [wish, setWish] = useState(false);
   const error = preview === 'selection-required' || sizeRequired ? '사이즈를 선택해주세요.' : '';
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
-  const viewerOrigin = useRef<{
-    element: HTMLElement | null;
-    scrollY: number;
-  } | null>(null);
+  const viewerScrollY = useRef(0);
   const selectedColor = product?.colorThumbnails?.find((option) => option.label === color);
   const gallery = selectedColor
     ? selectedColor.galleryImages?.length
@@ -3260,8 +3268,12 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
             onClose={() => {
               setViewerIndex(null);
               requestAnimationFrame(() => {
-                viewerOrigin.current?.element?.focus({ preventScroll: true });
-                window.scrollTo({ top: viewerOrigin.current?.scrollY ?? 0, behavior: 'instant' });
+                // 뷰어가 열린 동안 PC 그리드와 모바일 캐러셀이 교체될 수 있습니다.
+                const galleryRoot = document.querySelector<HTMLElement>('[data-pdp-gallery]');
+                const trigger =
+                  galleryRoot?.querySelectorAll<HTMLButtonElement>(':scope > button')[viewerIndex];
+                (trigger ?? galleryRoot)?.focus({ preventScroll: true });
+                window.scrollTo({ top: viewerScrollY.current, behavior: 'instant' });
               });
             }}
           />
@@ -3296,10 +3308,7 @@ export function RouteContent({ preview, restockPhoneRegistration }: RouteContent
         product={product}
         productName={product.name}
         onOpenImage={(index) => {
-          viewerOrigin.current = {
-            element: document.activeElement as HTMLElement | null,
-            scrollY: window.scrollY,
-          };
+          viewerScrollY.current = window.scrollY;
           setViewerIndex(index);
           window.scrollTo({ top: 0, behavior: 'instant' });
         }}
