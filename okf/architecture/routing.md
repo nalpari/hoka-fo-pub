@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-29T04:07:45Z'
+updated: '2026-12-29T06:18:38Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1008,6 +1008,8 @@ PC·모바일 모두 현재 이미지의 [정사각형 여부에 따라 여백�
 홈 `/`의 PC·모바일 섹션 순서는 Hero → Shop by category → Find my HOKA → Explore → Best sellers다. [Find my HOKA 제목](home-product-design.md#find-my-hoka-제목-2026-12-01)은 PC 44px·모바일 30px의 공통 영문 Heading을 사용한다. `HomeContent.tsx`에서 두 플랫폼의 섹션을 동일한 순서로 렌더링한다. Hero 행동 링크와 Best sellers 카테고리 라벨의 줄높이는 PC·모바일 모두 1이다. [메인 시안과 검증](home-product-design.md#메인-섹션-실측-2026-11-27).
 
 홈 전용 Panda 스타일과 반응형 변수의 소유자는 `src/app/_components/home.recipe.tsx`다.
+
+모바일 Best sellers 필터의 스크롤 영역은 화면 양 끝까지 확장하고 레일 안쪽에 16px 여백을 둔다. 처음에는 제목과 정렬되고 스크롤 중에는 왼쪽 여백에서 탭이 잘리지 않는다. 작업 트리의 `home.recipe.tsx`를 기준으로 로컬 브라우저 488px에서 선택 시 스크롤과 표시를 확인했다.
 
 러닝세션의 ‘신청 시작’ 알림은 기존 상세 경로에서 신청 예정 상태일 때 표시하며, 색상은 [러닝세션 디자인](running-session-design.md#신청-시작-알림-색상과-목록-이미지-모서리-2026-11-05)을 따른다.
 

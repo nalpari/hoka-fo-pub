@@ -1,3 +1,7 @@
+## 2026-12-29 홈 모바일 Best sellers 탭 스크롤
+
+- [Best sellers 필터](architecture/routing.md)의 스크롤 영역을 화면 양 끝까지 넓혀 왼쪽 여백에서 탭이 가려지지 않게 했다. 로컬 브라우저 488px에서 카테고리 선택과 표시를 확인했다.
+
 ## 2026-12-29 Let’s Fly Korea PC 키비주얼 수정
 
 - [PC 배경 사진](architecture/routing.md#lets-fly-korea)을 교체하고 [키비주얼 높이와 문구 위치](architecture/ui.md#html-등록형-이벤트-스타일-2026-12-21)를 조정했다. 너비 1920px에서 높이를 976px에서 840px로 줄였다.
