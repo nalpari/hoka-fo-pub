@@ -77,9 +77,9 @@ const shopping = {
 const artwork = {
   hero: {
     ...cover,
-    desktopImage: 'hero.webp',
+    desktopImage: 'hero-pc.webp',
     mobileImage: 'hero-mo.webp',
-    height: 976,
+    height: 840,
     mobileHeight: 480,
   },
   intro: {

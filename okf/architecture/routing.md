@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-29T02:13:44Z'
+updated: '2026-12-29T04:07:45Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -784,6 +784,8 @@ IA 271의 PC와 모바일은 같은 React 본문과 주소를 사용한다. 1024
 ### Let’s Fly Korea
 
 `/events/lets-fly-korea`는 [React 본문](../../src/app/events/%5Bslug%5D/_components/LetsFlyKoreaEvent.tsx)에서 키비주얼, 인트로, 가입·구매 혜택과 크루 위크 일정을 렌더링한다. 별도의 BO 등록 파일이 없다. 회원가입은 `/signup`, 상품 바로가기는 미리보기용 모자 목록 `/products?category=hats`에 연결한다.
+
+키비주얼의 `picture`는 1024px까지 [모바일 사진](../../public/images/events/lets-fly-korea/hero-mo.webp)을, 1025px부터 [PC 사진](../../public/images/events/lets-fly-korea/hero-pc.webp)을 사용한다. 제목과 소개 문구는 두 화면에서 같은 HTML을 사용하며 [이벤트 스타일](ui.md#html-등록형-이벤트-스타일-2026-12-21)로 위치를 조정한다.
 
 [PC·모바일 시안](https://www.figma.com/design/5bYPympO8k6BxgLFHumbwP/)에 따라 A/S 1만원 혜택의 ‘접수 상세’에서 1:1 문의 게시판의 전용 문의유형과 구매 증빙 첨부 절차를 안내한다. 유의사항에는 2027년 이전 구매 내역 또는 호카 정품워런티 캡처본을 증빙 이미지 예시로 표시한다. 실제 문의 접수와 파일 첨부는 이 이벤트 화면에서 처리하지 않는다.
 
