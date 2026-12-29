@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-29T07:26:00Z'
+updated: '2026-12-29T23:56:29Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -422,6 +422,9 @@ working_tree_sources:
   - src/stories/features/Mockup/signup/SignupSteps.stories.tsx
   - src/app/locales/page.tsx
 sources:
+  - id: hkit-3909
+    resource: https://hokakorea.atlassian.net/jira/browse/HKIT-3909
+    title: '[PC PDP] 신발 USP 영역 본문 폰트 크기 확대 요청'
   - id: figma-story-running-guides
     resource: https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh
     title: '컨텐츠 디자인 · Story / 로드러닝화와 트레일러닝화'
@@ -649,6 +652,12 @@ Codex가 로컬 `/products/shoe-1`에서 PC 이미지 확대·닫기와 뷰어 �
 - `/support/member-benefits`와 `/mypage/rewards`에서 [신규 가입 5% 쿠폰](ui.md#회원-공통-혜택-문구-2026-12-23)을 확인했다.
 - `/support/size-guide`의 [남성·공용 의류 측정 사진](size-guide.md#남성공용-의류-측정-사진-2026-12-23)은 PC 288×216px, 모바일 343×257px로 표시됐다. 여성과 신발로 전환하면 기존 이미지가 로드됐다.
 - `/support/after-sales?tab=return-cautions`에서 `AfterSalesContent.tsx`의 반품처 번호 1551-0458을 확인했다. 모바일에서만 `tel:15510458` 링크가 표시된다.
+
+## 상품 상세 USP 본문 (2026-12-30)
+
+[상품 상세의 `ProductDetailEditorial`](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)은 신발·의류·액세서리의 USP 카드 본문에 PC `b4`(16px), 모바일 `b6`(14px)를 적용한다. HKIT-3909의 신발 요청을 사용자 지시에 따라 의류와 액세서리까지 확대했다.[^hkit-3909] 설명이 없는 카드의 제목과 이미지는 그대로 유지한다.
+
+로컬 Chrome에서 `/products/shoe-1`의 USP 카드 세 개를 실측했다. PC 1025·1200·1440px에서 본문은 16px, 모바일 1024·390px에서는 14px였다. `/products/pdp-preview/apparel`에는 USP 제목만 있고 `/products/pdp-preview/accessories`에는 USP 카드가 없다. 세 상품군에 테스트용 설명을 전달해 공통 카드가 PC와 모바일에 각각 `b4`와 `b6`를 지정하는지 별도로 확인했다.
 
 ## 상품 정보 이미지세트
 
@@ -2304,6 +2313,8 @@ PC는 중앙 `ModalDialog`, 모바일은 `ModalDialog`의 fullscreen 표시를 �
 | 장바구니 추가 완료             | 94997 / 96942 최대 높이                | `cart-added-scroll`                                   |
 
 브라우저에서 IA 의류 링크가 지정 URL을 새 탭으로 여는지 확인했다. PC 1920px과 모바일 375px 모드에서 13개 URL에 직접 들어가 기본·할인·품절·오류·선택과 완료 상태를 확인했다. 구매·추가·입고알림 요청과 금액 계산은 향후 상품상세 통합 소유자가 연결한다.
+
+[^hkit-3909]: [HKIT-3909](https://hokakorea.atlassian.net/jira/browse/HKIT-3909) 본문과 사용자 제공 캡처, `ProductDetailContent.tsx` 작업 트리 및 [글자 크기 정의](../../src/styles/typography.ts).
 
 [^pdp-104663]: PDP 신발 섹션과 하위 프레임.
 

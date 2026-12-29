@@ -926,7 +926,7 @@ function ProductDetailEditorial({
             : pdpStyles.editorial.featureHeading,
         }}
         description={feature.description}
-        descriptionProps={{ variant: 'b6' }}
+        descriptionProps={{ web: 'b4', mo: 'b6' }}
         gap="2"
       />
     </Stack>
