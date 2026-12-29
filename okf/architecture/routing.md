@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-29T06:29:06Z'
+updated: '2026-12-29T07:26:00Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -786,6 +786,8 @@ IA 271의 PC와 모바일은 같은 React 본문과 주소를 사용한다. 1024
 `/events/membership`은 [회원가입 유도 기획전](../../src/app/events/%5Bslug%5D/_components/MembershipEvent.tsx)이다. [PBHP-35](https://hokakorea.atlassian.net/browse/PBHP-35)와 사용자 지정에 따라 [회원가입 바로가기](https://hokakorea.co.kr/signup?from=header)는 외부 주소의 쿼리를 그대로 유지한다. 신규 가입 혜택, 가입 쿠폰, 등급별 혜택의 안내문은 같은 주소에서 독립적으로 펼친다. 메인 배너 게시와 등급 판정, 쿠폰 지급은 이 경로에서 처리하지 않는다.
 
 ‘가입만 해도 누릴 수 있는 5가지 혜택’의 안내사항은 카드와 같은 다섯 항목으로 구성한다. 멤버 전용 상품 구매, 무료 배송, 신규 가입 5% 할인 쿠폰, 첫 구매 감사 1만원 쿠폰, 생일 축하 1만원 쿠폰 순서다.
+
+PC와 모바일의 등급별 혜택 카드에서 무료 반품 쿠폰은 RUNNER 1장, ADVANCED 2장, ELITE 3장 모두 ‘연 1회 지급’으로 표시한다. 등급별 할인 쿠폰(5%·7%·10%)은 ‘분기 별 1회 지급’으로 표시한다.
 
 ### Let’s Fly Korea
 
