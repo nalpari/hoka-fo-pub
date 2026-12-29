@@ -32,6 +32,14 @@ const connections: Record<number, ScreenConnection> = {
     route: '/explore/guides/trail-running',
     sourceFiles: ['src/app/explore/guides/trail-running/page.tsx'],
   },
+  243: {
+    route: '/our-story',
+    sourceFiles: ['src/app/our-story/page.tsx'],
+  },
+  244: {
+    route: '/our-impact',
+    sourceFiles: ['src/app/our-impact/page.tsx'],
+  },
   158: {
     route: '/story/utmb',
     sourceFiles: ['src/app/explore/partnerships/utmb/page.tsx'],

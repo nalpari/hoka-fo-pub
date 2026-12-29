@@ -25,6 +25,7 @@ const button = css.raw({
   placeItems: 'center',
   border: '0',
   bg: 'transparent',
+  color: 'black.100',
   cursor: 'pointer',
   _focusVisible: {
     outline: '2px solid var(--color-focus-ring, var(--focus-ring))',

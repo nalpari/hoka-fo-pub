@@ -300,6 +300,12 @@ PC 메가메뉴에서 카테고리 제목과 첫 링크 사이, 각 하위 링�
 
 Codex가 2026-12-09 Chromium 1440px에서 Men·Women·Shoes·Story의 두 세로 간격을 20px로 실측했다. 390px에서 모바일 전체메뉴가 열리고 PC 패널이 렌더링되지 않는 것도 확인했다.
 
+## PC GNB 카테고리 세로 간격 (2026-12-09)
+
+PC 메가메뉴에서 카테고리 제목과 첫 링크 사이, 각 하위 링크 사이의 세로 간격은 20px이다. `ShopShell.tsx`의 `MegaMenuList`에 Panda 간격 토큰 `5`를 적용한다. 출처는 [HKIT-3771 첨부 화면](https://hokakorea.atlassian.net/jira/browse/HKIT-3771)과 `src/context/ShopShell.tsx` 작업 트리다.
+
+Codex가 2026-12-09 Chromium 1440px에서 Men·Women·Shoes·Story의 두 세로 간격을 20px로 실측했다. 390px에서 모바일 전체메뉴가 열리고 PC 패널이 렌더링되지 않는 것도 확인했다.
+
 ## PC GNB 회원과 장바구니 아이콘 간격 (2026-12-08)
 
 `ShopShell.tsx`의 `HeaderTools`에서 회원과 장바구니 아이콘을 내부 `HStack`으로 묶는다. 바깥 그룹의 `headerUtilityLinks` 레시피는 첫 번째 자식인 아이콘 그룹에 가로 간격 4px과 모바일 6px을 적용한다. PC 비로그인 장바구니와 로그인·회원가입 링크 사이는 바깥 `HStack`의 16px 간격을 따른다. 메가메뉴를 연 상태에서 회원·장바구니 링크를 선택하면 기존 이동 콜백으로 메뉴를 닫고 목적지의 본문으로 포커스를 이동한다.
@@ -367,6 +373,10 @@ PC 검색 패널의 기본 검색어 화면은 높이 76px인 닫기 행 직후�
 `ShopShell`은 기존 검색어·자동완성·닫기 상태를 사용하며 자동완성의 일치 문자열을 굵게 표시한다. Chromium PC 1920px와 모바일 375px에서 `러닝`을 입력해 일치 글자의 계산 굵기 700을 확인했다. 출처는 `src/context/ShopShell.tsx`다.
 
 닫기 행의 하단선을 PC·모바일 모두 제거했다. 모바일 검색 입력에 포커스가 있을 때 테두리는 2px이며 포커스가 닫기 버튼으로 이동하면 1px이다. Chromium PC 1920px·모바일 375px에서 하단선 0px, 일치 문자열 700과 패널 닫기 동작을 확인했다. 출처는 `SearchHeader.tsx`, `ShopShell.recipe.tsx`와 Figma 검색 공통 피드백이다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)
+
+## Our Story 헤더 스크롤 (2026-12-03)
+
+`ShopShell`의 헤더 프레임은 `/our-story`에서 한국 사이트 메뉴를 유지하면서 본문과 함께 스크롤한다. 상품 목록 모바일은 기존 스크롤 고정 방식을 쓰고 다른 경로는 기본 sticky 모드를 쓴다. 1236px PC와 390px 모바일에서 Our Story 헤더가 스크롤에 따라 화면 밖으로 나가는 것을 확인했다. 모바일 상품 목록의 844px 스크롤에서는 헤더가 상단에 고정됐다. [본문 원본 대조](routing.md#푸터-our-story-2026-12-03).
 
 ## 배송지 수정·추가 팝업의 preview seed (2026-11-12)
 
@@ -979,7 +989,6 @@ ShopShell의 스테이징 변경은 푸터 개인정보처리방침·사업자�
 - 작업 트리 출처: `src/context/ShopShell.tsx`. PC 주요 메뉴와 모바일 쇼핑 메뉴에서 런칭캘린더 진입 항목을 제거했다. 기존 런칭캘린더 페이지와 별도 화면 안내 링크는 유지한다.
 - 마지막 메가메뉴의 Tab 경계는 헤더 도구의 첫 포커스 대상으로, 헤더 도구의 Shift+Tab은 마지막 메가메뉴의 마지막 항목으로 연결한다.
 - 검증: 대상 ESLint와 전체 TypeScript 검사를 통과했다. 브라우저 실행 검증은 수행하지 않았다.
-
 
 ## 모바일 검색결과 헤더와 검색 초안 (2026-11-20)
 
