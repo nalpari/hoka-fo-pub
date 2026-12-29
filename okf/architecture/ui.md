@@ -90,7 +90,6 @@ working_tree_sources:
   - src/components/common/molecules/PreviousTermsPicker.tsx
   - src/components/common/atoms/Dropdown.tsx
   - public/images/icon/chevron-down-compact.svg
-  - public/images/icon/chevron-down-compact.svg
   - src/app/wh/_components/work-history-animations.css
   - src/app/wh/_components/FileSummary.tsx
   - src/app/wh/loading.tsx
@@ -1352,10 +1351,6 @@ Chromium 1440px·1025px의 남성 목록에서 위 간격과 카드 사이 열 �
 
 `runClubSessionFactSlots`의 `guide` 행은 PC 위아래 패딩 18px, 모바일 24px을 사용한다. [시안과 실측](running-session-design.md#pc-세션-안내-정보-행-패딩-2026-12-11)
 
-## Dropdown의 미선택 안내 문구 (2026-12-11)
-
-공통 `Dropdown`의 선택적 `placeholder`는 현재 값과 일치하는 옵션이 없을 때 트리거에 표시한다. 주문 반품 신청은 빈 문자열을 미선택 값으로 전달한다. 안내 문구는 옵션 값으로 제출되지 않는다. 출처는 `Dropdown.tsx`와 `OrderClaimRequest.tsx` 작업 트리다. [반품 신청 진입과 검증](routing.md#주문-반품-사유의-초기-선택-2026-12-11)
-
 ## 러닝세션 PC 포스터 보조 제목 (2026-12-11)
 
 세션 안내 포스터의 `ContentHeader` 보조 제목에 PC 영문 H1을 전달하고 제목과의 간격을 20px로 적용한다. [구현과 실측](running-session-design.md#pc-세션-안내-포스터-보조-제목-2026-12-11)
@@ -1396,59 +1391,6 @@ HKIT-3759의 혼합 상품명과 가격을 위해 `--font-family-korean`도 공�
 
 2026-12-08 Codex는 Chrome에서 상품 목록의 실제 상품명·가격과 같은 페이지에 삽입한 혼합 검증 문구 ‘W 마하 PRO’, ‘219,000원’을 PC 1440px·모바일 390px로 확인했다. CDP로 문자별 실제 렌더링 폰트를 확인하고, 두 폰트의 모든 face에 문자 범위가 생성되는지 대조했다.
 
-## 장바구니·주문 결제 상품 목록 글자 규격 (2026-12-08)
-
-모바일 상품명·성별·옵션 변경은 Medium 13px, 상품 옵션은 Regular 12px이다. PC의 주문 결제·보유 쿠폰 조회 상품 가격은 16px, PC 장바구니 상품 가격은 14px, 모바일 상품 가격은 13px이다. 정상가는 Regular, 할인율·판매가 숫자는 Medium, 판매가의 원 단위는 Bold다. 상품명·옵션·가격의 행간은 150%이며 옵션 변경 버튼은 공통 버튼 기본 행간을 사용한다. 모바일 장바구니 하단 총 결제금액 라벨과 숫자는 Medium, 원 단위는 Bold다. [HOKA 장바구니·주문 화면 검수 보드](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design).
-
-`ProductCard.recipe.tsx`의 `orderProductTypographyRecipe`에서 세 화면의 상품명·옵션·가격 스타일을 관리한다. `ProductPrice`는 장바구니·주문 결제 가격 표시를 공유한다. 작업 트리 출처는 해당 레시피와 `ProductCard.tsx`, `CartProductSection.tsx`, `CartOrderActions.tsx`, `CheckoutSummary.tsx`, `CheckoutCouponDialog.tsx`다.
-
-2026-12-08 Codex는 브라우저에서 장바구니·주문 결제·보유 쿠폰 조회의 PC 1440px 및 모바일 390px 글자 크기·굵기·행간을 확인했다.
-
-## PC 보유 쿠폰 조회 금액 요약 (2026-12-08)
-
-`CheckoutCouponDialog`의 주문금액·할인금액에는 `styles.primarySummaryRow`, 상품할인·장바구니에는 `styles.discountSummaryRow`를 적용한다. 공통 `AmountRow`가 제공하는 라벨·금액·숫자 속성을 사용해 PC 라벨을 Regular로, 세부 할인 라벨과 금액을 `#4D4D4D`로 표시한다. PC 금액은 Medium이다. 총 결제금액은 모달 레시피의 쿠폰 스타일에서 라벨 Medium, 금액 숫자 Bold, 통화 단위 Medium을 적용한다. [화면과 시안](routing.md#pc-보유-쿠폰-조회-금액-요약-2026-12-08).
-
-작업 트리 출처는 `src/app/checkout/_components/CheckoutCouponDialog.tsx`, `src/components/common/layouts/ModalDialog.recipe.tsx`, `src/components/common/molecules/AmountRow.tsx`다.
-
-2026-12-08 Codex는 로컬 미리보기의 PC 1440px에서 해당 크기·굵기·색상을 확인했다. 모바일 390px은 시안과 주문금액·할인금액 14px, 상품할인·장바구니 라벨 12px, 총 결제금액 라벨 14px 및 숫자·통화 단위 16px가 일치했다. 모바일 세부 할인 통화 단위는 구현 14px·시안 12px이고, 총 결제금액 통화 단위는 구현 Regular·시안 Medium이다.
-
-## 모바일 주문 상품 조회 구분선 (2026-12-08)
-
-`modalOrderLookupContentRecipe`의 `order` 슬롯은 PC와 모바일의 주문 사이 구분선에 같은 `black.20` 색상을 사용한다. `orders` 슬롯의 목록 시작선은 기존 `thinStrong`을 사용한다. [시안과 검증](support-design.md#모바일-주문-상품-조회-구분선-2026-12-08).
-
-## 문의 첨부파일 삭제 버튼 (2026-12-08)
-
-문의 작성의 파일명 옆 삭제 버튼은 공통 `Button`의 `icon` 옵션을 사용한다. `Icon`의 `hoka-attachment-closed`는 배경과 테두리를 포함한 디자인 원본 SVG를 표시한다. [디자인과 검증](support-design.md#문의-첨부파일-삭제-버튼-2026-12-08).
-
-## 고객센터 PC 글자 크기 (2026-12-08)
-
-`SidebarNavigationLayout`의 고객센터 모드는 사이드바 제목에 PC 22px Bold를 사용한다. 메인 바로가기 제목은 `SupportQuickLinks`에서 PC 20px Bold로 지정한다. [모바일 표시와 검증](support-design.md#고객센터-pc-글자-크기-2026-12-08).
-
-## 공통 모달 제목 굵기 (2026-12-07)
-
-고객센터 Figma의 모달 공통 수정 주석에 따라 `ModalDialog.recipe.tsx`의 제목 기본 굵기를 PC·모바일 Bold(700)로 지정했다. 주문 상품 조회와 사이즈 가이드도 공통 굵기를 사용한다. Chromium 1920px·375px에서 주문 상품 조회, 사이즈 가이드, 필수 입력 안내, 로그아웃 확인, 배송조회, 보유 쿠폰 조회 제목의 굵기 700과 크기 24px·20px를 확인했다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)
-
-## 주문 목록의 장바구니 담기 간격 (2026-12-07)
-
-`OrdersProducts.tsx`의 PC 주문 목록 상품 행에 `OrderProductSummary.cartAction="compact"`를 적용해 상품 정보와 장바구니 담기 사이 간격을 32px에서 8px로 줄였다. 간격 수치는 Figma의 축소 요청에 맞춰 선택한 구현값이다. Chromium에서 PC 1920px 주문 목록 8px과 주문 상세 32px, 모바일 375px 주문 목록 12px을 확인했다. 출처는 장바구니/주문하기 피드백과 `OrdersProducts.tsx`, `OrderProductSummary.tsx` 작업 트리다. [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)
-
-## 최근 본 상품 빈 화면의 안내 문구 (2026-12-07)
-
-`MyPageProductHistory.tsx`의 빈 화면 제목·설명에서 강제 줄바꿈을 제거했다. 최대 320px의 기존 내용 영역에서 문구가 공간에 맞춰 표시된다. Chromium PC 1920px(내용 영역 320px)·모바일 375px(304px)에서 제목과 설명이 각각 한 줄로 표시됨을 확인했다. 출처는 사용자 확인 요청과 [HOKA 디자인 파일](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql)의 최근 본 상품 빈 화면 주석이다.
-
-## 마이페이지·검색 UI 피드백 (2026-12-07)
-
-- 검색 패널 닫기 행의 하단선을 양쪽 플랫폼에서 제거하고 모바일 검색 입력 포커스 선을 2px로 표시한다. [입력과 닫기 검증](state.md#공통-검색-패널의-입력-강조-2026-12-07).
-
-- 재입고 알림 상품 행 상하 패딩은 PC 24px, 모바일 16px이다. 최근 본 상품의 빈 안내는 최대 320px 영역을 사용한다. 출처는 `MyPageProductHistory.tsx`와 `EmptyState.recipe.tsx`다.
-- 모바일 빈 검색 결과의 숫자는 16px이며 PC·모바일 빈 안내 설명은 검정이다. 공통 검색 자동완성의 일치 글자는 700이다. 출처는 `ProductListingPage.tsx`, `EmptyState.recipe.tsx`, `ShopShell.tsx`다.
-- 모바일 주문 목록은 날짜 아래에 검정 선을, 주문 끝에 연한 선을 사용한다. 주문 상세의 받는사람 정보와 결제수단 행은 PC 16px이며 결제수단 값은 라벨 옆에 왼쪽 정렬한다. 취소·반품 상세는 검정 1px 시작선과 모바일 섹션 사이 40px을 적용한다. 배송조회 상품추적 표 시작선은 검정 1px이다. 출처는 `OrdersProducts.tsx`, `OrderDetails.tsx`, `OrderTrackingDialog.tsx`다.
-- 주문 조회 PC 빈 화면의 안내 영역 하단선을 제거했다. 출처는 `EmptyState.recipe.tsx`다.
-
-### 취소·반품내역 PC 빈 화면 (2026-12-07)
-
-첨부 시안과 브라우저 코멘트에 따라 `/mypage/returns/preview-empty`의 빈 영역 시작점과 안내 문구 사이를 240px로 지정하고 위아래 구분선을 제거했다. `OrdersList.tsx`의 빈 분기가 공통 `EmptyState`를 표시하고 PC 간격은 `EmptyState.recipe.tsx`의 `plain`과 `claimHistory` 조합에서 관리한다. Chromium PC 1920px에서 안내문까지 240px과 상하 구분선 0px, 모바일 375px에서 기존 빈 영역 120px, PC 항목이 있는 상태에서 3개 주문 행을 확인했다.
-
 ## 상품 상세 옵션 결과 PC·모바일 시안 (2026-12-04)
 
 PC·모바일 결과의 옵션명은 14px/400, 행 금액 숫자와 원 단위는 16px/500·700, 합계 금액은 18px/500·700이다. 옵션 행 상단은 1px `#E9EAEB`, 합계 상단은 2px 검정이다. 모바일 구매 버튼 글자는 15px/700이고 장바구니 외곽선은 1px 검정이다. 모바일 수량 입력은 12.44px/400이며 기존 공통 아이콘 크기를 사용한다.
@@ -1461,7 +1403,7 @@ PC·모바일 결과의 옵션명은 14px/400, 행 금액 숫자와 원 단위�
 
 ## 주문 상품 조회 모달 제목 굵기 (2026-12-04)
 
-2026-12-04 사용자 화면 코멘트에 따라 [ModalDialog 레시피](../../src/components/common/layouts/ModalDialog.recipe.tsx)의 `orderLookup` 제목은 PC 24px·모바일 20px에서 굵기 700을 사용한다. 고객센터 `/support/inquiries/new/order-products` PC 1199px·모바일 375px와 마이페이지 `/mypage/inquiries/new/order-products` PC 1440px에서 계산값과 모달의 접근성 제목 연결을 확인했다. 현재 주문 상품 조회는 [공통 모달 제목 스타일](#공통-모달-제목-굵기-2026-12-07)을 상속한다.
+사용자 화면 코멘트에 따라 [ModalDialog 레시피](../../src/components/common/layouts/ModalDialog.recipe.tsx)의 `orderLookup` 제목은 PC 24px·모바일 20px에서 굵기 700을 사용한다. 고객센터 `/support/inquiries/new/order-products` PC 1199px·모바일 375px와 마이페이지 `/mypage/inquiries/new/order-products` PC 1440px에서 계산값과 모달의 접근성 제목 연결을 확인했다.
 
 ## 장바구니·주문 결제 상품 목록 글자 규격 (2026-12-08)
 
@@ -7389,12 +7331,6 @@ LegalDocument는 푸터 약관 탭과 회원가입 약관 모달에서 문단·�
 - GNB Men과 Women의 Featured에는 Best, New, Triple Black 순서로 표시한다.
 
 사이즈 선택기는 입고 알림 대상인 품절 옵션에만 종 아이콘을 표시하며, 알림 미제공 품절 옵션은 비활성화한다.
-
-공통 Wishlist 버튼은 black.100을 지정하며 선택·미선택 하트는 해당 색상을 상속한다.
-
-상품 목록과 홈, 회원 및 러닝세션의 화면별 글자 크기를 원래값으로 복원했다. 홈 Hero는 PC 84px·모바일 40px, 러닝세션 포스터 상단은 24px이며 기획전 제목은 PC 32px·모바일 24px이다.
-
-상품 카드의 색상 미리보기는 썸네일이 6개 이하이면 화살표를 숨기고, 7개 이상이면 좌우 화살표로 가로 스크롤을 제공한다.
 
 상품 목록과 홈, 회원 및 러닝세션의 화면별 글자 크기를 원래값으로 복원했다. 홈 Hero는 PC 84px·모바일 40px, 러닝세션 포스터 상단은 24px이며 기획전 제목은 PC 32px·모바일 24px이다.
 

@@ -2315,27 +2315,20 @@ function SiteHeaderContainer({
     />
   );
 }
-type SiteHeaderScrollMode = 'sticky' | 'pinned' | 'flow';
-
-/** Keep the header and its expanded menu in the same hover region. */
+/** Keep the header and its expanded menu in the same sticky hover region. */
 function SiteHeaderFrame({
   children,
   onLeave,
-  scrollMode,
+  fixedOnScroll = false,
 }: {
   children: ReactNode;
   onLeave: () => void;
-  scrollMode: SiteHeaderScrollMode;
+  fixedOnScroll?: boolean;
 }) {
-  const { markerRef, pinned } = useScrollPin(scrollMode === 'pinned');
-  if (scrollMode !== 'pinned') {
+  const { markerRef, pinned } = useScrollPin(fixedOnScroll);
+  if (!fixedOnScroll) {
     return (
-      <Box
-        pos={scrollMode === 'flow' ? 'relative' : 'sticky'}
-        top={0}
-        zIndex={20}
-        onMouseLeave={onLeave}
-      >
+      <Box pos="sticky" top={0} zIndex={20} onMouseLeave={onLeave}>
         {children}
       </Box>
     );
@@ -2355,7 +2348,7 @@ function SiteHeaderFrame({
   );
 }
 type SiteHeaderProps = {
-  scrollMode?: SiteHeaderScrollMode;
+  fixedOnScroll?: boolean;
   showPromotion?: boolean;
   cart: number;
   onMenu: () => void;
@@ -2367,7 +2360,7 @@ type SiteHeaderProps = {
 type MenuFocusPosition = 'first' | 'last';
 /** 사이트 탐색·검색과 사용자 액션을 배치합니다 (Displays the site header composition). */
 function SiteHeader({
-  scrollMode = 'sticky',
+  fixedOnScroll = false,
   showPromotion = true,
   cart,
   onMenu,
@@ -2483,7 +2476,7 @@ function SiteHeader({
     <>
       {showPromotion && <HeaderPromotionBanner />}
 
-      <SiteHeaderFrame onLeave={closeMegaMenu} scrollMode={scrollMode}>
+      <SiteHeaderFrame onLeave={closeMegaMenu} fixedOnScroll={fixedOnScroll}>
         <SiteHeaderContainer
           cart={cart}
           isLoggedIn={isLoggedIn}
@@ -2570,12 +2563,6 @@ function AppLayout({
 
   const searchPage =
     platform === 'mobile' && (pathname === '/search' || pathname === '/search/preview-no-results');
-  const headerScrollMode =
-    pathname === '/our-story'
-      ? 'flow'
-      : platform === 'mobile' && pathname === '/products'
-        ? 'pinned'
-        : 'sticky';
   const headerOnlyStatus =
     pathname === '/preview-not-found/preview-full-screen' ||
     pathname === '/service-unavailable/preview-full-screen';
@@ -2587,7 +2574,7 @@ function AppLayout({
     <>
       <div ref={contentRef} className={shellStyles.shopShellContent}>
         <SiteHeader
-          scrollMode={headerScrollMode}
+          fixedOnScroll={platform === 'mobile' && pathname === '/products'}
           showPromotion={!headerOnlyStatus}
           cart={cart}
           onMenu={() => setMenuOpen(true)}

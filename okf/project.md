@@ -10,7 +10,6 @@ generated:
   at: '2026-11-02T09:59:35Z'
 source_revision: c9e8b1a75bdd4a2d52308410b8ce77773464a9e6
 working_tree_sources:
-  - src/data/footerData.ts
   - src/data/legal/TermsOfUse.tsx
   - src/data/legal/PrivacyPolicy.tsx
   - src/app/products/featured/[gender]/[listing]/featuredProductFixture.ts
@@ -128,14 +127,6 @@ MEN 예시는 남성·공용, WOMEN 예시는 여성의 기존 상품에서 색�
 # 프로젝트 개요
 
 [상품 상세 이미지세트](architecture/routing.md#상품-정보-이미지세트)는 상품별로 원본 크기와 대체 텍스트를 받는다. 2026-12-23 작업 트리의 [상품 표시 모델](../src/mocks/products.ts)에 선택 필드 `Product.detailImages`를 추가했다. 기존 예시 데이터는 유지했다.
-
-## Company 메뉴의 Our Impact (2026-12-03)
-
-PC 푸터와 모바일 Company 아코디언은 `src/data/footerData.ts`의 Our Impact 링크를 공유한다. 목적지는 `/our-impact`다. [페이지 구성과 출처](architecture/routing.md#푸터-our-impact-2026-12-03).
-
-## Company 메뉴의 Our Story (2026-12-03)
-
-`src/data/footerData.ts`의 Company → Our Story는 홈이 아닌 `/our-story`로 이동한다. PC 푸터와 모바일 Company 아코디언은 같은 링크 데이터를 사용한다. 다른 Company 링크와 별도 GNB Story는 변경하지 않았다. [페이지 구성과 출처](architecture/routing.md#푸터-our-story-2026-12-03).
 
 ## 스토리 협업 화면 (2026-12-11)
 
@@ -458,7 +449,6 @@ EveryRun 프리뷰는 제공 시안의 6개 사이즈와 4개 항목을 고정 �
 
 - 온라인 이용약관과 회원 혜택 안내에서 ‘유효 기간’의 띄어쓰기를 통일한다.
 
-- 온라인 이용약관 제13조(회원 탈퇴) 제1항은 후속 항과 동일하게 문단에 원문자 ①을 직접 표기한다.
 - 남녀 GNB의 Featured 메뉴는 Best, New, Triple Black 순으로 구성한다.
 
 신발 상품 상세의 300mm 옵션으로 PC·모바일에서 입고 알림 선택 상태를 확인할 수 있다.
