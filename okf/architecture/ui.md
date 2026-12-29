@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-28T04:39:32Z'
+updated: '2026-12-29T04:07:45Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1142,7 +1142,9 @@ sources:
 
 Let’s Fly Korea는 PC·모바일을 구분하는 `picture`에 Next.js의 `getImageProps`와 `Image`를 사용한다. 모바일 혜택 이미지는 최적화한 이미지의 높이 반올림이 카드마다 누적되지 않도록 343:280 비율을 유지한다.
 
-[Let’s Fly Korea 최종 시안](https://www.figma.com/design/5bYPympO8k6BxgLFHumbwP/270101-%7C-Let%E2%80%99s-Fly-Korea)은 PC 1920px, 모바일 375px 기준이다. 키비주얼은 각각 1920 × 976px과 375 × 480px이다. 소개 문구는 PC 사진 오른쪽에 형광 노랑으로, 모바일에서는 사진 아래에 흰색으로 놓는다. [이벤트 레이아웃](../../src/app/events/layout.tsx)이 제공하는 The Future HOKA Mono Regular는 키비주얼의 개장일과 국가 표기에만 사용하며 미리 로드하지 않는다.
+[Let’s Fly Korea 시안](https://www.figma.com/design/5bYPympO8k6BxgLFHumbwP/)의 키비주얼은 PC 1920 × 840px, 모바일 375 × 480px이다. PC는 ‘KV수정’의 배경 사진만 2400 × 1050px WebP로 저장한다. PC 너비 1920px에서 제목 상자는 상단에서 약 157px, 오른쪽 소개 문구는 하단에서 약 147px 떨어진다. 소개 문구의 하단 여백은 키비주얼 너비의 7.65%로 계산해 최소 너비 1200px에서도 사진에 맞춘다.
+
+소개 문구는 PC 사진 오른쪽에 형광 노랑으로, 모바일에서는 사진 아래에 흰색으로 놓는다. [이벤트 레이아웃](../../src/app/events/layout.tsx)이 제공하는 The Future HOKA Mono Regular는 키비주얼의 개장일과 국가 표기에만 사용하며 미리 로드하지 않는다.
 
 | 요소 | PC / 모바일 크기 | 굵기 | 행간 |
 | --- | --- | --- | --- |

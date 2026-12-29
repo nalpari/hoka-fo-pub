@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-28T05:39:40Z'
+updated: '2026-12-29T04:07:45Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -632,6 +632,10 @@ PC 상품 이미지 뷰어는 사이트 헤더를 제외한 화면 높이를 최
 
 Codex가 로컬 `/products/shoe-1`에서 PC 이미지 확대·닫기와 뷰어 최소 높이, 모바일 390px의 기존 캐러셀을 확인했다. 로딩 지연 상황과 사전 로딩의 성능 개선은 측정하지 않았다.
 
+## 온라인 문의와 반품처 운영시간 (2026-12-29)
+
+`/support`의 `SupportContacts.tsx`는 온라인 스토어 문의를 먼저, 제품 및 매장 문의를 두 번째로 표시한다. `/support/after-sales?tab=return-cautions`의 `AfterSalesContent.tsx`는 반품처의 기존 전화번호와 주소를 유지하고 온라인 문의의 운영시간·점심·휴무 안내를 사용한다. [요청 자료와 검증](support-design.md#온라인-고객센터-운영시간과-문의-순서-2026-12-29)
+
 ## 회원 혜택과 고객센터 안내 (2026-12-23)
 
 박규진 기획자의 12.23 퍼블 수정사항을 기준으로 Chromium 1440px·375px에서 네 경로를 검증했다.
@@ -642,7 +646,7 @@ Codex가 로컬 `/products/shoe-1`에서 PC 이미지 확대·닫기와 뷰어 �
 
 ## 상품 정보 이미지세트
 
-2026-12-23 사용자 요청에 따라 [상품 상세 본문](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)에서 이미지세트만 [상세 스타일](../../src/app/products/%5Bid%5D/_components/pdp.recipe.tsx)로 처리한다. PC와 모바일 모두 `width: auto`, `max-width: 100%`, `height: auto`로 원본을 중앙 정렬하고 본문보다 클 때만 비율을 유지하며 축소한다. 실측표, Tech Specs, USP의 폭은 유지한다.
+2026-12-29 사용자 요청에 따라 [상품 상세 본문](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)의 PC 이미지세트와 리뷰 콘텐츠 영역은 최대 750px로 중앙 정렬하며 본문이 좁으면 그 너비에 맞춘다. 모바일은 기존 본문 너비 제한을 유지한다. 이미지세트는 `width: auto`, `height: auto`로 작은 원본을 확대하지 않고 비율을 유지한다. PC 리뷰와 이미지세트 자리표시자도 동일한 최대 폭을 사용한다. 실측표, Tech Specs, USP의 폭은 유지한다. 출처는 사용자 브라우저 코멘트와 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다. 로컬 `/products/shoe-16` PC에서 두 자리표시자 폭 750px을 확인했다. 해당 상품의 모바일 화면은 이 자리표시자를 사용하지 않아 모바일 크기는 미검증이다.
 
 로컬 의류 미리보기에서 운영과 같이 HTML 너비와 높이를 1016으로 지정한 테스트 이미지도 확인했다. 1530px 화면에서 750px 원본은 그대로 유지되고 1500px 원본은 본문 폭인 약 940px로 줄었다. 390px 화면에서는 두 이미지 모두 약 358px로 표시됐다.
 
@@ -775,11 +779,17 @@ IA 271의 PC와 모바일은 같은 React 본문과 주소를 사용한다. 1024
 
 `/events/membership`은 [회원가입 유도 기획전](../../src/app/events/%5Bslug%5D/_components/MembershipEvent.tsx)이다. [PBHP-35](https://hokakorea.atlassian.net/browse/PBHP-35)와 사용자 지정에 따라 [회원가입 바로가기](https://hokakorea.co.kr/signup?from=header)는 외부 주소의 쿼리를 그대로 유지한다. 신규 가입 혜택, 가입 쿠폰, 등급별 혜택의 안내문은 같은 주소에서 독립적으로 펼친다. 메인 배너 게시와 등급 판정, 쿠폰 지급은 이 경로에서 처리하지 않는다.
 
+‘가입만 해도 누릴 수 있는 5가지 혜택’의 안내사항은 카드와 같은 다섯 항목으로 구성한다. 멤버 전용 상품 구매, 무료 배송, 신규 가입 5% 할인 쿠폰, 첫 구매 감사 1만원 쿠폰, 생일 축하 1만원 쿠폰 순서다.
+
 ### Let’s Fly Korea
 
 `/events/lets-fly-korea`는 [React 본문](../../src/app/events/%5Bslug%5D/_components/LetsFlyKoreaEvent.tsx)에서 키비주얼, 인트로, 가입·구매 혜택과 크루 위크 일정을 렌더링한다. 별도의 BO 등록 파일이 없다. 회원가입은 `/signup`, 상품 바로가기는 미리보기용 모자 목록 `/products?category=hats`에 연결한다.
 
-PC와 모바일은 트레일 러닝 캡 증정 안내를 공유한다. 사용자 제공 시안에 따라 구매 조건을 ‘실결제금액 기준 25만원 이상’으로 표시한다. 이 문구는 증정 대상 판정에 사용되지 않는다.
+키비주얼의 `picture`는 1024px까지 [모바일 사진](../../public/images/events/lets-fly-korea/hero-mo.webp)을, 1025px부터 [PC 사진](../../public/images/events/lets-fly-korea/hero-pc.webp)을 사용한다. 제목과 소개 문구는 두 화면에서 같은 HTML을 사용하며 [이벤트 스타일](ui.md#html-등록형-이벤트-스타일-2026-12-21)로 위치를 조정한다.
+
+[PC·모바일 시안](https://www.figma.com/design/5bYPympO8k6BxgLFHumbwP/)에 따라 A/S 1만원 혜택의 ‘접수 상세’에서 1:1 문의 게시판의 전용 문의유형과 구매 증빙 첨부 절차를 안내한다. 유의사항에는 2027년 이전 구매 내역 또는 호카 정품워런티 캡처본을 증빙 이미지 예시로 표시한다. 실제 문의 접수와 파일 첨부는 이 이벤트 화면에서 처리하지 않는다.
+
+사은품 제목과 이미지 대체 텍스트는 ‘트레일 러닝 캡’으로 표기한다. 구매 조건은 ‘실결제금액 기준 25만원 이상’이며 이 문구는 증정 대상 판정에 사용되지 않는다.
 
 [모바일 탭과 날짜 카드](../../src/app/events/%5Bslug%5D/_components/LetsFlyKoreaControls.tsx)는 [공통 동작](../../src/lib/campaignInteractions.ts)을 사용한다. 모바일 헤더 아래의 고정 탭은 해시와 스크롤 위치에 따라 `aria-current="location"`을 갱신한다. 크루 위크는 모바일에서만 Swiper를 초기화하며 PC로 전환하면 해제한다.
 

@@ -4,7 +4,7 @@ title: '프로젝트 개요'
 description: '서비스 목적, 기술 버전과 구현 범위를 설명한다.'
 tags: [hoka, frontend, overview]
 status: draft
-updated: '2026-12-28T04:09:00Z'
+updated: '2026-12-29T02:13:44Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -160,7 +160,7 @@ IA 158의 `EXPLORE > Partnerships > UTMB`, GNB의 `스토리 > Partnerships > UT
 
 ## 고객센터 공용 운영정보 (2026-11-02)
 
-`src/data/supportContacts.ts`의 supportContacts와 supportContactHours를 고객센터 메인과 ShopShell 푸터가 공유한다. 푸터는 온라인 문의와 평일 운영시간을 표시하고 제품·매장 문의 및 토·일요일·공휴일 휴무 문구는 표시하지 않는다. 고객센터 메인의 공유 데이터는 유지한다. [출처와 기존 검증](architecture/support-design.md#푸터와-고객센터-운영정보-공유-2026-11-02)을 참고한다.
+2026-12-29부터 `src/data/supportContacts.ts`의 `supportContacts`는 온라인 스토어 문의와 제품 및 매장 문의의 운영시간을 채널별로 관리한다. 고객센터 첫 카드와 푸터, 반품처는 `onlineStoreContact`의 운영시간과 점심·휴무 안내를 공유한다. [채널별 표시 기준과 검증](architecture/support-design.md#온라인-고객센터-운영시간과-문의-순서-2026-12-29)을 참고한다.
 
 `src/data/footerData.ts`의 Shop 그룹에서 매장 찾기 링크는 노출 보류로 주석 처리한다. 마지막 항목은 `아라히`로 표시하고 아라히 상품 목록으로 연결한다. [공통 메뉴 노출 범위](architecture/state.md#매장-찾기-공통-메뉴-숨김-2026-12-18)
 

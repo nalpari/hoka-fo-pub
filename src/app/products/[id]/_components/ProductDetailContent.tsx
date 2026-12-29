@@ -1084,6 +1084,10 @@ function ProductDetailPlaceholder({
   return (
     <Grid
       className={className}
+      w="100%"
+      maxW="750px"
+      mx="auto"
+      _mobile={{ maxW: 'none' }}
       gap="normal"
       placeItems="center"
       aspectRatio="2 / 1"
@@ -1119,7 +1123,11 @@ function ProductDetailReviews({ count, id, className, children }: ProductDetailR
       }}
       gap="6"
     >
-      {children ?? <ProductDetailPlaceholder>크리마 영역 · 가로 1016px</ProductDetailPlaceholder>}
+      <Box w="100%" maxW="750px" mx="auto" _mobile={{ maxW: 'none' }}>
+        {children ?? (
+          <ProductDetailPlaceholder>크리마 영역 · 가로 최대 750px</ProductDetailPlaceholder>
+        )}
+      </Box>
     </ContentSection>
   );
 }

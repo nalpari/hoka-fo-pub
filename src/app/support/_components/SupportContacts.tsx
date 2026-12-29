@@ -9,7 +9,7 @@ import { Typography } from '@/components/common/atoms/Typography';
 
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
 
-import { supportContactHours, supportContacts } from '@/data/supportContacts';
+import { supportContacts } from '@/data/supportContacts';
 
 type Props = {
   headingId: string;
@@ -18,6 +18,7 @@ type Props = {
   phone: string;
   phoneHref: string;
   note?: string;
+  mobileHoursPrefix?: string;
   operatingHours: string;
   lunchBreak: string;
   closedDays: string;
@@ -35,6 +36,7 @@ function SupportContactCard({
   phone,
   phoneHref,
   note,
+  mobileHoursPrefix,
   operatingHours,
   lunchBreak,
   closedDays,
@@ -105,7 +107,9 @@ function SupportContactCard({
           <Typography variant="b4M">운영시간</Typography>
           <Stack gap={{ base: '2', _mobile: note ? '10px' : '2' }}>
             <HStack gap="1" alignItems="baseline" flexWrap="wrap">
-              {mobile && <Typography variant="b4M">평일</Typography>}
+              {mobile && mobileHoursPrefix && (
+                <Typography variant="b4M">{mobileHoursPrefix}</Typography>
+              )}
               <Typography as="span" web="b2M" mo="b4M" language="en">
                 {operatingHours}
               </Typography>
@@ -114,7 +118,7 @@ function SupportContactCard({
               </Typography>
             </HStack>
             <Typography as="p" variant="b6" tone="subtle">
-              * {closedDays}
+              {closedDays}
             </Typography>
           </Stack>
         </Stack>
@@ -125,7 +129,7 @@ function SupportContactCard({
 
 /**
  * [ 개발팀 바인딩 ]
- * /support는 @/data/supportContacts의 고정 연락처·운영시간을 푸터와 공유합니다.
+ * /support는 @/data/supportContacts에서 준비한 순서대로 각 채널의 연락처와 운영시간을 표시합니다.
  * 연락처 카드는 모바일에서만 phoneHref를 통화 링크에 연결합니다.
  * 운영정보 갱신 책임과 전화 링크 계약은 해당 데이터 소유자의 주석을 따릅니다.
  */
@@ -135,7 +139,7 @@ export function SupportContacts() {
   return (
     <Stack as="section" aria-label="고객센터 연락처" gap="2">
       {supportContacts.map((contact) => (
-        <SupportContactCard key={contact.headingId} {...contact} {...supportContactHours} />
+        <SupportContactCard key={contact.headingId} {...contact} />
       ))}
     </Stack>
   );

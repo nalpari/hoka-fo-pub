@@ -77,9 +77,9 @@ const shopping = {
 const artwork = {
   hero: {
     ...cover,
-    desktopImage: 'hero.webp',
+    desktopImage: 'hero-pc.webp',
     mobileImage: 'hero-mo.webp',
-    height: 976,
+    height: 840,
     mobileHeight: 480,
   },
   intro: {
@@ -103,7 +103,7 @@ const artwork = {
     ...shopping,
     desktopImage: 'shopping-gift.webp',
     mobileImage: 'shopping-gift-mo.webp',
-    alt: '흰색과 검정색 HOKA 트레일 러닝캡',
+    alt: '흰색과 검정색 HOKA 트레일 러닝 캡',
   },
   returns: {
     ...shopping,
@@ -286,11 +286,22 @@ export function LetsFlyKoreaEvent() {
                   결제 진행
                 </p>
                 <p>
+                  <strong>접수 상세</strong> | 1:1 문의 게시판에서 문의유형 [A/S 1만원 혜택 접수
+                  전용]<span className="event-pc-break"> </span>선택 후 구매 증빙 자료 첨부 시 접수
+                  완료
+                </p>
+                <p>
                   <strong>적용대상상품</strong> | 호카 공식 온라인스토어 구매 건,
                   <br className="event-mobile-break" /> 2027년 이전 구매한 호카 정품
                 </p>
                 <p>
-                  <strong>유의사항</strong> | 가품 및 병행수입은 혜택 적용 불가
+                  <strong>유의사항</strong> | 가품 및 병행수입은 혜택 적용 불가.
+                  <br className="event-mobile-break" /> 구매 증빙은 1:1
+                  <span className="event-mobile-break"> </span>문의 게시판 접수 시 첨부파일에 이미지
+                  등록 필요.
+                  <br className="event-mobile-break" /> (27년 이전 구매 내역 캡처본(ex. 네이버 결제
+                  내역 등)
+                  <br className="event-mobile-break" /> or 호카 정품워런티 캡처본)
                 </p>
               </div>
             </article>
@@ -308,7 +319,7 @@ export function LetsFlyKoreaEvent() {
               <div className="event-copy d_grid gap_24px">
                 <div className="event-description d_grid">
                   <h3 className="fw_900">
-                    <span lang="en">HOKA</span> 트레일 러닝캡 증정
+                    <span lang="en">HOKA</span> 트레일 러닝 캡 증정
                   </h3>
                   <p>
                     호카 공식 온라인스토어에서 구매하신 크루들에게
