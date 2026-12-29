@@ -210,6 +210,7 @@ export const pdpStyles = {
       display: 'block',
       w: 'auto',
       maxW: '100%',
+      _web: { maxW: 'min(100%, 750px)' },
       h: 'auto',
       mx: 'auto',
     }),

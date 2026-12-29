@@ -694,11 +694,6 @@ export function MembershipEvent() {
                     <strong>생일 축하 1만원 쿠폰</strong> : 생일 당일 발급되며, 발급일로부터 6개월간
                     사용 가능합니다.
                   </li>
-                  <li>
-                    <strong>카카오톡 채널 친구 추가 5천원 쿠폰</strong> : 호카 공식 카카오톡 채널
-                    친구 추가 시 발급되며, 발급일로부터 6개월간 사용 가능합니다. 최초 1회에 한해
-                    지급됩니다.
-                  </li>
                 </ul>
               </Stack>
             </Notice>
