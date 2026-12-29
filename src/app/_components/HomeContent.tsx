@@ -410,7 +410,9 @@ type HeroProps = {
   ariaLabel?: string;
   platform?: Platform;
 };
-const AUTO_PLAY_DELAY = 5000;
+
+const AUTO_PLAY_DELAY = 3000;
+
 function usePrefersReducedMotion() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean | null>(null);
   useEffect(() => {

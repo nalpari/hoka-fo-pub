@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-29T06:18:38Z'
+updated: '2026-12-29T06:29:06Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -613,6 +613,12 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 메인 배너 자동 전환 (2026-12-29)
+
+홈 `/`의 PC·모바일 메인 배너는 [HomeContent.tsx](../../src/app/_components/HomeContent.tsx)의 `AUTO_PLAY_DELAY`를 자동 전환 간격과 진행 막대에 함께 사용한다. 작업 트리에서 이 값을 5초에서 3초로 줄였다. 슬라이드 이동 애니메이션은 기존 400ms를 유지한다.
+
+로컬 Chromium에서 PC 1920px과 모바일 375px 모두 2 → 3 → 1 → 2번 배너가 약 3초 간격으로 전환됐고, 진행 막대의 전환 시간은 3초였다.
 
 ## PC 상품 상세 고정 패널 하단 여백 (2026-12-28)
 
