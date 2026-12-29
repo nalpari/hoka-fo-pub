@@ -69,7 +69,7 @@ import {
   previewRecentSearches,
   suggestedSearches,
 } from '@/data/searchOverlayData';
-import { supportContactHours, supportContacts } from '@/data/supportContacts';
+import { onlineStoreContact } from '@/data/supportContacts';
 
 import * as shellStyles from './ShopShell.recipe';
 
@@ -738,17 +738,14 @@ function FooterLegalLinks() {
           </Link>
         </Flex>
         <Stack gap="inherit">
-          {supportContacts
-            .filter((contact) => contact.headingId !== 'support-contact-customer-title')
-            .map((contact) => (
-              <p key={contact.headingId}>
-                고객센터 ({contact.title}) : <a href={contact.phoneHref}>{contact.phone}</a>
-              </p>
-            ))}
           <p>
-            {supportContactHours.operatingHoursTitle} {supportContactHours.operatingHours} (
-            {supportContactHours.lunchBreak})
+            고객센터 ({onlineStoreContact.title}) :{' '}
+            <a href={onlineStoreContact.phoneHref}>{onlineStoreContact.phone}</a>
           </p>
+          <p>
+            운영시간 {onlineStoreContact.operatingHours} ({onlineStoreContact.lunchBreak})
+          </p>
+          <p>{onlineStoreContact.closedDays}</p>
         </Stack>
         <Flex className={shellStyles.FooterLegalLinksStyles.row}>
           <Typography as="span">

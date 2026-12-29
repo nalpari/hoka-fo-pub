@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-29T01:01:50Z'
+updated: '2026-12-29T02:13:44Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -631,6 +631,10 @@ Codex가 로컬 프로덕션 빌드의 `/products/pdp-preview/apparel`을 Chromi
 PC 상품 이미지 뷰어는 사이트 헤더를 제외한 화면 높이를 최소 높이로 확보해 로딩 중 푸터가 위로 올라오는 것을 방지한다. 모바일은 최소 높이를 자동으로 유지한다. PC 이미지 그리드가 마운트되면 뷰어 콘텐츠를 사전 로딩하고 실패 시 기존 동적 로딩과 오류 경계를 유지한다. 출처는 사용자 요청과 `src/app/products/[id]/_components/ProductDetailContent.tsx` 작업 트리다.
 
 Codex가 로컬 `/products/shoe-1`에서 PC 이미지 확대·닫기와 뷰어 최소 높이, 모바일 390px의 기존 캐러셀을 확인했다. 로딩 지연 상황과 사전 로딩의 성능 개선은 측정하지 않았다.
+
+## 온라인 문의와 반품처 운영시간 (2026-12-29)
+
+`/support`의 `SupportContacts.tsx`는 온라인 스토어 문의를 먼저, 제품 및 매장 문의를 두 번째로 표시한다. `/support/after-sales?tab=return-cautions`의 `AfterSalesContent.tsx`는 반품처의 기존 전화번호와 주소를 유지하고 온라인 문의의 운영시간·점심·휴무 안내를 사용한다. [요청 자료와 검증](support-design.md#온라인-고객센터-운영시간과-문의-순서-2026-12-29)
 
 ## 회원 혜택과 고객센터 안내 (2026-12-23)
 

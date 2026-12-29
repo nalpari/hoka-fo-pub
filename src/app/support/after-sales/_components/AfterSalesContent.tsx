@@ -13,6 +13,8 @@ import { ContentHeader } from '@/components/common/molecules/ContentHeader';
 
 import { ContentSection } from '@/components/common/layouts/ContentSection';
 
+import { onlineStoreContact } from '@/data/supportContacts';
+
 const styles = {
   listContent: css({ flex: '1', minW: '0' }),
   mobileLineBreak: css({ display: 'none', _mobile: { display: 'block' } }),
@@ -152,6 +154,7 @@ const returnCosts = [
   </>,
 ] as const;
 
+/** [ 개발팀 바인딩 ] 반품처 전화와 주소는 반품 안내 담당자가 관리하고, 운영시간은 온라인 스토어의 고정 안내를 사용합니다. */
 const returnContact = {
   phone: '1551-0458',
   phoneHref: 'tel:15510458',
@@ -172,18 +175,15 @@ function ReturnContact() {
       <Typography variant="b4">운영시간</Typography>
       <Stack gap="2">
         <HStack gap="1" alignItems="baseline" flexWrap="wrap">
-          <Typography as="span" variant="b4">
-            평일
-          </Typography>
           <Typography as="span" variant="b4M" language="en">
-            09:00~18:00
+            {onlineStoreContact.operatingHours}
           </Typography>
           <Typography as="span" variant="b6">
-            (점심시간 12:00~13:00)
+            ({onlineStoreContact.lunchBreak})
           </Typography>
         </HStack>
         <Typography variant="b8" tone="subtle">
-          * 토,일요일 및 공휴일 휴무
+          {onlineStoreContact.closedDays}
         </Typography>
       </Stack>
     </Stack>
