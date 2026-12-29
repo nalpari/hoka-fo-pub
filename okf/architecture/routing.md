@@ -642,7 +642,7 @@ Codex가 로컬 `/products/shoe-1`에서 PC 이미지 확대·닫기와 뷰어 �
 
 ## 상품 정보 이미지세트
 
-2026-12-23 사용자 요청에 따라 [상품 상세 본문](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)에서 이미지세트만 [상세 스타일](../../src/app/products/%5Bid%5D/_components/pdp.recipe.tsx)로 처리한다. PC와 모바일 모두 `width: auto`, `max-width: 100%`, `height: auto`로 원본을 중앙 정렬하고 본문보다 클 때만 비율을 유지하며 축소한다. 실측표, Tech Specs, USP의 폭은 유지한다.
+2026-12-29 사용자 요청에 따라 [상품 상세 본문](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)의 PC 이미지세트와 리뷰 콘텐츠 영역은 최대 750px로 중앙 정렬하며 본문이 좁으면 그 너비에 맞춘다. 모바일은 기존 본문 너비 제한을 유지한다. 이미지세트는 `width: auto`, `height: auto`로 작은 원본을 확대하지 않고 비율을 유지한다. PC 리뷰와 이미지세트 자리표시자도 동일한 최대 폭을 사용한다. 실측표, Tech Specs, USP의 폭은 유지한다. 출처는 사용자 브라우저 코멘트와 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다. 로컬 `/products/shoe-16` PC에서 두 자리표시자 폭 750px을 확인했다. 해당 상품의 모바일 화면은 이 자리표시자를 사용하지 않아 모바일 크기는 미검증이다.
 
 로컬 의류 미리보기에서 운영과 같이 HTML 너비와 높이를 1016으로 지정한 테스트 이미지도 확인했다. 1530px 화면에서 750px 원본은 그대로 유지되고 1500px 원본은 본문 폭인 약 940px로 줄었다. 390px 화면에서는 두 이미지 모두 약 358px로 표시됐다.
 
