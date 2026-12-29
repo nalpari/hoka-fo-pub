@@ -9,6 +9,16 @@ export type FooterGroup = {
   links: { label: string; to: string }[];
 };
 
+/**
+ * [ 개발팀 바인딩 ]
+ * PC·모바일 푸터 Shop의 마지막 항목입니다. collection은 퍼블리싱용 경로입니다.
+ * 개발팀은 메뉴 구성 시 label을 '아라히'로 유지하고 to에 해당 환경의 아라히 전시 카테고리 번호(dispCategoryNo)를 연결합니다.
+ */
+const arahiFooterLink: FooterGroup['links'][number] = {
+  label: '아라히',
+  to: '/products?collection=아라히',
+};
+
 export const footerGroups: FooterGroup[] = [
   // {
   //   title: 'Company',
@@ -54,7 +64,7 @@ export const footerGroups: FooterGroup[] = [
       { label: '클리프톤', to: '/products?collection=클리프톤' },
       { label: '스피드고트', to: '/products?collection=스피드고트' },
       { label: '마파테', to: '/products?collection=마파테' },
-      { label: '아라히', to: '/products?collection=아라히' },
+      arahiFooterLink,
     ],
   },
 ];
