@@ -1,0 +1,191 @@
+diff --git b/src/app/products/[id]/_components/ProductDetailContent.tsx a/src/app/products/[id]/_components/ProductDetailContent.tsx
+index ae5e11a9ab53fd2f77e8d819ebcab3ca9e8adb6c..37264c5947d7389685b7ee5040ec18d8ad9e6ac3 100644
+--- b/src/app/products/[id]/_components/ProductDetailContent.tsx
++++ a/src/app/products/[id]/_components/ProductDetailContent.tsx
+@@ -740,6 +740,7 @@ function ProductDetailSpecificationList({
+                 maxWidth={item.helpMaxWidth}
+                 side="bottom"
+                 iconColor="black.50"
++                hoverDelay={0}
+                 className={pdpStyles.techSpecs.labelOffset}
+               />
+             ) : null}
+@@ -828,6 +829,7 @@ function ProductTechnicalScale({
+             maxWidth={helpMaxWidth}
+             side="bottom"
+             iconColor="black.50"
++            hoverDelay={0}
+             className={pdpStyles.techSpecs.labelOffset}
+           />
+         ) : undefined,
+@@ -2177,6 +2179,7 @@ function ProductPurchaseActions({
+   const platform = usePlatform();
+   return (
+     <Grid
++      data-pdp-fixed-purchase={placement === 'fixed' ? '' : undefined}
+       className={pdpPurchaseActionsRecipe({ placement, withWishlist: Boolean(wishlist) })}
+       gap="2"
+     >
+diff --git b/src/app/products/[id]/_components/pdp.recipe.tsx a/src/app/products/[id]/_components/pdp.recipe.tsx
+index b5bdd292ed853bde28993d8382d25563c466399f..27ed3bba9b0a262f4001f9b9d2477afe210189a4 100644
+--- b/src/app/products/[id]/_components/pdp.recipe.tsx
++++ a/src/app/products/[id]/_components/pdp.recipe.tsx
+@@ -475,6 +475,15 @@ export const pdpStyles = {
+     identity: css({
+       minW: '0',
+       '& h1': { overflowWrap: 'anywhere' },
++      _web: {
++        '& > :first-child, & > :first-child > :has(> [data-product-price])': { gap: '3' },
++        // Override the shared detail title and price line heights only inside this PC header.
++        '& h1, & h1 span': { fontSize: '36px', lineHeight: '36px!' },
++        '& :is([data-product-selling-price], [data-product-price-unit])': {
++          fontSize: '22px',
++          lineHeight: '1.3!',
++        },
++      },
+     }),
+     resultsSheetContent: css({ '&&': { p: '24px 16px 0' } }),
+     resultsSheetFooter: css({
+@@ -557,9 +566,19 @@ export const pdpPurchaseActionsRecipe = cva({
+           display: 'grid',
+           px: '4',
+           pt: '4',
+-          pb: '8',
++          pb: 'calc(32px + env(safe-area-inset-bottom, 0px))',
+           boxShadow: 'inset 0 1px 0 var(--color-black-20)',
+           bg: 'var(--color-white-000)',
++          _after: {
++            content: '""',
++            position: 'absolute',
++            top: '100%',
++            left: '0',
++            right: '0',
++            height: '100vh',
++            bg: 'var(--color-white-000)',
++            pointerEvents: 'none',
++          },
+         },
+       },
+     },
+diff --git b/src/components/common/atoms/BackToTop.tsx a/src/components/common/atoms/BackToTop.tsx
+index 6998a66046d1083d229243a85dedc1e97a1bceed..a991a4d4cfbcf07e1f2c39b0f8dd5f5556c1ebe2 100644
+--- b/src/components/common/atoms/BackToTop.tsx
++++ a/src/components/common/atoms/BackToTop.tsx
+@@ -89,6 +89,7 @@ export function BackToTop() {
+   return (
+     <button
+       type="button"
++      data-back-to-top=""
+       aria-label="페이지 상단으로 이동"
+       className={`${root} ${visible ? visibleRoot : ''}`}
+       onClick={scrollToTop}
+diff --git b/src/components/common/molecules/HelpTips.tsx a/src/components/common/molecules/HelpTips.tsx
+index 28770dc175ca63b75d0d8a5e30e7ad16980e3612..51b6aaf006fb1bfaa245dc6a1fe2e4776fb3e3a4 100644
+--- b/src/components/common/molecules/HelpTips.tsx
++++ a/src/components/common/molecules/HelpTips.tsx
+@@ -24,6 +24,8 @@ type SignifierProps = {
+ type TooltipProps = SignifierProps & {
+   text: string;
+   side?: HelpTipSide;
++  /** 마우스 호버 시 열기 지연 시간(ms)이며 생략하면 기본값을 사용합니다. */
++  hoverDelay?: number;
+ } & ({ variant?: 'standard'; maxWidth?: never } | { variant: 'description'; maxWidth?: number });
+
+ type ToggletipProps = SignifierProps & {
+@@ -148,6 +150,7 @@ export function HelpTooltip({
+   side = 'top',
+   variant = 'standard',
+   maxWidth,
++  hoverDelay,
+ }: TooltipProps) {
+   const [open, setOpen] = useState(false);
+   const description = variant === 'description';
+@@ -155,6 +158,7 @@ export function HelpTooltip({
+   return (
+     <BaseTooltip.Root open={open} onOpenChange={setOpen}>
+       <BaseTooltip.Trigger
++        delay={hoverDelay}
+         closeOnClick={false}
+         render={renderSignifier({ label, icon, iconColor, className })}
+         onClick={() => setOpen((current) => !current)}
+diff --git b/src/context/ShopShell.recipe.tsx a/src/context/ShopShell.recipe.tsx
+index d6ac70e0748311f863661db35d57e54602ff1d72..de192583bb10f83933647a428293b7552d226391 100644
+--- b/src/context/ShopShell.recipe.tsx
++++ a/src/context/ShopShell.recipe.tsx
+@@ -561,7 +561,20 @@ export const menuButtonStyles = css({
+
+ export const fullWidthFrame = css({ '--layout-web-min-width': '0px' });
+
++export const shopFrameActions = css({
++  _mobile: {
++    '&:has([data-pdp-fixed-purchase]) [data-back-to-top]': {
++      bottom: 'calc(108px + env(safe-area-inset-bottom, 0px))',
++    },
++  },
++});
++
+ export const shopShellContent = css({
++  _mobile: {
++    '&:has([data-pdp-fixed-purchase]) + footer': {
++      paddingBottom: 'calc(128px + env(safe-area-inset-bottom, 0px))',
++    },
++  },
+   '&:has(main[data-fill-available])': {
+     minH: '100dvh',
+     display: 'flex',
+diff --git b/src/context/ShopShell.tsx a/src/context/ShopShell.tsx
+index a8fc4e0f8ae81cd014e2186b18722d75b2de0210..aec4d5646ecb20b0f0f987fd897cbcb8ed0e3a7b 100644
+--- b/src/context/ShopShell.tsx
++++ a/src/context/ShopShell.tsx
+@@ -453,7 +453,7 @@ function MenuDrawerBackButton({ label, onBack, buttonRef }: MenuDrawerBackButton
+           size="24px"
+           aria-hidden="true"
+         />
+-        <Typography web="h2B" mo="h7B">
++        <Typography web="h2B" mo="h8B">
+           {label}
+         </Typography>
+       </Flex>
+@@ -1682,7 +1682,7 @@ function MegaMenuContent({ menu, onClose }: MegaMenuContentProps) {
+       gap="4"
+       w="min(1558px, calc(100% - 110px))"
+       mx="auto"
+-      py="72px"
++      py="56px"
+     >
+       <MegaMenuList columns={menu.columns} onClose={onClose} />
+       <MegaMenuAD {...menu.promo} onClick={onClose} />
+@@ -2660,6 +2660,7 @@ function ShopFrame({
+       className={cx(
+         'app',
+         `platform-${platform}`,
++        shellStyles.shopFrameActions,
+         automatic && mismatchedFrameStyles[platform],
+         fullWidth && shellStyles.fullWidthFrame,
+       )}
+diff --git b/src/data/footerData.ts a/src/data/footerData.ts
+index 0b7b52401570a5cdaf28f4d044b54e597cf8bc6d..1a014d3dade7b57a30bf91b48dbb8b2aac27df57 100644
+--- b/src/data/footerData.ts
++++ a/src/data/footerData.ts
+@@ -54,13 +54,19 @@ export const footerGroups: FooterGroup[] = [
+       { label: '클리프톤', to: '/products?collection=클리프톤' },
+       { label: '스피드고트', to: '/products?collection=스피드고트' },
+       { label: '마파테', to: '/products?collection=마파테' },
+-      { label: '호파라', to: '/products?collection=호파라' },
++      { label: '아라히', to: '/products?collection=아라히' },
+     ],
+   },
+ ];
+
+ export const socials = [
+-  { label: 'Instagram', file: 'instagram.svg' },
++  {
++    label: 'Instagram',
++    file: 'instagram.svg',
++    href: 'https://www.instagram.com/hokakorea.official/',
++    target: '_blank',
++    rel: 'noopener noreferrer',
++  },
+   {
+     label: 'YouTube',
+     file: 'youtube.svg',
