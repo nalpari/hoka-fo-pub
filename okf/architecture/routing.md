@@ -4093,6 +4093,14 @@ Codex가 Chromium PC 1440px·모바일 390px에서 `/support/faq/preview-expande
 
 Codex가 Chromium에서 홈을 열고 플랫폼 적용 후 카드 영역을 측정했다. 모바일 375px에서 이미지와 제목 사이 34px → 16px, 제목과 버튼 영역 사이 30.5px → 12px을 확인했다. PC 1440px에서는 각각 17px과 18px이었다.
 
+### 모바일 카테고리 카드 중복 간격 수정 (2026-12-31)
+
+[HKIT-3824](https://hokakorea.atlassian.net/browse/HKIT-3824) 재확인 시 `main`에서 공통 카드의 모바일 `gap: 18px`이 두 여백에 더해졌다. Panda가 `_mobile` 안의 `&&`를 펼치면서 카드와 플랫폼 클래스가 모두 두 번 필요한 선택자를 생성했다. [홈 레시피](../../src/app/_components/home.recipe.tsx)의 `categoryCard`는 플랫폼 조건 밖에서 `&&.card`로 공통 간격을 0으로 고정하고 제목·링크 영역의 기존 위 여백만 사용한다.
+
+[메인 시안](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 모바일 카드는 대문자 높이로 자른 제목(18px)과 링크(10px)를 기준으로 각각 위에 18px·20px을 둔다. 브라우저는 글자 위아래 여백을 포함하는 줄 상자를 기준으로 16px·12px을 사용한다.
+
+Codex가 375px에서 카드 5개의 간격이 34px·30px에서 16px·12px으로 줄어든 것을 확인했다. 로컬 프로덕션 빌드에서 모바일 375·390·768·1024px은 16px·12px, PC 1025·1199·1200·1440px은 기존 17px·18px이었다. 모바일 스와이프와 PC 다음 버튼으로 카드 이동을 확인했다.
+
 ## 모바일 홈 Best sellers 카테고리 탭 (2026-12-14)
 
 HKIT-3826에 따라 홈 Best sellers 카테고리 탭의 모바일 스크롤 영역을 화면 오른쪽 끝까지 확장한다. `HomeContent.tsx`에서 `FilterTabs`의 뷰포트에 `home.recipe.tsx`의 화면 전용 스타일을 전달한다. 왼쪽 16px은 뷰포트 바깥에 두고, 오른쪽 16px은 스크롤되는 탭 목록 끝에 둔다. 공통 탭 스타일의 너비와 선택 처리에는 영향이 없다. 출처는 이슈 스크린샷과 두 소스 파일의 작업 트리다.

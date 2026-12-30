@@ -73,14 +73,14 @@ export const homeStyles = {
   }),
 
   categoryCard: css({
-    '&&': { gap: '0' },
+    // Keep the header and footer margins independent of the shared card's mobile gap.
+    '&&.card': { gap: '0' },
     '& h3': { textStyle: 'en-wide-h8B', lineHeight: '28px' },
     '& .card__header': { gap: '0', mt: '17px' },
     '& .card__footer': { mt: '18px' },
     '& .card__action a > span > span': { textStyle: 'ko-common-b4S', lineHeight: '1.3' },
     _mobile: {
       '& h3': { textStyle: 'en-compact-h6B', lineHeight: '23.04px' },
-      '&&': { gap: '0' },
       '& .card__header': { mt: '16px' },
       '& .card__footer': { mt: '12px' },
       '& .card__action a > span > span': { textStyle: 'ko-common-b6S', lineHeight: '1.3' },
