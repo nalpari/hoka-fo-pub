@@ -67,6 +67,10 @@
 
 - [HKIT-3824 모바일 메인 Shop by category](architecture/routing.md#모바일-카테고리-카드-중복-간격-수정-2026-12-31)에서 이미지·제목과 제목·링크 사이에 중복 적용된 18px을 제거했다. PC 간격은 유지했다.
 
+## 2026-12-31 Collaborations 디자인 검수 반영
+
+- [Collaborations 탭과 캐러셀](architecture/ui.md#collaborations-탭과-캐러셀-2026-12-31)의 미선택 탭과 PC 상품 비활성 화살표 색상을 맞췄다. PC 상품명 간격은 PBHP-31 요청값 40px를 적용했다. Archive와 모바일 상품은 오른쪽 끝까지 다음 카드가 보이도록 변경했다.
+
 ## 2026-12-30 공통 푸터 대표이메일 삭제
 
 - [PC·모바일 공통 푸터](architecture/state.md#ia-검수-목록의-공통-셸-2026-11-27)에서 대표이메일 행과 메일 링크를 삭제했다. 개인정보처리방침의 문의 주소는 유지했다.

@@ -1202,6 +1202,14 @@ Codex가 PC 1280px과 모바일 375px에서 세 화면의 기본·오류 상태 
 
 러닝세션 목록의 모바일 제목과 소개 사이 간격은 16px이며, 소개는 첫 문장 뒤에서 줄을 바꾼다. 출처는 HKIT-3864 사용자 첨부와 `RunningSessionPage.tsx`, `RunningSession.recipe.tsx` 작업 트리다. Chromium 375px에서 간격과 줄바꿈 요소를 확인했다.
 
+## Collaborations 탭과 캐러셀 (2026-12-31)
+
+[등록용 HTML](../../public/bo-html/collaborations.html)의 [Panda 스타일](../../src/styles/collaborationsHtml.ts)에서 미선택 탭은 배경 `#E9EAEB`과 글자 `#4D4D4D`를 사용한다. PC 상품 캐러셀의 비활성 버튼만 배경 `#B3B3B3`과 흰 화살표를 사용한다. [컨텐츠 디자인](https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh)의 PC 상품명은 대문자 높이로 자른 12px 텍스트 상자와 버튼 사이가 48px이다. [PBHP-31](https://hokakorea.atlassian.net/browse/PBHP-31)의 별도 요청에 따라 구현에서는 기존 21px 줄 상자와 버튼 사이를 12px에서 40px로 변경했다.
+
+Archive와 모바일 상품은 왼쪽 정렬을 유지하고 스크롤 영역만 본문 캔버스 오른쪽 끝까지 확장한다. PC Archive 카드 폭은 확장 전 3열 기준이고 모바일 카드는 253px이다. BO 본문과 [캐러셀 동작](../../src/components/common/layouts/RegisteredHtml.tsx)은 그대로 사용한다.
+
+2026-12-31 로컬 프로덕션 빌드에서 기본·미리보기 URL의 1920px·375px 화면을 확인했다. PC Archive의 네 번째 카드는 178px, 모바일 Archive와 상품의 두 번째 카드는 각각 90px와 96px 보였다. PC 상품 9개의 간격과 캐러셀 끝의 버튼 상태, 탭 전환, 모바일 터치 스크롤을 확인했다. 1024·1025·1199·1200px 경계와 세로 스크롤바가 있는 1200px에서도 기존 캔버스 폭을 유지했다. 320px에서 기존 문서 너비 322px는 변경 전후 동일하다.
+
 ## Collaborations 이미지 링크와 캠페인 상품명 (2026-12-17)
 
 등록용 HTML의 캠페인 사진·상품·Archive 이미지는 링크 없이 표시한다. Panda 규칙은 이미지 크기와 배치를 관리한다. 캠페인 상품명에는 PC 16px·500·21px, 모바일 14px·500·150%, 공통 검정을 적용한다. 출처는 사용자 브라우저 코멘트와 `public/bo-html/collaborations.html`, `src/styles/collaborationsHtml.ts` 작업 트리다. [등록과 연동](routing.md#bo-등록-및-fo-연동-가이드)

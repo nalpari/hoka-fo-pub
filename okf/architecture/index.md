@@ -135,7 +135,7 @@
 
 - [HOKA x UTMB와 IA 158](routing.md#hoka-x-utmb-2026-12-11) - PC·모바일 배너, 코스 탭의 폰트와 선택 표시, 공식 영상 연결.
 
-- [HOKA x Collaborations와 IA 268](routing.md#hoka-x-collaborations-2026-12-11) - PC·모바일 레이아웃, 버튼 표시별 직접 URL, 이미지 링크와 타이포그래피 규격. [BO 등록 및 FO 연동 가이드](routing.md#bo-등록-및-fo-연동-가이드)에서 본문 등록 범위와 동작 속성을 확인한다.
+- [HOKA x Collaborations와 IA 268](routing.md#hoka-x-collaborations-2026-12-11) - PC·모바일 레이아웃, 버튼 표시별 직접 URL, 이미지 링크와 타이포그래피 규격. [탭과 캐러셀](ui.md#collaborations-탭과-캐러셀-2026-12-31)에서 색상·상품명 간격·오른쪽 카드 노출 기준을, [BO 등록 및 FO 연동 가이드](routing.md#bo-등록-및-fo-연동-가이드)에서 본문 등록 범위와 동작 속성을 확인한다.
 - [이벤트 퍼블리싱 정책](event-publishing.md) - React와 BO HTML 선택 기준, 안내사항 보기·닫기 마크업, 공통 동작, IA 등록 절차, 멤버십 소개 PC·모바일 기본형과 펼침형 픽셀 비교.
 - [이벤트 경로와 본문 유형](routing.md#html-등록형-이벤트-2026-12-21) - Let’s Fly Korea, 본디10 커밍순, 멤버십 소개의 공통 레이아웃과 전용 동작, 연동 범위 및 IA 링크.
 - [멤버십 소개](routing.md#멤버십-소개) - 가입 혜택 카드 5개와 안내사항의 표시 순서, 등급별 할인·무료 반품 쿠폰 지급 주기.
