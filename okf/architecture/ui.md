@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-30T00:55:15Z'
+updated: '2026-12-30T01:44:26Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1426,6 +1426,12 @@ PC·모바일 결과의 옵션명은 14px/400, 행 금액 숫자와 원 단위�
 ## 모바일 주문 상품 조회 구분선 (2026-12-08)
 
 `modalOrderLookupContentRecipe`의 `order` 슬롯은 PC와 모바일의 주문 사이 구분선에 같은 `black.20` 색상을 사용한다. `orders` 슬롯의 목록 시작선은 기존 `thinStrong`을 사용한다. [시안과 검증](support-design.md#모바일-주문-상품-조회-구분선-2026-12-08).
+
+## 고객센터 문의 유의사항 (2026-12-30)
+
+박규진 기획자 요청으로 [InquiryCautions](../../src/components/support/InquiryCautions.tsx)의 1:1 문의 목록과 작성 화면에서 환불계좌 등록 경로 안내를 삭제했다. 상품별 문의 경로, 등록 후 수정·삭제 제한, 개인정보·계좌정보 기재 시 질문이 삭제될 수 있다는 안내는 유지했다. 상품 상세의 상품 문의는 별도 목록을 사용한다.
+
+로컬 Chrome에서 `/support/inquiries`(1249·390px)와 `/support/inquiries/new`(1440·390px)를 열어 두 화면 모두 유의사항 세 항목만 표시되는 것을 확인했다.
 
 ## 문의 첨부파일 삭제 버튼 (2026-12-08)
 
