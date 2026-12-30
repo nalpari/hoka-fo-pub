@@ -783,14 +783,6 @@ function FooterLegalLinks() {
             사업자정보확인
           </Link>
         </Flex>
-        <Flex className={shellStyles.FooterLegalLinksStyles.row}>
-          <Typography as="span">
-            대표이메일 :{' '}
-            <Typography as="a" href="mailto:webmaster@hokakorea.co.kr" variant="b8" tone="inverse">
-              webmaster@hokakorea.co.kr
-            </Typography>
-          </Typography>
-        </Flex>
         <Typography as="p" variant="b8" tone="inverse">
           호스팅 서비스 제공자 : ㈜쓰리탑
         </Typography>

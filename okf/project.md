@@ -4,12 +4,13 @@ title: '프로젝트 개요'
 description: '서비스 목적, 기술 버전과 구현 범위를 설명한다.'
 tags: [hoka, frontend, overview]
 status: draft
-updated: '2026-12-29T08:34:55Z'
+updated: '2026-12-30T05:04:30Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
 source_revision: c9e8b1a75bdd4a2d52308410b8ce77773464a9e6
 working_tree_sources:
+  - src/context/ShopShell.tsx
   - src/data/legal/TermsOfUse.tsx
   - src/data/legal/PrivacyPolicy.tsx
   - src/app/products/featured/[gender]/[listing]/featuredProductFixture.ts
@@ -445,7 +446,7 @@ EveryRun 프리뷰는 제공 시안의 6개 사이즈와 4개 항목을 고정 �
 
 ## 회원가입·푸터 약관 원문 (2026-12-02)
 
-2026-12-18 사용자 요청에 따라 개인정보처리방침의 개인정보 보호 문의용 전자우편을 `webmaster@hokakorea.co.kr`로 표시한다. 출처는 `src/data/legal/PrivacyPolicy.tsx` 작업 트리다. [공통 푸터 대표이메일](architecture/state.md#ia-검수-목록의-공통-셸-2026-11-27)에도 같은 주소를 사용한다.
+2026-12-18 사용자 요청에 따라 개인정보처리방침의 개인정보 보호 문의용 전자우편을 `webmaster@hokakorea.co.kr`로 표시한다. 출처는 `src/data/legal/PrivacyPolicy.tsx` 작업 트리다. 2026-12-30 [공통 푸터](architecture/state.md#ia-검수-목록의-공통-셸-2026-11-27)에서 대표이메일을 삭제한 후에도 개인정보처리방침의 문의 주소는 유지한다.
 
 개인정보처리방침 표 8개와 회원가입 동의서 표 3개는 각각 해당 Word 원본의 열 너비 비율을 colgroup에 백분율로 지정한다.
 
