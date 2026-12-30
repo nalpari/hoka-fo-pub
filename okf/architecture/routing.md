@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-29T23:56:29Z'
+updated: '2026-12-30T00:41:38Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -518,6 +518,12 @@ PC 1920px에서 주문/배송조회 날짜 22px를 확인했다. PC 1920px·모�
 사용자 화면 코멘트에 따라 PC `/mypage/returns`에 항목이 있을 때 기간 필터 아래 목록 시작선을 제거했다. PC 1920px·모바일 375px에서 시작선 0px와 항목 내 구분선 1px을 확인했다. PC 빈 목록의 기존 시작선은 2px이다.
 
 두 플랫폼의 기본 목업은 [PC 기준 공통 주문 그룹](../../src/components/orders/orders.data.ts)을 사용한다. 준비된 `line`에 `additionalLines`가 있으면 한 주문정보 아래 같은 상세 진입 식별자로 표시한다. 기존 단일 상품 데이터와 외부에서 제공한 현재 목록도 그대로 표시한다. PC·모바일에서 취소완료와 환불완료를 각각 눌러 대응하는 상세 제목이 표시되는 것을 확인했다.
+
+## 상품 상세 Tech Specs 툴팁 문구 (2026-12-30)
+
+사용자가 전달한 문구 수정 요청에 따라 [상품 상세 표시 데이터](../../src/app/products/%5Bid%5D/productDetailPresentation.ts)의 무게와 Heel-to-Toe Drop 툴팁에 Regular 제품의 신발 한 쪽 기준임을 명시했다. 무게 안내의 기준 사이즈(남성 280mm / 여성 250mm)와 높은 드롭·낮은 드롭 설명은 유지했다.
+
+두 항목은 `helpMaxWidth: 'fit-content'`로 [설명형 툴팁의 너비](ui.md#상품-상세-tech-specs-툴팁-스타일-2026-11-26)를 내용에 맞춘다. 드롭 안내는 표시 데이터에서 기본 설명과 ①·② 항목에 각각 한 번씩 줄바꿈을 넣는다. 로컬 Chrome의 `/products/shoe-1`에서 화면 너비 320·390·1024·1025·1199·1200·1249px로 확인했을 때 각각 두 줄씩 총 여섯 줄이 화면 안에 표시됐다.
 
 ## 상품 상세 Tech Specs 툴팁 호버
 

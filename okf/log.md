@@ -1,3 +1,7 @@
+## 2026-12-30 상품 상세 무게와 힐투토 드롭 안내 수정
+
+- [Tech Specs 툴팁](architecture/routing.md#상품-상세-tech-specs-툴팁-문구-2026-12-30)에 Regular 제품의 신발 한 쪽 기준임을 명시했다. 두 [툴팁의 너비](architecture/ui.md#상품-상세-tech-specs-툴팁-스타일-2026-11-26)를 `fit-content`로 변경하고 드롭 안내 세 항목이 PC와 모바일에서 각각 두 줄씩 표시되는지 확인했다.
+
 ## 2026-12-30 PC 상품 상세 USP 본문 확대
 
 - HKIT-3909와 사용자 추가 요청에 따라 [신발·의류·액세서리 USP 카드 설명](architecture/routing.md#상품-상세-usp-본문-2026-12-30)의 PC 글자 크기를 14px에서 16px로 키웠다. 모바일은 기존 14px를 유지했다.
