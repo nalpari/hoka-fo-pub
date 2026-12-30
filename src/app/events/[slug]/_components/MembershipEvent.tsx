@@ -64,7 +64,7 @@ const membership = {
       color: 'var(--hoka-yellow)',
       rewards: [
         { label: '7% 할인 쿠폰', frequency: '분기 별 1회 지급' },
-        { label: '무료 반품 쿠폰 2장', frequency: '분기 별 1회 지급' },
+        { label: '무료 반품 쿠폰 2장', frequency: '연 1회 지급' },
       ],
     },
     {
@@ -73,7 +73,7 @@ const membership = {
       color: 'var(--hoka-brand)',
       rewards: [
         { label: '10% 할인 쿠폰', frequency: '분기 별 1회 지급' },
-        { label: '무료 반품 쿠폰 3장', frequency: '분기 별 1회 지급' },
+        { label: '무료 반품 쿠폰 3장', frequency: '연 1회 지급' },
         { label: '스페셜 래플 응모 기회 제공' },
       ],
     },

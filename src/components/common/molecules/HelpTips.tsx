@@ -2,7 +2,7 @@
 
 import { Popover } from '@base-ui/react/popover';
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
-import { type CSSProperties, useState } from 'react';
+import { useState } from 'react';
 
 import { css, cva } from 'styled-system/css';
 import { Stack } from 'styled-system/jsx';
@@ -26,7 +26,14 @@ type TooltipProps = SignifierProps & {
   side?: HelpTipSide;
   /** 마우스 호버 시 열기 지연 시간(ms)이며 생략하면 기본값을 사용합니다. */
   hoverDelay?: number;
-} & ({ variant?: 'standard'; maxWidth?: never } | { variant: 'description'; maxWidth?: number });
+} & (
+    | { variant?: 'standard'; maxWidth?: never }
+    | {
+        variant: 'description';
+        /** 기본 너비는 375px이며 숫자는 px, fit-content는 내용 너비를 사용합니다. */
+        maxWidth?: number | 'fit-content';
+      }
+  );
 
 type ToggletipProps = SignifierProps & {
   defaultOpen?: boolean;
@@ -53,8 +60,8 @@ const tooltipPopup = cva({
     variant: {
       standard: { px: '2', py: '3', textAlign: 'center', whiteSpace: 'normal' },
       description: {
-        w: 'min(var(--help-tooltip-max-width, 375px), calc(100vw - 32px))',
-        maxW: 'none',
+        w: '375px',
+        maxW: 'calc(100vw - 32px)',
         p: '3',
         bg: 'white.0',
         filter: 'drop-shadow(0 4px 16px rgba(0, 0, 0, 0.16))',
@@ -174,11 +181,7 @@ export function HelpTooltip({
         >
           <BaseTooltip.Popup
             className={tooltipPopup({ variant })}
-            style={
-              maxWidth === undefined
-                ? undefined
-                : ({ '--help-tooltip-max-width': `${maxWidth}px` } as CSSProperties)
-            }
+            style={maxWidth === undefined ? undefined : { width: maxWidth }}
           >
             <Typography variant="b8" className={css({ whiteSpace: 'pre-line' })}>
               {text}

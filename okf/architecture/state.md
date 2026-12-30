@@ -4,7 +4,7 @@ title: '공통 상태와 데모 데이터'
 description: '로그인, 장바구니와 목 데이터의 수명 및 제약을 설명한다.'
 tags: [react, state, mock-data]
 status: draft
-updated: '2026-12-29T02:13:44Z'
+updated: '2026-12-30T05:04:30Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
@@ -1033,7 +1033,7 @@ ShopShell의 AppLayout은 /screen-index와 /screen-review에서 공통 쇼핑 �
 
 공통 푸터의 통신판매 신고번호는 `src/context/ShopShell.tsx`에서 정적 사업자 정보로 표시한다. 표기값은 `2026-서울금천-2470`이다.
 
-공통 푸터의 대표이메일 표시와 `mailto:` 링크는 `webmaster@hokakorea.co.kr`를 사용한다. 출처는 사용자 요청과 `src/context/ShopShell.tsx` 작업 트리다.
+2026-12-30 황병기 기획자 요청으로 [공통 푸터](../../src/context/ShopShell.tsx)의 `FooterLegalLinks`에서 대표이메일 행과 `mailto:` 링크를 삭제했다. Chrome에서 상품 상세의 PC(1249px)와 모바일(390px) 푸터를 확인했다. 사업자정보확인 다음에 호스팅 서비스 제공자 행이 각각 10px, 12px 간격으로 이어진다.
 
 - 공통 셸의 PC GNB 메뉴는 b3S 기본 크기(18px)를 따르고, PC 푸터 사업자명은 16px로 표시한다.
 

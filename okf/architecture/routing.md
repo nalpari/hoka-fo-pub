@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-29T04:07:45Z'
+updated: '2026-12-30T00:55:15Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -422,6 +422,9 @@ working_tree_sources:
   - src/stories/features/Mockup/signup/SignupSteps.stories.tsx
   - src/app/locales/page.tsx
 sources:
+  - id: hkit-3909
+    resource: https://hokakorea.atlassian.net/jira/browse/HKIT-3909
+    title: '[PC PDP] 신발 USP 영역 본문 폰트 크기 확대 요청'
   - id: figma-story-running-guides
     resource: https://www.figma.com/design/Evy7zvdqhXMdy79lr4jBbh
     title: '컨텐츠 디자인 · Story / 로드러닝화와 트레일러닝화'
@@ -515,6 +518,14 @@ PC 1920px에서 주문/배송조회 날짜 22px를 확인했다. PC 1920px·모�
 사용자 화면 코멘트에 따라 PC `/mypage/returns`에 항목이 있을 때 기간 필터 아래 목록 시작선을 제거했다. PC 1920px·모바일 375px에서 시작선 0px와 항목 내 구분선 1px을 확인했다. PC 빈 목록의 기존 시작선은 2px이다.
 
 두 플랫폼의 기본 목업은 [PC 기준 공통 주문 그룹](../../src/components/orders/orders.data.ts)을 사용한다. 준비된 `line`에 `additionalLines`가 있으면 한 주문정보 아래 같은 상세 진입 식별자로 표시한다. 기존 단일 상품 데이터와 외부에서 제공한 현재 목록도 그대로 표시한다. PC·모바일에서 취소완료와 환불완료를 각각 눌러 대응하는 상세 제목이 표시되는 것을 확인했다.
+
+## 상품 상세 Tech Specs 툴팁 문구 (2026-12-30)
+
+사용자가 전달한 문구 수정 요청에 따라 [상품 상세 표시 데이터](../../src/app/products/%5Bid%5D/productDetailPresentation.ts)의 무게와 Heel-to-Toe Drop 툴팁에 Regular 제품의 신발 한 쪽 기준임을 명시했다. 무게 안내의 기준 사이즈(남성 280mm / 여성 250mm)와 높은 드롭·낮은 드롭 설명은 유지했다.
+
+사용자가 수정한 힐투토 드롭 안내는 `helpMaxWidth`를 생략해 [설명형 툴팁의 기본 너비 375px](ui.md#상품-상세-tech-specs-툴팁-스타일-2026-11-26)를 사용한다. 정의 뒤에 Regular 기준을 새 줄로 표시하고 ① 높은 드롭과 ② 낮은 드롭은 각 항목 안에서 너비에 맞춰 줄바꿈한다. 무게 안내는 `helpMaxWidth: 'fit-content'`를 유지한다.
+
+로컬 Chrome의 `/products/shoe-1#product-details`에서 화면 너비 320·375·390·1024·1025·1199·1200·1249px로 드롭 툴팁을 열었다. 여덟 너비 모두 문구가 잘리지 않고 Regular 안내가 새 줄에서 시작했다.
 
 ## 상품 상세 Tech Specs 툴팁 호버
 
@@ -614,6 +625,12 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 # 라우팅과 플랫폼
 
+## 메인 배너 자동 전환 (2026-12-29)
+
+홈 `/`의 PC·모바일 메인 배너는 [HomeContent.tsx](../../src/app/_components/HomeContent.tsx)의 `AUTO_PLAY_DELAY`를 자동 전환 간격과 진행 막대에 함께 사용한다. 작업 트리에서 이 값을 5초에서 3초로 줄였다. 슬라이드 이동 애니메이션은 기존 400ms를 유지한다.
+
+로컬 Chromium에서 PC 1920px과 모바일 375px 모두 2 → 3 → 1 → 2번 배너가 약 3초 간격으로 전환됐고, 진행 막대의 전환 시간은 3초였다.
+
 ## PC 상품 상세 고정 패널 하단 여백 (2026-12-28)
 
 상품 상세의 PC 오른쪽 패널은 실제 화면상 시작 위치를 반영해 최대 높이를 조절하고 화면 하단에 32px을 확보한다. 띠배너가 보이는 처음 화면에서 패널이 아래로 밀려도 잘리지 않으며 스크롤 중 높이를 갱신한다. 모바일은 기존 정적 배치와 높이 제한 없음을 유지한다. 출처는 HKIT-3908 사용자 첨부와 `ProductDetailContent.tsx` 작업 트리다. 로컬 Chromium 1201px에서 띠배너가 보이는 처음 화면과 스크롤 후 하단 32px, 모바일 390px의 정적 배치를 확인했다.
@@ -643,6 +660,12 @@ Codex가 로컬 `/products/shoe-1`에서 PC 이미지 확대·닫기와 뷰어 �
 - `/support/member-benefits`와 `/mypage/rewards`에서 [신규 가입 5% 쿠폰](ui.md#회원-공통-혜택-문구-2026-12-23)을 확인했다.
 - `/support/size-guide`의 [남성·공용 의류 측정 사진](size-guide.md#남성공용-의류-측정-사진-2026-12-23)은 PC 288×216px, 모바일 343×257px로 표시됐다. 여성과 신발로 전환하면 기존 이미지가 로드됐다.
 - `/support/after-sales?tab=return-cautions`에서 `AfterSalesContent.tsx`의 반품처 번호 1551-0458을 확인했다. 모바일에서만 `tel:15510458` 링크가 표시된다.
+
+## 상품 상세 USP 본문 (2026-12-30)
+
+[상품 상세의 `ProductDetailEditorial`](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)은 신발·의류·액세서리의 USP 카드 본문에 PC `b4`(16px), 모바일 `b6`(14px)를 적용한다. HKIT-3909의 신발 요청을 사용자 지시에 따라 의류와 액세서리까지 확대했다.[^hkit-3909] 설명이 없는 카드의 제목과 이미지는 그대로 유지한다.
+
+로컬 Chrome에서 `/products/shoe-1`의 USP 카드 세 개를 실측했다. PC 1025·1200·1440px에서 본문은 16px, 모바일 1024·390px에서는 14px였다. `/products/pdp-preview/apparel`에는 USP 제목만 있고 `/products/pdp-preview/accessories`에는 USP 카드가 없다. 세 상품군에 테스트용 설명을 전달해 공통 카드가 PC와 모바일에 각각 `b4`와 `b6`를 지정하는지 별도로 확인했다.
 
 ## 상품 정보 이미지세트
 
@@ -780,6 +803,8 @@ IA 271의 PC와 모바일은 같은 React 본문과 주소를 사용한다. 1024
 `/events/membership`은 [회원가입 유도 기획전](../../src/app/events/%5Bslug%5D/_components/MembershipEvent.tsx)이다. [PBHP-35](https://hokakorea.atlassian.net/browse/PBHP-35)와 사용자 지정에 따라 [회원가입 바로가기](https://hokakorea.co.kr/signup?from=header)는 외부 주소의 쿼리를 그대로 유지한다. 신규 가입 혜택, 가입 쿠폰, 등급별 혜택의 안내문은 같은 주소에서 독립적으로 펼친다. 메인 배너 게시와 등급 판정, 쿠폰 지급은 이 경로에서 처리하지 않는다.
 
 ‘가입만 해도 누릴 수 있는 5가지 혜택’의 안내사항은 카드와 같은 다섯 항목으로 구성한다. 멤버 전용 상품 구매, 무료 배송, 신규 가입 5% 할인 쿠폰, 첫 구매 감사 1만원 쿠폰, 생일 축하 1만원 쿠폰 순서다.
+
+PC와 모바일의 등급별 혜택 카드에서 무료 반품 쿠폰은 RUNNER 1장, ADVANCED 2장, ELITE 3장 모두 ‘연 1회 지급’으로 표시한다. 등급별 할인 쿠폰(5%·7%·10%)은 ‘분기 별 1회 지급’으로 표시한다.
 
 ### Let’s Fly Korea
 
@@ -1008,6 +1033,8 @@ PC·모바일 모두 현재 이미지의 [정사각형 여부에 따라 여백�
 홈 `/`의 PC·모바일 섹션 순서는 Hero → Shop by category → Find my HOKA → Explore → Best sellers다. [Find my HOKA 제목](home-product-design.md#find-my-hoka-제목-2026-12-01)은 PC 44px·모바일 30px의 공통 영문 Heading을 사용한다. `HomeContent.tsx`에서 두 플랫폼의 섹션을 동일한 순서로 렌더링한다. Hero 행동 링크와 Best sellers 카테고리 라벨의 줄높이는 PC·모바일 모두 1이다. [메인 시안과 검증](home-product-design.md#메인-섹션-실측-2026-11-27).
 
 홈 전용 Panda 스타일과 반응형 변수의 소유자는 `src/app/_components/home.recipe.tsx`다.
+
+모바일 Best sellers 필터의 스크롤 영역은 화면 양 끝까지 확장하고 레일 안쪽에 16px 여백을 둔다. 처음에는 제목과 정렬되고 스크롤 중에는 왼쪽 여백에서 탭이 잘리지 않는다. 작업 트리의 `home.recipe.tsx`를 기준으로 로컬 브라우저 488px에서 선택 시 스크롤과 표시를 확인했다.
 
 러닝세션의 ‘신청 시작’ 알림은 기존 상세 경로에서 신청 예정 상태일 때 표시하며, 색상은 [러닝세션 디자인](running-session-design.md#신청-시작-알림-색상과-목록-이미지-모서리-2026-11-05)을 따른다.
 
@@ -2294,6 +2321,8 @@ PC는 중앙 `ModalDialog`, 모바일은 `ModalDialog`의 fullscreen 표시를 �
 | 장바구니 추가 완료             | 94997 / 96942 최대 높이                | `cart-added-scroll`                                   |
 
 브라우저에서 IA 의류 링크가 지정 URL을 새 탭으로 여는지 확인했다. PC 1920px과 모바일 375px 모드에서 13개 URL에 직접 들어가 기본·할인·품절·오류·선택과 완료 상태를 확인했다. 구매·추가·입고알림 요청과 금액 계산은 향후 상품상세 통합 소유자가 연결한다.
+
+[^hkit-3909]: [HKIT-3909](https://hokakorea.atlassian.net/jira/browse/HKIT-3909) 본문과 사용자 제공 캡처, `ProductDetailContent.tsx` 작업 트리 및 [글자 크기 정의](../../src/styles/typography.ts).
 
 [^pdp-104663]: PDP 신발 섹션과 하위 프레임.
 
