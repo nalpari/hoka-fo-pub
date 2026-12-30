@@ -129,11 +129,10 @@ export function getProductDetailPresentation(product: ProductDetailInput) {
           {
             label: 'Heel-to-Toe Drop',
             value: '43/38mm (5mm)',
-            helpMaxWidth: 'fit-content' as const,
             help: [
-              '힐투토 드롭은 신발의 뒤꿈치와 앞꿈치의 높이 차이를\n의미합니다. Regular 제품의 신발 한 쪽 기준 스펙입니다.',
-              '① 높은 드롭: 뒤꿈치를 받쳐주며, 앞으로 굴러가듯\n자연스러운 발구름을 만들어 줍니다.',
-              '② 낮은 드롭: 맨발로 선 것처럼\n평평한 자세에 가까운 착지감을 줍니다.',
+              '힐투토 드롭은 신발의 뒤꿈치와 앞꿈치의 높이 차이를 의미합니다.\nRegular 제품의 신발 한 쪽 기준 스펙입니다.',
+              '① 높은 드롭: 뒤꿈치를 받쳐주며, 앞으로 굴러가듯 자연스러운 발구름을 만들어 줍니다.',
+              '② 낮은 드롭: 맨발로 선 것처럼 평평한 자세에 가까운 착지감을 줍니다.',
             ].join('\n'),
           },
         ]

@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-30T00:41:38Z'
+updated: '2026-12-30T00:55:15Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -6891,9 +6891,9 @@ PC 1440px와 모바일 375px에서 기본·의류·할인가 상세의 계산 �
 
 `HelpTooltip`에서 `variant`를 생략하거나 `undefined`로 전달하면 `standard`의 가운데 정렬과 17×8px 화살표를 적용한다. 기술 지표 안내는 `description`을 선택해 흰 배경, 4px 모서리, 12px 안쪽 여백, 왼쪽 정렬, Pretendard Regular 12px·행간 18px, 34×8px 화살표와 `0 4px 16px rgba(0, 0, 0, 0.16)` 그림자를 적용한다. 출처는 `HelpTips.tsx`, `ProductDetailContent.tsx`, `productDetailPresentation.ts` 작업 트리와 [HOKA 상품 상세 Tooltip Info Container 시안](https://www.figma.com/design/qyXJp4bnoeYSQxQULV8Wql/-HOKA-Design)이다.
 
-2026-12-30 사용자 요청에 따라 [설명형 툴팁](../../src/components/common/molecules/HelpTips.tsx)의 `maxWidth`에 `'fit-content'`를 허용한다. 숫자는 픽셀 너비로 적용하고 생략하거나 `undefined`를 전달하면 기존 375px를 사용한다. 최대 너비는 화면에서 좌우 16px씩을 뺀 값이다. [무게와 힐투토 드롭](routing.md#상품-상세-tech-specs-툴팁-문구-2026-12-30)은 내용에 맞추고 쿠셔닝·안정성·반발력은 각각 375·374·375px를 유지한다.
+2026-12-30 사용자 요청에 따라 [설명형 툴팁](../../src/components/common/molecules/HelpTips.tsx)의 `maxWidth`에 `'fit-content'`를 허용한다. 숫자는 픽셀 너비로 적용하고 생략하거나 `undefined`를 전달하면 기존 375px를 사용한다. 최대 너비는 화면에서 좌우 16px씩을 뺀 값이다. [상품 상세 표시 데이터](../../src/app/products/%5Bid%5D/productDetailPresentation.ts)에서 무게는 내용에 맞추고 힐투토 드롭은 기본 너비를 사용한다. 쿠셔닝·안정성·반발력은 각각 375·374·375px를 유지한다.
 
-힐투토 드롭 안내는 사용자의 후속 요청에 따라 기본 설명, 높은 드롭, 낮은 드롭을 각각 두 줄로 나눈다. 로컬 Chrome의 PC와 모바일에서 드롭 툴팁은 약 280px 너비에 총 여섯 줄로 표시됐다. 무게 툴팁은 약 202px 너비에 세 줄을 유지했다.
+로컬 Chrome에서 [힐투토 드롭 안내](routing.md#상품-상세-tech-specs-툴팁-문구-2026-12-30)의 너비는 PC 1249px에서 375px였다. 모바일 390·375·320px에서는 각각 358·343·288px였다. 무게 툴팁은 PC 1249px와 모바일 320px 모두 약 202px 너비에 세 줄을 유지했다.
 
 Codex는 PC 1440px의 마우스 올리기와 모바일 375px의 탭으로 다섯 툴팁을 열어 폭·패딩·글자 크기·정렬·그림자·화살표와 Escape 닫기를 확인했다. 모바일에서 긴 툴팁 세 개의 폭은 343px다. 가이드의 기본 툴팁을 포커스로 열어 가운데 정렬과 17px 화살표를 확인했고 기본 토글팁 열기·닫기도 확인했다. TypeScript, 변경 파일 ESLint·Prettier와 상품 상세 표시 데이터 테스트 3개를 통과했다.
 

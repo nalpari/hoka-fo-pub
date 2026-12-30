@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-30T00:41:38Z'
+updated: '2026-12-30T00:55:15Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -523,7 +523,9 @@ PC 1920px에서 주문/배송조회 날짜 22px를 확인했다. PC 1920px·모�
 
 사용자가 전달한 문구 수정 요청에 따라 [상품 상세 표시 데이터](../../src/app/products/%5Bid%5D/productDetailPresentation.ts)의 무게와 Heel-to-Toe Drop 툴팁에 Regular 제품의 신발 한 쪽 기준임을 명시했다. 무게 안내의 기준 사이즈(남성 280mm / 여성 250mm)와 높은 드롭·낮은 드롭 설명은 유지했다.
 
-두 항목은 `helpMaxWidth: 'fit-content'`로 [설명형 툴팁의 너비](ui.md#상품-상세-tech-specs-툴팁-스타일-2026-11-26)를 내용에 맞춘다. 드롭 안내는 표시 데이터에서 기본 설명과 ①·② 항목에 각각 한 번씩 줄바꿈을 넣는다. 로컬 Chrome의 `/products/shoe-1`에서 화면 너비 320·390·1024·1025·1199·1200·1249px로 확인했을 때 각각 두 줄씩 총 여섯 줄이 화면 안에 표시됐다.
+사용자가 수정한 힐투토 드롭 안내는 `helpMaxWidth`를 생략해 [설명형 툴팁의 기본 너비 375px](ui.md#상품-상세-tech-specs-툴팁-스타일-2026-11-26)를 사용한다. 정의 뒤에 Regular 기준을 새 줄로 표시하고 ① 높은 드롭과 ② 낮은 드롭은 각 항목 안에서 너비에 맞춰 줄바꿈한다. 무게 안내는 `helpMaxWidth: 'fit-content'`를 유지한다.
+
+로컬 Chrome의 `/products/shoe-1#product-details`에서 화면 너비 320·375·390·1024·1025·1199·1200·1249px로 드롭 툴팁을 열었다. 여덟 너비 모두 문구가 잘리지 않고 Regular 안내가 새 줄에서 시작했다.
 
 ## 상품 상세 Tech Specs 툴팁 호버
 
