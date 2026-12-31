@@ -4,7 +4,9 @@ import { Field as BaseField } from '@base-ui/react/field';
 import {
   type ComponentProps,
   type ComponentPropsWithoutRef,
+  type ComponentType,
   createContext,
+  createElement,
   type ReactNode,
   useContext,
 } from 'react';
@@ -71,7 +73,8 @@ export type FormFieldProps = {
   disabled?: boolean;
   invalid?: boolean;
   info?: ReactNode;
-  hint?: ReactNode;
+  /** 일반 문구는 단락으로 표시하고, 안내 컴포넌트는 설명 요소의 속성을 루트에 전달합니다. */
+  hint?: ReactNode | ComponentType;
   hintProps?: Pick<FormFieldHintProps, 'className' | 'variant'>;
   error?: ReactNode;
   variant?: 'default' | 'boxed';
@@ -163,7 +166,13 @@ function FormFieldRoot({
             {error}
           </FormFieldMessage>
         ) : null}
-        {hint ? (
+        {typeof hint === 'function' ? (
+          <BaseField.Description
+            id={`${htmlFor}-hint`}
+            className="form-field__hint"
+            render={createElement(hint)}
+          />
+        ) : hint ? (
           <FormFieldHint {...hintProps} id={`${htmlFor}-hint`}>
             {hint}
           </FormFieldHint>

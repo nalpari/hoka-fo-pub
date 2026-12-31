@@ -6,6 +6,7 @@ import { css } from 'styled-system/css';
 import { Button } from '@/components/common/atoms/Button';
 
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
+import { PasswordHint } from '@/components/common/molecules/FormFields/PasswordHint';
 import { TextFormField } from '@/components/common/molecules/FormFields/TextFormField';
 
 import { AccountPageLayout } from '@/components/common/layouts/AccountPageLayout';
@@ -28,6 +29,7 @@ function PasswordResetField({ name, label, value, error, onChange }: Props) {
     <TextFormField
       variant="boxed"
       error={error}
+      hint={name === 'password' ? PasswordHint : undefined}
       id={`password-reset-${name}`}
       label={label}
       required

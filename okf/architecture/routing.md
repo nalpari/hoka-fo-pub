@@ -4,12 +4,13 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-30T00:55:15Z'
+updated: '2026-12-31T00:41:59Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b3f7243062b500eb4909961667ad142cc368ff91
 working_tree_sources:
+  - src/components/common/molecules/FormFields/PasswordHint.tsx
   - src/app/events/
   - src/app/events/[slug]/_components/MembershipEvent.tsx
   - public/images/events/membership/
@@ -624,6 +625,10 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 새 비밀번호 입력 화면 (2026-12-31)
+
+[회원가입](../../src/app/signup/information/_components/RegistrationContent.tsx) `/signup/information`과 [비밀번호 재설정](../../src/app/login/find-account/password-reset/_components/PasswordResetContent.tsx) `/login/find-account/password-reset`은 기본 화면과 각 `/preview-error`에서 [같은 안내](ui.md#새-비밀번호-공통-안내-2026-12-31)를 표시한다. [회원정보 비밀번호 설정](../../src/app/mypage/profile/_components/ProfileContent.tsx)도 `/mypage/profile/preview-password`와 `/mypage/profile/preview-password-error`에 같은 문구를 적용한다. 로그인 화면의 현재 비밀번호 입력란에는 표시하지 않는다.
 
 ## 메인 배너 자동 전환 (2026-12-29)
 

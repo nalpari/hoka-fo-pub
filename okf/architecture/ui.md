@@ -4,12 +4,14 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-30T01:44:26Z'
+updated: '2026-12-31T01:18:27Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/components/common/molecules/FormFields/PasswordHint.tsx
+  - src/components/common/atoms/FormField.tsx
   - src/app/events/layout.tsx
   - src/app/events/[slug]/_components/MembershipEvent.tsx
   - public/images/events/membership/
@@ -1075,6 +1077,16 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## 새 비밀번호 공통 안내 (2026-12-31)
+
+[PasswordHint](../../src/components/common/molecules/FormFields/PasswordHint.tsx)는 [세 화면](routing.md#새-비밀번호-입력-화면-2026-12-31)에서 사용자가 제공한 네 항목을 같은 순서로 표시한다. 영문·숫자·특수문자 조합과 10~20자 길이, 사용 가능한 특수문자 `_ - . ~ ! ^ ( ) [ ]`, 연속·반복 문자 제한, 아이디·개인정보 관련 제한을 안내한다.
+
+[상품 상세의 반품 주의 사항](../../src/app/products/%5Bid%5D/_components/pdp.recipe.tsx)과 같이 `Typography as="ul" variant="b8"`에 `listStyleType: 'disc'`와 `pl: '4'`를 적용한다. 한글은 단어 단위로 줄을 바꾸며 한 줄보다 긴 단어는 줄 안에서 나눈다.
+
+새 비밀번호를 받는 첫 번째 `TextFormField`에만 [안내 컴포넌트](form-fields.md#목록형-필드-안내-2026-12-31)를 전달한다. 오류가 있어도 네 항목을 모두 유지한다. 이 변경은 표시 문구에 한정한다. [기존 입력 검증](../../src/lib/passwordValidation.ts)은 특수문자 허용 목록, 연속·반복 문자, 아이디 및 개인정보 대조를 검사하지 않는다.
+
+Codex가 PC 1280px과 모바일 375px에서 세 화면의 기본·오류 상태 12가지를 확인했다. 네 항목이 원문과 일치하고 원형 불릿으로 표시됐다. 목록은 입력란 또는 오류와 8px, 다음 입력란과 16px 떨어지며 가로로 넘치지 않았다.
 
 ## 회원 공통 혜택 문구 (2026-12-23)
 

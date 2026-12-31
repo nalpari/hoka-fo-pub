@@ -12,6 +12,7 @@ import { StatusMessage } from '@/components/common/atoms/StatusMessage';
 import { Typography } from '@/components/common/atoms/Typography';
 
 import { FormActionGroup } from '@/components/common/molecules/FormActionGroup';
+import { PasswordHint } from '@/components/common/molecules/FormFields/PasswordHint';
 import { TextFormField } from '@/components/common/molecules/FormFields/TextFormField';
 import { VerificationCountdown } from '@/components/common/molecules/FormFields/VerificationCountdown';
 
@@ -486,8 +487,7 @@ export function ProfilePasswordDialog({
                 required
                 variant="boxed"
                 error={errors.password}
-                hint="연속적인 숫자나 생일, 전화번호등 추측하기 쉬운 개인정보 및 아이디와 비슷한 전화번호 사용을 피하시기 바랍니다. 비밀번호는 특수기호를 포함한 3가지 이상을 혼합하여 입력하세요."
-                hintProps={{ variant: 'b8', className: css({ color: 'black.100' }) }}
+                hint={PasswordHint}
                 inputProps={{
                   type: 'password',
                   autoComplete: 'new-password',

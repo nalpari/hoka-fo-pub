@@ -4,12 +4,14 @@ title: '폼 필드 공통화 전수 조사'
 description: '전체 소스에서 반복되는 필드 조합과 공통 API, 유지해야 할 상태·검증 차이를 정리한다.'
 tags: [forms, components, reuse, audit]
 status: draft
-updated: '2026-11-26T04:27:25Z'
+updated: '2026-12-31T00:48:50Z'
 generated:
   by: codex/gpt-6
   at: '2026-10-26T00:00:00Z'
 source_revision: 5d31d307e61f87d5b09773bcd0250e4c2784679d
 working_tree_sources:
+  - src/components/common/atoms/FormField.tsx
+  - src/components/common/molecules/FormFields/PasswordHint.tsx
   - src/app/signup/information/_components/RegistrationContent.tsx
   - src/components/common/layouts/AccountFormLayout/AccountFormLayout.tsx
   - src/app/mypage/profile/page.tsx
@@ -55,6 +57,10 @@ working_tree_sources:
 ---
 
 # 폼 필드 공통화 전수 조사
+
+## 목록형 필드 안내 (2026-12-31)
+
+[FormField](../../src/components/common/atoms/FormField.tsx)는 일반 `hint`를 기존 단락으로 표시한다. [새 비밀번호 공통 안내](ui.md#새-비밀번호-공통-안내-2026-12-31)처럼 목록 자체가 설명 요소일 때는 `hint={PasswordHint}`로 컴포넌트를 전달한다. 이 컴포넌트는 Base UI 설명의 ID와 클래스 등 속성을 `ul`에 전달한다. 오류 메시지가 있으면 그 뒤에 목록을 표시하고 `aria-describedby`로 입력란에 연결한다.
 
 ## 폼 placeholder 제거 (2026-11-24)
 

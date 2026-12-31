@@ -1,5 +1,5 @@
 'use client';
-import { Box, Stack } from 'styled-system/jsx';
+import { Stack } from 'styled-system/jsx';
 
 import { Button } from '@/components/common/atoms/Button';
 import { Radio } from '@/components/common/atoms/Radio';
@@ -7,6 +7,7 @@ import { StatusMessage } from '@/components/common/atoms/StatusMessage';
 import { Typography } from '@/components/common/atoms/Typography';
 
 import { BindingFeedback } from '@/components/common/molecules/BindingFeedback';
+import { PasswordHint } from '@/components/common/molecules/FormFields/PasswordHint';
 import { TextFormField } from '@/components/common/molecules/FormFields/TextFormField';
 
 import { AddressFields } from '@/components/common/organisms/Address/AddressFields';
@@ -46,6 +47,7 @@ function RegistrationField({
       disabled={disabled}
       invalid={Boolean(error)}
       error={error}
+      hint={key === 'password' ? PasswordHint : undefined}
       label={<Typography variant="b8">* {label}</Typography>}
       inputProps={{
         type: type,
@@ -120,12 +122,6 @@ function RegistrationPersonalFields(props: RegistrationPersonalFieldsProps) {
         label="비밀번호"
         type="password"
       />
-      <Box mt="-2">
-        <Typography as="p" variant="b8">
-          연속적인 숫자나 생일, 전화번호 등 추측하기 쉬운 개인정보 및 아이디와 비슷한 전화번호
-          사용을 피하시기 바랍니다. 비밀번호는 특수기호를 포함한 3가지 이상을 조합하여 입력해주세요.
-        </Typography>
-      </Box>
       <RegistrationField
         information={props.information}
         fieldErrors={props.fieldErrors}
