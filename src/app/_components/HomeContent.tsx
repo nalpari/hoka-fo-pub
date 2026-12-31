@@ -3,6 +3,7 @@ import Image from 'next/image';
 
 import {
   type FocusEvent,
+  isValidElement,
   type PointerEvent,
   type ReactNode,
   useCallback,
@@ -240,14 +241,19 @@ function HomeExploreSection({ items, platform }: HomeExploreSectionProps) {
     </MainSection>
   );
 }
+
 type HeroCopyContent = {
   title: string;
+  /** 기본값은 false이며, true이면 제목을 스크린리더에만 제공합니다. */
+  titleSrOnly?: boolean;
   description: ReactNode;
 };
+
 type HeroCopyAction = {
   label: string;
   to: string;
 };
+
 type HeroCopyProps = {
   content: HeroCopyContent;
   actions: readonly HeroCopyAction[];
@@ -281,6 +287,7 @@ function HeroCopy({ content, actions, platform }: HeroCopyProps) {
         gap={{ base: '14px', _mobile: '10px' }}
         titleProps={{
           className: homeStyles.heroTitle,
+          srOnly: content.titleSrOnly,
           tone: 'inverse',
           web: 'd1',
           mo: 'd4',
@@ -401,17 +408,47 @@ function HeroSlide({ desktopImage, mobileImage, platform = 'web', first = false 
     </Box>
   );
 }
+
 type HeroAction = HeroCopyAction;
+
+/**
+ * [ 개발팀 바인딩 ]
+ * 홈 통합 소유자는 각 슬라이드의 화면 표시용 설명과 버튼만 content.description과 actions에 전달합니다.
+ * 대체 제목만 있으면 content.titleSrOnly를 true로 지정하고, 이미지 자체에 딤이 있으면 mobileImageHasGradient를 지정합니다.
+ * HomeHeroSection의 현재 목록은 고정 예시이며 배너 조회와 갱신은 통합 소유자가 담당합니다.
+ */
 type HeroContentSlide = HeroSlideProps & {
   actions: readonly HeroAction[];
   content: HeroCopyContent;
   mobileImageHasGradient?: boolean;
 };
+
 type HeroProps = {
   slides: readonly HeroContentSlide[];
   ariaLabel?: string;
   platform?: Platform;
 };
+
+function hasVisibleHeroText(node: ReactNode): boolean {
+  if (typeof node === 'string') return node.trim().length > 0;
+  if (typeof node === 'number' || typeof node === 'bigint') return true;
+  if (Array.isArray(node)) return node.some(hasVisibleHeroText);
+  return (
+    isValidElement<{ children?: ReactNode; hidden?: boolean; srOnly?: boolean }>(node) &&
+    !node.props.hidden &&
+    !node.props.srOnly &&
+    hasVisibleHeroText(node.props.children)
+  );
+}
+
+function needsMobileGradient({ content, actions, mobileImageHasGradient }: HeroContentSlide) {
+  if (mobileImageHasGradient) return false;
+  return (
+    (!content.titleSrOnly && hasVisibleHeroText(content.title)) ||
+    hasVisibleHeroText(content.description) ||
+    actions.some(({ label }) => label.trim().length > 0)
+  );
+}
 
 const AUTO_PLAY_DELAY = 3000;
 
@@ -568,7 +605,7 @@ function Hero({ ariaLabel, platform = 'web', slides }: HeroProps) {
           ))}
         </Flex>
       </Box>
-      {platform === 'mobile' && !currentSlide.mobileImageHasGradient && (
+      {platform === 'mobile' && needsMobileGradient(currentSlide) && (
         <Box
           pos="absolute"
           inset="0"

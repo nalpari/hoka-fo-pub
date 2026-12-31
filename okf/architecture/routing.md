@@ -643,6 +643,16 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 [회원가입](../../src/app/signup/information/_components/RegistrationContent.tsx) `/signup/information`과 [비밀번호 재설정](../../src/app/login/find-account/password-reset/_components/PasswordResetContent.tsx) `/login/find-account/password-reset`은 기본 화면과 각 `/preview-error`에서 [같은 안내](ui.md#새-비밀번호-공통-안내-2026-12-31)를 표시한다. [회원정보 비밀번호 설정](../../src/app/mypage/profile/_components/ProfileContent.tsx)도 `/mypage/profile/preview-password`와 `/mypage/profile/preview-password-error`에 같은 문구를 적용한다. 로그인 화면의 현재 비밀번호 입력란에는 표시하지 않는다.
 
+## 모바일 메인 배너 딤 (2026-12-31)
+
+홈 `/`의 [Hero](../../src/app/_components/HomeContent.tsx)는 현재 슬라이드에 보이는 제목·설명·버튼 중 하나라도 있을 때만 [하단 그라데이션](../../src/app/_components/home.recipe.tsx)을 추가한다. 이미지에 포함된 문구, 스크린리더 전용 제목, 공백, 줄바꿈만 있는 설명, 슬라이드 선택 버튼은 제외한다. 이미지에 이미 그라데이션이 있거나 PC인 경우에는 추가하지 않는다.
+
+홈 통합 소유자는 대체 제목을 `content.title`에 넣을 때 `content.titleSrOnly: true`를 함께 전달한다. 기본값은 `false`다. `content.description`과 `actions`에는 화면에 표시할 내용만 전달하고 이미지에 딤이 포함되면 `mobileImageHasGradient: true`를 지정한다. 현재 `HomeHeroSection`은 고정 예시를 사용한다.
+
+Codex가 로컬 임시 예시 10개로 모바일 375px과 PC 1440px에서 딤 유무를 확인했다. 1024·1025px에서 숨김 제목만 있는 경우와 설명 또는 버튼만 있는 경우를 비교하고, 모바일 자동 전환 시 새 슬라이드에 맞춰 딤이 바뀌는 것을 확인했다.
+
+임시 예시를 제거한 뒤 로컬 프로덕션 빌드에서 기본 배너 3개를 확인했다. 모바일에서는 이미지에 딤이 포함된 첫 배너를 제외한 두 배너에만 기존 30% 그라데이션이 표시됐고 PC에서는 세 배너 모두 추가 딤이 없었다.
+
 ## 메인 배너 자동 전환 (2026-12-29)
 
 홈 `/`의 PC·모바일 메인 배너는 [HomeContent.tsx](../../src/app/_components/HomeContent.tsx)의 `AUTO_PLAY_DELAY`를 자동 전환 간격과 진행 막대에 함께 사용한다. 작업 트리에서 이 값을 5초에서 3초로 줄였다. 슬라이드 이동 애니메이션은 기존 400ms를 유지한다.
