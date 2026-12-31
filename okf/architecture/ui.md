@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-31T01:18:27Z'
+updated: '2026-12-31T04:29:21Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1169,10 +1169,13 @@ Let’s Fly Korea는 PC·모바일을 구분하는 `picture`에 Next.js의 `getI
 | Crew Week 제목 | 78 / 38px | Black 900 | 92% / 96% |
 | 날짜 카드 제목 | 30 / 27px | Black 900 | 98% |
 | 날짜 | 21 / 20px | Bold 700 | 150% |
+| 전체 상품 보러가기 | 24 / 20px | SemiBold 600 | 130% |
 
 PC의 본문 최대 너비는 1532px이다. 가입 혜택은 2열로 표시하고 각 카드 안에 340px 정사각형 이미지와 설명을 나란히 둔다. 구매 혜택은 정사각형 이미지가 있는 3열이다. 모바일은 좌우 여백 16px에 343 × 280px 이미지와 설명을 세로로 배치한다. 44px 고정 탭은 14px/150%로 표시하며 선택 항목은 흰색 Bold 700과 2px 밑줄, 나머지는 #777777 SemiBold 600이다.
 
 Crew Week 날짜 카드는 PC 5열, 모바일 Swiper 캐러셀이다. 모바일은 카드 너비 253px에 간격 16px을 둔다. 초기화 전에는 CSS 스크롤 스냅을 사용하고, 초기화 후에는 Swiper가 간격과 이동을 담당한다. [등록 및 동작 계약](routing.md#html-등록형-이벤트-2026-12-21)
+
+[이벤트 본문](../../src/app/events/%5Bslug%5D/_components/LetsFlyKoreaEvent.tsx)은 카드 목록 아래 72px에 ‘전체 상품 보러가기’를 가운데 정렬한다. 시안의 Pretendard SemiBold(600), 자간 -2%, 밑줄과 강조색 `#E1FF04`를 적용한다. 링크 아래 여백은 PC 140px, 모바일 96px이다.
 
 2026-12-23 [Let’s Fly Korea 시안](https://www.figma.com/design/5bYPympO8k6BxgLFHumbwP/)의 PC 버튼 옵션을 기준으로 신청 완료와 마감에 회색 배경(`#B3B3B3`)과 흰 글자를 적용했다. 모바일도 같은 색상과 기존 크기를 사용한다. React 전환 전 등록 HTML에서 신청·완료·마감이 1920px 화면에서 각각 240×48px, 375px 화면에서 각각 200×44px로 표시되는 것을 확인했다.
 

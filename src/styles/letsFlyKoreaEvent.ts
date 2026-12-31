@@ -97,6 +97,7 @@ export const letsFlyKoreaEventStyles = defineGlobalStyles({
     paddingBlock: 'var(--event-section-space)',
     gridTemplateColumns: 'minmax(0, 1fr)',
   },
+  [`${desktop} .event-sections`]: { paddingBottom: '140px' },
   [`${campaign} .event-section`]: { gap: '40px', gridTemplateColumns: 'minmax(0, 1fr)' },
   [`${desktop} .event-heading`]: { minHeight: '2.15517em', lineHeight: '1' },
   [`${campaign} .event-benefits, ${campaign} .event-week-heading`]: {

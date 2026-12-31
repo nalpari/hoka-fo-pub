@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-31T00:41:59Z'
+updated: '2026-12-31T04:29:21Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -814,6 +814,8 @@ PC와 모바일의 등급별 혜택 카드에서 무료 반품 쿠폰은 RUNNER 
 ### Let’s Fly Korea
 
 `/events/lets-fly-korea`는 [React 본문](../../src/app/events/%5Bslug%5D/_components/LetsFlyKoreaEvent.tsx)에서 키비주얼, 인트로, 가입·구매 혜택과 크루 위크 일정을 렌더링한다. 별도의 BO 등록 파일이 없다. 회원가입은 `/signup`, 상품 바로가기는 미리보기용 모자 목록 `/products?category=hats`에 연결한다.
+
+크루 위크 날짜 카드 아래의 [전체 상품 보러가기](https://hokakorea.co.kr/collection/EX2612280000011)는 공식몰 기획전의 고정 주소를 같은 탭에서 연다. PC와 모바일이 하나의 링크를 공유하며 모바일에서 카드를 넘겨도 링크는 움직이지 않는다.
 
 키비주얼의 `picture`는 1024px까지 [모바일 사진](../../public/images/events/lets-fly-korea/hero-mo.webp)을, 1025px부터 [PC 사진](../../public/images/events/lets-fly-korea/hero-pc.webp)을 사용한다. 제목과 소개 문구는 두 화면에서 같은 HTML을 사용하며 [이벤트 스타일](ui.md#html-등록형-이벤트-스타일-2026-12-21)로 위치를 조정한다.
 
