@@ -27,12 +27,12 @@ const toneByColor: Partial<Record<PaletteColor, TypographyTone>> = {
   'black.60': 'subtle',
   'black.50': 'tertiary',
   'black.40': 'black40',
-  'black.20': 'black20',
+  'black.20': 'black.20',
   'black.10': 'black10',
   'white.0': 'inverse',
-  'blue.100': 'brand',
-  'red.100': 'error',
-  'red.80': 'red80',
+  'blue.100': 'blue.100',
+  'red.100': 'red.100',
+  'red.80': 'red.80',
 };
 
 const styles = {

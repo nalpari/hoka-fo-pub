@@ -35,7 +35,11 @@ import { Typography } from '@/components/common/atoms/Typography';
 import { type BreadcrumbItem } from '@/components/common/molecules/Breadcrumb';
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
 // import { MainContentCard } from '@/components/common/molecules/MainContentCard';
-import { ProductCard } from '@/components/common/molecules/ProductCard/ProductCard';
+import {
+  listingCardOptions,
+  ProductCard,
+  type ProductCardProps,
+} from '@/components/common/molecules/ProductCard/ProductCard';
 import { SearchField } from '@/components/common/molecules/SearchField';
 import { SizeSelector } from '@/components/common/molecules/SizeSelector/SizeSelector';
 
@@ -68,7 +72,6 @@ import {
   widthLabels,
 } from '@/components/catalog/productListingFilterValues';
 import { type Product, products } from '@/mocks/products';
-import type { ProductCardOption } from '@/types/component-contracts/components-common-molecules-ProductCard-ProductCard';
 
 import { plpStyles } from './plp.recipe';
 // import { plpPromotionCardRecipe } from './plp.recipe';
@@ -752,19 +755,24 @@ function CatalogResults({ children }: { children: ReactNode }) {
     </Box>
   );
 }
-const catalogProductCardOptions: readonly ProductCardOption[] = ['promotion', 'like', 'colors'];
+
+type ListingProduct = Product & Pick<ProductCardProps, 'activityLabels'>;
+
+type ProductReviewRenderer = (product: Product) => ReactNode;
 
 type ProductListingResultsProps = {
+  renderReview?: ProductReviewRenderer;
   showVariantSummaryExample: boolean;
   pending?: boolean;
   error?: string;
   hasMore: boolean;
   onLoadMore: () => void;
   platform: Platform;
-  shown: Product[];
+  shown: ListingProduct[];
   onReset: () => void;
 };
 function ProductListingResults({
+  renderReview,
   showVariantSummaryExample,
   pending,
   error,
@@ -796,8 +804,10 @@ function ProductListingResults({
             {shown.map((product) => (
               <ProductCard
                 key={product.id}
-                options={catalogProductCardOptions}
+                activityLabels={product.activityLabels}
+                options={listingCardOptions}
                 product={product}
+                review={renderReview?.(product)}
                 soldOut={product.listingSoldOut}
                 variantSummaryDisplay={
                   product === summaryExample ? 'colors-widths' : defaultSummaryDisplay
@@ -826,6 +836,7 @@ function ProductListingResults({
   );
 }
 type ProductListingContentProps = {
+  renderReview?: ProductReviewRenderer;
   isSearchPage: boolean;
   showVariantSummaryExample: boolean;
   onRetry?: () => void;
@@ -842,10 +853,11 @@ type ProductListingContentProps = {
   onReset: () => void;
   platform: Platform;
   result: Product[];
-  shown: Product[];
+  shown: ListingProduct[];
 };
 /** 상품 필터와 목록을 구성하고 고정 영역 또는 시트로 배치합니다. (Composes shared product filters in a sticky area or bottom sheet.) */
 function ProductListingContent({
+  renderReview,
   isSearchPage,
   showVariantSummaryExample,
   onRetry,
@@ -898,6 +910,7 @@ function ProductListingContent({
           </Box>
         )}
         <ProductListingResults
+          renderReview={renderReview}
           showVariantSummaryExample={showVariantSummaryExample}
           hasMore={hasMore ?? shown.length < result.length}
           pending={pending}
@@ -1172,6 +1185,7 @@ function ProductActivityNavigation({
   );
 }
 type ProductListingLayoutProps = {
+  renderReview?: ProductReviewRenderer;
   onRetry?: () => void;
   pending?: boolean;
   error?: string;
@@ -1195,11 +1209,12 @@ type ProductListingLayoutProps = {
   mobileResultCount: number;
   result: Product[];
   searchQuery: string;
-  shown: Product[];
+  shown: ListingProduct[];
   sort: string;
 };
 /** 목록과 검색 결과에 공통 상품·필터 영역을 배치합니다. (Arranges shared product results and filters for catalog and search pages.) */
 function ProductListingLayout({
+  renderReview,
   onRetry,
   resultCount,
   hasMore,
@@ -1239,6 +1254,7 @@ function ProductListingLayout({
   );
   const content = (
     <ProductListingContent
+      renderReview={renderReview}
       isSearchPage={isSearchPage}
       showVariantSummaryExample={showVariantSummaryExample}
       onRetry={onRetry}
@@ -1306,11 +1322,18 @@ function ProductListingLayout({
 /**
  * [ 개발팀 바인딩 ] 정렬 선택은 일반 목록의 sort, Featured 목록의 order에 기록합니다. Featured의 sort 토큰은 분류이고 정렬 기본값은 신상품순입니다.
  * 통합 소유자가 분류·정렬·q·필터 변경에 따라 재조회하고 최신 상품·건수·추가 조회 가능 여부·요청 중/오류를 data로 전달합니다. 실패 시 재시도와 이전 응답 제외도 통합 소유자가 담당합니다. 현재 정렬은 예시 상품에 적용됩니다.
- * 색상·발볼 동시 표기 예시는 미연결 상품 목록의 첫 신발 카드에 적용합니다.
+ * 일반 목록의 첫 신발 카드에 색상·발볼을 함께 표시하는 예시는 미연결 PC 화면에만 적용합니다.
  */
 type ProductListingPageProps = {
+  /**
+   * [ 개발팀 바인딩 ] 모든 상품 목록은 PC·모바일 모두 크리마 별점 영역 전체를 display: none으로 숨깁니다.
+   * renderReview(product)를 생략해도 추천 활동과 컬러칩 동작은 동일합니다. 상품 상세의 리뷰 영역에는 적용하지 않습니다.
+   * 추천 활동을 숨길 상품은 data.items에 activityLabels: []를 전달해 주세요.
+   * 목록 소유자가 product.id별 위젯 초기화·갱신, 로딩·실패·재시도를 관리합니다. 퍼블리싱 화면은 크리마를 호출하지 않습니다.
+   */
+  renderReview?: ProductReviewRenderer;
   data?: {
-    items: readonly Product[];
+    items: readonly ListingProduct[];
     totalCount: number;
     hasMore: boolean;
     mobileResultCount?: number;
@@ -1346,7 +1369,11 @@ const emptyFilters = (): FilterValues => ({
   width: [],
 });
 /** URL 필터와 상품 정렬·목록 화면을 연결합니다 (Coordinates catalog URL filters, local price controls, and listing layout). */
-export function ProductListingPage({ searchQuery = '', data }: ProductListingPageProps) {
+export function ProductListingPage({
+  searchQuery = '',
+  data,
+  renderReview,
+}: ProductListingPageProps) {
   const requestPending = data?.pending ?? false;
   const requestError = data?.error ?? '';
   const platform = usePlatform();
@@ -1383,7 +1410,8 @@ export function ProductListingPage({ searchQuery = '', data }: ProductListingPag
   }, [maxPrice, minPrice, paramsKey]);
   const [mobileFilters, setMobileFilters] = useState<FilterValues>(activeFilters);
   const selectedSort = params.get('sort');
-  const sortKey = isFeaturedListingToken(selectedSort) ? 'order' : 'sort';
+  const isFeaturedListing = isFeaturedListingToken(selectedSort);
+  const sortKey = isFeaturedListing ? 'order' : 'sort';
   const sort = getProductSort(params.get(sortKey));
   const [mobileSort, setMobileSort] = useState<string>(sort);
   const breadcrumbItems = getBreadcrumbItems({
@@ -1518,6 +1546,7 @@ export function ProductListingPage({ searchQuery = '', data }: ProductListingPag
   );
   return (
     <ProductListingLayout
+      renderReview={!isSearchPage && !isFeaturedListing ? renderReview : undefined}
       resultCount={data?.totalCount}
       hasMore={data?.hasMore}
       activity={activeFilters.activity[0] ?? ''}
@@ -1533,7 +1562,7 @@ export function ProductListingPage({ searchQuery = '', data }: ProductListingPag
       onReset={reset}
       onSortChange={(nextSort) => update(sortKey, nextSort)}
       isSearchPage={isSearchPage}
-      showVariantSummaryExample={!data && !isSearchPage}
+      showVariantSummaryExample={!data && !isSearchPage && platform === 'web'}
       hasActiveFilters={
         facetKeys.some((key) => params.has(key)) ||
         minPrice !== productListingPriceRange.min ||

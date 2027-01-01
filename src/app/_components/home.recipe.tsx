@@ -73,14 +73,14 @@ export const homeStyles = {
   }),
 
   categoryCard: css({
-    '&&': { gap: '0' },
+    // Keep the header and footer margins independent of the shared card's mobile gap.
+    '&&.card': { gap: '0' },
     '& h3': { textStyle: 'en-wide-h8B', lineHeight: '28px' },
     '& .card__header': { gap: '0', mt: '17px' },
     '& .card__footer': { mt: '18px' },
     '& .card__action a > span > span': { textStyle: 'ko-common-b4S', lineHeight: '1.3' },
     _mobile: {
       '& h3': { textStyle: 'en-compact-h6B', lineHeight: '23.04px' },
-      '&&': { gap: '0' },
       '& .card__header': { mt: '16px' },
       '& .card__footer': { mt: '12px' },
       '& .card__action a > span > span': { textStyle: 'ko-common-b6S', lineHeight: '1.3' },
@@ -242,6 +242,12 @@ export const homeStyles = {
       '& .card__action': { pt: '10px' },
       '& .card__action a > span > span': { textStyle: 'ko-common-b6S', lineHeight: '1.3' },
     },
+  }),
+
+  // The image keeps its square frame. Let the card grow when larger text needs more room.
+  shoeFinderIOS: css({
+    '&&.card': { aspectRatio: 'auto', minH: '361px' },
+    '&& .card__header p': { h: '3em', flexShrink: '0' },
   }),
 
   heroCopyFrame: contentFrame({

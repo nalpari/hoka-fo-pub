@@ -96,11 +96,11 @@ const examples = [
       {
         label: '브랜드 톤',
         preview: (
-          <Badge variant="filled" visual="round" tone="brand">
+          <Badge variant="filled" visual="round" tone="blue.100">
             New
           </Badge>
         ),
-        code: '<Badge variant="filled" visual="round" tone="brand">New</Badge>',
+        code: '<Badge variant="filled" visual="round" tone="blue.100">New</Badge>',
       },
       {
         label: '색상 토큰',
@@ -198,38 +198,38 @@ const examples = [
       {
         label: 'Best',
         preview: (
-          <Badge variant="plain" tone="brand">
+          <Badge variant="plain" tone="blue.100">
             Best
           </Badge>
         ),
-        code: '<Badge variant="plain" tone="brand">Best</Badge>',
+        code: '<Badge variant="plain" tone="blue.100">Best</Badge>',
       },
       {
         label: 'New',
         preview: (
-          <Badge variant="plain" tone="brand">
+          <Badge variant="plain" tone="blue.100">
             New
           </Badge>
         ),
-        code: '<Badge variant="plain" tone="brand">New</Badge>',
+        code: '<Badge variant="plain" tone="blue.100">New</Badge>',
       },
       {
         label: 'Exclusive',
         preview: (
-          <Badge variant="plain" tone="brand">
+          <Badge variant="plain" tone="blue.100">
             Exclusive
           </Badge>
         ),
-        code: '<Badge variant="plain" tone="brand">Exclusive</Badge>',
+        code: '<Badge variant="plain" tone="blue.100">Exclusive</Badge>',
       },
       {
         label: '복수 · 브랜드 색상',
         preview: (
-          <Badge variant="plain" tone="brand">
+          <Badge variant="plain" tone="blue.100">
             {['Best', 'Exclusive']}
           </Badge>
         ),
-        code: '<Badge variant="plain" tone="brand">{["Best", "Exclusive"]}</Badge>',
+        code: '<Badge variant="plain" tone="blue.100">{["Best", "Exclusive"]}</Badge>',
       },
       {
         label: '복수 · accent / Bold',
@@ -243,11 +243,11 @@ const examples = [
       {
         label: '빈 배열 · 표시 없음',
         preview: (
-          <Badge variant="plain" tone="brand">
+          <Badge variant="plain" tone="blue.100">
             {[]}
           </Badge>
         ),
-        code: '<Badge variant="plain" tone="brand">{[]}</Badge>',
+        code: '<Badge variant="plain" tone="blue.100">{[]}</Badge>',
       },
     ],
   },

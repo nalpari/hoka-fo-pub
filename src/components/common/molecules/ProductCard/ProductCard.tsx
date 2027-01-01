@@ -2,7 +2,7 @@
 /** [ 개발팀 바인딩 ] 현재는 준비된 표시 데이터와 고정 상태의 마크업입니다. 입력·선택·열람·열기/닫기만 로컬로 처리하며 인증·조회·저장·삭제·결제·완료 전환은 실행하지 않습니다. 실제 상품 연결 소유자가 표시 모델과 식별자·입력/선택 payload, 요청 중/실패/성공/재시도 및 응답 갱신을 별도로 구현해야 합니다. */
 import Link from 'next/link';
 
-import { type PointerEventHandler, useState } from 'react';
+import { type PointerEventHandler, type ReactNode, useState } from 'react';
 import { type Platform, usePlatform } from '@/context/platform';
 
 import { cx } from 'styled-system/css';
@@ -433,7 +433,7 @@ function ProductVariantSummary({
   const countLabel = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
   const colorsLabel = countLabel(colorCount, 'Color');
-  const widthsLabel = countLabel(widthCount, 'width');
+  const widthsLabel = countLabel(widthCount, 'Width');
   const summaryText = {
     colors: colorsLabel,
     widths: widthsLabel,
@@ -509,9 +509,15 @@ function ProductDetailsOptions({
 
   if (platform === 'web' && colorPreview) {
     // 숨긴 캐러셀도 높이 계산에 참여해 OS별 스크롤바 높이가 호버 레이아웃을 바꾸지 않게 합니다.
-    const { keepActivity } = colorPreview;
     const preview = (
-      <Grid gap="0" gridTemplateColumns="minmax(0, 1fr)" alignItems="start" minW="0" w="full">
+      <Grid
+        data-product-preview
+        gap="0"
+        gridTemplateColumns="minmax(0, 1fr)"
+        alignItems="start"
+        minW="0"
+        w="full"
+      >
         <VStack
           data-product-options
           gridArea="1 / 1"
@@ -519,8 +525,8 @@ function ProductDetailsOptions({
           alignItems="flex-start"
           visibility={colorPreview.open ? 'hidden' : 'visible'}
           aria-hidden={colorPreview.open}
+          inert={colorPreview.open}
         >
-          {!keepActivity && activity}
           {colorSummary}
         </VStack>
         <Box
@@ -540,8 +546,8 @@ function ProductDetailsOptions({
         </Box>
       </Grid>
     );
-    return keepActivity && activity ? (
-      <VStack data-product-options gap="3" alignItems="flex-start" minW="0" w="full">
+    return activity ? (
+      <VStack data-product-options gap="1.5" alignItems="flex-start" minW="0" w="full">
         {activity}
         {preview}
       </VStack>
@@ -561,7 +567,6 @@ function ProductDetailsOptions({
 type ProductDetailsProps = {
   colorPreview?: {
     open: boolean;
-    keepActivity: boolean;
     selectedId?: string;
     onSelect: (id: string) => void;
   };
@@ -677,7 +682,6 @@ type ProductCardHeaderProps = {
   soldOutPresentation: ProductCardSoldOutPresentation;
   hoverThumbnail: boolean;
   thumbnailSizes?: string;
-  onThumbnailPointerEnter?: PointerEventHandler<HTMLDivElement>;
   variant: ProductThumbnailVariant;
 };
 
@@ -690,7 +694,6 @@ function ProductCardHeader({
   soldOutPresentation,
   hoverThumbnail,
   thumbnailSizes,
-  onThumbnailPointerEnter,
   variant,
 }: ProductCardHeaderProps) {
   const thumbnail = (
@@ -724,7 +727,7 @@ function ProductCardHeader({
     </>
   );
   return (
-    <Card.Header className={productCardStyles.header} onPointerEnter={onThumbnailPointerEnter}>
+    <Card.Header className={productCardStyles.header}>
       {href ? (
         <Link href={href} className={productCardStyles.thumbnailLink}>
           {thumbnail}
@@ -761,6 +764,10 @@ const activityLabel = (use: Product['use']) => {
 export type ProductCardOption =
   'promotion' | 'like' | 'colors' | 'color-count' | 'specifications' | 'cart';
 
+export const listingCardOptions: readonly ProductCardOption[] = ['promotion', 'like', 'colors'];
+
+export type ListingCardProduct = ProductCardProduct & Pick<ProductCardProps, 'activityLabels'>;
+
 export type ProductCardProps = {
   /** 썸네일과 본문 사이 간격을 선택합니다. 생략·undefined는 카드 variant의 기본 간격입니다. */
   thumbnailSpacing?: 'default' | 'bestSeller' | 'recommendation' | 'exhibition';
@@ -768,6 +775,7 @@ export type ProductCardProps = {
   soldOut?: boolean;
   /** 품절 라벨의 타이포를 선택합니다. tile은 B1B를 사용하며 생략 또는 undefined이면 기본 타이포를 사용합니다. */
   soldOutPresentation?: ProductCardSoldOutPresentation;
+  /** 생략 시 상품의 use를 표시합니다. 빈 배열은 추천 활동을 숨깁니다. */
   activityLabels?: readonly string[];
   /** 고정 표시 예시의 색상 개수이며, 생략하면 전달된 상품의 색상 데이터로 계산합니다. */
   colorCount?: number;
@@ -775,7 +783,9 @@ export type ProductCardProps = {
   onLikedChange?: (liked: boolean) => void;
   onAddToCart?: () => void;
   options?: readonly ProductCardOption[];
-  /** 옵션 요약 문구를 선택합니다. 생략 또는 undefined이면 기존 카드별 표시를 따릅니다. */
+  /** 목록 연동용 리뷰 슬롯입니다. PC와 모바일 모두 영역 전체를 숨깁니다. */
+  review?: ReactNode;
+  /** 옵션 요약 문구를 선택합니다. 색상 선택 목록의 모바일 카드는 문구 대신 컬러칩만 표시합니다. */
   variantSummaryDisplay?: ProductVariantSummaryDisplay;
   product: ProductCardProduct;
   /** null이면 표시 전용 카드이며, 생략 또는 undefined이면 기본 상품 상세 링크를 사용합니다. */
@@ -783,7 +793,7 @@ export type ProductCardProps = {
   /** 상품 카드 변형입니다. 생략 또는 undefined이면 listing을 사용합니다. */
   variant?: ProductCardVariant;
   thumbnailVariant?: ProductThumbnailVariant;
-  /** 기본 hover-image는 기존 이미지·옵션 미리보기를 유지합니다. color-chips는 색상 개수만 칩으로 바꿉니다. */
+  /** PC 호버 시 기본 hover-image는 보조 이미지가 있으면 전환하고, color-chips는 대표 이미지를 유지합니다. 두 모드 모두 추천 활동은 유지합니다. */
   thumbnailInteraction?: 'hover-image' | 'color-chips';
   thumbnailSizes?: string;
 };
@@ -793,7 +803,10 @@ export type ProductCardProps = {
  * 추천 목록은 id/name/price/primaryImage와 선택적 gender/href만 전달할 수 있으며 미제공 활동·색상·스펙을 만들어 채우지 않습니다.
  * 선택 ID는 현재 옵션에서 찾으며, PC 미리보기·모바일에서 선택 이미지와 상세 링크를 함께 반영합니다.
  * 색상 URL이 없으면 카드 href 또는 대표 상품 ID 경로를 사용합니다. 표시 전용 고정 예시는 href를 null로 전달합니다.
- * variantSummaryDisplay는 표시 모드이며 개수는 전달된 상품의 색상·발볼 옵션을 사용합니다.
+ * 일반 목록·검색·Best·New·기획전은 listingCardOptions와 각 상품의 activityLabels를 전달합니다.
+ * 추천 활동은 리뷰와 독립적이며 빈 배열이면 숨기고 생략 시 product.use를 사용합니다.
+ * variantSummaryDisplay는 PC 목록의 요약 문구에 적용합니다. 모바일 목록에는 컬러칩만 표시합니다.
+ * 모든 상품 목록에서 review 슬롯과 카드 바로 뒤의 크리마 별점은 평점과 관계없이 숨깁니다.
  * 칩 선택은 로컬 상태만 갱신하고, 이미지·목록 상품명 링크를 눌렀을 때 상세로 이동합니다.
  */
 /** 상품 이미지와 요약을 표시하고 목록에서 색상 미리보기를 제공합니다. (Displays product imagery, details, and color previews in listings.) */
@@ -808,6 +821,7 @@ export function ProductCard({
   onLikedChange,
   onAddToCart,
   options = [],
+  review,
   variantSummaryDisplay,
   product,
   variant = 'listing',
@@ -824,16 +838,19 @@ export function ProductCard({
   const actionStyles = productCardActionRecipe({ variant });
   const hasOption = (option: ProductCardOption) => options.includes(option);
   const showColorCount = hasOption('color-count');
+  const isColorListing = variant === 'listing' && !showColorCount && hasOption('colors');
   const displayColorChips = thumbnailInteraction === 'color-chips';
   const colorOptions = displayColorChips
     ? (product.colorThumbnails ?? [])
     : productOptionThumbnails(product);
   const selectedColor = colorOptions.find((option) => option.id === selectedColorId);
   const canSelectColor =
-    variant === 'listing' &&
-    !showColorCount &&
-    hasOption('colors') &&
+    isColorListing &&
     (platform === 'web' ? colorOptions.length > 0 : !!product.colorThumbnails?.length);
+  const summaryDisplay =
+    isColorListing && platform === 'mobile'
+      ? undefined
+      : (variantSummaryDisplay ?? (showColorCount || displayColorChips ? 'colors' : undefined));
   const showColorPreview = platform === 'web' && canSelectColor && previewOpen;
   const previewColor =
     canSelectColor && (platform === 'mobile' || showColorPreview || displayColorChips)
@@ -853,12 +870,9 @@ export function ProductCard({
         thumbnailSpacing,
       })}
       data-color-preview-open={showColorPreview ? '' : undefined}
-      onPointerEnter={displayColorChips ? undefined : openColorPreview}
+      onPointerEnter={openColorPreview}
       onPointerLeave={(event) => {
-        const hasFocus = displayColorChips
-          ? event.currentTarget.querySelector(':focus-visible')
-          : event.currentTarget.contains(document.activeElement);
-        if (!hasFocus) setPreviewOpen(false);
+        if (!event.currentTarget.querySelector(':focus-visible')) setPreviewOpen(false);
       }}
       onFocusCapture={(event) => {
         if (event.target.matches(':focus-visible')) setPreviewOpen(true);
@@ -872,7 +886,10 @@ export function ProductCard({
       }}
       onKeyDown={(event) => {
         if (event.key === 'Escape') {
-          if (displayColorChips && showColorPreview)
+          if (
+            showColorPreview &&
+            event.currentTarget.querySelector('[data-product-preview] :focus')
+          )
             event.currentTarget.querySelector<HTMLElement>('a[href]')?.focus();
           setPreviewOpen(false);
           event.stopPropagation();
@@ -882,7 +899,6 @@ export function ProductCard({
       <ProductCardHeader
         href={detailHref}
         hoverThumbnail={!displayColorChips}
-        onThumbnailPointerEnter={displayColorChips ? openColorPreview : undefined}
         platform={platform}
         thumbnailSizes={thumbnailSizes}
         selectedImage={previewColor?.image}
@@ -929,7 +945,6 @@ export function ProductCard({
           canSelectColor
             ? {
                 open: showColorPreview,
-                keepActivity: displayColorChips,
                 selectedId: selectedColor?.id,
                 onSelect: setSelectedColorId,
               }
@@ -952,13 +967,16 @@ export function ProductCard({
         originalPrice={product.originalPrice}
         promotion={hasOption('promotion') ? product.promotion : undefined}
         showVariantSummary={showColorCount || hasOption('colors')}
-        variantSummaryDisplay={
-          variantSummaryDisplay ?? (showColorCount || displayColorChips ? 'colors' : undefined)
-        }
+        variantSummaryDisplay={summaryDisplay}
         variant={variant}
         widthCount={productWidthCount(product)}
       />
 
+      {review != null && (
+        <Box data-product-review={product.id} display="none">
+          {review}
+        </Box>
+      )}
       <ProductCardFooter product={product} showSpecifications={hasOption('specifications')} />
       {hasOption('cart') && (
         <Box css={productCardStyles.cart}>

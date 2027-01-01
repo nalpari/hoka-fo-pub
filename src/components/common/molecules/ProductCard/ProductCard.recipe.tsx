@@ -66,6 +66,8 @@ export const productCardRecipe = cva({
     minW: '0',
     position: 'relative',
     gap: '4',
+    // 운영 목록은 크리마 별점 위젯을 카드 바로 뒤에도 삽입합니다.
+    '& .crema-product-reviews-score, & + .crema-product-reviews-score': { display: 'none!' },
     _hover: {
       '& [data-product-thumbnail-hover-image]': { opacity: '1' },
     },
@@ -113,7 +115,7 @@ export const productCardBodyRecipe = sva({
         options: { gap: '1.5' },
         activity: {
           '&&': { lineHeight: 'normal' },
-          _mobile: { py: '0.5', '&&': { lineHeight: 'body' } },
+          _mobile: { '&&': { lineHeight: 'body' } },
         },
       },
       showcase: {
@@ -233,7 +235,11 @@ export const productBodyStyles = css({
     pt: '1',
     _mobile: { pt: '0.5' },
   },
-  '&&& [data-product-activity]': { pt: '1.5', pb: '0', _mobile: { pt: '0.5' } },
+  '& [data-product-details] > [data-product-preview]': { pt: '1.5' },
+  '& [data-product-details] > [data-product-options]:has(> [data-product-activity])': {
+    pt: '1.5',
+    _mobile: { pt: '0.5' },
+  },
 });
 
 export const productCardContentRecipe = cva({

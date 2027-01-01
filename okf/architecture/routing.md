@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-31T04:29:21Z'
+updated: '2027-01-01T06:34:58Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -151,6 +151,7 @@ working_tree_sources:
   - src/app/mypage/reviews/_components/MyPageReviewsContent.tsx
   - src/app/support/inquiries/new/order-products/_components/InquiryOrderLookup.tsx
   - src/app/publishing-guide/_components/ColorGuide.tsx
+  - src/app/publishing-guide/_components/BadgeGuide.tsx
   - src/app/publishing-guide/_components/IconGuide.tsx
   - src/app/mypage/orders/_components/OrderClaimRequest.tsx
   - src/app/mypage/orders/_components/OrdersPage.tsx
@@ -570,7 +571,9 @@ IA의 MEN·WOMEN 신발 활동과 SHOES 성별 활동 목록은 GNB와 같은 `m
 
 ## 상품 목록의 신발 옵션 요약 예시 (2026-12-04)
 
-`/products`의 기본 목록과 `/products/featured/{men|women}/{best|new}`에서 `productKind: 'footwear'`인 첫 예시 카드에 색상 수와 발볼 수를 표시한다. Featured에서 추가로 표시하는 색상별 복제 카드는 기본 색상 요약을 사용한다. 일반 목록의 서비스 제공 데이터와 `/search`는 기존 요약 규칙을 사용한다. 출처는 `ProductListingPage.tsx`, `featuredProductFixture.ts`, `FeaturedProductResults.tsx`의 작업 트리다.
+일반 상품 목록 `/products`, 검색 `/search?q=Summit`, 기획전 `/collection`, 남녀 `/products/featured/{men|women}/{best|new}` 네 경로, 바로가기 `/products?sort=popular`·`/products?sort=new`, 품절 예시 `/products/preview-sold-out`은 [목록 카드 정책](ui.md#pc-상품-카드의-옵션과-별점-간격-2027-01-01)을 공유한다. PC 일반 목록과 전용 Best·New의 첫 신발 예시는 색상·발볼 수를 함께 표시한다. 전용 Best·New의 고정 예시는 기존 색상 썸네일 개수를 사용한다. 모바일은 색상·발볼 문구 없이 컬러칩을 표시한다.
+
+`ProductListingPage`, `FeaturedProductResults`, `SpecialExhibitionContent`는 카드별 추천 활동을 전달한다. 빈 배열로 숨길 수 있고, [크리마 별점 숨김](ui.md#상품-목록의-크리마-별점-숨김-2027-01-01)과 별도로 처리한다. 조회와 갱신은 각 화면의 통합 소유자에게 있다.
 
 `/mypage/wishlist`와 `/mypage/recent`의 기본 화면은 `MyPageProductHistory.tsx`에 준비된 첫 Speedgoat 7 GTX 카드에 각각 색상 수와 발볼 수를 표시한다. 통합 소유자가 `entries`를 전달하면 기본 색상 수 표시를 사용한다.
 
@@ -598,6 +601,14 @@ Chromium PC 1440×900·모바일 390×844의 기본 상세 전후 캡처는 양�
 
 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Launch Calendar Feed·기획전 프레임, 두 목록 컴포넌트와 전용 레시피 작업 트리다. Codex는 2026-11-30 KST에 PC·모바일 기본 목록을 실측하고 Feed 빈 상태와 Upcoming의 PC 격자·모바일 날짜별 목록을 확인했다. TypeScript와 Panda 생성, App Router·IA 링크·러닝 세션 이미지 관련 기존 검사 20개가 통과했다.
 
+## 기획전 카테고리 탭 이동 위치 (2027-01-01)
+
+`/collection`에서 고정값 160px으로 이동하면 PC에서는 탭이 제목 상단 16px을 가리고, 모바일에서는 첫 탭 복귀 시 소개 문구가 남고 나머지 탭은 제목 위가 38px 더 벌어졌다.
+
+`SpecialExhibitionContent`는 고정 탭의 CSS `top`, 탭 바의 실제 높이, 첫 제목 위 목록 패딩을 합산해 `--collection-anchor-offset`을 설정한다. `Collection.recipe.tsx`의 `scroll-margin-top`과 스크롤 중 활성 카테고리를 감지하는 `IntersectionObserver`가 이 기준을 공유한다. 탭 크기나 뷰포트, 플랫폼이 바뀌면 다시 계산한다. 기본값은 PC 88 + 88 + 20 = 196px, 모바일 52 + 62 + 8 = 122px이다.
+
+운영 기획전과 로컬의 수정 전 위치를 비교했다. 수정 후 로컬 Chromium 375·711·1440px에서 6개 탭 이동과 첫 탭 복귀 시 탭 바 하단과 제목 사이 간격이 모바일 8px, PC 20px으로 일치했다. 1024·1025·1199·1200px 전환, 탭 높이 변경 및 직접 스크롤 시 활성 탭도 확인했다. 출처는 사용자 캡처와 `SpecialExhibitionContent.tsx`, `Collection.recipe.tsx` 작업 트리다.
+
 ## 기획전 대표 이미지 비율 (HKIT-3902)
 
 IA 166 `/collection`에서 기획전 통합 소유자가 `heroImage`로 PC·모바일 이미지 URL과 대체 텍스트를 전달하며, 모바일 URL을 생략하면 PC URL을 사용한다. 두 플랫폼 모두 절대 위치나 고정 비율 없이 너비 100%와 자동 높이로 표시한다. PC·모바일 모두 최소 높이 없이 섹션이 이미지 높이를 따른다. 로컬 기본 진입점은 이미지 데이터가 없는 퍼블리싱 준비 영역을 표시한다.
@@ -608,7 +619,7 @@ IA 166 `/collection`에서 기획전 통합 소유자가 `heroImage`로 PC·모�
 
 ## 기획전 상품 카드 표시 (2026-12-08)
 
-`/collection`의 `SpecialExhibitionContent`는 공통 `ProductCard`에 `thumbnailSpacing="exhibition"`을 전달해 이미지와 본문 사이 간격을 지정한다. 기획전과 남녀 Featured Best·New의 상품 카드 본문은 공통 정책을 적용한다. 기존 그리드, 상품 상세 링크와 준비된 상품 데이터는 각 라우트가 관리한다. 작업 트리 출처는 `SpecialExhibitionContent.tsx`와 `FeaturedProductResults.tsx`다. [상품 카드 본문 공통 정책](ui.md#상품-카드-본문-공통-정책-2026-12-17)
+`/collection`의 `SpecialExhibitionContent`는 공통 `ProductCard`에 목록 공통 옵션을 전달하고 이미지와 본문 사이에 기본 간격 PC 16px·모바일 10px을 사용한다. 기획전과 남녀 Featured Best·New의 상품 카드 본문은 공통 정책을 적용한다. 기존 그리드, 상품 상세 링크와 준비된 상품 데이터는 각 라우트가 관리한다. 작업 트리 출처는 `SpecialExhibitionContent.tsx`와 `FeaturedProductResults.tsx`다. [상품 카드 본문 공통 정책](ui.md#상품-카드-본문-공통-정책-2026-12-17)
 
 ## 기획전 상품 카드 품절 상태 (2026-12-08)
 
@@ -626,9 +637,31 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 
 # 라우팅과 플랫폼
 
+## 퍼블리싱 가이드 배지 색상 (2027-01-01)
+
+`/publishing-guide`의 [배지 탭](../../src/app/publishing-guide/_components/BadgeGuide.tsx)은 [Typography 색상 규칙](ui.md#typography-색상과-별칭-2027-01-01)에 따라 브랜드 파란색 예시와 복사 코드에 `tone="blue.100"`을 쓴다. Codex가 2027-01-01 로컬 Chromium 1440px·390px에서 예시 6개의 복사 버튼이 표시 코드와 같은 문자열을 전달하고, 빈 배열을 제외한 문구가 #009DFF로 표시되는 것을 확인했다.
+
+## iOS 모바일 홈 상품 찾기 카드 (2027-01-01)
+
+홈의 `HomeShoeFinderSection`은 `usePlatform()`으로 결정된 모바일 화면에서만 iOS와 터치 지원 iPadOS의 [전용 카드 스타일](home-product-design.md#ios-모바일-홈-상품-찾기-카드-2027-01-01)을 사용한다. 첫 렌더링은 서버와 같은 기본값을 사용한다. PC 및 Android의 기존 비율과 데이터는 유지한다.
+
+## 아이디 확인 팝업의 비밀번호 재설정 안내 (2027-01-01)
+
+[아이디 확인 화면](../../src/app/login/find-account/id-confirmation-modal/page.tsx)은 사용자 첨부 시안의 문구 수정 의견에 따라 PC 팝업과 모바일 전체 화면에서 아이디 아래에 “비밀번호가 생각나지 않으시는 경우 비밀번호를 재설정하실 수 있습니다.”를 표시한다. 두 화면 모두 같은 `ModalDialog`의 `description`을 사용한다.
+
 ## 새 비밀번호 입력 화면 (2026-12-31)
 
 [회원가입](../../src/app/signup/information/_components/RegistrationContent.tsx) `/signup/information`과 [비밀번호 재설정](../../src/app/login/find-account/password-reset/_components/PasswordResetContent.tsx) `/login/find-account/password-reset`은 기본 화면과 각 `/preview-error`에서 [같은 안내](ui.md#새-비밀번호-공통-안내-2026-12-31)를 표시한다. [회원정보 비밀번호 설정](../../src/app/mypage/profile/_components/ProfileContent.tsx)도 `/mypage/profile/preview-password`와 `/mypage/profile/preview-password-error`에 같은 문구를 적용한다. 로그인 화면의 현재 비밀번호 입력란에는 표시하지 않는다.
+
+## 모바일 메인 배너 딤 (2026-12-31)
+
+홈 `/`의 [Hero](../../src/app/_components/HomeContent.tsx)는 현재 슬라이드에 보이는 제목·설명·버튼 중 하나라도 있을 때만 [하단 그라데이션](../../src/app/_components/home.recipe.tsx)을 추가한다. 이미지에 포함된 문구, 스크린리더 전용 제목, 공백, 줄바꿈만 있는 설명, 슬라이드 선택 버튼은 제외한다. 이미지에 이미 그라데이션이 있거나 PC인 경우에는 추가하지 않는다.
+
+홈 통합 소유자는 대체 제목을 `content.title`에 넣을 때 `content.titleSrOnly: true`를 함께 전달한다. 기본값은 `false`다. `content.description`과 `actions`에는 화면에 표시할 내용만 전달하고 이미지에 딤이 포함되면 `mobileImageHasGradient: true`를 지정한다. 현재 `HomeHeroSection`은 고정 예시를 사용한다.
+
+Codex가 로컬 임시 예시 10개로 모바일 375px과 PC 1440px에서 딤 유무를 확인했다. 1024·1025px에서 숨김 제목만 있는 경우와 설명 또는 버튼만 있는 경우를 비교하고, 모바일 자동 전환 시 새 슬라이드에 맞춰 딤이 바뀌는 것을 확인했다.
+
+임시 예시를 제거한 뒤 로컬 프로덕션 빌드에서 기본 배너 3개를 확인했다. 모바일에서는 이미지에 딤이 포함된 첫 배너를 제외한 두 배너에만 기존 30% 그라데이션이 표시됐고 PC에서는 세 배너 모두 추가 딤이 없었다.
 
 ## 메인 배너 자동 전환 (2026-12-29)
 
@@ -674,9 +707,9 @@ Codex가 로컬 `/products/shoe-1`에서 PC 이미지 확대·닫기와 뷰어 �
 
 ## 상품 정보 이미지세트
 
-2026-12-29 사용자 요청에 따라 [상품 상세 본문](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)의 PC 이미지세트와 리뷰 콘텐츠 영역은 최대 750px로 중앙 정렬하며 본문이 좁으면 그 너비에 맞춘다. 모바일은 기존 본문 너비 제한을 유지한다. 이미지세트는 `width: auto`, `height: auto`로 작은 원본을 확대하지 않고 비율을 유지한다. PC 리뷰와 이미지세트 자리표시자도 동일한 최대 폭을 사용한다. 실측표, Tech Specs, USP의 폭은 유지한다. 출처는 사용자 브라우저 코멘트와 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다. 로컬 `/products/shoe-16` PC에서 두 자리표시자 폭 750px을 확인했다. 해당 상품의 모바일 화면은 이 자리표시자를 사용하지 않아 모바일 크기는 미검증이다.
+2027-01-01 사용자 요청에 따라 [상품 상세 본문](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)의 PC 상세 이미지와 크리마 리뷰 콘텐츠에 [공통 너비 스타일](../../src/app/products/%5Bid%5D/_components/pdp.recipe.tsx) `detailContentWidth`를 적용한다. 두 영역과 자리표시자는 `max-width: min(100%, 1016px)`로 중앙 정렬한다. 이미지는 너비와 높이를 `auto`로 유지해 원본이 작으면 확대하지 않고, 크면 비율에 맞춰 축소한다. 크리마 컨테이너는 상한까지 본문 너비를 채운다. 모바일과 실측표, Tech Specs, USP의 폭은 유지한다.
 
-로컬 의류 미리보기에서 운영과 같이 HTML 너비와 높이를 1016으로 지정한 테스트 이미지도 확인했다. 1530px 화면에서 750px 원본은 그대로 유지되고 1500px 원본은 본문 폭인 약 940px로 줄었다. 390px 화면에서는 두 이미지 모두 약 358px로 표시됐다.
+2027-01-01 Codex가 로컬 Chromium에서 확인했다. `/products/shoe-16`의 1920px 화면에서 두 자리표시자 폭이 750px에서 1016px로 바뀌었다. `/products/pdp-preview/apparel`에 임시로 넣은 640·750·900·1016·1500px 이미지 중 2560px 화면에서는 1500px 원본만 1016px로 줄었다. 1200px 화면에서 큰 이미지와 크리마 컨테이너는 약 717px, 390px 화면에서는 358px이었다. 외부 크리마 위젯 내부는 검증 범위에서 제외했다.
 
 통합 담당자가 현재 상품의 `detailImages`에 src, alt, 원본 width와 height를 순서대로 제공한다. 생략하면 기존 IMC 자리표시자, 빈 배열이면 미노출이다. 운영 이미지허브 연동은 포함하지 않는다.
 
@@ -1150,6 +1183,8 @@ IA 표에 고정 개발담당자 열을 추가했다. `screenDevelopers.ts`는 [
 최신 주문 시안으로 `/mypage/orders`의 주문/배송조회 표시와 `/mypage/returns`의 취소/반품내역·신청 표시를 갱신했다. 두 App Router 진입점과 preview 경로는 유지했다. Storybook에서는 주문을 장바구니와 별도인 `PAGES/주문` 아래로 정리하고 주문 조회 WEB·Mobile, 취소/반품내역 WEB·Mobile을 화면 연결 인덱스에 등록했다. 생성된 화면 연결 그래프에서는 제거한 SearchField 의존성만 반영했다. UI 차이와 확인 범위는 [컴포넌트와 스타일](ui.md#주문-조회취소환불-신청내역-figma-적용-2026-11-02)에 기록했다. 출처: 위의 3개 Figma 노드와 `src/app/mypage/orders/_components/OrdersPage.tsx`, 주문 Storybook 파일, `src/app/screen-index/screenConnections.ts`, `src/app/screen-index/sourceGraph.generated.json` 작업 트리.
 
 ## 장바구니 기본 화면의 고정 상태 (2026-11-02)
+
+2027-01-01 [장바구니 옵션 변경](../../src/app/cart/_components/CartDialogs.tsx)의 신발과 의류에 [공통 컬러칩 중앙 크롭](ui.md#pc-상품-목록과-장바구니-컬러칩-2027-01-01)을 적용했다. Codex가 로컬 Chromium에서 `/cart/preview-options`와 `/cart/preview-options-apparel`의 PC 1440px·모바일 375px 색상 선택을 확인했다. PC 7열과 모바일 5열, 로컬 선택 상태와 저장 경계는 유지했다.
 
 후속 시안 `1976:61436`·`1985:76300`·`1985:77485`·`1985:77511`에 따라 `/cart/preview-options`와 `/cart/preview-limit`을 추가했다. 두 URL은 같은 장바구니 배경 위에서 각각 옵션 변경·구매 수량 제한 모달을 열어 고정 상태를 직접 확인한다. 닫기는 로컬 UI 상태이고 주문·재고 판정·옵션 저장은 연결하지 않는다. IA 170 미리보기 링크와 화면 그래프에 연결한다.
 
@@ -4077,6 +4112,14 @@ Codex가 Chromium PC 1440px·모바일 390px에서 `/support/faq/preview-expande
 홈 `/`의 Shop by category 카드에는 모바일에서 이미지와 제목 사이 16px, 제목과 버튼 영역 사이 12px을 적용한다. `home.recipe.tsx`의 `homeStyles.categoryCard`에서 공통 카드의 모바일 18px 간격을 덮어써 여백이 겹치지 않게 한다. 출처는 HKIT-3824의 비교 스크린샷과 `src/app/_components/home.recipe.tsx` 작업 트리다.
 
 Codex가 Chromium에서 홈을 열고 플랫폼 적용 후 카드 영역을 측정했다. 모바일 375px에서 이미지와 제목 사이 34px → 16px, 제목과 버튼 영역 사이 30.5px → 12px을 확인했다. PC 1440px에서는 각각 17px과 18px이었다.
+
+### 모바일 카테고리 카드 중복 간격 수정 (2026-12-31)
+
+[HKIT-3824](https://hokakorea.atlassian.net/browse/HKIT-3824) 재확인 시 `main`에서 공통 카드의 모바일 `gap: 18px`이 두 여백에 더해졌다. Panda가 `_mobile` 안의 `&&`를 펼치면서 카드와 플랫폼 클래스가 모두 두 번 필요한 선택자를 생성했다. [홈 레시피](../../src/app/_components/home.recipe.tsx)의 `categoryCard`는 플랫폼 조건 밖에서 `&&.card`로 공통 간격을 0으로 고정하고 제목·링크 영역의 기존 위 여백만 사용한다.
+
+[메인 시안](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 모바일 카드는 대문자 높이로 자른 제목(18px)과 링크(10px)를 기준으로 각각 위에 18px·20px을 둔다. 브라우저는 글자 위아래 여백을 포함하는 줄 상자를 기준으로 16px·12px을 사용한다.
+
+Codex가 375px에서 카드 5개의 간격이 34px·30px에서 16px·12px으로 줄어든 것을 확인했다. 로컬 프로덕션 빌드에서 모바일 375·390·768·1024px은 16px·12px, PC 1025·1199·1200·1440px은 기존 17px·18px이었다. 모바일 스와이프와 PC 다음 버튼으로 카드 이동을 확인했다.
 
 ## 모바일 홈 Best sellers 카테고리 탭 (2026-12-14)
 

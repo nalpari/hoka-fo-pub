@@ -8,6 +8,7 @@ export const collaborationsHtmlStyles = defineGlobalStyles({
     '--bo-header-height': 'var(--layout-site-header-height, 0px)',
     '--bo-nav-height': '76px',
     '--bo-surface': 'var(--color-black-10)',
+    containerType: 'inline-size',
     overflowX: 'clip',
     color: 'text.primary',
     fontFamily: 'en',
@@ -78,7 +79,8 @@ export const collaborationsHtmlStyles = defineGlobalStyles({
     minHeight: '36px',
     paddingInline: '16px',
     borderRadius: '52px',
-    background: 'var(--bo-surface)',
+    background: 'black.20',
+    color: 'black.60',
     whiteSpace: 'nowrap',
     textDecoration: 'none',
     '@media (max-width: 1024px)': {
@@ -254,13 +256,14 @@ export const collaborationsHtmlStyles = defineGlobalStyles({
     gridTemplateRows: 'minmax(0, 1fr) auto',
     justifyItems: 'center',
     width: '100%',
-    paddingBottom: '12px',
+    // Balance the extra 28px below the caption to keep the product image centered as before.
+    paddingBlock: '28px 40px',
     '@media (max-width: 1024px)': {
       gridTemplateRows: 'auto auto',
       justifyItems: 'start',
       gap: '12px',
       width: 'min(253px, 100%)',
-      paddingBottom: '0',
+      paddingBlock: '0',
     },
   },
   '.hoka-bo-collaborations .bo-product picture': {
@@ -268,6 +271,9 @@ export const collaborationsHtmlStyles = defineGlobalStyles({
     placeItems: 'center',
     width: '100%',
     minHeight: '0',
+    '@media (min-width: 1025px)': {
+      gridTemplateRows: 'minmax(0, 1fr)',
+    },
     '@media (max-width: 1024px)': {
       aspectRatio: '1',
       background: 'var(--bo-surface)',
@@ -335,6 +341,10 @@ export const collaborationsHtmlStyles = defineGlobalStyles({
   '.hoka-bo-collaborations .bo-products .bo-controls button': {
     width: '40px',
     height: '40px',
+    _disabled: {
+      background: 'black.40',
+      color: 'white.0',
+    },
   },
   '.hoka-bo-collaborations .bo-archive': {
     display: 'grid',
@@ -349,12 +359,14 @@ export const collaborationsHtmlStyles = defineGlobalStyles({
     justifyContent: 'space-between',
   },
   '.hoka-bo-collaborations .bo-archive .bo-rail': {
+    // Extend only the track to the canvas edge, keeping the three content columns aligned.
+    marginInlineEnd: 'calc((100% - 100cqw) / 2)',
     gap: '16px',
   },
   '.hoka-bo-collaborations .bo-archive figure': {
     display: 'grid',
     gap: '16px',
-    width: 'min(500px, (100% - 32px) / 3)',
+    width: 'min(500px, (100cqw - var(--bo-gutter) * 2 - 32px) / 3)',
     '@media (max-width: 1024px)': {
       gap: '8px',
       width: 'min(253px, 100%)',
@@ -385,6 +397,7 @@ export const collaborationsHtmlStyles = defineGlobalStyles({
   '.hoka-bo-collaborations .bo-products .bo-rail': {
     '@media (max-width: 1024px)': {
       gap: '10px',
+      marginInlineEnd: 'calc(-1 * var(--bo-gutter))',
     },
   },
   '.hoka-bo-collaborations .bo-archive [data-bo-desktop-only]': {

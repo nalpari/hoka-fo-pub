@@ -28,6 +28,7 @@ $soft: #f2f2f2;
     --font-family-mono: 'The Future HOKA Mono', monospace;
     // Reserved until the licensed New Spirit webfont is supplied.
     --font-family-story: 'New Spirit', var(--font-hoka, 'The Future HOKA'), sans-serif;
+    -webkit-tap-highlight-color: transparent;
     font-family: var(--font-family-base);
     color: var(--color-text-primary, #000);
     background: $white;
