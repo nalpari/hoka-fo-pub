@@ -132,7 +132,10 @@ export const pdpStyles = {
       whiteSpace: 'pre-wrap',
       _mobile: { mx: '-16px', px: '16px' },
     }),
-    title: css({ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }),
+    ellipsis: css({ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }),
+    productTitle: css({
+      _mobile: { whiteSpace: 'normal', overflowWrap: 'anywhere', lineClamp: 2 },
+    }),
     metadata: css({ textAlign: 'center', _mobile: { textAlign: 'left' } }),
     panel: css({
       p: '32px 20px',

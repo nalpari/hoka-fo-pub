@@ -479,7 +479,8 @@ function InquirySubject({
       pr={variant === 'product' ? '0' : '5'}
       rowGap="0"
       _mobile={{
-        gridTemplateColumns: variant === 'product' ? 'minmax(0, 1fr) auto' : 'minmax(0, 1fr) auto auto',
+        gridTemplateColumns:
+          variant === 'product' ? 'minmax(0, 1fr) auto' : 'minmax(0, 1fr) auto auto',
         rowGap: variant === 'product' ? '0' : '3',
         pl: variant === 'product' ? '0' : '3',
         pr: variant === 'product' ? '0' : '3',
@@ -495,12 +496,25 @@ function InquirySubject({
         justifyContent={variant === 'product' ? 'flex-end' : undefined}
         _mobile={{ gridColumn: variant === 'product' ? '1' : '1 / -1' }}
       >
-        <Typography variant="b6" className={pdpStyles.inquiries.title}>
+        <Typography
+          variant="b6"
+          className={cx(
+            pdpStyles.inquiries.ellipsis,
+            variant === 'product' && pdpStyles.inquiries.productTitle,
+          )}
+        >
           {item.visibility === 'restricted' ? '비공개 문의글입니다.' : item.title}
         </Typography>
         {isPrivate && <Icon name="lock-keyhole-regular" size={14} alt="" aria-hidden="true" />}
       </Flex>
-      <Typography variant="b6" tone="tertiary" className={pdpStyles.inquiries.metadata}>
+      <Typography
+        variant="b6"
+        tone="tertiary"
+        className={cx(
+          pdpStyles.inquiries.metadata,
+          variant === 'product' && pdpStyles.inquiries.ellipsis,
+        )}
+      >
         {item.author}
       </Typography>
       <Typography
