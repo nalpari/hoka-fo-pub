@@ -35,7 +35,10 @@ import { Typography } from '@/components/common/atoms/Typography';
 import { type BreadcrumbItem } from '@/components/common/molecules/Breadcrumb';
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
 // import { MainContentCard } from '@/components/common/molecules/MainContentCard';
-import { ProductCard } from '@/components/common/molecules/ProductCard/ProductCard';
+import {
+  ProductCard,
+  type ProductCardProps,
+} from '@/components/common/molecules/ProductCard/ProductCard';
 import { SearchField } from '@/components/common/molecules/SearchField';
 import { SizeSelector } from '@/components/common/molecules/SizeSelector/SizeSelector';
 
@@ -754,6 +757,8 @@ function CatalogResults({ children }: { children: ReactNode }) {
 }
 const catalogProductCardOptions: readonly ProductCardOption[] = ['promotion', 'like', 'colors'];
 
+type ListingProduct = Product & Pick<ProductCardProps, 'activityLabels'>;
+
 type ProductReviewRenderer = (product: Product) => ReactNode;
 
 const renderProductRating: ProductReviewRenderer = ({ id, rating, reviewCount }) => (
@@ -776,7 +781,7 @@ type ProductListingResultsProps = {
   hasMore: boolean;
   onLoadMore: () => void;
   platform: Platform;
-  shown: Product[];
+  shown: ListingProduct[];
   onReset: () => void;
 };
 function ProductListingResults({
@@ -812,6 +817,7 @@ function ProductListingResults({
             {shown.map((product) => (
               <ProductCard
                 key={product.id}
+                activityLabels={product.activityLabels}
                 options={catalogProductCardOptions}
                 product={product}
                 review={renderReview?.(product)}
@@ -860,7 +866,7 @@ type ProductListingContentProps = {
   onReset: () => void;
   platform: Platform;
   result: Product[];
-  shown: Product[];
+  shown: ListingProduct[];
 };
 /** 상품 필터와 목록을 구성하고 고정 영역 또는 시트로 배치합니다. (Composes shared product filters in a sticky area or bottom sheet.) */
 function ProductListingContent({
@@ -1216,7 +1222,7 @@ type ProductListingLayoutProps = {
   mobileResultCount: number;
   result: Product[];
   searchQuery: string;
-  shown: Product[];
+  shown: ListingProduct[];
   sort: string;
 };
 /** 목록과 검색 결과에 공통 상품·필터 영역을 배치합니다. (Arranges shared product results and filters for catalog and search pages.) */
@@ -1330,15 +1336,29 @@ function ProductListingLayout({
  * [ 개발팀 바인딩 ] 정렬 선택은 일반 목록의 sort, Featured 목록의 order에 기록합니다. Featured의 sort 토큰은 분류이고 정렬 기본값은 신상품순입니다.
  * 통합 소유자가 분류·정렬·q·필터 변경에 따라 재조회하고 최신 상품·건수·추가 조회 가능 여부·요청 중/오류를 data로 전달합니다. 실패 시 재시도와 이전 응답 제외도 통합 소유자가 담당합니다. 현재 정렬은 예시 상품에 적용됩니다.
  * 색상·발볼 동시 표기 예시는 미연결 상품 목록의 첫 신발 카드에 적용합니다.
- * 일반 모바일 목록은 현재 상품의 rating·reviewCount를 표시합니다. 크리마 연결 시 목록 소유자가
- * renderReview(product)에 product.id 기준 위젯을 전달하고 상품 교체·추가 시 갱신과 로딩·실패·재시도를 관리합니다.
- * 퍼블리싱 화면은 크리마를 호출하지 않습니다.
  */
 type ProductListingPageProps = {
-  /** 일반 모바일 목록에서 기본 평점 표시를 대체합니다. */
+  /**
+   * [ 개발팀 바인딩 ] 일반 상품 목록에서 renderReview(product)로 크리마 위젯을 전달해 주세요.
+   * 미연결 시 모바일만 rating·reviewCount를 표시합니다. 추천 활동을 숨길 상품은 data.items에 activityLabels: []를 전달해 주세요.
+   * ProductCard의 review 슬롯은 [data-product-details] 안에서 색상·발볼 아래 마지막 줄에 위치합니다.
+   * 상품명과 왼쪽을 맞추도록 추가 래퍼 없이 아래 요소를 반환하고, product.id에 매핑한 실제 크리마 상품 코드를 사용해 주세요.
+   * PC 일반 목록에서 카드가 추천 활동 유무와 관계없이 판매가와 옵션 영역 사이를 12px, 옵션과 별점 사이를 6px로 맞춥니다.
+   *
+   * ```tsx
+   * <div
+   *   className="crema-product-reviews-score"
+   *   data-product-code={productCode}
+   *   data-format='<span class="crema-score"><span class="crema-blind">평점</span>{{score}}</span><span class="crema-count">({{reviews_count}})<span class="crema-blind">개의 상품평</span></span>'
+   * />
+   * ```
+   *
+   * 운영 스타일(.crema-score::before의 ★, .crema-count 간격, .crema-blind의 스크린 리더용 텍스트)을 유지해 주세요.
+   * 목록 소유자가 렌더링 후 상품 추가·교체에 맞춰 위젯 초기화와 갱신, 로딩·실패·재시도를 관리합니다. 퍼블리싱 화면은 크리마를 호출하지 않습니다.
+   */
   renderReview?: ProductReviewRenderer;
   data?: {
-    items: readonly Product[];
+    items: readonly ListingProduct[];
     totalCount: number;
     hasMore: boolean;
     mobileResultCount?: number;
@@ -1377,7 +1397,7 @@ const emptyFilters = (): FilterValues => ({
 export function ProductListingPage({
   searchQuery = '',
   data,
-  renderReview = renderProductRating,
+  renderReview,
 }: ProductListingPageProps) {
   const requestPending = data?.pending ?? false;
   const requestError = data?.error ?? '';
@@ -1551,8 +1571,8 @@ export function ProductListingPage({
   return (
     <ProductListingLayout
       renderReview={
-        platform === 'mobile' && !isSearchPage && !isFeaturedListingToken(selectedSort)
-          ? renderReview
+        !isSearchPage && !isFeaturedListingToken(selectedSort)
+          ? (renderReview ?? (platform === 'mobile' ? renderProductRating : undefined))
           : undefined
       }
       resultCount={data?.totalCount}

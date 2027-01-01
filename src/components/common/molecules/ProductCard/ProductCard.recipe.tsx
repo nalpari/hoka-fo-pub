@@ -113,7 +113,7 @@ export const productCardBodyRecipe = sva({
         options: { gap: '1.5' },
         activity: {
           '&&': { lineHeight: 'normal' },
-          _mobile: { py: '0.5', '&&': { lineHeight: 'body' } },
+          _mobile: { '&&': { lineHeight: 'body' } },
         },
       },
       showcase: {
@@ -223,6 +223,10 @@ export const productBodyStyles = css({
   '&& :is([data-product-details], [data-product-identity], [data-product-options])': {
     gap: '1.5',
   },
+  '& [data-align-review]': {
+    pb: 'var(--product-preview-space, 0px)',
+    '& > [data-product-preview]': { mb: 'calc(-1 * var(--product-preview-space, 0px))' },
+  },
   '&& [data-product-identity-details]': { gap: '1' },
   '&& [data-product-identity-labels]': { gap: '0', _mobile: { gap: '0.5' } },
   '&& [data-product-promotion]': { columnGap: '1.5' },
@@ -233,7 +237,11 @@ export const productBodyStyles = css({
     pt: '1',
     _mobile: { pt: '0.5' },
   },
-  '&&& [data-product-activity]': { pt: '1.5', pb: '0', _mobile: { pt: '0.5' } },
+  '& [data-product-details] > [data-product-preview]': { pt: '1.5' },
+  '& [data-product-details] > [data-product-options]:has(> [data-product-activity])': {
+    pt: '1.5',
+    _mobile: { pt: '0.5' },
+  },
 });
 
 export const productCardContentRecipe = cva({

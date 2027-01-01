@@ -511,7 +511,14 @@ function ProductDetailsOptions({
     // 숨긴 캐러셀도 높이 계산에 참여해 OS별 스크롤바 높이가 호버 레이아웃을 바꾸지 않게 합니다.
     const { keepActivity } = colorPreview;
     const preview = (
-      <Grid gap="0" gridTemplateColumns="minmax(0, 1fr)" alignItems="start" minW="0" w="full">
+      <Grid
+        data-product-preview
+        gap="0"
+        gridTemplateColumns="minmax(0, 1fr)"
+        alignItems="start"
+        minW="0"
+        w="full"
+      >
         <VStack
           data-product-options
           gridArea="1 / 1"
@@ -558,6 +565,30 @@ function ProductDetailsOptions({
   );
 }
 
+// 요약과 컬러칩의 실제 높이 차이만큼 여백을 리뷰 아래로 옮겨 호버 전후 카드 높이를 유지합니다.
+function observeReviewSpacing(details: HTMLDivElement | null) {
+  const preview = details?.querySelector<HTMLElement>('[data-product-preview]');
+  const summary = preview?.querySelector<HTMLElement>('[data-product-options]');
+  if (!details || !preview || !summary) return;
+
+  let previewHeight = 0;
+  let summaryHeight = 0;
+  const observer = new ResizeObserver((entries) => {
+    for (const { target, contentRect } of entries) {
+      if (target === preview) previewHeight = contentRect.height;
+      if (target === summary) summaryHeight = contentRect.height;
+    }
+    const extra = Math.max(0, previewHeight - summaryHeight);
+    details.style.setProperty('--product-preview-space', `${extra}px`);
+  });
+  observer.observe(preview);
+  observer.observe(summary);
+  return () => {
+    observer.disconnect();
+    details.style.removeProperty('--product-preview-space');
+  };
+}
+
 type ProductDetailsProps = {
   colorPreview?: {
     open: boolean;
@@ -602,9 +633,21 @@ function ProductDetails({
   variant,
   widthCount,
 }: ProductDetailsProps) {
+  const alignReview =
+    platform === 'web' &&
+    showVariantSummary &&
+    colorPreview &&
+    !colorPreview.keepActivity &&
+    !!review;
+
   return (
     <Card.Content className={cx(productBodyStyles, productCardContentRecipe({ variant }))}>
-      <VStack css={productCardBodyRecipe.raw({ variant }).details} data-product-details>
+      <VStack
+        ref={alignReview ? observeReviewSpacing : undefined}
+        css={productCardBodyRecipe.raw({ variant }).details}
+        data-product-details
+        data-align-review={alignReview && !colorPreview?.open ? '' : undefined}
+      >
         <ProductIdentity
           discountLabel={discountLabel}
           promotion={promotion}
