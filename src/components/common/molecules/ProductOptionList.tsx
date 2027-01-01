@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image, { type ImageProps } from 'next/image';
 
 import { useEffect, useRef, useState } from 'react';
 
@@ -70,7 +70,22 @@ const option = cva({
   base: { display: 'grid', overflow: 'hidden', bg: 'black.10', placeItems: 'center' },
   variants: {
     layout: {
-      scroll: { flex: '0 0 34px', w: '34px', h: '34px', gridTemplateRows: 'minmax(0, 1fr)' },
+      scroll: {
+        position: 'relative',
+        flex: '0 0 34px',
+        w: '34px',
+        h: '34px',
+        bg: '#fff',
+        gridTemplateRows: 'minmax(0, 1fr)',
+        // Keep the selection underline above the full-width image.
+        '&::after': {
+          content: '""',
+          position: 'absolute',
+          inset: 0,
+          boxShadow: 'inherit',
+          pointerEvents: 'none',
+        },
+      },
       history: {
         flex: '0 0 76px',
         w: '76px',
@@ -97,16 +112,19 @@ const optionButton = css.raw({
   },
 });
 
-const image = css({ w: 'full', h: 'full', objectFit: 'contain' });
-
-const previewImage = css({ display: 'block', w: 'full', h: '12', objectFit: 'contain' });
-
-const cartImage = css({
+const colorThumbnailFrame = css({
+  display: 'grid',
   w: 'full',
   aspectRatio: 'media.oneByOne',
-  objectFit: 'contain',
-  bg: 'black.10',
+  gridTemplateRows: 'minmax(0, 1fr)',
+  placeItems: 'center',
+  overflow: 'hidden',
+  bg: '#fff',
 });
+
+const colorThumbnailImage = css({ display: 'block', w: 'full', h: 'auto' });
+
+const containedImage = css({ w: 'full', h: 'full', objectFit: 'contain' });
 
 const thumbnailSize = {
   scroll: { width: 34, height: 34, sizes: '34px' },
@@ -131,6 +149,20 @@ export type ProductOptionListProps = {
   options: readonly ProductOptionThumbnail[];
   selectedId?: string;
 };
+
+type ProductColorThumbnailProps = Pick<
+  ImageProps,
+  'src' | 'alt' | 'width' | 'height' | 'sizes' | 'aria-hidden'
+>;
+
+/** 선택 밑줄과 분리된 정사각형 안에서 컬러 이미지를 세로 중앙에 맞춥니다. (Centers the color image in a square above the selection underline.) */
+export function ProductColorThumbnail({ alt, ...props }: ProductColorThumbnailProps) {
+  return (
+    <span className={colorThumbnailFrame}>
+      <Image {...props} alt={alt} className={colorThumbnailImage} />
+    </span>
+  );
+}
 
 /** 상품 옵션 썸네일을 목록 미리보기와 상세 선택에 표시합니다. (Displays product option thumbnails in listing previews and detail selection.) */
 export function ProductOptionList({
@@ -242,6 +274,24 @@ export function ProductOptionList({
           },
         );
 
+        const thumbnail =
+          layout === 'preview' || layout === 'cart' ? (
+            <ProductColorThumbnail
+              alt=""
+              aria-hidden="true"
+              src={optionItem.image}
+              {...thumbnailSize[layout]}
+            />
+          ) : (
+            <Image
+              alt=""
+              aria-hidden="true"
+              className={layout === 'scroll' ? colorThumbnailImage : containedImage}
+              src={optionItem.image}
+              {...thumbnailSize[layout]}
+            />
+          );
+
         if (onSelect) {
           return (
             <button
@@ -252,34 +302,14 @@ export function ProductOptionList({
               onClick={() => onSelect(optionItem.id)}
               type="button"
             >
-              <Image
-                alt=""
-                aria-hidden="true"
-                className={
-                  layout === 'preview' ? previewImage : layout === 'cart' ? cartImage : image
-                }
-                src={optionItem.image}
-                width={thumbnailSize[layout].width}
-                height={thumbnailSize[layout].height}
-                sizes={thumbnailSize[layout].sizes}
-              />
+              {thumbnail}
             </button>
           );
         }
 
         return (
           <span aria-label={optionItem.label} className={className} key={optionItem.id} role="img">
-            <Image
-              alt=""
-              aria-hidden="true"
-              className={
-                layout === 'preview' ? previewImage : layout === 'cart' ? cartImage : image
-              }
-              src={optionItem.image}
-              width={thumbnailSize[layout].width}
-              height={thumbnailSize[layout].height}
-              sizes={thumbnailSize[layout].sizes}
-            />
+            {thumbnail}
           </span>
         );
       })}

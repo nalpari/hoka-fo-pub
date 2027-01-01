@@ -385,7 +385,6 @@ export const modalProductOptionRecipe = sva({
     'width',
     'colors',
     'color',
-    'thumbnail',
     'soldOut',
     'sizes',
     'size',
@@ -472,14 +471,6 @@ export const modalProductOptionRecipe = sva({
       '&[data-checked]::after': { bg: 'black.100' },
       '&[data-disabled]': { cursor: 'not-allowed' },
       _focusVisible: { outline: '2px solid token(colors.blue.100)', outlineOffset: '2px' },
-    },
-    thumbnail: {
-      display: 'block',
-      w: '100%',
-      h: 'auto',
-      aspectRatio: '1',
-      objectFit: 'contain',
-      bg: '#F3F7F8',
     },
     soldOut: {
       position: 'absolute',

@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2027-01-01T03:50:00Z'
+updated: '2027-01-01T04:52:46Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1101,7 +1101,17 @@ Chromium 375px에서 25개 카드의 정렬과 검색·Best·New·기획전 미�
 
 ## 모바일 상품 컬러칩 이미지 (2027-01-01)
 
-`ProductOptionList`의 `scroll` 칸에 `gridTemplateRows: minmax(0, 1fr)`를 지정해 이미지 원본 비율이 행 높이를 늘리지 않도록 한다. Chromium에서 4:5 이미지를 넣어 모바일 375px의 34×34px `contain` 표시와 선택 상태, PC 1440px의 기존 48×48px 미리보기를 확인했다.
+사용자 요청에 따라 [ProductOptionList](../../src/components/common/molecules/ProductOptionList.tsx)의 `scroll` 이미지는 [상품 상세 컬러 선택 썸네일](#상품-상세-컬러-선택-썸네일-프레임-2026-12-21)과 같이 너비 100%, 높이 자동으로 가운데 정렬한다. 흰색 34×34px 프레임은 `minmax(0, 1fr)`로 행 높이를 유지하고 넘치는 상하를 균등하게 자른다. 선택·포커스 밑줄은 이미지 위에 표시한다.
+
+[상품 카드](../../src/components/common/molecules/ProductCard/ProductCard.tsx)를 쓰는 모바일 일반 목록, 검색 결과, 남녀 Best·New와 기획전에 적용한다. [PC 미리보기와 장바구니 옵션 변경](#pc-상품-목록과-장바구니-컬러칩-2027-01-01)도 같은 방식으로 자른다. 관심상품과 최근 본 상품은 색상 개수를 텍스트로 표시한다.
+
+2027-01-01 Codex가 로컬 Chromium에서 사용자 제공 640×800px 이미지로 확인했다. 모바일 375px 일반 목록의 이미지가 34×42.5px로 표시되고 위아래가 각각 4.25px씩 잘렸다. 수정 전후 카드 높이는 같았다. 탭 선택과 가로 스크롤, PC 1440px 미리보기, PC·모바일 상품 상세와 장바구니 옵션 변경의 표시 방식도 확인했다.
+
+## PC 상품 목록과 장바구니 컬러칩 (2027-01-01)
+
+사용자 요청에 따라 [상품 옵션 목록](../../src/components/common/molecules/ProductOptionList.tsx)의 `preview`·`cart`와 [장바구니 옵션 변경](../../src/app/cart/_components/CartDialogs.tsx)이 `ProductColorThumbnail`을 공유한다. 흰색 정사각형 안에서 가로를 채우고 원본 비율을 유지한다. 세로로 넘칠 때만 위아래를 균등하게 자른다. 선택 밑줄은 프레임 밖에 두며 [모달 레시피](../../src/components/common/layouts/ModalDialog.recipe.tsx)는 장바구니의 색상 배치, 선택 밑줄과 품절 표시를 관리한다.
+
+2027-01-01 Codex가 로컬 Chromium에서 사용자 제공 640×800px 이미지로 비교했다. PC 1440px 상품 목록은 48px 칸에서 위아래 6px씩, 장바구니는 PC 74px 칸에서 9.25px씩, 모바일 375px 화면의 약 62.19px 칸에서 약 7.77px씩 잘렸다. 행 높이와 선택 밑줄 두께(목록 2.5px, 장바구니 4px)는 그대로였다. 검색, 남녀 Best·New와 기획전 미리보기, 장바구니 신발·의류 색상 선택과 신발 품절 표시를 확인했다.
 
 ## 상품 카드 발볼 수 표기 (2027-01-01)
 

@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2027-01-01T03:36:06Z'
+updated: '2027-01-01T04:52:46Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1158,6 +1158,8 @@ IA 표에 고정 개발담당자 열을 추가했다. `screenDevelopers.ts`는 [
 최신 주문 시안으로 `/mypage/orders`의 주문/배송조회 표시와 `/mypage/returns`의 취소/반품내역·신청 표시를 갱신했다. 두 App Router 진입점과 preview 경로는 유지했다. Storybook에서는 주문을 장바구니와 별도인 `PAGES/주문` 아래로 정리하고 주문 조회 WEB·Mobile, 취소/반품내역 WEB·Mobile을 화면 연결 인덱스에 등록했다. 생성된 화면 연결 그래프에서는 제거한 SearchField 의존성만 반영했다. UI 차이와 확인 범위는 [컴포넌트와 스타일](ui.md#주문-조회취소환불-신청내역-figma-적용-2026-11-02)에 기록했다. 출처: 위의 3개 Figma 노드와 `src/app/mypage/orders/_components/OrdersPage.tsx`, 주문 Storybook 파일, `src/app/screen-index/screenConnections.ts`, `src/app/screen-index/sourceGraph.generated.json` 작업 트리.
 
 ## 장바구니 기본 화면의 고정 상태 (2026-11-02)
+
+2027-01-01 [장바구니 옵션 변경](../../src/app/cart/_components/CartDialogs.tsx)의 신발과 의류에 [공통 컬러칩 중앙 크롭](ui.md#pc-상품-목록과-장바구니-컬러칩-2027-01-01)을 적용했다. Codex가 로컬 Chromium에서 `/cart/preview-options`와 `/cart/preview-options-apparel`의 PC 1440px·모바일 375px 색상 선택을 확인했다. PC 7열과 모바일 5열, 로컬 선택 상태와 저장 경계는 유지했다.
 
 후속 시안 `1976:61436`·`1985:76300`·`1985:77485`·`1985:77511`에 따라 `/cart/preview-options`와 `/cart/preview-limit`을 추가했다. 두 URL은 같은 장바구니 배경 위에서 각각 옵션 변경·구매 수량 제한 모달을 열어 고정 상태를 직접 확인한다. 닫기는 로컬 UI 상태이고 주문·재고 판정·옵션 저장은 연결하지 않는다. IA 170 미리보기 링크와 화면 그래프에 연결한다.
 

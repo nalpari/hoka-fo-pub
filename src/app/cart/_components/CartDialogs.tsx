@@ -1,7 +1,5 @@
 'use client';
 
-import Image from 'next/image';
-
 import { useState } from 'react';
 import { usePlatform } from '@/context/platform';
 
@@ -9,6 +7,8 @@ import { css, cx } from 'styled-system/css';
 
 import { Radio } from '@/components/common/atoms/Radio';
 import { Typography } from '@/components/common/atoms/Typography';
+
+import { ProductColorThumbnail } from '@/components/common/molecules/ProductOptionList';
 
 import { ModalDialog } from '@/components/common/layouts/ModalDialog';
 import { modalProductOptionRecipe } from '@/components/common/layouts/ModalDialog.recipe';
@@ -117,7 +117,7 @@ function CartOptionsDialog({
                 disabled: unavailableColors.includes(value),
                 label: (
                   <>
-                    <Image
+                    <ProductColorThumbnail
                       src={
                         product.colorThumbnails?.find((option) => option.label === value)?.image ??
                         product.primaryImage
@@ -126,7 +126,6 @@ function CartOptionsDialog({
                       width={74}
                       height={74}
                       sizes={platform === 'mobile' ? 'calc((100vw - 64px) / 5)' : '74px'}
-                      className={optionStyles.thumbnail}
                     />
                     {unavailableColors.includes(value) && (
                       <span className={optionStyles.soldOut}>Sold Out</span>
