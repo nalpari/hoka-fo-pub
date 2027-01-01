@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { usePlatform } from '@/context/platform';
 
 import { cx } from 'styled-system/css';
@@ -26,27 +26,52 @@ type SpecialExhibitionContentProps = {
 /** 기획전 카테고리와 상품의 판매 상태를 표시합니다. (Displays exhibition categories and product availability.) */
 export function SpecialExhibitionContent({ categories, heroImage }: SpecialExhibitionContentProps) {
   const platform = usePlatform();
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const sectionsRef = useRef<HTMLDivElement>(null);
   const [activeCategory, setActiveCategory] = useState<string>();
   const selectedCategory = categories.some(({ id }) => id === activeCategory)
     ? activeCategory
     : categories[0]?.id;
 
-  useEffect(() => {
-    const sections = categories
-      .map(({ id }) => document.getElementById(id))
-      .filter((section): section is HTMLElement => section !== null);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const firstVisible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((first, second) => first.boundingClientRect.top - second.boundingClientRect.top)[0];
-        if (firstVisible) setActiveCategory(firstVisible.target.id);
-      },
-      { rootMargin: '-25% 0px -65%', threshold: 0 },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [categories]);
+  useLayoutEffect(() => {
+    const tabs = tabsRef.current;
+    const list = sectionsRef.current;
+    if (!tabs || !list || !list.childElementCount) return;
+
+    const sections = Array.from(list.children);
+    let observer: IntersectionObserver;
+    const alignSections = () => {
+      // 첫 제목의 자연스러운 여백까지 포함해 클릭과 스크롤 감지에 같은 기준선을 씁니다.
+      const offset =
+        parseFloat(getComputedStyle(tabs).top) +
+        tabs.getBoundingClientRect().height +
+        parseFloat(getComputedStyle(list).paddingTop);
+      list.style.setProperty('--collection-anchor-offset', `${offset}px`);
+
+      // 스크롤 위치가 정수로 반올림돼도 도착한 제목이 감지되도록 1px 안쪽을 관찰합니다.
+      const marker = Math.min(Math.ceil(offset) + 1, window.innerHeight - 1);
+      observer?.disconnect();
+      observer = new IntersectionObserver(
+        (entries) => {
+          const current = entries.find((entry) => entry.isIntersecting);
+          if (current) setActiveCategory(current.target.id);
+        },
+        { rootMargin: `-${marker}px 0px ${marker + 1 - window.innerHeight}px 0px` },
+      );
+      sections.forEach((section) => observer.observe(section));
+    };
+
+    alignSections();
+    const resizeObserver = new ResizeObserver(alignSections);
+    resizeObserver.observe(tabs, { box: 'border-box' });
+    window.addEventListener('resize', alignSections);
+    return () => {
+      observer.disconnect();
+      resizeObserver.disconnect();
+      window.removeEventListener('resize', alignSections);
+      list.style.removeProperty('--collection-anchor-offset');
+    };
+  }, [categories, platform]);
 
   const moveToCategory = (id: string) => {
     setActiveCategory(id);
@@ -81,7 +106,7 @@ export function SpecialExhibitionContent({ categories, heroImage }: SpecialExhib
           </Typography>
         </Box>
 
-        <Box css={collectionStyles.tabsBar}>
+        <Box ref={tabsRef} css={collectionStyles.tabsBar}>
           <Flex css={collectionStyles.tabs}>
             {categories.map((category) => {
               const selected = selectedCategory === category.id;
@@ -102,7 +127,7 @@ export function SpecialExhibitionContent({ categories, heroImage }: SpecialExhib
           </Flex>
         </Box>
 
-        <Stack css={collectionStyles.categories}>
+        <Stack ref={sectionsRef} css={collectionStyles.categories}>
           {categories.map((category) => (
             <section id={category.id} key={category.id} className={collectionStyles.category}>
               <Stack css={collectionStyles.categoryContent}>

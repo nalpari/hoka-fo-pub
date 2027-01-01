@@ -68,7 +68,7 @@ export const collectionStyles = {
     pt: '20px',
     _mobile: { w: '100%', gap: '72px', pt: '8px' },
   }),
-  category: css({ scrollMarginTop: '160px' }),
+  category: css({ scrollMarginTop: 'var(--collection-anchor-offset)' }),
   categoryContent: css.raw({ gap: '24px', _mobile: { gap: '14px' } }),
   categoryHeading: css({
     _mobile: { px: '16px', '&&': { fontSize: 'heading.20', lineHeight: '30px' } },

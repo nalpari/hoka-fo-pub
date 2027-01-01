@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2027-01-01T04:52:46Z'
+updated: '2027-01-01T05:59:06Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -598,6 +598,14 @@ Chromium PC 1440×900·모바일 390×844의 기본 상세 전후 캡처는 양�
 `/collection`의 대표 준비 영역, 고정 앵커 탭, 카테고리·상품 격자 스타일은 `Collection.recipe.tsx`에 둔다. 페이지 제목 스타일은 `catalogHeading.recipe.tsx`가 소유한다. PC·모바일 열 간격은 16px·8px이다. 페이지 제목은 각각 32px·900·41.6px과 24px·900·28.8px, 카테고리 제목은 24px·900·28.8px과 20px·900·30px이다. 콘텐츠 폭 1920px에서 PC 5열, 모바일 375px에서 2열과 기존 상품 구성을 확인했다.
 
 출처는 [Main / PLP / PDP](https://www.figma.com/design/soQFEF6eeDjnQP7wY9Q96M/Main---PLP---PDP)의 Launch Calendar Feed·기획전 프레임, 두 목록 컴포넌트와 전용 레시피 작업 트리다. Codex는 2026-11-30 KST에 PC·모바일 기본 목록을 실측하고 Feed 빈 상태와 Upcoming의 PC 격자·모바일 날짜별 목록을 확인했다. TypeScript와 Panda 생성, App Router·IA 링크·러닝 세션 이미지 관련 기존 검사 20개가 통과했다.
+
+## 기획전 카테고리 탭 이동 위치 (2027-01-01)
+
+`/collection`에서 고정값 160px으로 이동하면 PC에서는 탭이 제목 상단 16px을 가리고, 모바일에서는 첫 탭 복귀 시 소개 문구가 남고 나머지 탭은 제목 위가 38px 더 벌어졌다.
+
+`SpecialExhibitionContent`는 고정 탭의 CSS `top`, 탭 바의 실제 높이, 첫 제목 위 목록 패딩을 합산해 `--collection-anchor-offset`을 설정한다. `Collection.recipe.tsx`의 `scroll-margin-top`과 스크롤 중 활성 카테고리를 감지하는 `IntersectionObserver`가 이 기준을 공유한다. 탭 크기나 뷰포트, 플랫폼이 바뀌면 다시 계산한다. 기본값은 PC 88 + 88 + 20 = 196px, 모바일 52 + 62 + 8 = 122px이다.
+
+운영 기획전과 로컬의 수정 전 위치를 비교했다. 수정 후 로컬 Chromium 375·711·1440px에서 6개 탭 이동과 첫 탭 복귀 시 탭 바 하단과 제목 사이 간격이 모바일 8px, PC 20px으로 일치했다. 1024·1025·1199·1200px 전환, 탭 높이 변경 및 직접 스크롤 시 활성 탭도 확인했다. 출처는 사용자 캡처와 `SpecialExhibitionContent.tsx`, `Collection.recipe.tsx` 작업 트리다.
 
 ## 기획전 대표 이미지 비율 (HKIT-3902)
 
