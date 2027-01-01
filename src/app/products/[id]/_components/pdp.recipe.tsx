@@ -10,6 +10,11 @@ const technicalSpecValue = css.raw({
   '&&': { fontSize: 'body.20', lineHeight: 'body', _mobile: { fontSize: 'body.18' } },
 });
 
+const detailContentWidth = css.raw({
+  mx: 'auto',
+  _web: { maxW: 'min(100%, 1016px)' },
+});
+
 // Three columns in the 1016:484 detail grid, including its 32px gap and the 1200px PC canvas.
 export const editorialDesktopImageSizes =
   'calc(((min(calc(max(100vw, 1200px) - 110px), clamp(1532px, calc(79.375vw + 8px), 2040px)) - 32px) * 1016 / 1500 - 32px) / 3)';
@@ -206,13 +211,13 @@ export const pdpStyles = {
       '&:last-child': { w: 'calc((100% - 32px) / 3)!', pr: '0' },
     }),
     apparelImc: css({ _mobile: { mt: '6' } }),
+    detailBlock: css({ ...detailContentWidth, w: '100%' }),
     detailImage: css({
+      ...detailContentWidth,
       display: 'block',
       w: 'auto',
       maxW: '100%',
-      _web: { maxW: 'min(100%, 750px)' },
       h: 'auto',
-      mx: 'auto',
     }),
   },
 

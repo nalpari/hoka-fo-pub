@@ -1083,11 +1083,7 @@ function ProductDetailPlaceholder({
 }) {
   return (
     <Grid
-      className={className}
-      w="100%"
-      maxW="750px"
-      mx="auto"
-      _mobile={{ maxW: 'none' }}
+      className={cx(pdpStyles.editorial.detailBlock, className)}
       gap="normal"
       placeItems="center"
       aspectRatio="2 / 1"
@@ -1123,9 +1119,9 @@ function ProductDetailReviews({ count, id, className, children }: ProductDetailR
       }}
       gap="6"
     >
-      <Box w="100%" maxW="750px" mx="auto" _mobile={{ maxW: 'none' }}>
+      <Box className={pdpStyles.editorial.detailBlock}>
         {children ?? (
-          <ProductDetailPlaceholder>크리마 영역 · 가로 최대 750px</ProductDetailPlaceholder>
+          <ProductDetailPlaceholder>크리마 영역 · 가로 최대 1016px</ProductDetailPlaceholder>
         )}
       </Box>
     </ContentSection>

@@ -682,9 +682,9 @@ Codex가 로컬 `/products/shoe-1`에서 PC 이미지 확대·닫기와 뷰어 �
 
 ## 상품 정보 이미지세트
 
-2026-12-29 사용자 요청에 따라 [상품 상세 본문](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)의 PC 이미지세트와 리뷰 콘텐츠 영역은 최대 750px로 중앙 정렬하며 본문이 좁으면 그 너비에 맞춘다. 모바일은 기존 본문 너비 제한을 유지한다. 이미지세트는 `width: auto`, `height: auto`로 작은 원본을 확대하지 않고 비율을 유지한다. PC 리뷰와 이미지세트 자리표시자도 동일한 최대 폭을 사용한다. 실측표, Tech Specs, USP의 폭은 유지한다. 출처는 사용자 브라우저 코멘트와 `ProductDetailContent.tsx`, `pdp.recipe.tsx` 작업 트리다. 로컬 `/products/shoe-16` PC에서 두 자리표시자 폭 750px을 확인했다. 해당 상품의 모바일 화면은 이 자리표시자를 사용하지 않아 모바일 크기는 미검증이다.
+2027-01-01 사용자 요청에 따라 [상품 상세 본문](../../src/app/products/%5Bid%5D/_components/ProductDetailContent.tsx)의 PC 상세 이미지와 크리마 리뷰 콘텐츠에 [공통 너비 스타일](../../src/app/products/%5Bid%5D/_components/pdp.recipe.tsx) `detailContentWidth`를 적용한다. 두 영역과 자리표시자는 `max-width: min(100%, 1016px)`로 중앙 정렬한다. 이미지는 너비와 높이를 `auto`로 유지해 원본이 작으면 확대하지 않고, 크면 비율에 맞춰 축소한다. 크리마 컨테이너는 상한까지 본문 너비를 채운다. 모바일과 실측표, Tech Specs, USP의 폭은 유지한다.
 
-로컬 의류 미리보기에서 운영과 같이 HTML 너비와 높이를 1016으로 지정한 테스트 이미지도 확인했다. 1530px 화면에서 750px 원본은 그대로 유지되고 1500px 원본은 본문 폭인 약 940px로 줄었다. 390px 화면에서는 두 이미지 모두 약 358px로 표시됐다.
+2027-01-01 Codex가 로컬 Chromium에서 확인했다. `/products/shoe-16`의 1920px 화면에서 두 자리표시자 폭이 750px에서 1016px로 바뀌었다. `/products/pdp-preview/apparel`에 임시로 넣은 640·750·900·1016·1500px 이미지 중 2560px 화면에서는 1500px 원본만 1016px로 줄었다. 1200px 화면에서 큰 이미지와 크리마 컨테이너는 약 717px, 390px 화면에서는 358px이었다. 외부 크리마 위젯 내부는 검증 범위에서 제외했다.
 
 통합 담당자가 현재 상품의 `detailImages`에 src, alt, 원본 width와 height를 순서대로 제공한다. 생략하면 기존 IMC 자리표시자, 빈 배열이면 미노출이다. 운영 이미지허브 연동은 포함하지 않는다.
 
