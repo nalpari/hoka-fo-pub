@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 
+import { cva } from 'styled-system/css';
 import { type ColorToken, token } from 'styled-system/tokens';
 
 export const typographyTones = {
@@ -8,14 +9,18 @@ export const typographyTones = {
   inherit: { color: 'inherit' },
   primary: { color: 'var(--color-text-primary)' },
   inverse: { color: 'var(--color-text-inverse)' },
-  brand: { color: 'var(--color-text-brand)' },
+  brand: { color: 'blue.100' },
   subtle: { color: 'var(--color-text-subtle)' },
   disabled: { color: 'var(--color-text-disabled)' },
   tertiary: { color: 'var(--color-text-tertiary)' },
   black40: { color: 'var(--color-black-40)' },
   black20: { color: 'var(--color-black-20)' },
   black10: { color: 'var(--color-black-10)' },
+  red80: { color: 'red.80' },
 } as const;
+
+// Keep the variants and recipe together so Panda can extract every named tone.
+export const typographyTone = cva({ variants: { tone: typographyTones } });
 
 type NamedTone = keyof typeof typographyTones;
 

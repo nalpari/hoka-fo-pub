@@ -8,7 +8,7 @@ import {
 } from 'react';
 import { usePlatform } from '@/context/platform';
 
-import { css, cva, cx } from 'styled-system/css';
+import { css, cx } from 'styled-system/css';
 
 import {
   type ResponsiveTypographyVariant,
@@ -22,14 +22,12 @@ import {
   isNamedTone,
   resolveToneColor,
   type TypographyTone,
-  typographyTones,
+  typographyTone,
 } from './Typography.tone';
 
 export type { ResponsiveTypographyVariant, TypographyVariant } from '@/styles/typography';
 
 export type { TypographyTone } from './Typography.tone';
-
-const typographyTone = cva({ variants: { tone: typographyTones } });
 
 // const typographyBase = css({ transform: 'translateY(1px)' });
 

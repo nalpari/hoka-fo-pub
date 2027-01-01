@@ -151,6 +151,7 @@ working_tree_sources:
   - src/app/mypage/reviews/_components/MyPageReviewsContent.tsx
   - src/app/support/inquiries/new/order-products/_components/InquiryOrderLookup.tsx
   - src/app/publishing-guide/_components/ColorGuide.tsx
+  - src/app/publishing-guide/_components/BadgeGuide.tsx
   - src/app/publishing-guide/_components/IconGuide.tsx
   - src/app/mypage/orders/_components/OrderClaimRequest.tsx
   - src/app/mypage/orders/_components/OrdersPage.tsx
@@ -625,6 +626,10 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 퍼블리싱 가이드 배지 색상 (2027-01-01)
+
+`/publishing-guide`의 [배지 탭](../../src/app/publishing-guide/_components/BadgeGuide.tsx)은 [Typography 색상 규칙](ui.md#typography-색상과-별칭-2027-01-01)에 따라 브랜드 파란색 예시와 복사 코드에 `tone="blue.100"`을 쓴다. Codex가 2027-01-01 로컬 Chromium 1440px·390px에서 예시 6개의 복사 버튼이 표시 코드와 같은 문자열을 전달하고, 빈 배열을 제외한 문구가 #009DFF로 표시되는 것을 확인했다.
 
 ## iOS 모바일 홈 상품 찾기 카드 (2027-01-01)
 

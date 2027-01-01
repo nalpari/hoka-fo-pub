@@ -243,6 +243,7 @@ working_tree_sources:
   - .codex/skills/component-reusability/references/single-parent-consolidation.md
   - src/components/screen-index/DesignGuideTypography.tsx
   - src/components/common/atoms/Typography.tsx
+  - src/components/common/atoms/Typography.tone.ts
   - src/styles/global.scss
   - src/stories/components/common/atoms/Typography/Typography.stories.tsx
   - src/app/publishing-guide/_components/TypographyGuide.tsx
@@ -1078,6 +1079,12 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## Typography 색상과 별칭 (2027-01-01)
+
+브랜드 파란색은 `tone="blue.100"`을 사용한다. [Typography](../../src/components/common/atoms/Typography.tsx)의 [색상 정의와 Panda 레시피](../../src/components/common/atoms/Typography.tone.ts)를 한 모듈에 두어 이름으로 선택하는 색상의 CSS를 모두 생성한다. 기존 `brand`는 `blue.100`, `red80`은 `red.80`으로 해석한다. `black20`과 `disabled`는 기존 전역 변수를 유지한다. [색상 가이드](../../src/components/screen-index/DesignGuideColor.tsx)에서 `blue.100`, `black.20`, `red.100`, `red.80`을 복사하면 해당 토큰을 그대로 사용한다.
+
+Codex가 2027-01-01 로컬 Chromium에서 등록된 색상 13종의 CSS와 가이드 복사 값 10개의 색상 일치를 확인했다. 별도 렌더링 테스트에서 PC·모바일 모두 `brand`는 #009DFF, `black20`은 #E9EAEB, `disabled`는 #777777, `red80`은 #E10F00이었다. [배지 예시](routing.md#퍼블리싱-가이드-배지-색상-2027-01-01)도 확인했다.
 
 ## 베스트와 신상품 카드의 컬러칩 표시 범위 (2027-01-01)
 
