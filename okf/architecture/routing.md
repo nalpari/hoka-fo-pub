@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2027-01-01T01:45:23Z'
+updated: '2027-01-01T03:36:06Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -625,6 +625,10 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## iOS 모바일 홈 상품 찾기 카드 (2027-01-01)
+
+홈의 `HomeShoeFinderSection`은 `usePlatform()`으로 결정된 모바일 화면에서만 iOS와 터치 지원 iPadOS의 [전용 카드 스타일](home-product-design.md#ios-모바일-홈-상품-찾기-카드-2027-01-01)을 사용한다. 첫 렌더링은 서버와 같은 기본값을 사용한다. PC 및 Android의 기존 비율과 데이터는 유지한다.
 
 ## 아이디 확인 팝업의 비밀번호 재설정 안내 (2027-01-01)
 

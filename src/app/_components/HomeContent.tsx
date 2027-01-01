@@ -9,9 +9,11 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from 'react';
 import { type Platform, usePlatform } from '@/context/platform';
 
+import { cx } from 'styled-system/css';
 import { Box, Flex, Grid, HStack, VStack } from 'styled-system/jsx';
 
 import { Button, ButtonLink } from '@/components/common/atoms/Button';
@@ -656,6 +658,13 @@ function HomeHeroSection({ platform }: HomeHeroSectionProps) {
 
 const shoeFinderPreviewItems = createHomeCarouselPreviewItems(shoeFinderItems);
 
+// The device stays fixed for this document. Use the server snapshot during hydration.
+const subscribeDevice = () => () => {};
+
+const isIOSDevice = () =>
+  /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
 type HomeShoeFinderSectionProps = {
   items: readonly HomeShoeFinder[];
   platform: Platform;
@@ -663,6 +672,9 @@ type HomeShoeFinderSectionProps = {
 
 function HomeShoeFinderSection({ items, platform }: HomeShoeFinderSectionProps) {
   const isWeb = platform === 'web';
+  const isIOS = useSyncExternalStore(subscribeDevice, isIOSDevice, () => false);
+  const cardClassName = cx(homeStyles.shoeFinderCard, !isWeb && isIOS && homeStyles.shoeFinderIOS);
+
   return (
     <CarouselSection
       desktopCenteredItemCount={4}
@@ -680,7 +692,7 @@ function HomeShoeFinderSection({ items, platform }: HomeShoeFinderSectionProps) 
       {items.map(
         ({ desktopImage, mobileImage, description, mobileDescription, ...item }, index) => (
           <MainContentCard
-            className={homeStyles.shoeFinderCard}
+            className={cardClassName}
             description={isWeb ? description : (mobileDescription ?? description)}
             key={`${item.title}-${index}`}
             {...item}

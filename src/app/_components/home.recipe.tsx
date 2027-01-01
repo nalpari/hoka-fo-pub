@@ -244,6 +244,12 @@ export const homeStyles = {
     },
   }),
 
+  // The image keeps its square frame. Let the card grow when larger text needs more room.
+  shoeFinderIOS: css({
+    '&&.card': { aspectRatio: 'auto', minH: '361px' },
+    '&& .card__header p': { h: '3em', flexShrink: '0' },
+  }),
+
   heroCopyFrame: contentFrame({
     mobileWidth: 'calc(100% - var(--layout-mobile-content-inline-space))',
   }),
