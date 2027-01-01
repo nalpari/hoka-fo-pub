@@ -308,10 +308,9 @@ function MenuDrawerShoppingLinks({
             <>
               <Typography
                 tone={highlightedMenuIds?.includes(item.id) ? 'blue.100' : undefined}
-                web={/[가-힣]/.test(item.label) ? 'h4B' : 'h2B'}
-                mo={/[가-힣]/.test(item.label) ? 'h8' : 'h7B'}
+                variant="h8"
                 className={
-                  item.type === 'category'
+                  /[가-힣]/.test(item.label)
                     ? shellStyles.menuDrawerShoppingStyles.categoryLabel
                     : undefined
                 }
@@ -450,11 +449,7 @@ function MenuDrawerBackButton({ label, onBack, buttonRef }: MenuDrawerBackButton
       aria-label={label + ', 전체 메뉴로 돌아가기'}
     >
       <Flex alignItems="center" justifyContent="flex-start" gap="4px">
-        <Icon
-          name="hoka-nav-chevron-left-regular"
-          size="24px"
-          aria-hidden="true"
-        />
+        <Icon name="hoka-nav-chevron-left-regular" size="24px" aria-hidden="true" />
         <Typography web="h2B" mo="h8B">
           {label}
         </Typography>
@@ -2200,8 +2195,7 @@ function HeaderMegaMenuNavigation({
           }}
         >
           <Typography
-            variant="b3S"
-            language="ko"
+            variant={/[가-힣]/.test(menu.label) ? 'b3S' : 'b3M'}
             tone={highlightedMenuIds?.includes(menu.id) ? 'blue.100' : undefined}
             className={shellStyles.megaNavigationStyles.itemLabel}
           >

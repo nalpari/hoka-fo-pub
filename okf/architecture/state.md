@@ -4,12 +4,14 @@ title: '공통 상태와 데모 데이터'
 description: '로그인, 장바구니와 목 데이터의 수명 및 제약을 설명한다.'
 tags: [react, state, mock-data]
 status: draft
-updated: '2027-01-01T03:26:23Z'
+updated: '2027-01-01T03:32:06Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-02T09:59:35Z'
 source_revision: 84b1d96781349d795089b9e2f737aad11a02172d
 working_tree_sources:
+  - src/styles/typography.ts
+  - src/app/layout.tsx
   - src/context/platform.tsx
   - src/context/platform-config.ts
   - src/context/ShopShell.recipe.tsx
@@ -347,6 +349,10 @@ Typography의 화면 전용 variant를 표준 heading/body scale로 바꾼 변�
 2026-11-13: `body3/body4`의 반복 Medium·Semibold 호출을 고정 variant로 치환했지만, conditional weight 다섯 곳과 화면별 상태 판정은 유지했다. `ShopShell`을 포함한 호출부의 메뉴·장바구니·주문 상태와 데이터 흐름은 변경하지 않는다. 출처: `src/components/common/atoms/Typography.tsx`, 관련 호출부 작업 트리, Codex.
 
 # 공통 상태와 데모 데이터
+
+## 상단 메뉴 한영 글꼴 (2027-01-01)
+
+`HeaderMegaMenuNavigation`은 한글 `b3S`(600)와 영문 `b3M`(500)을 사용한다. `MenuDrawerShoppingLinks`는 모두 `h8`로 표시하고 한글에만 기존 800 굵기를 적용한다. HOKA에 600·800 파일이 없어 영문은 각각 Medium 500·Bold 700을 사용한다. 하위 메뉴 타이포그래피는 유지한다. Chromium PC 1440px와 모바일 375px에서 BONDI 10 예시와 한글 메뉴의 크기·굵기 및 글꼴 적용을 확인했다.
 
 ## 상단 메뉴 강조색 (2027-01-01)
 
