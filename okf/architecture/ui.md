@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2027-01-01T03:26:23Z'
+updated: '2027-01-01T03:28:45Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1078,6 +1078,10 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## 모바일 터치 강조색 (2027-01-01)
+
+공통 스타일 `:root`에서 `-webkit-tap-highlight-color: transparent`를 상속시킨다. Chromium 모바일에서 `/products/shoe-1` 버튼·링크·라디오의 계산 색상이 투명하고, Wide를 탭한 뒤 `aria-checked`가 참이 되는 것을 확인했다. 순간적인 강조 효과는 정지 화면에서 명확히 구분되지 않았다.
 
 ## 상단 메뉴 강조색 (2027-01-01)
 
