@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2027-01-01T03:18:46Z'
+updated: '2027-01-01T03:19:05Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1077,6 +1077,10 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## 모바일 상품 컬러칩 이미지 (2027-01-01)
+
+`ProductOptionList`의 `scroll` 칸에 `gridTemplateRows: minmax(0, 1fr)`를 지정해 이미지 원본 비율이 행 높이를 늘리지 않도록 한다. Chromium에서 4:5 이미지를 넣어 모바일 375px의 34×34px `contain` 표시와 선택 상태, PC 1440px의 기존 48×48px 미리보기를 확인했다.
 
 ## 상품 카드 발볼 수 표기 (2027-01-01)
 

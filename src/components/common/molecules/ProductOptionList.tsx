@@ -70,7 +70,7 @@ const option = cva({
   base: { display: 'grid', overflow: 'hidden', bg: 'black.10', placeItems: 'center' },
   variants: {
     layout: {
-      scroll: { flex: '0 0 34px', w: '34px', h: '34px' },
+      scroll: { flex: '0 0 34px', w: '34px', h: '34px', gridTemplateRows: 'minmax(0, 1fr)' },
       history: {
         flex: '0 0 76px',
         w: '76px',
