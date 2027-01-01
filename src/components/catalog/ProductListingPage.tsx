@@ -36,6 +36,7 @@ import { type BreadcrumbItem } from '@/components/common/molecules/Breadcrumb';
 import { ContentHeader } from '@/components/common/molecules/ContentHeader';
 // import { MainContentCard } from '@/components/common/molecules/MainContentCard';
 import {
+  listingCardOptions,
   ProductCard,
   type ProductCardProps,
 } from '@/components/common/molecules/ProductCard/ProductCard';
@@ -71,7 +72,6 @@ import {
   widthLabels,
 } from '@/components/catalog/productListingFilterValues';
 import { type Product, products } from '@/mocks/products';
-import type { ProductCardOption } from '@/types/component-contracts/components-common-molecules-ProductCard-ProductCard';
 
 import { plpStyles } from './plp.recipe';
 // import { plpPromotionCardRecipe } from './plp.recipe';
@@ -755,23 +755,10 @@ function CatalogResults({ children }: { children: ReactNode }) {
     </Box>
   );
 }
-const catalogProductCardOptions: readonly ProductCardOption[] = ['promotion', 'like', 'colors'];
 
 type ListingProduct = Product & Pick<ProductCardProps, 'activityLabels'>;
 
 type ProductReviewRenderer = (product: Product) => ReactNode;
-
-const renderProductRating: ProductReviewRenderer = ({ id, rating, reviewCount }) => (
-  <Typography
-    data-product-review={id}
-    variant="b7"
-    tone="subtle"
-    role="img"
-    aria-label={`평점 ${rating.toFixed(1)}점, 상품평 ${reviewCount}개`}
-  >
-    ★ {rating.toFixed(1)} ({reviewCount})
-  </Typography>
-);
 
 type ProductListingResultsProps = {
   renderReview?: ProductReviewRenderer;
@@ -818,7 +805,7 @@ function ProductListingResults({
               <ProductCard
                 key={product.id}
                 activityLabels={product.activityLabels}
-                options={catalogProductCardOptions}
+                options={listingCardOptions}
                 product={product}
                 review={renderReview?.(product)}
                 soldOut={product.listingSoldOut}
@@ -1335,26 +1322,14 @@ function ProductListingLayout({
 /**
  * [ 개발팀 바인딩 ] 정렬 선택은 일반 목록의 sort, Featured 목록의 order에 기록합니다. Featured의 sort 토큰은 분류이고 정렬 기본값은 신상품순입니다.
  * 통합 소유자가 분류·정렬·q·필터 변경에 따라 재조회하고 최신 상품·건수·추가 조회 가능 여부·요청 중/오류를 data로 전달합니다. 실패 시 재시도와 이전 응답 제외도 통합 소유자가 담당합니다. 현재 정렬은 예시 상품에 적용됩니다.
- * 색상·발볼 동시 표기 예시는 미연결 상품 목록의 첫 신발 카드에 적용합니다.
+ * 일반 목록의 첫 신발 카드에 색상·발볼을 함께 표시하는 예시는 미연결 PC 화면에만 적용합니다.
  */
 type ProductListingPageProps = {
   /**
-   * [ 개발팀 바인딩 ] 일반 상품 목록에서 renderReview(product)로 크리마 위젯을 전달해 주세요.
-   * 미연결 시 모바일만 rating·reviewCount를 표시합니다. 추천 활동을 숨길 상품은 data.items에 activityLabels: []를 전달해 주세요.
-   * ProductCard의 review 슬롯은 [data-product-details] 안에서 색상·발볼 아래 마지막 줄에 위치합니다.
-   * 상품명과 왼쪽을 맞추도록 추가 래퍼 없이 아래 요소를 반환하고, product.id에 매핑한 실제 크리마 상품 코드를 사용해 주세요.
-   * PC 일반 목록에서 카드가 추천 활동 유무와 관계없이 판매가와 옵션 영역 사이를 12px, 옵션과 별점 사이를 6px로 맞춥니다.
-   *
-   * ```tsx
-   * <div
-   *   className="crema-product-reviews-score"
-   *   data-product-code={productCode}
-   *   data-format='<span class="crema-score"><span class="crema-blind">평점</span>{{score}}</span><span class="crema-count">({{reviews_count}})<span class="crema-blind">개의 상품평</span></span>'
-   * />
-   * ```
-   *
-   * 운영 스타일(.crema-score::before의 ★, .crema-count 간격, .crema-blind의 스크린 리더용 텍스트)을 유지해 주세요.
-   * 목록 소유자가 렌더링 후 상품 추가·교체에 맞춰 위젯 초기화와 갱신, 로딩·실패·재시도를 관리합니다. 퍼블리싱 화면은 크리마를 호출하지 않습니다.
+   * [ 개발팀 바인딩 ] 모든 상품 목록은 PC·모바일 모두 크리마 별점 영역 전체를 display: none으로 숨깁니다.
+   * renderReview(product)를 생략해도 추천 활동과 컬러칩 동작은 동일합니다. 상품 상세의 리뷰 영역에는 적용하지 않습니다.
+   * 추천 활동을 숨길 상품은 data.items에 activityLabels: []를 전달해 주세요.
+   * 목록 소유자가 product.id별 위젯 초기화·갱신, 로딩·실패·재시도를 관리합니다. 퍼블리싱 화면은 크리마를 호출하지 않습니다.
    */
   renderReview?: ProductReviewRenderer;
   data?: {
@@ -1435,7 +1410,8 @@ export function ProductListingPage({
   }, [maxPrice, minPrice, paramsKey]);
   const [mobileFilters, setMobileFilters] = useState<FilterValues>(activeFilters);
   const selectedSort = params.get('sort');
-  const sortKey = isFeaturedListingToken(selectedSort) ? 'order' : 'sort';
+  const isFeaturedListing = isFeaturedListingToken(selectedSort);
+  const sortKey = isFeaturedListing ? 'order' : 'sort';
   const sort = getProductSort(params.get(sortKey));
   const [mobileSort, setMobileSort] = useState<string>(sort);
   const breadcrumbItems = getBreadcrumbItems({
@@ -1570,11 +1546,7 @@ export function ProductListingPage({
   );
   return (
     <ProductListingLayout
-      renderReview={
-        !isSearchPage && !isFeaturedListingToken(selectedSort)
-          ? (renderReview ?? (platform === 'mobile' ? renderProductRating : undefined))
-          : undefined
-      }
+      renderReview={!isSearchPage && !isFeaturedListing ? renderReview : undefined}
       resultCount={data?.totalCount}
       hasMore={data?.hasMore}
       activity={activeFilters.activity[0] ?? ''}
@@ -1590,7 +1562,7 @@ export function ProductListingPage({
       onReset={reset}
       onSortChange={(nextSort) => update(sortKey, nextSort)}
       isSearchPage={isSearchPage}
-      showVariantSummaryExample={!data && !isSearchPage}
+      showVariantSummaryExample={!data && !isSearchPage && platform === 'web'}
       hasActiveFilters={
         facetKeys.some((key) => params.has(key)) ||
         minPrice !== productListingPriceRange.min ||

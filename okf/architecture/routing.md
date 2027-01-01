@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2027-01-01T05:59:06Z'
+updated: '2027-01-01T06:34:58Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -571,7 +571,9 @@ IA의 MEN·WOMEN 신발 활동과 SHOES 성별 활동 목록은 GNB와 같은 `m
 
 ## 상품 목록의 신발 옵션 요약 예시 (2026-12-04)
 
-`/products`의 기본 목록과 `/products/featured/{men|women}/{best|new}`에서 `productKind: 'footwear'`인 첫 예시 카드에 색상 수와 발볼 수를 표시한다. Featured에서 추가로 표시하는 색상별 복제 카드는 기본 색상 요약을 사용한다. 일반 목록의 서비스 제공 데이터와 `/search`는 기존 요약 규칙을 사용한다. 출처는 `ProductListingPage.tsx`, `featuredProductFixture.ts`, `FeaturedProductResults.tsx`의 작업 트리다.
+일반 상품 목록 `/products`, 검색 `/search?q=Summit`, 기획전 `/collection`, 남녀 `/products/featured/{men|women}/{best|new}` 네 경로, 바로가기 `/products?sort=popular`·`/products?sort=new`, 품절 예시 `/products/preview-sold-out`은 [목록 카드 정책](ui.md#pc-상품-카드의-옵션과-별점-간격-2027-01-01)을 공유한다. PC 일반 목록과 전용 Best·New의 첫 신발 예시는 색상·발볼 수를 함께 표시한다. 전용 Best·New의 고정 예시는 기존 색상 썸네일 개수를 사용한다. 모바일은 색상·발볼 문구 없이 컬러칩을 표시한다.
+
+`ProductListingPage`, `FeaturedProductResults`, `SpecialExhibitionContent`는 카드별 추천 활동을 전달한다. 빈 배열로 숨길 수 있고, [크리마 별점 숨김](ui.md#상품-목록의-크리마-별점-숨김-2027-01-01)과 별도로 처리한다. 조회와 갱신은 각 화면의 통합 소유자에게 있다.
 
 `/mypage/wishlist`와 `/mypage/recent`의 기본 화면은 `MyPageProductHistory.tsx`에 준비된 첫 Speedgoat 7 GTX 카드에 각각 색상 수와 발볼 수를 표시한다. 통합 소유자가 `entries`를 전달하면 기본 색상 수 표시를 사용한다.
 
@@ -617,7 +619,7 @@ IA 166 `/collection`에서 기획전 통합 소유자가 `heroImage`로 PC·모�
 
 ## 기획전 상품 카드 표시 (2026-12-08)
 
-`/collection`의 `SpecialExhibitionContent`는 공통 `ProductCard`에 `thumbnailSpacing="exhibition"`을 전달해 이미지와 본문 사이 간격을 지정한다. 기획전과 남녀 Featured Best·New의 상품 카드 본문은 공통 정책을 적용한다. 기존 그리드, 상품 상세 링크와 준비된 상품 데이터는 각 라우트가 관리한다. 작업 트리 출처는 `SpecialExhibitionContent.tsx`와 `FeaturedProductResults.tsx`다. [상품 카드 본문 공통 정책](ui.md#상품-카드-본문-공통-정책-2026-12-17)
+`/collection`의 `SpecialExhibitionContent`는 공통 `ProductCard`에 목록 공통 옵션을 전달하고 이미지와 본문 사이에 기본 간격 PC 16px·모바일 10px을 사용한다. 기획전과 남녀 Featured Best·New의 상품 카드 본문은 공통 정책을 적용한다. 기존 그리드, 상품 상세 링크와 준비된 상품 데이터는 각 라우트가 관리한다. 작업 트리 출처는 `SpecialExhibitionContent.tsx`와 `FeaturedProductResults.tsx`다. [상품 카드 본문 공통 정책](ui.md#상품-카드-본문-공통-정책-2026-12-17)
 
 ## 기획전 상품 카드 품절 상태 (2026-12-08)
 

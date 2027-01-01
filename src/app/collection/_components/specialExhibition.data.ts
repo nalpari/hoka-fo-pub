@@ -1,11 +1,11 @@
-import type { ProductCardProduct } from '@/components/common/molecules/ProductCard/ProductCard';
+import type { ListingCardProduct } from '@/components/common/molecules/ProductCard/ProductCard';
 
 import { products } from '@/mocks/products';
 
 export type SpecialExhibitionCategory = {
   id: string;
   title: string;
-  products: readonly (ProductCardProduct & { listingSoldOut?: boolean })[];
+  products: readonly (ListingCardProduct & { listingSoldOut?: boolean })[];
 };
 
 const [firstTrailProduct, ...otherTrailProducts] = products.slice(0, 8);

@@ -1,7 +1,7 @@
 import type { Promotion } from '@/components/common/atoms/Badge';
 
 import type {
-  ProductCardProduct,
+  ListingCardProduct,
   ProductVariantSummaryDisplay,
 } from '@/components/common/molecules/ProductCard/ProductCard';
 
@@ -10,7 +10,7 @@ import { products } from '@/mocks/products';
 
 export type FeaturedProductItem = {
   key: string;
-  product: ProductCardProduct;
+  product: ListingCardProduct;
   href?: string;
   soldOut?: boolean;
   liked?: boolean;

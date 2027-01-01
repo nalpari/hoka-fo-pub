@@ -9,7 +9,10 @@ import { Box, Flex, Grid, Stack } from 'styled-system/jsx';
 import { Button } from '@/components/common/atoms/Button';
 import { Typography } from '@/components/common/atoms/Typography';
 
-import { ProductCard } from '@/components/common/molecules/ProductCard/ProductCard';
+import {
+  listingCardOptions,
+  ProductCard,
+} from '@/components/common/molecules/ProductCard/ProductCard';
 
 import { catalogHeading } from '@/components/catalog/catalogHeading.recipe';
 
@@ -23,6 +26,7 @@ type SpecialExhibitionContentProps = {
 
 // [ 개발팀 바인딩 ] 기획전 통합 소유자가 조회·갱신한 BO 대표 이미지 URL과 대체 텍스트를 heroImage로 전달합니다.
 // 모바일 전용 이미지가 없으면 PC URL을 사용하며, 미전달 시 퍼블리싱 준비 영역을 표시합니다.
+// categories의 각 상품에 activityLabels를 지정합니다. 빈 배열이면 활동을 숨기고 생략하면 상품의 use를 사용합니다.
 /** 기획전 카테고리와 상품의 판매 상태를 표시합니다. (Displays exhibition categories and product availability.) */
 export function SpecialExhibitionContent({ categories, heroImage }: SpecialExhibitionContentProps) {
   const platform = usePlatform();
@@ -137,10 +141,10 @@ export function SpecialExhibitionContent({ categories, heroImage }: SpecialExhib
                 <Grid css={collectionStyles.products}>
                   {category.products.map((product) => (
                     <ProductCard
-                      thumbnailSpacing="exhibition"
                       href={`/products/${product.id}`}
                       key={product.id}
-                      options={['promotion', 'like', 'colors']}
+                      activityLabels={product.activityLabels}
+                      options={listingCardOptions}
                       product={product}
                       soldOut={product.listingSoldOut}
                       soldOutPresentation="tile"

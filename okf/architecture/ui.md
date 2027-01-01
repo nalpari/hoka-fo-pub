@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2027-01-01T04:52:46Z'
+updated: '2027-01-01T06:34:58Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -44,6 +44,9 @@ working_tree_sources:
   - src/components/catalog/catalogHeading.recipe.tsx
   - src/lib/useListingLoadMore.ts
   - src/app/products/featured/[gender]/[listing]/_components/FeaturedProductResults.tsx
+  - src/app/products/featured/[gender]/[listing]/featuredProductFixture.ts
+  - src/app/collection/_components/SpecialExhibitionContent.tsx
+  - src/app/collection/_components/specialExhibition.data.ts
   - src/components/running-session/RunningSession.recipe.tsx
   - src/components/membership/MembershipRewards.recipe.tsx
   - src/app/cart/_components/CartContent.tsx
@@ -1088,7 +1091,7 @@ Codex가 2027-01-01 로컬 Chromium에서 등록된 색상 13종의 CSS와 가�
 
 ## 베스트와 신상품 카드의 컬러칩 표시 범위 (2027-01-01)
 
-`ProductCard`에서 마우스 진입과 이탈을 모두 카드 단위로 처리한다. Best·New의 `color-chips` 모드는 추천 활동과 대표 이미지를 유지한다. 색상을 선택하면 해당 이미지로 변경한다.
+남녀 Best·New는 일반 상품 목록과 같이 `listingCardOptions`와 기본 `hover-image`를 사용한다. PC에서는 카드 전체에 마우스를 올리면 추천 활동을 유지하고 색상 문구만 칩으로 바꾼다. 보조 이미지가 있으면 함께 전환한다. 색상 칩을 선택하면 해당 이미지와 상세 링크를 사용한다.
 
 로컬 Chromium 1440px에서 남녀 Best·New 네 목록의 이미지·상품명·가격·추천 활동·옵션 요약으로 각각 진입해 컬러칩 표시와 이탈 시 요약 복귀를 확인했다. 수정 전후 추천 활동 위치와 카드 높이가 같았다. 남성 Best에서 키보드 포커스와 Escape, 375px 남성 Best·여성 New에서 컬러칩 기본 노출과 터치 선택을 확인했다.
 
@@ -1100,25 +1103,25 @@ Codex가 2027-01-01 로컬 Chromium에서 등록된 색상 13종의 CSS와 가�
 
 `ShopState.highlightedMenuIds`에 포함된 상단 메뉴 라벨의 `Typography`에 `tone="blue.100"`을 지정한다. 현재 경로, 호버와 키보드 포커스의 밑줄은 기존 상태를 따른다. [상태 전달](state.md#상단-메뉴-강조색-2027-01-01)
 
+## 상품 목록의 크리마 별점 숨김 (2027-01-01)
+
+모든 상품 목록에서 PC와 모바일 모두 평점과 리뷰 개수에 관계없이 크리마 별점 영역을 숨긴다. `ProductCard`는 `review` 슬롯 전체에 `display: none`을 적용한다. 공통 카드 레시피는 카드 내부와 카드 바로 뒤에 삽입되는 `.crema-product-reviews-score`도 숨긴다. 상품 상세의 리뷰 본문과 마이페이지의 작성 리뷰는 적용 대상에서 제외한다.
+
+일반 목록의 `ProductListingPage.renderReview(product)`는 기존 연결을 유지할 수 있다. 상품 코드 매핑, 위젯 초기화와 상품 교체 시 갱신, 실패와 재시도는 연결 소유자가 맡는다. 퍼블리싱 화면은 크리마 스크립트를 호출하지 않는다. 추천 활동의 표시 여부는 `renderReview`의 연결·반환값과 무관하다. 1차 대상 목록은 각 상품의 `activityLabels`를 카드로 전달한다. 미지정 시 `product.use`를 사용하고 빈 배열이면 활동 줄과 해당 간격을 생략한다.
+
+로컬 Chromium PC·모바일에서 일반 목록, 검색, 기획전, Best·New, 관심상품, 최근 본 상품, 홈과 상품 상세 추천 카드에 위젯 대역을 내부와 바로 뒤에 삽입했다. 모두 표시 높이가 0이고 카드 높이는 변하지 않았다. 상품 상세의 독립 리뷰 영역은 계속 표시됐다. 출처는 사용자 요청과 `ProductListingPage.tsx`, `ProductCard.tsx`, `ProductCard.recipe.tsx` 작업 트리다.
+
 ## 일반 상품 목록의 모바일 리뷰 별점 (2027-01-01)
 
-`ProductCard.review`는 본문 내부의 마지막 슬롯이다. 생략하면 공간을 추가하지 않는다. `ProductListingPage`는 일반 모바일 목록에서 `rating`과 `reviewCount`를 표시한다. 크리마 연결 소유자는 `renderReview(product)`로 기본 표시를 교체하고 상품 ID별 위젯 갱신을 맡는다. 크리마 스크립트는 연결하지 않았다.
-
-`ProductListingPageProps.renderReview` 주석에 운영 캡처 기준의 `crema-product-reviews-score` 마크업, 상품 코드 매핑과 평점·리뷰 수 형식을 기록했다. 로컬 일반 목록은 모바일 375px에서 별점 25개가 모두 본문 마지막 줄에 상품명과 같은 왼쪽 좌표로 표시됐고 PC 1440px에서는 표시되지 않았다.
-
-기본 예시는 Chromium 375px에서 25개 카드의 정렬과 검색·Best·New·기획전 미노출을 확인했다. PC로 전환하면 예시 별점이 사라진다.
+[공통 별점 숨김 정책](#상품-목록의-크리마-별점-숨김-2027-01-01)을 적용한다. 일반 상품 목록, 검색, 기획전, 남녀 Best·New 및 정렬 바로가기에서 모바일은 추천 활동 아래에 컬러칩을 표시한다. PC의 색상·발볼 요약 설정은 모바일 문구를 추가하지 않는다. 판매가부터 추천 활동까지 8px, 추천 활동부터 컬러칩까지 6px이다. 활동이 없을 때는 판매가와 컬러칩 사이가 6px이다.
 
 ## PC 상품 카드의 옵션과 별점 간격 (2027-01-01)
 
-일반 목록에 `renderReview(product)`를 연결하면 PC와 모바일 모두 `ProductCard.review`에 결과를 표시한다. 미연결 시 기존 모바일 예시만 유지한다. 목록 소유자가 관리자 설정에 따라 `data.items`의 상품별 `activityLabels`에 빈 배열을 주면 추천 활동을 숨기고, 생략하면 기존 `product.use`를 사용한다.
+일반 목록·검색·기획전·남녀 Best·New와 정렬 바로가기는 PC에서 추천 활동 아래에 색상 요약을 표시한다. 카드 호버와 키보드 포커스 진입 시 요약과 칩만 같은 그리드 셀에서 교체한다. 판매가에서 첫 옵션까지 12px, 추천 활동에서 요약이나 칩까지 6px이다. 썸네일과 본문 간격은 PC 16px, 모바일 10px이다.
 
-운영 EveryRun 롱 슬리브에서 색상 요약과 카드 밖 별점 사이 간격은 37.5px이었다. 별점만 본문 안으로 옮겨도 숨은 컬러칩 50.5px와 요약 21px의 높이 차이가 남았다. PC 일반 목록에서 별점과 컬러칩을 제공하면 `ProductCard`는 `ResizeObserver`로 그리드와 요약의 콘텐츠 높이 차이를 측정한다. 요약을 표시할 때만 해당 여백을 별점 아래로 옮긴다. 색상 선택, 키보드 포커스, Escape 동작은 유지한다.
+로컬 Chromium에서 [대상 경로](routing.md#상품-목록의-신발-옵션-요약-예시-2026-12-04) 10곳의 PC 1440px·모바일 390px 화면을 비교했다. PC에서 각 표본의 호버 전후 카드 높이와 활동 위치가 같았다. 검색에서 1024·1025·1199·1200px 전환을 확인했다. 일반 목록에 다른 ID의 상품과 리뷰 미연결·대기·0점·4.8점 대역을 교체해 활동 유무, 카드 높이, Escape 포커스 복귀와 모바일 터치 선택을 확인했다. 실제 위젯 요청은 수행하지 않았다.
 
-사용자가 표시한 운영 남성 신발 목록의 영문 추천 활동은 HOKA Regular 14px, 줄높이 21px였다. PC에서 추천 활동과 색상 요약을 함께 전환하는 카드의 상단 여백 6px은 `ProductCard.recipe.tsx`에서 본문 직계 옵션 그리드에 적용한다. 추천 활동이 없어도 판매가에서 첫 문구까지 12px을 유지한다. Best·New처럼 추천 활동을 유지하는 중첩 구조에서는 바깥 옵션 묶음에만 상단 여백을 준다.
-
-로컬 Chromium 1425px에서 한글·활동 없음·영문 세 카드를 비교했다. 추천 활동 유무에 따른 그리드 높이 54px·50.5px가 56.5px로 맞춰졌다. 배지와 가격 줄 수가 같은 세 카드의 본문은 모두 164.5px이었다. 1025·1199·1200px에서도 판매가 아래 12px, 별점 위 6px을 확인했다. 모바일 375·1024px에서는 판매가 아래 간격을 기존 활동 있음 8px, 없음 6px로 유지했다.
-
-로컬 Chromium에서 같은 카드의 기본 간격이 35.5px에서 6px로 줄었고 컬러칩 표시 중에도 6px이었다. 1025·1199·1200·1440px에서 호버 전후 카드 높이와 다음 행 위치가 같았다. 375·1024px 모바일은 상품명과 별점의 왼쪽 정렬을 확인했다. 임시 화면에서 추천 활동 유무, 별점 생략과 두 줄 표시, 로딩·오류 후 상품 ID와 0점·4.8점 데이터 교체를 검증했다. 실제 크리마 위젯과 조회는 연결 소유자의 영역이다.
+사용자가 표시한 운영 상품 목록의 36개 위젯을 별도 브라우저에서 임시로 숨겼다. 호파라 2 TS의 별점 16px과 위쪽 flex 간격 8px이 함께 사라져 다음 행이 24px 올라왔다. 상품 그리드의 기본 행 간격은 PC 48px, 모바일 40px이었다.
 
 ## 모바일 상품 컬러칩 이미지 (2027-01-01)
 
@@ -1136,7 +1139,7 @@ Codex가 2027-01-01 로컬 Chromium에서 등록된 색상 13종의 CSS와 가�
 
 ## 상품 카드 발볼 수 표기 (2027-01-01)
 
-`ProductVariantSummary`는 색상과 발볼 단어를 각각 대문자로 시작한다. 요약의 노출 조건은 유지한다. Chromium에서 상품 목록 PC 1440px·모바일 375px의 `4 Colors, 3 Widths`와 PC 검색 결과의 `12 Colors, 1 Width`를 확인했다.
+PC의 `ProductVariantSummary`는 색상과 발볼 단어를 각각 대문자로 시작한다. 로컬 일반 목록의 첫 신발 카드는 PC에서 `4 Colors, 3 Widths`를 표시하고 모바일에서는 컬러칩만 표시한다.
 
 ## 새 비밀번호 공통 안내 (2026-12-31)
 
@@ -1608,11 +1611,11 @@ Breadcrumb의 기본값은 `standard`다. Featured 네 화면에서 사용하는
 
 PC 1440px·모바일 375px 및 390px에서 남녀 Best·New 네 경로의 좌우 여백, Breadcrumb 색상, 카드 타이포그래피의 계산값과 수평 넘침 여부를 확인했다. 모바일 남성 Best에서는 이미지와 본문 10px 간격, 본문 좌우 10px, 성별과 상품명 사이 2px, 상품 정보와 가격 사이 4px을 확인했다.
 
-Best·New는 `ProductCard.thumbnailInteraction="color-chips"`와 `listing` 프레임을 사용한다. PC에서 카드 어디에 마우스를 올리거나 카드 안으로 키보드 포커스가 들어오면 색상·발볼 요약을 컬러칩으로 바꾼다. 추천 활동과 상품명·가격은 계속 표시한다. 모바일은 색상 썸네일이 제공되면 컬러칩을 처음부터 표시한다. 컬러칩을 선택하면 대표 이미지가 바뀌고 상세 주소는 제공된 색상 경로 또는 대표 상품 경로를 사용한다. `thumbnailInteraction` 생략·undefined 및 `hover-image`는 기존 호버 이미지와 옵션 요약 전환을 사용한다.
+Best·New는 [공통 호버 규칙](#베스트와-신상품-카드의-컬러칩-표시-범위-2027-01-01)을 따르고 `listing` 프레임을 사용한다. 모바일에서 색상을 선택하면 대표 이미지가 바뀌고 상세 주소는 제공된 색상 경로 또는 대표 상품 경로를 사용한다. `thumbnailInteraction` 생략·undefined 및 `hover-image`는 보조 이미지를 사용한다. `color-chips`를 명시한 카드는 호버 시 대표 이미지를 유지한다.
 
 ### 신발 카드의 색상·발볼 요약 예시 (2026-12-04)
 
-`ProductCard.variantSummaryDisplay`에 `colors-widths`를 전달하면 상품 데이터의 색상 수와 발볼 수를 표시한다. 각 수가 1이면 단수, 그 외에는 복수로 표기한다. 색상 단독과 조합의 첫 단어는 모두 대문자로 시작한다. `1 Color`, `2 Colors`, `1 Color, 2 Widths` 형식으로 표시한다. 모바일에서는 기존 색상 칩 위에 문구를 표시하고 PC에서는 기존 호버·포커스 미리보기를 사용한다. 생략 또는 `undefined`는 기존 카드별 요약 표시를 따른다. 일반 상품목록의 기본 예시와 BEST·NEW는 첫 신발 카드에만 `colors-widths`를 지정한다. 출처는 `ProductCard.tsx`, `ProductListingPage.tsx`, `FeaturedProductResults.tsx`와 Featured fixture의 작업 트리다.
+`ProductCard.variantSummaryDisplay`에 `colors-widths`를 전달하면 상품 데이터의 색상 수와 발볼 수를 표시한다. 각 수가 1이면 단수, 그 외에는 복수로 표기한다. 색상 단독과 조합의 첫 단어는 모두 대문자로 시작한다. `1 Color`, `2 Colors`, `1 Color, 2 Widths` 형식으로 표시한다. 색상 선택형 목록의 모바일 카드는 옵션 요약 문구 없이 칩만 표시하며 PC에서는 호버·포커스 미리보기를 사용한다. 관심상품·최근 본 상품의 요약 설정은 유지한다. 생략 또는 `undefined`는 기존 카드별 요약 표시를 따른다. PC 일반 상품목록과 BEST·NEW의 고정 예시는 첫 신발 카드에만 `colors-widths`를 지정한다. 출처는 `ProductCard.tsx`, `ProductListingPage.tsx`, `FeaturedProductResults.tsx`와 Featured fixture의 작업 트리다.
 
 2026-12-04에 Codex가 Chromium PC 1440px와 모바일 390px에서 기본 상품목록과 남성·여성 BEST·NEW를 열어 각 목록에 신발 카드의 동시 요약 문구가 한 건씩 표시되는 것을 확인했다.
 
