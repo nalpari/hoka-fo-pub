@@ -754,7 +754,22 @@ function CatalogResults({ children }: { children: ReactNode }) {
 }
 const catalogProductCardOptions: readonly ProductCardOption[] = ['promotion', 'like', 'colors'];
 
+type ProductReviewRenderer = (product: Product) => ReactNode;
+
+const renderProductRating: ProductReviewRenderer = ({ id, rating, reviewCount }) => (
+  <Typography
+    data-product-review={id}
+    variant="b7"
+    tone="subtle"
+    role="img"
+    aria-label={`평점 ${rating.toFixed(1)}점, 상품평 ${reviewCount}개`}
+  >
+    ★ {rating.toFixed(1)} ({reviewCount})
+  </Typography>
+);
+
 type ProductListingResultsProps = {
+  renderReview?: ProductReviewRenderer;
   showVariantSummaryExample: boolean;
   pending?: boolean;
   error?: string;
@@ -765,6 +780,7 @@ type ProductListingResultsProps = {
   onReset: () => void;
 };
 function ProductListingResults({
+  renderReview,
   showVariantSummaryExample,
   pending,
   error,
@@ -798,6 +814,7 @@ function ProductListingResults({
                 key={product.id}
                 options={catalogProductCardOptions}
                 product={product}
+                review={renderReview?.(product)}
                 soldOut={product.listingSoldOut}
                 variantSummaryDisplay={
                   product === summaryExample ? 'colors-widths' : defaultSummaryDisplay
@@ -826,6 +843,7 @@ function ProductListingResults({
   );
 }
 type ProductListingContentProps = {
+  renderReview?: ProductReviewRenderer;
   isSearchPage: boolean;
   showVariantSummaryExample: boolean;
   onRetry?: () => void;
@@ -846,6 +864,7 @@ type ProductListingContentProps = {
 };
 /** 상품 필터와 목록을 구성하고 고정 영역 또는 시트로 배치합니다. (Composes shared product filters in a sticky area or bottom sheet.) */
 function ProductListingContent({
+  renderReview,
   isSearchPage,
   showVariantSummaryExample,
   onRetry,
@@ -898,6 +917,7 @@ function ProductListingContent({
           </Box>
         )}
         <ProductListingResults
+          renderReview={renderReview}
           showVariantSummaryExample={showVariantSummaryExample}
           hasMore={hasMore ?? shown.length < result.length}
           pending={pending}
@@ -1172,6 +1192,7 @@ function ProductActivityNavigation({
   );
 }
 type ProductListingLayoutProps = {
+  renderReview?: ProductReviewRenderer;
   onRetry?: () => void;
   pending?: boolean;
   error?: string;
@@ -1200,6 +1221,7 @@ type ProductListingLayoutProps = {
 };
 /** 목록과 검색 결과에 공통 상품·필터 영역을 배치합니다. (Arranges shared product results and filters for catalog and search pages.) */
 function ProductListingLayout({
+  renderReview,
   onRetry,
   resultCount,
   hasMore,
@@ -1239,6 +1261,7 @@ function ProductListingLayout({
   );
   const content = (
     <ProductListingContent
+      renderReview={renderReview}
       isSearchPage={isSearchPage}
       showVariantSummaryExample={showVariantSummaryExample}
       onRetry={onRetry}
@@ -1307,8 +1330,13 @@ function ProductListingLayout({
  * [ 개발팀 바인딩 ] 정렬 선택은 일반 목록의 sort, Featured 목록의 order에 기록합니다. Featured의 sort 토큰은 분류이고 정렬 기본값은 신상품순입니다.
  * 통합 소유자가 분류·정렬·q·필터 변경에 따라 재조회하고 최신 상품·건수·추가 조회 가능 여부·요청 중/오류를 data로 전달합니다. 실패 시 재시도와 이전 응답 제외도 통합 소유자가 담당합니다. 현재 정렬은 예시 상품에 적용됩니다.
  * 색상·발볼 동시 표기 예시는 미연결 상품 목록의 첫 신발 카드에 적용합니다.
+ * 일반 모바일 목록은 현재 상품의 rating·reviewCount를 표시합니다. 크리마 연결 시 목록 소유자가
+ * renderReview(product)에 product.id 기준 위젯을 전달하고 상품 교체·추가 시 갱신과 로딩·실패·재시도를 관리합니다.
+ * 퍼블리싱 화면은 크리마를 호출하지 않습니다.
  */
 type ProductListingPageProps = {
+  /** 일반 모바일 목록에서 기본 평점 표시를 대체합니다. */
+  renderReview?: ProductReviewRenderer;
   data?: {
     items: readonly Product[];
     totalCount: number;
@@ -1346,7 +1374,11 @@ const emptyFilters = (): FilterValues => ({
   width: [],
 });
 /** URL 필터와 상품 정렬·목록 화면을 연결합니다 (Coordinates catalog URL filters, local price controls, and listing layout). */
-export function ProductListingPage({ searchQuery = '', data }: ProductListingPageProps) {
+export function ProductListingPage({
+  searchQuery = '',
+  data,
+  renderReview = renderProductRating,
+}: ProductListingPageProps) {
   const requestPending = data?.pending ?? false;
   const requestError = data?.error ?? '';
   const platform = usePlatform();
@@ -1518,6 +1550,11 @@ export function ProductListingPage({ searchQuery = '', data }: ProductListingPag
   );
   return (
     <ProductListingLayout
+      renderReview={
+        platform === 'mobile' && !isSearchPage && !isFeaturedListingToken(selectedSort)
+          ? renderReview
+          : undefined
+      }
       resultCount={data?.totalCount}
       hasMore={data?.hasMore}
       activity={activeFilters.activity[0] ?? ''}

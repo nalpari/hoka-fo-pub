@@ -143,6 +143,7 @@ export type ProductCardProps = {
   liked?: boolean;
   onLikedChange?: (liked: boolean) => void;
   options?: readonly ProductCardOption[];
+  review?: import('react').ReactNode;
   product: Product;
   variant?: ProductCardVariant;
 };
@@ -150,6 +151,7 @@ export declare function ProductCard({
   liked,
   onLikedChange,
   options,
+  review,
   product,
   variant,
 }: ProductCardProps): import('react').JSX.Element;

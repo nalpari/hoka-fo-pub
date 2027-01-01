@@ -2,7 +2,7 @@
 /** [ 개발팀 바인딩 ] 현재는 준비된 표시 데이터와 고정 상태의 마크업입니다. 입력·선택·열람·열기/닫기만 로컬로 처리하며 인증·조회·저장·삭제·결제·완료 전환은 실행하지 않습니다. 실제 상품 연결 소유자가 표시 모델과 식별자·입력/선택 payload, 요청 중/실패/성공/재시도 및 응답 갱신을 별도로 구현해야 합니다. */
 import Link from 'next/link';
 
-import { type PointerEventHandler, useState } from 'react';
+import { type PointerEventHandler, type ReactNode, useState } from 'react';
 import { type Platform, usePlatform } from '@/context/platform';
 
 import { cx } from 'styled-system/css';
@@ -576,6 +576,7 @@ type ProductDetailsProps = {
   price: number;
   originalPrice?: number;
   promotion?: Promotions;
+  review?: ReactNode;
   showVariantSummary?: boolean;
   variantSummaryDisplay?: ProductVariantSummaryDisplay;
   variant: ProductCardVariant;
@@ -595,6 +596,7 @@ function ProductDetails({
   price,
   originalPrice,
   promotion,
+  review,
   showVariantSummary = false,
   variantSummaryDisplay,
   variant,
@@ -626,6 +628,7 @@ function ProductDetails({
             widthCount={widthCount}
           />
         )}
+        {review}
       </VStack>
     </Card.Content>
   );
@@ -775,6 +778,8 @@ export type ProductCardProps = {
   onLikedChange?: (liked: boolean) => void;
   onAddToCart?: () => void;
   options?: readonly ProductCardOption[];
+  /** 본문 끝의 리뷰 영역입니다. 생략하면 추가 공간을 남기지 않습니다. */
+  review?: ReactNode;
   /** 옵션 요약 문구를 선택합니다. 생략 또는 undefined이면 기존 카드별 표시를 따릅니다. */
   variantSummaryDisplay?: ProductVariantSummaryDisplay;
   product: ProductCardProduct;
@@ -794,6 +799,7 @@ export type ProductCardProps = {
  * 선택 ID는 현재 옵션에서 찾으며, PC 미리보기·모바일에서 선택 이미지와 상세 링크를 함께 반영합니다.
  * 색상 URL이 없으면 카드 href 또는 대표 상품 ID 경로를 사용합니다. 표시 전용 고정 예시는 href를 null로 전달합니다.
  * variantSummaryDisplay는 표시 모드이며 개수는 전달된 상품의 색상·발볼 옵션을 사용합니다.
+ * 일반 목록의 review 슬롯은 목록에서 전달하며 카드 본문과 같은 좌우 여백을 사용합니다.
  * 칩 선택은 로컬 상태만 갱신하고, 이미지·목록 상품명 링크를 눌렀을 때 상세로 이동합니다.
  */
 /** 상품 이미지와 요약을 표시하고 목록에서 색상 미리보기를 제공합니다. (Displays product imagery, details, and color previews in listings.) */
@@ -808,6 +814,7 @@ export function ProductCard({
   onLikedChange,
   onAddToCart,
   options = [],
+  review,
   variantSummaryDisplay,
   product,
   variant = 'listing',
@@ -951,6 +958,7 @@ export function ProductCard({
         price={product.price}
         originalPrice={product.originalPrice}
         promotion={hasOption('promotion') ? product.promotion : undefined}
+        review={review}
         showVariantSummary={showColorCount || hasOption('colors')}
         variantSummaryDisplay={
           variantSummaryDisplay ?? (showColorCount || displayColorChips ? 'colors' : undefined)

@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2027-01-01T03:19:05Z'
+updated: '2027-01-01T03:21:50Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1077,6 +1077,12 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## 일반 상품 목록의 모바일 리뷰 별점 (2027-01-01)
+
+`ProductCard.review`는 본문 내부의 마지막 슬롯이다. 생략하면 공간을 추가하지 않는다. `ProductListingPage`는 일반 모바일 목록에서 `rating`과 `reviewCount`를 표시한다. 크리마 연결 소유자는 `renderReview(product)`로 기본 표시를 교체하고 상품 ID별 위젯 갱신을 맡는다. 크리마 스크립트는 연결하지 않았다.
+
+Chromium 375px에서 25개 카드의 정렬과 검색·Best·New·기획전 미노출을 확인했다. PC로 전환하면 별점이 사라진다. 임시 화면에서 로딩·오류 후 다른 ID의 0점과 4.8점 데이터, 교체된 사용자 지정 슬롯의 왼쪽 여백을 확인했다.
 
 ## 모바일 상품 컬러칩 이미지 (2027-01-01)
 
