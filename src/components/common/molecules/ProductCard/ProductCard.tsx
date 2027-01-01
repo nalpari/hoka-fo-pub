@@ -680,7 +680,6 @@ type ProductCardHeaderProps = {
   soldOutPresentation: ProductCardSoldOutPresentation;
   hoverThumbnail: boolean;
   thumbnailSizes?: string;
-  onThumbnailPointerEnter?: PointerEventHandler<HTMLDivElement>;
   variant: ProductThumbnailVariant;
 };
 
@@ -693,7 +692,6 @@ function ProductCardHeader({
   soldOutPresentation,
   hoverThumbnail,
   thumbnailSizes,
-  onThumbnailPointerEnter,
   variant,
 }: ProductCardHeaderProps) {
   const thumbnail = (
@@ -727,7 +725,7 @@ function ProductCardHeader({
     </>
   );
   return (
-    <Card.Header className={productCardStyles.header} onPointerEnter={onThumbnailPointerEnter}>
+    <Card.Header className={productCardStyles.header}>
       {href ? (
         <Link href={href} className={productCardStyles.thumbnailLink}>
           {thumbnail}
@@ -788,7 +786,7 @@ export type ProductCardProps = {
   /** 상품 카드 변형입니다. 생략 또는 undefined이면 listing을 사용합니다. */
   variant?: ProductCardVariant;
   thumbnailVariant?: ProductThumbnailVariant;
-  /** 기본 hover-image는 기존 이미지·옵션 미리보기를 유지합니다. color-chips는 색상 개수만 칩으로 바꿉니다. */
+  /** 기본 hover-image는 이미지와 옵션을 전환합니다. color-chips는 카드 전체 호버 시 추천 활동을 유지하고 옵션 요약만 컬러칩으로 바꿉니다. */
   thumbnailInteraction?: 'hover-image' | 'color-chips';
   thumbnailSizes?: string;
 };
@@ -860,7 +858,7 @@ export function ProductCard({
         thumbnailSpacing,
       })}
       data-color-preview-open={showColorPreview ? '' : undefined}
-      onPointerEnter={displayColorChips ? undefined : openColorPreview}
+      onPointerEnter={openColorPreview}
       onPointerLeave={(event) => {
         const hasFocus = displayColorChips
           ? event.currentTarget.querySelector(':focus-visible')
@@ -889,7 +887,6 @@ export function ProductCard({
       <ProductCardHeader
         href={detailHref}
         hoverThumbnail={!displayColorChips}
-        onThumbnailPointerEnter={displayColorChips ? openColorPreview : undefined}
         platform={platform}
         thumbnailSizes={thumbnailSizes}
         selectedImage={previewColor?.image}

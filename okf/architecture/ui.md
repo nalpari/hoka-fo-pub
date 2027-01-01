@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2027-01-01T03:28:45Z'
+updated: '2027-01-01T03:50:00Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1079,6 +1079,12 @@ sources:
 
 # 컴포넌트와 스타일
 
+## 베스트와 신상품 카드의 컬러칩 표시 범위 (2027-01-01)
+
+`ProductCard`에서 마우스 진입과 이탈을 모두 카드 단위로 처리한다. Best·New의 `color-chips` 모드는 추천 활동과 대표 이미지를 유지한다. 색상을 선택하면 해당 이미지로 변경한다.
+
+로컬 Chromium 1440px에서 남녀 Best·New 네 목록의 이미지·상품명·가격·추천 활동·옵션 요약으로 각각 진입해 컬러칩 표시와 이탈 시 요약 복귀를 확인했다. 수정 전후 추천 활동 위치와 카드 높이가 같았다. 남성 Best에서 키보드 포커스와 Escape, 375px 남성 Best·여성 New에서 컬러칩 기본 노출과 터치 선택을 확인했다.
+
 ## 모바일 터치 강조색 (2027-01-01)
 
 공통 스타일 `:root`에서 `-webkit-tap-highlight-color: transparent`를 상속시킨다. Chromium 모바일에서 `/products/shoe-1` 버튼·링크·라디오의 계산 색상이 투명하고, Wide를 탭한 뒤 `aria-checked`가 참이 되는 것을 확인했다. 순간적인 강조 효과는 정지 화면에서 명확히 구분되지 않았다.
@@ -1563,7 +1569,7 @@ Breadcrumb의 기본값은 `standard`다. Featured 네 화면에서 사용하는
 
 PC 1440px·모바일 375px 및 390px에서 남녀 Best·New 네 경로의 좌우 여백, Breadcrumb 색상, 카드 타이포그래피의 계산값과 수평 넘침 여부를 확인했다. 모바일 남성 Best에서는 이미지와 본문 10px 간격, 본문 좌우 10px, 성별과 상품명 사이 2px, 상품 정보와 가격 사이 4px을 확인했다.
 
-Best·New는 `ProductCard.thumbnailInteraction="color-chips"`와 `listing` 프레임을 사용한다. 대표 이미지 영역에 포인터가 들어오거나 키보드 포커스가 카드에 들어오면 PC의 `n Colors` 영역을 컬러칩으로 바꾼다. 활동명과 상품명·가격은 계속 표시한다. 모바일은 색상 썸네일이 제공되면 컬러칩을 처음부터 표시한다. 컬러칩을 선택하면 대표 이미지가 바뀌고 상세 주소는 제공된 색상 경로 또는 대표 상품 경로를 사용한다. `thumbnailInteraction` 생략·undefined 및 `hover-image`는 기존 호버 이미지와 옵션 요약 전환을 사용한다.
+Best·New는 `ProductCard.thumbnailInteraction="color-chips"`와 `listing` 프레임을 사용한다. PC에서 카드 어디에 마우스를 올리거나 카드 안으로 키보드 포커스가 들어오면 색상·발볼 요약을 컬러칩으로 바꾼다. 추천 활동과 상품명·가격은 계속 표시한다. 모바일은 색상 썸네일이 제공되면 컬러칩을 처음부터 표시한다. 컬러칩을 선택하면 대표 이미지가 바뀌고 상세 주소는 제공된 색상 경로 또는 대표 상품 경로를 사용한다. `thumbnailInteraction` 생략·undefined 및 `hover-image`는 기존 호버 이미지와 옵션 요약 전환을 사용한다.
 
 ### 신발 카드의 색상·발볼 요약 예시 (2026-12-04)
 
