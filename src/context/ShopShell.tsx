@@ -21,7 +21,7 @@ import {
   useState,
 } from 'react';
 import { type Platform, PlatformProvider, usePlatform } from '@/context/platform';
-import { ShopPreviewContext } from '@/context/ShopPreviewContext';
+import { ShopPreviewContext, useHighlightedMenuIds } from '@/context/ShopPreviewContext';
 import { useRecentSearches } from '@/hooks/useRecentSearches';
 import { useScrollPin } from '@/lib/useScrollPin';
 
@@ -290,6 +290,7 @@ function MenuDrawerShoppingLinks({
   onSelectMenu,
   onNavigate,
 }: MenuDrawerShoppingLinksProps) {
+  const highlightedMenuIds = useHighlightedMenuIds();
   const items: ShoppingMenuItem[] = [
     { type: 'link', id: 'best', label: 'Best', href: '/products?sort=popular', showChevron: false },
     ...menus.map((menu): ShoppingMenuItem => ({
@@ -306,6 +307,7 @@ function MenuDrawerShoppingLinks({
           const content = (
             <>
               <Typography
+                tone={highlightedMenuIds?.includes(item.id) ? 'blue.100' : undefined}
                 web={/[가-힣]/.test(item.label) ? 'h4B' : 'h2B'}
                 mo={/[가-힣]/.test(item.label) ? 'h8' : 'h7B'}
                 className={
@@ -2148,6 +2150,7 @@ function HeaderMegaMenuNavigation({
   onMenuToggle,
 }: HeaderMegaMenuNavigationProps) {
   const pathname = usePathname();
+  const highlightedMenuIds = useHighlightedMenuIds();
   const currentMenu =
     pathname.startsWith('/products/featured/') ||
     pathname.startsWith('/story/') ||
@@ -2199,6 +2202,7 @@ function HeaderMegaMenuNavigation({
           <Typography
             variant="b3S"
             language="ko"
+            tone={highlightedMenuIds?.includes(menu.id) ? 'blue.100' : undefined}
             className={shellStyles.megaNavigationStyles.itemLabel}
           >
             {menu.label}
@@ -2584,6 +2588,12 @@ function AppLayout({
 
 /** [ 개발팀 바인딩 ] 현재는 준비된 표시 데이터와 고정 상태의 마크업입니다. 입력·선택·열람·열기/닫기만 로컬로 처리하며 인증·조회·저장·삭제·결제·완료 전환은 실행하지 않습니다. 실제 공통 셸 연결 소유자가 표시 모델과 식별자·입력/선택 payload, 요청 중/실패/성공/재시도 및 응답 갱신을 별도로 구현해야 합니다. */
 export type ShopState = {
+  /**
+   * [ 개발팀 바인딩 ] 공통 셸 소유자가 BO 강조 항목을 상단 메뉴 ID로 매핑해 전달합니다.
+   * PC와 모바일은 최신 목록을 사용하며 생략하거나 비우면 강조하지 않습니다.
+   * 메뉴 조회·로딩·실패·재시도와 이전 응답 제외는 연결 소유자가 관리합니다.
+   */
+  readonly highlightedMenuIds?: readonly string[];
   readonly isLoggedIn?: boolean;
   readonly cartCount?: number;
   readonly wishlistCount?: number;
@@ -2611,7 +2621,13 @@ export function ShopShell({
   if (pathname === '/wh') return children;
 
   return (
-    <ShopPreviewContext.Provider value={{ isLoggedIn, logout: () => setPreviewLoggedOut(true) }}>
+    <ShopPreviewContext.Provider
+      value={{
+        isLoggedIn,
+        logout: () => setPreviewLoggedOut(true),
+        highlightedMenuIds: state?.highlightedMenuIds,
+      }}
+    >
       <PlatformProvider platform={platform} initialPlatform={initialPlatform}>
         <ShopFrame automatic={platform === undefined} fullWidth={fullScreenStatus}>
           {fullScreenStatus ? (

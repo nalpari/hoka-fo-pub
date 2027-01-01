@@ -4,12 +4,13 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2027-01-01T03:21:50Z'
+updated: '2027-01-01T03:26:23Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
 source_revision: b95a29fd90c627d33943280a133b1d428f4105d5
 working_tree_sources:
+  - src/types/component-contracts/context-ShopShell.d.ts
   - src/components/common/molecules/FormFields/PasswordHint.tsx
   - src/components/common/atoms/FormField.tsx
   - src/app/events/layout.tsx
@@ -1077,6 +1078,10 @@ sources:
 ---
 
 # 컴포넌트와 스타일
+
+## 상단 메뉴 강조색 (2027-01-01)
+
+`ShopState.highlightedMenuIds`에 포함된 상단 메뉴 라벨의 `Typography`에 `tone="blue.100"`을 지정한다. 현재 경로, 호버와 키보드 포커스의 밑줄은 기존 상태를 따른다. [상태 전달](state.md#상단-메뉴-강조색-2027-01-01)
 
 ## 일반 상품 목록의 모바일 리뷰 별점 (2027-01-01)
 

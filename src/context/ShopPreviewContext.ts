@@ -2,10 +2,18 @@
 
 import { createContext, useContext } from 'react';
 
-type ShopPreviewState = { isLoggedIn: boolean; logout: () => void };
+type ShopPreviewState = {
+  isLoggedIn: boolean;
+  logout: () => void;
+  highlightedMenuIds?: readonly string[];
+};
 
-/** 인증 요청 없이 셸과 소비 화면의 로그인 표시를 공유합니다. */
+/** 셸에서 준비한 로그인 상태와 상단 메뉴 강조를 공유합니다. */
 export const ShopPreviewContext = createContext<ShopPreviewState | null>(null);
+
+export function useHighlightedMenuIds() {
+  return useContext(ShopPreviewContext)?.highlightedMenuIds;
+}
 
 export function useShopPreviewLogout() {
   return useContext(ShopPreviewContext)?.logout ?? null;

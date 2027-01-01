@@ -518,6 +518,7 @@ declare function AppLayout({
   recentCount?: number;
 }): import('react').JSX.Element;
 export type ShopState = {
+  readonly highlightedMenuIds?: readonly string[];
   readonly isLoggedIn?: boolean;
   readonly cartCount?: number;
   readonly wishlistCount?: number;
