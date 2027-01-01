@@ -4,7 +4,7 @@ title: '라우팅과 플랫폼'
 description: 'App Router 경로, 페이지 경계와 PC·모바일 선택을 설명한다.'
 tags: [nextjs, routing, platform]
 status: draft
-updated: '2026-12-31T04:29:21Z'
+updated: '2027-01-01T01:45:23Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -625,6 +625,10 @@ IA 166의 원본/보정 비고는 `[ 11/16 기획 원복 ] 기획전 목록 페�
 검증: 로컬 `/collection`에서 PC와 375px 모바일의 대표 영역·그리드·탭, 모바일 아우터 레이어 앵커 이동과 가로 넘침 없음을 확인했다. `/screen-index` 기획전 필터에서 원복 비고와 `/collection` 보기 링크도 확인했다. 실제 상품 조회·기획전 상세·대표 이미지 업로드는 미연결이다.
 
 # 라우팅과 플랫폼
+
+## 아이디 확인 팝업의 비밀번호 재설정 안내 (2027-01-01)
+
+[아이디 확인 화면](../../src/app/login/find-account/id-confirmation-modal/page.tsx)은 사용자 첨부 시안의 문구 수정 의견에 따라 PC 팝업과 모바일 전체 화면에서 아이디 아래에 “비밀번호가 생각나지 않으시는 경우 비밀번호를 재설정하실 수 있습니다.”를 표시한다. 두 화면 모두 같은 `ModalDialog`의 `description`을 사용한다.
 
 ## 새 비밀번호 입력 화면 (2026-12-31)
 

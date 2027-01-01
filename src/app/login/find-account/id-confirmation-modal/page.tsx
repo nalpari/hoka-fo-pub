@@ -23,7 +23,7 @@ export default function Page() {
         </>
       }
       message="honggildong"
-      description="비밀번호가 생각나지 않으시는 경우 임시비밀번호를 통해 재설정하실 수 있습니다."
+      description="비밀번호가 생각나지 않으시는 경우 비밀번호를 재설정하실 수 있습니다."
       closeLabel="안내 닫기"
       mobilePresentation="fullscreen"
       actions={{
