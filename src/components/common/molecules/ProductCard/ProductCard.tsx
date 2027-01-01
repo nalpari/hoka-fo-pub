@@ -433,7 +433,7 @@ function ProductVariantSummary({
   const countLabel = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
   const colorsLabel = countLabel(colorCount, 'Color');
-  const widthsLabel = countLabel(widthCount, 'width');
+  const widthsLabel = countLabel(widthCount, 'Width');
   const summaryText = {
     colors: colorsLabel,
     widths: widthsLabel,

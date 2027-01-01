@@ -4,7 +4,7 @@ title: '컴포넌트와 스타일'
 description: '공통 UI 계층, Panda CSS와 앱 화면 검증을 설명한다.'
 tags: [components, panda-css]
 status: draft
-updated: '2026-12-31T04:29:21Z'
+updated: '2027-01-01T03:18:46Z'
 generated:
   by: codex/gpt-6
   at: '2026-11-03T06:11:12Z'
@@ -1078,6 +1078,10 @@ sources:
 
 # 컴포넌트와 스타일
 
+## 상품 카드 발볼 수 표기 (2027-01-01)
+
+`ProductVariantSummary`는 색상과 발볼 단어를 각각 대문자로 시작한다. 요약의 노출 조건은 유지한다. Chromium에서 상품 목록 PC 1440px·모바일 375px의 `4 Colors, 3 Widths`와 PC 검색 결과의 `12 Colors, 1 Width`를 확인했다.
+
 ## 새 비밀번호 공통 안내 (2026-12-31)
 
 [PasswordHint](../../src/components/common/molecules/FormFields/PasswordHint.tsx)는 [세 화면](routing.md#새-비밀번호-입력-화면-2026-12-31)에서 사용자가 제공한 네 항목을 같은 순서로 표시한다. 영문·숫자·특수문자 조합과 10~20자 길이, 사용 가능한 특수문자 `_ - . ~ ! ^ ( ) [ ]`, 연속·반복 문자 제한, 아이디·개인정보 관련 제한을 안내한다.
@@ -1544,11 +1548,11 @@ Best·New는 `ProductCard.thumbnailInteraction="color-chips"`와 `listing` 프�
 
 ### 신발 카드의 색상·발볼 요약 예시 (2026-12-04)
 
-`ProductCard.variantSummaryDisplay`에 `colors-widths`를 전달하면 상품 데이터의 색상 수와 발볼 수를 표시한다. 각 수가 1이면 단수, 그 외에는 복수로 표기한다. 색상 단독과 조합의 첫 단어는 모두 대문자로 시작한다. `1 Color`, `2 Colors`, `1 Color, 2 widths` 형식으로 표시한다. 모바일에서는 기존 색상 칩 위에 문구를 표시하고 PC에서는 기존 호버·포커스 미리보기를 사용한다. 생략 또는 `undefined`는 기존 카드별 요약 표시를 따른다. 일반 상품목록의 기본 예시와 BEST·NEW는 첫 신발 카드에만 `colors-widths`를 지정한다. 출처는 `ProductCard.tsx`, `ProductListingPage.tsx`, `FeaturedProductResults.tsx`와 Featured fixture의 작업 트리다.
+`ProductCard.variantSummaryDisplay`에 `colors-widths`를 전달하면 상품 데이터의 색상 수와 발볼 수를 표시한다. 각 수가 1이면 단수, 그 외에는 복수로 표기한다. 색상 단독과 조합의 첫 단어는 모두 대문자로 시작한다. `1 Color`, `2 Colors`, `1 Color, 2 Widths` 형식으로 표시한다. 모바일에서는 기존 색상 칩 위에 문구를 표시하고 PC에서는 기존 호버·포커스 미리보기를 사용한다. 생략 또는 `undefined`는 기존 카드별 요약 표시를 따른다. 일반 상품목록의 기본 예시와 BEST·NEW는 첫 신발 카드에만 `colors-widths`를 지정한다. 출처는 `ProductCard.tsx`, `ProductListingPage.tsx`, `FeaturedProductResults.tsx`와 Featured fixture의 작업 트리다.
 
 2026-12-04에 Codex가 Chromium PC 1440px와 모바일 390px에서 기본 상품목록과 남성·여성 BEST·NEW를 열어 각 목록에 신발 카드의 동시 요약 문구가 한 건씩 표시되는 것을 확인했다.
 
-관심상품과 최근 본 상품의 첫 Speedgoat 7 GTX 예시는 `history` 카드의 기존 텍스트 영역에 `6 Colors, 2 widths`를 표시한다. 발볼 수는 해당 예시에 준비한 Regular·Wide 옵션을 사용한다. 나머지 카드는 색상 수를 표시한다. 출처는 `ProductCard.tsx`와 `MyPageProductHistory.tsx`의 작업 트리다.
+관심상품과 최근 본 상품의 첫 Speedgoat 7 GTX 예시는 `history` 카드의 기존 텍스트 영역에 `6 Colors, 2 Widths`를 표시한다. 발볼 수는 해당 예시에 준비한 Regular·Wide 옵션을 사용한다. 나머지 카드는 색상 수를 표시한다. 출처는 `ProductCard.tsx`와 `MyPageProductHistory.tsx`의 작업 트리다.
 
 2026-12-04에 Codex가 Chromium PC 1440px와 모바일 390px의 두 화면에서 각 신발 예시 한 건과 색상 수만 표시하는 나머지 다섯 건을 확인했다. 최근 본 상품 빈 화면에 상품 카드가 없음을 확인했다.
 
